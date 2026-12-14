@@ -22,7 +22,7 @@ TEXTS = {
             ("Schedules and limits", "By time, opens, Wi-Fi or location"),
             ("Panic button", "Blocks your phone, with no undo"),
         ],
-        "Free and open source · No ads · Email and DNS need your own server · Image detection: Android 11+",
+        "Free and open source · No ads · Email, DNS and full adult lists need your server · Image detection: Android 11+",
     ),
     "es": (
         "Reglas que no quitas<br>por impulso",
@@ -36,7 +36,7 @@ TEXTS = {
             ("Horarios y límites", "Por tiempo, aperturas, wifi o ubicación"),
             ("Botón de pánico", "Bloquea el teléfono y no se deshace"),
         ],
-        "Gratis y libre · Sin anuncios · Correo y DNS requieren tu servidor · Imágenes: Android 11+",
+        "Gratis y libre · Sin anuncios · Correo, DNS y listas adultas requieren tu servidor · Imágenes: Android 11+",
     ),
 }
 

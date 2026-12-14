@@ -1,6 +1,4 @@
-<p align="center"><a href="https://ko-fi.com/kevinpocon"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></p>
-
-<p align="center"><img src="docs/portada/icono.svg" width="112" alt="FocusGuard"></p>
+<p align="center"><img src="docs/portada/icono.svg" width="84" alt="FocusGuard"></p>
 
 <h1 align="center">FocusGuard</h1>
 
@@ -17,7 +15,9 @@
 
 <p align="center"><a href="https://github.com/inkevap/focusguard/releases">Download</a> · <a href="#what-it-does">Features</a> · <a href="#comparison-with-other-apps">Compare</a> · <a href="#how-to-set-it-up">Install</a> · <a href="#privacy-and-limits">Privacy</a> · <a href="#architecture">Architecture</a></p>
 
-<p align="center"><img src="docs/portada/portada-en.png" width="100%" alt="FocusGuard: home, block screen and protection"></p>
+<p align="center"><a href="https://ko-fi.com/kevinpocon"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="27" alt="Support me on Ko-fi"></a></p>
+
+<p align="center"><img src="docs/portada/portada-en.png" width="75%" alt="FocusGuard: home, block screen and protection"></p>
 
 **TL;DR:** an Android blocker for apps, websites and adult content. You can make loosening your own rules require a wait, a challenge or an email approval from someone you trust. Free and open source (AGPL-3.0); the email features need your own server. Android 8 or later, tested on one phone so far.
 
@@ -26,15 +26,6 @@ A personal blocker for apps, websites, adult content and images on Android, with
 > Status: version 0.10.0, personal use, in testing. Requires Android 8 or later. It works on a Motorola edge 40 neo with Android 14; other phones are untested (see [installation by phone](docs/en/INSTALACION.md#5-by-phone)).
 
 ## What it does
-
-<p align="center">
-  <img src="docs/capturas/en/inicio.png" width="23%" alt="Home">
-  <img src="docs/capturas/en/proteccion.png" width="23%" alt="Protection">
-  <img src="docs/capturas/en/bloqueo.png" width="23%" alt="Block screen">
-  <img src="docs/capturas/en/estadisticas.png" width="23%" alt="Statistics">
-</p>
-
-<p align="center"><sub>Screenshots with sample data.</sub></p>
 
 The app has five tabs: Home (Inicio), Profiles (Perfiles), Progress (Progreso), Protection (Protección) and Settings (Ajustes). The app, the server emails and the approval pages are available in Spanish, English, Portuguese and French.
 
@@ -109,6 +100,29 @@ Calls and emergencies are never blocked.
 
 Changes in each version are in [CHANGELOG.md](CHANGELOG.md).
 
+## With or without a server
+
+The app works on its own. A server of your own adds what needs email, DNS or a copy outside the phone.
+
+| Feature | App only | With your server |
+|---|:-:|:-:|
+| Block apps, websites and parts of apps (Shorts, Reels) | ✅ | ✅ |
+| Schedules, usage limits and conditions | ✅ | ✅ |
+| Block now, Focus, Sleep and Help me | ✅ | ✅ |
+| Strict mode (wait, schedule, charger, PIN) | ✅ | ✅ |
+| Wait, long phrase or walk before loosening a rule | ✅ | ✅ |
+| Uninstall protection, PIN and disguised icon | ✅ | ✅ |
+| Image detection (Android 11+) | ✅ | ✅ |
+| Statistics, streaks and recovery tools | ✅ | ✅ |
+| Export to a file | ✅ | ✅ |
+| Adult content filter | Basic: your words and “porn” | ✅ full domain and word lists |
+| Partner approval and alerts by email | ❌ | ✅ |
+| PIN recovery by email | ❌ | ✅ |
+| DNS filter for all apps | ❌ | ✅ |
+| Encrypted backup and sync between devices | ❌ | ✅ |
+| Report a wrongly blocked website | ❌ | ✅ |
+| New browser and category tables without updating the app | ❌ | ✅ |
+
 ## Comparison with other apps
 
 | | FocusGuard | BlockerX | AppBlock | BlockSite | Covenant Eyes |
@@ -178,7 +192,7 @@ FG_KEYSTORE_FILE=~/focusguard-release.jks FG_KEYSTORE_PASSWORD=... \
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-For image detection you have to download the two models separately: they are not in the repository (see [NOTICE](NOTICE)).
+The two image detection models are included in `app/modelos/` (licenses in [NOTICE](NOTICE)).
 
 ## Structure
 

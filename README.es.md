@@ -1,6 +1,4 @@
-<p align="center"><a href="https://ko-fi.com/kevinpocon"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Apóyame en Ko-fi"></a></p>
-
-<p align="center"><img src="docs/portada/icono.svg" width="112" alt="FocusGuard"></p>
+<p align="center"><img src="docs/portada/icono.svg" width="84" alt="FocusGuard"></p>
 
 <h1 align="center">FocusGuard</h1>
 
@@ -17,7 +15,9 @@
 
 <p align="center"><a href="https://github.com/inkevap/focusguard/releases">Descargar</a> · <a href="#qué-hace">Funciones</a> · <a href="#comparación-con-otras-apps">Comparativa</a> · <a href="#cómo-ponerlo-en-marcha">Instalación</a> · <a href="#privacidad-y-límites">Privacidad</a> · <a href="#arquitectura">Arquitectura</a></p>
 
-<p align="center"><img src="docs/portada/portada-es.png" width="100%" alt="FocusGuard: inicio, pantalla de bloqueo y protección"></p>
+<p align="center"><a href="https://ko-fi.com/kevinpocon"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="27" alt="Apóyame en Ko-fi"></a></p>
+
+<p align="center"><img src="docs/portada/portada-es.png" width="75%" alt="FocusGuard: inicio, pantalla de bloqueo y protección"></p>
 
 **TL;DR:** bloqueador de apps, webs y contenido adulto para Android. Puedes hacer que aflojar tus propias reglas exija esperar, completar un reto o que alguien de tu confianza lo apruebe por correo. Gratis y software libre (AGPL-3.0); las funciones de correo necesitan tu propio servidor. Android 8 o superior, probado por ahora en un solo teléfono.
 
@@ -26,15 +26,6 @@ Bloqueador personal de apps, webs, contenido adulto e imágenes para Android, co
 > Estado: versión 0.10.0, uso personal en pruebas. Necesita Android 8 o superior. Funciona en un Motorola edge 40 neo con Android 14; el resto de teléfonos está sin probar (ver [instalación por teléfono](docs/INSTALACION.md#5-por-teléfono)).
 
 ## Qué hace
-
-<p align="center">
-  <img src="docs/capturas/es/inicio.png" width="23%" alt="Inicio">
-  <img src="docs/capturas/es/proteccion.png" width="23%" alt="Protección">
-  <img src="docs/capturas/es/bloqueo.png" width="23%" alt="Pantalla de bloqueo">
-  <img src="docs/capturas/es/estadisticas.png" width="23%" alt="Estadísticas">
-</p>
-
-<p align="center"><sub>Capturas con datos de ejemplo.</sub></p>
 
 La app tiene cinco pestañas: Inicio, Perfiles, Progreso, Protección y Ajustes. La app, los correos del servidor y las páginas de aprobación están en español, inglés, portugués y francés.
 
@@ -109,6 +100,29 @@ Las llamadas y las emergencias nunca se bloquean.
 
 Cambios de cada versión en [CHANGELOG.es.md](CHANGELOG.es.md).
 
+## Con o sin servidor
+
+La app funciona sola. Un servidor propio añade lo que necesita correo, DNS o una copia fuera del teléfono.
+
+| Función | Solo la app | Con tu servidor |
+|---|:-:|:-:|
+| Bloquear apps, webs y partes de apps (Shorts, Reels) | ✅ | ✅ |
+| Horarios, límites de uso y condiciones | ✅ | ✅ |
+| Bloquear ya, Enfoque, Dormir y Ayúdame | ✅ | ✅ |
+| Modo estricto (espera, horario, cargador, PIN) | ✅ | ✅ |
+| Esperar, escribir una frase larga o caminar antes de aflojar una regla | ✅ | ✅ |
+| Contra la desinstalación, PIN e icono disfrazado | ✅ | ✅ |
+| Detección de imágenes (Android 11+) | ✅ | ✅ |
+| Estadísticas, rachas y herramientas de recuperación | ✅ | ✅ |
+| Exportar a un archivo | ✅ | ✅ |
+| Filtro de contenido adulto | Básico: tus palabras y «porn» | ✅ listas completas de dominios y palabras |
+| Aprobación y avisos del compañero por correo | ❌ | ✅ |
+| Recuperar el PIN por correo | ❌ | ✅ |
+| Filtro DNS para todas las apps | ❌ | ✅ |
+| Copia cifrada y sincronización entre equipos | ❌ | ✅ |
+| Reportar una web mal bloqueada | ❌ | ✅ |
+| Tablas nuevas de navegadores y categorías sin actualizar la app | ❌ | ✅ |
+
 ## Comparación con otras apps
 
 | | FocusGuard | BlockerX | AppBlock | BlockSite | Covenant Eyes |
@@ -178,7 +192,7 @@ FG_KEYSTORE_FILE=~/focusguard-release.jks FG_KEYSTORE_PASSWORD=... \
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-Para la detección de imágenes hay que descargar los dos modelos aparte: no van en el repositorio (ver [NOTICE](NOTICE)).
+Los dos modelos de detección de imágenes van incluidos en `app/modelos/` (licencias en [NOTICE](NOTICE)).
 
 ## Estructura
 
