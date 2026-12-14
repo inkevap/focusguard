@@ -2,6 +2,8 @@
 
 # FocusGuard
 
+**TL;DR:** bloqueador de apps, webs y contenido adulto para Android. Puedes hacer que aflojar tus propias reglas exija esperar, completar un reto o que alguien de tu confianza lo apruebe por correo. Gratis y software libre (AGPL-3.0); las funciones de correo necesitan tu propio servidor. Android 8 o superior, probado por ahora en un solo teléfono.
+
 Bloqueador personal de apps, webs, contenido adulto e imágenes para Android, con compañeros de responsabilidad que aprueban por correo los cambios que debilitan la protección. Es software libre ([AGPL-3.0](LICENSE)) y se pone en marcha en un servidor propio, sin cuenta de ninguna empresa. No tiene planes de pago ni anuncios.
 
 > Estado: versión 0.9.2, uso personal en pruebas. Necesita Android 8 o superior. Funciona en un Motorola edge 40 neo con Android 14; el resto de teléfonos está sin probar (ver [instalación por teléfono](docs/INSTALACION.md#5-por-teléfono)).
