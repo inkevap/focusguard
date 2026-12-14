@@ -12,7 +12,7 @@ FocusGuard is free and open source, is installed on your own server and brings t
 
 | | FocusGuard | Covenant Eyes | Accountable2You | EverAccountable | Canopy |
 |---|---|---|---|---|---|
-| Price | Free (your server) | About 18 USD a month; 198 a year; there is a lifetime plan (third-party sources) | About 9.99 USD a month (several devices) | About 9.99 USD a month | Not verified |
+| Price | Free (your server) | 19 USD a month; 209 a year; 950 lifetime (official site, December 2026) | About 9.99 USD a month (several devices) | About 9.99 USD a month | Not verified |
 | Open source | Yes (AGPL-3.0) | No | No | No | No |
 | Where the data runs | On your phone and your server | On the company's service | On the company's service | On the company's service | On the company's service |
 | Report to a partner | Yes, by email, up to 3 | Yes | Yes | Yes | Yes |
@@ -45,7 +45,7 @@ FocusGuard has parental mode (a partner approves the changes on a child's phone)
 | Platforms | Android | Several | iPhone and iPad | Android, iPhone and extensions | Extensions and mobile | Windows and macOS |
 | Schedules and limits | Yes | Yes | Yes | Yes | Basic | Yes |
 | Blocking by location, Wi-Fi, charger, Bluetooth | Yes | Not verified | Not verified | Not verified | No | No |
-| Prevents turning it off without another person | Yes (partner, strict mode) | No | No | No | No | Locked mode, can be bypassed with administrator permissions |
+| Prevents turning it off without another person | Yes (partner, strict mode) | No | No | Yes (Strict Mode, with approval) | No | Locked mode, can be bypassed with administrator permissions |
 | Adult content and DNS | Yes | No | No | No | By list | No |
 
 ## What the phone includes

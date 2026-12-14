@@ -1,12 +1,31 @@
-[English](README.md) · [Español](README.es.md)
+<p align="center"><a href="https://ko-fi.com/kevinpocon"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Apóyame en Ko-fi"></a></p>
 
-# FocusGuard
+<p align="center"><img src="docs/portada/icono.svg" width="112" alt="FocusGuard"></p>
+
+<h1 align="center">FocusGuard</h1>
+
+<p align="center"><b>Bloqueador de apps, webs y contenido adulto para Android, con reglas que no quitas por impulso.</b></p>
+
+<p align="center">
+  <a href="https://github.com/inkevap/focusguard/releases"><img src="https://img.shields.io/github/v/release/inkevap/focusguard?label=versi%C3%B3n&color=0B6E6A" alt="versi%C3%B3n"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white" alt="Android 8+">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="AGPL-3.0"></a>
+</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+<p align="center"><a href="https://github.com/inkevap/focusguard/releases">Descargar</a> · <a href="#qué-hace">Funciones</a> · <a href="#comparación-con-otras-apps">Comparativa</a> · <a href="#cómo-ponerlo-en-marcha">Instalación</a> · <a href="#privacidad-y-límites">Privacidad</a> · <a href="#arquitectura">Arquitectura</a></p>
+
+<p align="center"><img src="docs/portada/portada-es.png" width="100%" alt="FocusGuard: inicio, pantalla de bloqueo y protección"></p>
 
 **TL;DR:** bloqueador de apps, webs y contenido adulto para Android. Puedes hacer que aflojar tus propias reglas exija esperar, completar un reto o que alguien de tu confianza lo apruebe por correo. Gratis y software libre (AGPL-3.0); las funciones de correo necesitan tu propio servidor. Android 8 o superior, probado por ahora en un solo teléfono.
 
 Bloqueador personal de apps, webs, contenido adulto e imágenes para Android, con compañeros de responsabilidad que aprueban por correo los cambios que debilitan la protección. Es software libre ([AGPL-3.0](LICENSE)) y se pone en marcha en un servidor propio, sin cuenta de ninguna empresa. No tiene planes de pago ni anuncios.
 
 > Estado: versión 0.10.0, uso personal en pruebas. Necesita Android 8 o superior. Funciona en un Motorola edge 40 neo con Android 14; el resto de teléfonos está sin probar (ver [instalación por teléfono](docs/INSTALACION.md#5-por-teléfono)).
+
+## Qué hace
 
 <p align="center">
   <img src="docs/capturas/es/inicio.png" width="23%" alt="Inicio">
@@ -16,8 +35,6 @@ Bloqueador personal de apps, webs, contenido adulto e imágenes para Android, co
 </p>
 
 <p align="center"><sub>Capturas con datos de ejemplo.</sub></p>
-
-## Qué hace
 
 La app tiene cinco pestañas: Inicio, Perfiles, Progreso, Protección y Ajustes. La app, los correos del servidor y las páginas de aprobación están en español, inglés, portugués y francés.
 
@@ -91,6 +108,30 @@ Las llamadas y las emergencias nunca se bloquean.
 - Asistente de permisos, solucionador de problemas, registro de fallos y ayuda dentro de la app (Ajustes → Ayuda, 39 fichas con buscador).
 
 Cambios de cada versión en [CHANGELOG.es.md](CHANGELOG.es.md).
+
+## Comparación con otras apps
+
+| | FocusGuard | BlockerX | AppBlock | BlockSite | Covenant Eyes |
+|---|---|---|---|---|---|
+| **Precio** | Gratis (tu servidor) | 109,92 USD al año o 199,97 de por vida | Gratis con límites, premium de pago | Planes de pago, sin precio a la vista | 19 USD al mes o 209 al año |
+| **Código abierto** | ✅ AGPL-3.0 | ? | ? | ? | ? |
+| **Bloquea apps** | ✅ | 💲 | ✅ con límites | ✅ | ? |
+| **Bloquea webs** | ✅ | ✅ | ✅ con límites | ✅ | ✅ |
+| **Bloquea partes de apps** (Shorts, Reels) | ✅ | ? | ? | ? | ? |
+| **Filtro de contenido adulto** | ✅ texto, webs, DNS | ✅ | ✅ | ✅ | ✅ |
+| **Detección de imágenes** | ✅ en el teléfono, no se envía nada | Menciona imágenes explícitas, sin detalle | ? | ? | ✅ capturas borrosas van a sus servidores |
+| **Compañero de responsabilidad** | ✅ hasta 3 | 💲 avisos de cambios | ✅ | ✅ avisos | ✅ informes |
+| **El compañero aprueba aflojar reglas** | ✅ por correo | ? | ✅ por correo, en Strict Mode | ? | Solo para desbloquear una web |
+| **Espera antes de desactivar** | ✅ 24 o 72 h | ? | ✅ 2 a 10 min | ? | ? |
+| **Contra la desinstalación** | ✅ | 💲 | ✅ | ? | ? |
+| **Horarios y límites** | ✅ | 💲 horarios | ✅ con límites | ✅ | ? |
+| **Plataformas** | Android | Android, iOS, Windows, macOS, Chrome | Android, iOS, extensiones | Android, iOS, escritorio, extensiones | Android, iOS, Windows, macOS |
+
+✅ sí · 💲 solo de pago · ? no lo dicen las páginas consultadas, lo que no significa que no lo tenga.
+
+**En qué ganan las otras:** funcionan en más plataformas, no piden servidor y tienen soporte y muchos usuarios. FocusGuard solo está en Android, el correo y el DNS necesitan tu propio servidor y se ha probado en un solo teléfono.
+
+<sub>Comprobado en diciembre de 2026 en la web de cada fabricante, sin instalar las apps: [BlockerX](https://blockerx.net/android), [AppBlock](https://appblock.app/android/), [BlockSite](https://blocksite.co/), [Covenant Eyes](https://www.covenanteyes.com/victory/how-it-works/). Precios y funciones cambian. Las marcas son de sus dueños. Comparación más larga con otras apps: [docs/COMPARATIVA.md](docs/COMPARATIVA.md).</sub>
 
 ## Privacidad y límites
 

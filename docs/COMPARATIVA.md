@@ -12,7 +12,7 @@ FocusGuard es gratuita y de código abierto, se instala en un servidor propio y 
 
 | | FocusGuard | Covenant Eyes | Accountable2You | EverAccountable | Canopy |
 |---|---|---|---|---|---|
-| Precio | Gratis (tu servidor) | Unos 18 USD al mes; 198 al año; hay plan de por vida (fuentes de terceros) | Unos 9,99 USD al mes (varios dispositivos) | Unos 9,99 USD al mes | Sin verificar |
+| Precio | Gratis (tu servidor) | 19 USD al mes; 209 al año; 950 de por vida (web oficial, diciembre de 2026) | Unos 9,99 USD al mes (varios dispositivos) | Unos 9,99 USD al mes | Sin verificar |
 | Código abierto | Sí (AGPL-3.0) | No | No | No | No |
 | Dónde corren los datos | En tu teléfono y tu servidor | En el servicio de la empresa | En el servicio de la empresa | En el servicio de la empresa | En el servicio de la empresa |
 | Informe a un compañero | Sí, por correo, hasta 3 | Sí | Sí | Sí | Sí |
@@ -45,7 +45,7 @@ FocusGuard tiene modo parental (un compañero aprueba los cambios del teléfono 
 | Plataformas | Android | Varias | iPhone y iPad | Android, iPhone y extensiones | Extensiones y móvil | Windows y macOS |
 | Horarios y límites | Sí | Sí | Sí | Sí | Básicos | Sí |
 | Bloqueo por ubicación, Wi-Fi, cargador, Bluetooth | Sí | Sin verificar | Sin verificar | Sin verificar | No | No |
-| Impide desactivarlo sin otra persona | Sí (compañero, modo estricto) | No | No | No | No | Modo bloqueado, saltable con permisos de administrador |
+| Impide desactivarlo sin otra persona | Sí (compañero, modo estricto) | No | No | Sí (Strict Mode, con aprobación) | No | Modo bloqueado, saltable con permisos de administrador |
 | Contenido adulto y DNS | Sí | No | No | No | Por lista | No |
 
 ## Lo que trae el teléfono
