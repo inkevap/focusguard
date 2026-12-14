@@ -131,7 +131,7 @@ scripts/crear-keystore.sh ~/focusguard-release.jks     # una sola vez; copia el 
 
 ### Modelos de imagen
 
-La detección de imágenes necesita dos modelos TFLite que **no vienen en el repositorio** (cada uno tiene su licencia, ver [NOTICE](../NOTICE)). Déjalos en `app/modelos/models/`:
+La detección de imágenes usa dos modelos TFLite que vienen en `app/modelos/models/` (cada uno tiene su licencia, ver [NOTICE](../NOTICE)):
 
 | Archivo | Modelo | Entrada |
 |---|---|---|

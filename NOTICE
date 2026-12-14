@@ -7,13 +7,15 @@ GNU Affero General Public License v3.0 (ver LICENSE).
 Componentes de terceros
 -----------------------
 
-Los modelos de detección de imágenes NO se incluyen en el repositorio (app/modelos/ está en .gitignore).
-Quien compile la app tiene que obtenerlos de sus fuentes y respetar sus licencias:
+Los modelos de detección de imágenes van en `app/modelos/models/`, cada uno con su licencia:
 
 - NSFW Model de GantMan (MobileNetV2, 224x224; clases drawings, hentai, neutral, porn, sexy)
-  https://github.com/GantMan/nsfw_model - Licencia MIT.
+  https://github.com/GantMan/nsfw_model - Licencia MIT, Copyright (c) 2020 The nsfw_model Developers
+  (texto completo en app/modelos/LICENSE-gantman-nsfw.txt).
 - NudeNet 320n (detector YOLOv8n)
   https://github.com/notAI-tech/NudeNet - Licencia AGPL-3.0. Por eso FocusGuard también se publica bajo AGPL-3.0.
+  Versión modificada (2026-10-29): convertido a TensorFlow Lite y cuantizado a 8 bits en los pesos.
+  El modelo original, sin modificar, está en la dirección anterior.
 - TensorFlow Lite (org.tensorflow:tensorflow-lite) - Licencia Apache 2.0.
 
 Las librerías de la app (Kotlin, Jetpack Compose, Room, Koin, WorkManager, Firebase Messaging) y del

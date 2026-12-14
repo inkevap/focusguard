@@ -31,7 +31,6 @@ google-services*.json
 # Plantillas personales (uso real y contexto del usuario): solo en su APK, nunca en git.
 app/personal/
 # Modelos de imágenes de terceros (cada uno con su licencia): solo en el APK de quien los tiene, nunca en git.
-app/modelos/
 *.pass
 fcm.json
 rclone*.conf

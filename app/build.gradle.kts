@@ -65,7 +65,7 @@ android {
     // Las plantillas personales (`app/personal/plantillas.json`, que git ignora) solo entran si se pide: `-Ppersonal`. Sin eso el APK es el
     // público y se puede repartir. Sin la carpeta se compila igual.
     if (providers.gradleProperty("personal").isPresent) sourceSets["main"].assets.srcDir("$projectDir/personal")
-    // Los modelos de imágenes (`app/modelos/`) tampoco van a git: cada uno tiene su licencia y esa decisión es del autor. Sin ellos se compila igual.
+    // Modelos de imágenes (`app/modelos/`), cada uno con su licencia (ver NOTICE). Sin ellos se compila igual, sin detección de imágenes.
     sourceSets["main"].assets.srcDir("$projectDir/modelos")
     // Un modelo comprimido no se puede abrir directamente desde el archivo: sin comprimir se mapea en memoria sin copiarlo.
     androidResources { noCompress += "tflite" }
