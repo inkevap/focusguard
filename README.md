@@ -6,7 +6,7 @@
 
 A personal blocker for apps, websites, adult content and images on Android, with accountability partners who approve by email any change that weakens your protection. It is free software ([AGPL-3.0](LICENSE)) and runs on your own server, with no company account. It has no paid plans and no ads.
 
-> Status: version 0.9.2, personal use, in testing. Requires Android 8 or later. It works on a Motorola edge 40 neo with Android 14; other phones are untested (see [installation by phone](docs/en/INSTALACION.md#5-by-phone)).
+> Status: version 0.10.0, personal use, in testing. Requires Android 8 or later. It works on a Motorola edge 40 neo with Android 14; other phones are untested (see [installation by phone](docs/en/INSTALACION.md#5-by-phone)).
 
 <p align="center">
   <img src="docs/capturas/en/inicio.png" width="23%" alt="Home">

@@ -2,7 +2,7 @@
 
 # Cambios
 
-## Sin publicar
+## 0.10.0 (2026-12-14)
 
 - Nuevo botón «Apoyar el proyecto» en Ajustes: abre la página de Ko-fi. La app sigue sin funciones de pago.
 - La app, los correos y las páginas de aprobación están en español, inglés, portugués y francés; siguen el idioma del teléfono. Hay que actualizar el servidor antes que la app.

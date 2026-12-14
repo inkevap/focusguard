@@ -222,7 +222,7 @@ See `ESPECIFICACION.md` sections 7 and 8. Additions:
 | O3 | Onboarding with questions and a blocking test | F3 |
 | O4 | General settings: language, light and dark theme, start-of-day time, blocking, statistics, notification and time nudge settings, and developer mode. (Partial) The theme follows the system's; there is no language or theme selector, nor developer mode. The time nudge is in Progress | F2 |
 | O5 | Crash log in Settings: stored on the phone, can be copied or deleted | — |
-| O6 | "Support the project" («Apoyar el proyecto») in Settings: opens Ko-fi; unlocks nothing (later than 0.9.2) | — |
+| O6 | "Support the project" («Apoyar el proyecto») in Settings: opens Ko-fi; unlocks nothing (since 0.10.0) | — |
 
 ---
 

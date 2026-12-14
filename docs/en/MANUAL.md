@@ -432,7 +432,7 @@ Progress → **Habits and reminders (Hábitos y recordatorios)**. They are **ale
 | **App notifications (Notificaciones de apps)** | Remove those from blocked apps and keep them for 7 days on the phone to see later; hide for 24 h the system notice that FocusGuard is still running. You need to grant notification access |
 | **Browsing statistics (Estadísticas de navegación)** | Save visited websites (domain only, 35 days) and count time in incognito |
 | **Help** | Cards with a search box, examples and exceptions, and a button to open each screen |
-| **Support the project (Apoyar el proyecto)** | Opens the Ko-fi page. The app still has no paid features (later than 0.9.2) |
+| **Support the project (Apoyar el proyecto)** | Opens the Ko-fi page. The app still has no paid features (since 0.10.0) |
 | **Error log (Registro de fallos)** | The app's errors, the 60 most recent. They stay on the phone; they can be copied or deleted |
 | **Repeat the welcome (Repetir la bienvenida)** | Goes back to the wizard. It only creates a profile; it loosens nothing |
 | **PIN or pattern (PIN o patrón)** | Asked for when opening FocusGuard, and again every time you leave it (rotating the screen does not count). The pattern joins at least 4 dots and does not work as the strict mode PIN. If you forget it, with a signed-in session you can request a code to your email: it opens the app and, without strict mode or a profile lock, lets you set a new one. The partner receives an alert |

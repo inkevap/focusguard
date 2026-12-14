@@ -432,7 +432,7 @@ Progreso → **Hábitos y recordatorios**. Son **avisos, no bloqueos**:
 | **Notificaciones de apps** | Quitar las de apps bloqueadas y guardarlas 7 días en el teléfono para verlas después; esconder 24 h el aviso del sistema de que FocusGuard sigue funcionando. Hace falta dar acceso a las notificaciones |
 | **Estadísticas de navegación** | Guardar webs visitadas (solo el dominio, 35 días) y contar el tiempo en incógnito |
 | **Ayuda** | Fichas con buscador, ejemplos y excepciones, y botón para abrir cada pantalla |
-| **Apoyar el proyecto** | Abre la página de Ko-fi. La app sigue sin funciones de pago (posterior a la 0.9.2) |
+| **Apoyar el proyecto** | Abre la página de Ko-fi. La app sigue sin funciones de pago (desde la 0.10.0) |
 | **Registro de fallos** | Los fallos de la app, los 60 más recientes. Se quedan en el teléfono; se pueden copiar o borrar |
 | **Repetir la bienvenida** | Vuelve al asistente. Solo crea un perfil; no afloja nada |
 | **PIN o patrón** | Se pide al abrir FocusGuard, y otra vez cada vez que sales de ella (girar la pantalla no cuenta). El patrón une al menos 4 puntos y no sirve como PIN del modo estricto. Si lo olvidas, con la sesión iniciada puedes pedir un código a tu correo: abre la app y, sin modo estricto ni candado de perfil, deja poner uno nuevo. El compañero recibe un aviso |

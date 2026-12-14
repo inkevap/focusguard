@@ -222,7 +222,7 @@ Ver `ESPECIFICACION.md` secciones 7 y 8. Complementos:
 | O3 | Onboarding con preguntas y prueba de bloqueo | F3 |
 | O4 | Ajustes generales: idioma, tema claro y oscuro, hora de inicio del día, ajustes de bloqueo, de estadísticas, de notificaciones, de aviso de tiempo y modo desarrollador. (Parcial) El tema sigue al del sistema; no hay selector de idioma ni de tema, ni modo desarrollador. El aviso de tiempo está en Progreso | F2 |
 | O5 | Registro de fallos en Ajustes: se guarda en el teléfono, se puede copiar o borrar | — |
-| O6 | «Apoyar el proyecto» en Ajustes: abre Ko-fi; no desbloquea nada (posterior a la 0.9.2) | — |
+| O6 | «Apoyar el proyecto» en Ajustes: abre Ko-fi; no desbloquea nada (desde la 0.10.0) | — |
 
 ---
 

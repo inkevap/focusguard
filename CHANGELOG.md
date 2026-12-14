@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased
+## 0.10.0 (2026-12-14)
 
 - New "Support the project" («Apoyar el proyecto») button in Settings (Ajustes): opens the Ko-fi page. The app still has no paid features.
 - The app, the emails and the approval pages are available in Spanish, English, Portuguese and French, following the phone's language. Update the server before the app.
