@@ -17,6 +17,6 @@ class FocusDeviceAdminReceiver : DeviceAdminReceiver(), KoinComponent {
     private val partnerEvents: PartnerEventOutbox by inject()
 
     override fun onDisabled(context: Context, intent: Intent) {
-        partnerEvents.record(PartnerEventType.PROTECTION_OFF, "administrador del dispositivo")
+        partnerEvents.record(PartnerEventType.PROTECTION_OFF, "device_admin")
     }
 }

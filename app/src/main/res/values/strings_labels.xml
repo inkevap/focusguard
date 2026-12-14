@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_none">No approval</string>
+    <string name="mode_delay_24">Wait 24 hours</string>
+    <string name="mode_delay_72">Wait 72 hours</string>
+    <string name="mode_phrase">Type a long phrase</string>
+    <string name="mode_steps">Walk %1$s steps</string>
+    <string name="mode_partner">My partner approves it</string>
+    <string name="mode_none_hint">Turning off is immediate.</string>
+    <string name="mode_delay_24_hint">You ask to turn it off and it applies a day later.</string>
+    <string name="mode_delay_72_hint">Same, but three days.</string>
+    <string name="mode_phrase_hint">Copy it by hand; pasting is blocked.</string>
+    <string name="mode_steps_hint">With the phone on you.</string>
+    <string name="mode_partner_hint">Your partner gets an email and approves or rejects. It expires after 48 hours.</string>
+    <string name="strict_state_inactive">Off</string>
+    <string name="strict_state_waiting">Waiting, outside its schedule</string>
+    <string name="strict_state_active">Active now</string>
+    <string name="strict_state_paused">Paused</string>
+</resources>

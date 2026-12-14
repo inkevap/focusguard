@@ -1,5 +1,6 @@
 package com.focusguard.widget
 
+import com.focusguard.service.Notifier
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.BroadcastReceiver
@@ -35,13 +36,18 @@ class StatusWidgetProvider : FocusWidgetProvider()
 
 /**
  * Repinta todos los widgets con el aviso propio (cuando algo de lo que enseñan cambia) y con los cambios de hora o de día, que mueven los
- * horarios. No está ligado a ningún widget y no se puede llamar desde otras apps: solo lo avisan el sistema y la alarma de la propia app.
+ * horarios. Al cambiar el idioma repinta y renombra los canales de notificación. No está ligado a ningún widget y no se puede llamar desde otras apps: solo lo avisan el sistema y la alarma de la propia app.
  */
 class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             WidgetUpdater.ACTION_REFRESH, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED ->
                 refreshInBackground(context)
+            Intent.ACTION_LOCALE_CHANGED -> {
+                // Volver a crear un canal que ya existe solo le cambia el nombre: así queda en el idioma nuevo.
+                Notifier(context)
+                refreshInBackground(context)
+            }
         }
     }
 }

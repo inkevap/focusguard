@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_title">DNS filter</string>
+    <string name="dns_page_excluded">Apps outside the filter</string>
+    <string name="dns_footer">All the phone’s name lookups go encrypted to your server, which rejects adult domains and forces safe search. Needs your account. Turning it off asks for approval.</string>
+    <string name="dns_own">Your own DNS filter</string>
+    <string name="dns_fail_open_note">The resolver isn’t answering: meanwhile the system DNS is used, unfiltered.</string>
+    <string name="dns_always_on">So it can’t be turned off quietly, turn on “Always-on VPN” for FocusGuard in the system’s VPN settings.</string>
+    <string name="dns_queries_footer">Queries are the domains the phone requested in the last 30 days. Only you see them, on this phone.</string>
+    <string name="dns_see_queries">View queries</string>
+    <string name="dns_filter_again">Filter %1$s again</string>
+    <string name="dns_excluded_footer">Their queries skip the filter (some apps don’t work with a VPN). Leaving one out asks for approval; filtering it again doesn’t.</string>
+    <string name="dns_status_fail_open">Not filtering (the resolver isn’t answering)</string>
+    <string name="dns_status_running">Filtering</string>
+    <string name="dns_status_starting">On, starting…</string>
+    <string name="dns_status_off">Off</string>
+    <string name="dns_log_title">DNS queries</string>
+    <string name="dns_log_clear_title">Clear the history?</string>
+    <string name="dns_log_clear_text">Deletes the last 30 days of queries from this phone. This can’t be undone.</string>
+    <string name="dns_log_clear">Clear</string>
+    <string name="dns_log_note">For your eyes only. Here you see which domains the phone requested, blocked and allowed, over the last 30 days. Stored only on this phone. Your partner’s daily report only has how many were blocked and allowed: never the domains.</string>
+    <string name="dns_log_empty">No queries yet. They appear when the DNS filter is on and the phone makes them.</string>
+    <string name="dns_log_day">Day</string>
+    <string name="dns_log_blocked">Blocked</string>
+    <string name="dns_log_allowed">Allowed</string>
+    <plurals name="dns_log_queries">
+        <item quantity="one">%1$d query</item>
+        <item quantity="other">%1$d queries</item>
+    </plurals>
+    <plurals name="dns_log_times">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="dns_log_view">Show</string>
+    <string name="dns_log_none_blocked">Nothing was blocked that day.</string>
+    <string name="dns_log_none_allowed">No allowed queries that day.</string>
+    <string name="dns_log_clear_row">Clear this phone’s history</string>
+    <string name="dns_log_today">Today</string>
+    <string name="dns_log_yesterday">Yesterday</string>
+</resources>

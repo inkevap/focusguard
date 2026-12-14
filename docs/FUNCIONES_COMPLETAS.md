@@ -1,3 +1,5 @@
+[English](en/FUNCIONES_COMPLETAS.md) · [Español](FUNCIONES_COMPLETAS.md)
+
 # Catálogo completo de funciones
 
 FocusGuard es una versión propia que integra lo mejor de dos apps de bloqueo: un bloqueador de productividad (perfiles, horarios, límites, modo estricto) y un bloqueador de contenido adulto con apoyo de recuperación (compañero, DNS, impulsos, rachas). Todas las funciones están siempre disponibles: no hay planes de pago, límites de versión gratuita, anuncios ni comprobaciones de licencia. El backend es el VPS propio.
@@ -5,6 +7,8 @@ FocusGuard es una versión propia que integra lo mejor de dos apps de bloqueo: u
 Este catálogo completa `ESPECIFICACION.md`. Cuando haya diferencias, manda este documento. Cada función indica la fase (F1 a F6, ver `ROADMAP.md`).
 
 Convenciones: **[App]** corre en el teléfono; **[Srv]** necesita el servidor propio.
+
+«(Pendiente)» marca lo que no está en el código de la versión 0.9.2 y «(Parcial)» lo que está a medias. No se han comprobado una a una todas las filas sin marca. Fase «—»: sin fase asignada.
 
 ---
 
@@ -20,11 +24,11 @@ Convenciones: **[App]** corre en el teléfono; **[Srv]** necesita el servidor pr
 | A6 | Cerrar ventanas Picture-in-Picture de la app bloqueada | F2 |
 | A7 | Plegar ventanas flotantes y popups de apps bloqueadas (opción) | F3 |
 | A8 | Pausar la música o el vídeo de la app bloqueada (control de sesión de medios) | F2 |
-| A9 | Impedir la reproducción en segundo plano de apps bloqueadas | F2 |
+| A9 | Impedir la reproducción en segundo plano de apps bloqueadas. (Parcial) Solo se pausa al bloquear la app que está en pantalla | F2 |
 | A10 | Añadir automáticamente al perfil las apps recién instaladas (opción por perfil) | F2 |
 | A11 | Bloquear apps nuevas por defecto durante un periodo tras instalarlas (interruptor global "apps recién instaladas") | F3 |
 | A12 | Bloquear por categoría, con una tabla de categorías de apps y webs descargable del servidor | F3 |
-| A13 | Apps recomendadas al elegir qué bloquear: las 5 apps o webs que más usas, y las webs relacionadas de las apps elegidas | F2 |
+| A13 | Apps recomendadas al elegir qué bloquear: las 5 apps o webs que más usas, y las webs relacionadas de las apps elegidas. (Pendiente) | F2 |
 | A14 | Lista de ignoradas (no cuentan en estadísticas ni se bloquean), con valores por defecto editables | F2 |
 | A15 | Bloquear los diálogos de compra dentro de apps | F4 |
 | A16 | Detectar pantalla dividida real (divisor del sistema, o dos ventanas que reparten la pantalla, durante 0,4 s) y bloquear si una de las apps está bloqueada; con el modo estricto se cierra cualquier división | F2 |
@@ -37,7 +41,7 @@ Convenciones: **[App]** corre en el teléfono; **[Srv]** necesita el servidor pr
 
 | # | Función | Fase |
 |---|---|---|
-| B1 | Lectura de la barra de direcciones de al menos 38 navegadores, con tabla actualizable desde el servidor | F1 |
+| B1 | Lectura de la barra de direcciones de al menos 38 navegadores, con tabla actualizable desde el servidor. (Parcial) La tabla incluida tiene 38 filas pero 32 navegadores distintos; el servidor solo suma identificadores | F1 |
 | B2 | Bloqueo por dominio (con subdominios) o por palabra clave en el dominio o en cualquier parte de la URL | F1 |
 | B3 | Redirección configurable al bloquear (por defecto página en blanco). No puede apuntar a webs adultas ni a elementos de la lista de bloqueo | F2 |
 | B4 | Detección de pestañas de incógnito | F2 |
@@ -45,14 +49,16 @@ Convenciones: **[App]** corre en el teléfono; **[Srv]** necesita el servidor pr
 | B6 | Lista de permitidos en webs | F2 |
 | B7 | Importar webs o palabras clave desde un archivo de texto o CSV (una por línea, validadas) | F2 |
 | B8 | Bloquear navegadores dentro de otras apps (vistas web) para las apps elegidas o para todas; sugerir las apps detectadas | F3 |
-| B9 | Búsqueda segura forzada en Google y Bing y en YouTube | F3 |
+| B9 | Búsqueda segura forzada: en YouTube solo con el filtro DNS; sin VPN, en Google, Bing, Yahoo, Yandex y DuckDuckGo (Android 11 o superior) | F3 |
 | B10 | Reportar un bloqueo erróneo desde la pantalla de bloqueo (se envía al servidor para revisar la lista) | F4 |
 
 ## C. Contenido dentro de apps (sub-apps)
 
 Cada uno es un interruptor independiente. Al detectarlo, la app hace "atrás". Los identificadores de las vistas se descargan del servidor, porque cambian con cada versión de esas apps.
 
-YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Instagram · Stories de Snapchat · Spotlight de Snapchat · búsqueda de Telegram · Reels de Facebook · canales de WhatsApp · estados de WhatsApp · búsqueda de imágenes y vídeo en buscadores · compras en apps de tiendas y webs de compras. Fase F3.
+YouTube Shorts · búsqueda de YouTube · Reels de Instagram · Stories de Instagram · búsqueda de Instagram · mensajes directos de Instagram · Stories de Snapchat · Spotlight de Snapchat · Comunidad de Snapchat · Reels de Facebook · canales de WhatsApp · estados de WhatsApp · búsqueda de X. Fase F3.
+
+(Pendiente): búsqueda de Telegram, búsqueda de imágenes y vídeo en buscadores, y compras en apps de tiendas y webs de compras (solo existe el bloqueo de diálogos de compra, A15).
 
 ## D. Contenido adulto
 
@@ -66,6 +72,8 @@ YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Ins
 | D6 | Reactivación automática: si se apaga el bloqueo un tiempo, se enciende solo | F4 |
 | D7 | Añadir a la lista de permitidos exige teclear a mano una frase de confirmación ("confirmo que este elemento no es pornográfico") | F4 |
 | D8 | El DNS propio registra consultas bloqueadas por dispositivo y alimenta el informe al compañero | F5 |
+| D9 | Detección de imágenes explícitas en el teléfono (Android 11 o superior), con sensibilidad, modo dinámico, bloqueo de pestañas privadas y «Preparar navegadores» | — |
+| D10 | Apps cuyo texto no lee el filtro adulto (notas, documentos, agenda…), ampliable por el usuario | — |
 
 ## E. Perfiles y horarios
 
@@ -84,7 +92,7 @@ YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Ins
 | E11 | Vista previa del horario: título, etiquetas, sesiones, progreso, lo que bloquea, límites usados y permitidos, historial de pausas, cuenta atrás | F3 |
 | E12 | Detección de horarios en conflicto (mismos días, mismo modo, intervalos que se solapan) con pantalla explicativa | F3 |
 | E13 | Duplicar horario | F2 |
-| E14 | Plantillas de horario (13): vuelta al cole, viernes negro, año nuevo, renovación de primavera, vacaciones de verano, enfoque, límite de apps, tiempo para mí, en casa, estudio, desintoxicación digital, relajación nocturna, mañana consciente | F3 |
+| E14 | Plantillas de horario (13): vuelta al cole, viernes negro, año nuevo, renovación de primavera, vacaciones de verano, enfoque, límite de apps, tiempo para mí, en casa, estudio, desintoxicación digital, relajación nocturna, mañana consciente. Aparte hay plantillas de perfil (redes, vídeo, juegos, apuestas…) en Perfiles → Plantillas | F3 |
 | E15 | Bloquear la edición del perfil hasta una hora | F2 |
 | E16 | Edición consciente: con el modo estricto apagado, abrir un horario para editarlo exige esperar 10 segundos con un aviso | F3 |
 | E17 | Hora de inicio del día configurable (afecta a los límites diarios) | F2 |
@@ -98,9 +106,10 @@ YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Ins
 | F2 | Pomodoro: 25 min de foco, 5 de descanso, 4 sesiones (configurables), notificación al cambiar de fase | F2 |
 | F3 | Botón en los ajustes rápidos del sistema | F3 |
 | F4 | Widgets de pantalla de inicio: Quick Block, horarios, "ayúdame" y días activos | F4 |
-| F5 | Atajos del icono (pulsación larga), incluido uno para desbloquear todo con aprobación | F3 |
+| F5 | Cuatro atajos del icono (pulsación larga): Ayúdame, Bloquear ya, Quitar bloqueos (con aprobación si la hay) y Tengo un impulso | F3 |
 | F6 | **Botón de pánico ("ayúdame")**: el usuario elige un tiempo y durante ese tiempo se activa el bloqueo máximo; no se puede apagar hasta que termine. Cuenta atrás visible en la app y en el widget. Al activarlo se puede avisar al compañero | F3 |
-| F7 | Tarjeta de Quick Block en el panel principal, ocultable | F2 |
+| F7 | Tarjeta de Quick Block en el panel principal, ocultable. (Parcial) El botón está en Inicio, pero no se puede ocultar | F2 |
+| F8 | Dormir: bloqueo total hasta la hora de despertar, sin vuelta atrás, con la alarma y las apps elegidas | — |
 
 ## G. Límites de uso
 
@@ -121,7 +130,7 @@ YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Ins
 |---|---|---|
 | H1 | Estados y opciones de `ESPECIFICACION.md` sección 4 | F2 |
 | H2 | Métodos de salida: temporizador, seguir horarios, cargador, PIN, espera y aprobación del compañero, y sus combinaciones | F2 |
-| H3 | Ampliar el temporizador de salida con el modo estricto en marcha | F2 |
+| H3 | Ampliar el temporizador de salida con el modo estricto en marcha. (Pendiente) La configuración no se puede cambiar mientras está activo | F2 |
 | H4 | Administrador de dispositivo para impedir la desinstalación y el bloqueo forzado | F2 |
 | H5 | **Bloqueo de arranque:** tras reiniciar, mostrar una superposición hasta que los servicios estén listos, para que no haya hueco de acceso (solo en los primeros 5 minutos tras el arranque) | F4 |
 | H6 | **Bloquear el reinicio del teléfono:** si el modo estricto está activo, cerrar el menú de apagado | F3 |
@@ -129,8 +138,8 @@ YouTube Shorts · Reels de Instagram · Stories de Instagram · búsqueda de Ins
 | H8 | Copia y restauración de la configuración del modo estricto | F4 |
 | H9 | PIN o patrón para entrar en la app; si se olvida, se envía un código de recuperación al correo | F2 |
 | H10 | Cambiar el icono de la app (varios alias) para disimularla | F5 |
-| H11 | Aviso al compañero al apagar la accesibilidad, al olvidar el patrón, al desinstalar y al restablecer de fábrica | F4 |
-| H12 | Desbloqueo de emergencia con fricción: introducción, por qué lo bloqueaste, qué ganas, cómo te sentirías, frase de compromiso escrita a mano, espera, éxito. Cupo configurable (por defecto 3 por semana, 5 minutos cada uno) y aviso al compañero | F3 |
+| H11 | Aviso al compañero al apagar la accesibilidad, al olvidar el patrón, al desinstalar y al restablecer de fábrica. (Parcial) No hay aviso al restablecer de fábrica | F4 |
+| H12 | Desbloqueo de emergencia con fricción: introducción, por qué lo bloqueaste, qué ganas, cómo te sentirías, frase de compromiso escrita a mano, espera, éxito. Cupo configurable (por defecto 3 por semana, 5 minutos cada uno) y aviso al compañero. (Parcial) El cupo es fijo, no configurable | F3 |
 | H13 | Candado de un perfil, sin modo estricto: no se apaga, pausa, edita ni borra hasta cumplir los métodos de salida elegidos (espera, pedirlo y esperar, cargador, PIN, compañero) | F2 |
 | H14 | Desactivar el administrador (desinstalar) con compañero vinculado lo aprueba siempre el compañero por correo; la espera de Aprobaciones, si hay, va antes del envío | F4 |
 | H15 | Panel del compañero: elegir qué avisos manda el teléfono, en «Avisarle lo que pasa» y en el modo parental (apagar uno lo aprueba el compañero) | F5 |
@@ -150,6 +159,7 @@ Ver `ESPECIFICACION.md` secciones 7 y 8. Complementos:
 | I6 | Aviso al compañero cuando el usuario intenta abrir algo bloqueado (en el original no existe; aquí sí) | F4 |
 | I7 | Modo parental: un dispositivo "hijo" gestionado por un "padre"; si el hijo desinstala, el padre recibe aviso | F5 |
 | I8 | Aprobación instantánea de pago: se omite | — |
+| I9 | Hasta tres compañeros: cada solicitud les llega a todos y basta con que uno apruebe | — |
 
 ## J. Notificaciones
 
@@ -188,9 +198,9 @@ Ver `ESPECIFICACION.md` secciones 7 y 8. Complementos:
 
 | # | Función | Fase |
 |---|---|---|
-| M1 | Colores, emoji, fondo, imagen y mensaje propios, con vista previa | F3 |
+| M1 | Colores, emoji, fondo, imagen y mensaje propios, con vista previa. (Parcial) No hay imagen propia | F3 |
 | M2 | Mensaje distinto cuando se bloquea una app concreta (por ejemplo, al intentar desinstalar) | F3 |
-| M3 | **Temporizador de bloqueo:** durante una duración elegida no se puede salir de la pantalla | F4 |
+| M3 | **Temporizador de bloqueo:** durante una duración elegida no se puede salir de la pantalla. (Pendiente) | F4 |
 | M4 | Mensajes motivadores rotativos | F3 |
 
 ## N. Cuenta, sincronización y copias
@@ -198,7 +208,7 @@ Ver `ESPECIFICACION.md` secciones 7 y 8. Complementos:
 | # | Función | Fase |
 |---|---|---|
 | N1 | Cuenta propia con correo y contraseña (sin inicio con redes sociales) | F4 |
-| N2 | Copia de seguridad en el servidor: perfiles, apps, webs, horarios, Wi-Fi, límites, Pomodoro, historial, ajustes, pantalla de bloqueo, estadísticas y modo estricto | F4 |
+| N2 | Copia de seguridad en el servidor: perfiles, apps, webs, horarios, Wi-Fi, límites, Pomodoro, historial, ajustes, pantalla de bloqueo, estadísticas y modo estricto. (Parcial) No incluye estadísticas ni historial | F4 |
 | N3 | Exportar e importar la configuración a un archivo local | F2 |
 | N4 | Sincronizar listas (palabras, webs, apps) y interruptores entre varios dispositivos | F5 |
 | N5 | Registro del dispositivo para notificaciones push | F4 |
@@ -210,7 +220,9 @@ Ver `ESPECIFICACION.md` secciones 7 y 8. Complementos:
 | O1 | Asistente de permisos paso a paso: accesibilidad, uso, superposición, administrador, batería sin optimizar, inicio automático para fabricantes que lo exigen | F1 |
 | O2 | Solucionador de problemas: pila de pasos con lo que falta | F3 |
 | O3 | Onboarding con preguntas y prueba de bloqueo | F3 |
-| O4 | Ajustes generales: idioma, tema claro y oscuro, hora de inicio del día, ajustes de bloqueo, de estadísticas, de notificaciones, de aviso de tiempo y modo desarrollador | F2 |
+| O4 | Ajustes generales: idioma, tema claro y oscuro, hora de inicio del día, ajustes de bloqueo, de estadísticas, de notificaciones, de aviso de tiempo y modo desarrollador. (Parcial) El tema sigue al del sistema; no hay selector de idioma ni de tema, ni modo desarrollador. El aviso de tiempo está en Progreso | F2 |
+| O5 | Registro de fallos en Ajustes: se guarda en el teléfono, se puede copiar o borrar | — |
+| O6 | «Apoyar el proyecto» en Ajustes: abre Ko-fi; no desbloquea nada (posterior a la 0.9.2) | — |
 
 ---
 

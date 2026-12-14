@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gate_pattern_word">pattern</string>
+    <string name="gate_draw">Draw your pattern</string>
+    <string name="gate_type_pin">Enter your PIN</string>
+    <string name="gate_dots">Touch the dots in order</string>
+    <string name="gate_wrong_pattern">Wrong pattern. Try again.</string>
+    <string name="gate_wrong_pin">Wrong PIN. Try again.</string>
+    <string name="gate_enter">Enter</string>
+    <string name="gate_forgot">I forgot my %1$s</string>
+    <string name="recover_title">Recover access</string>
+    <string name="recover_locked">Correct code. You can get in this time, but your PIN or pattern stays the same: a strict mode or profile lock depends on the current protection.</string>
+    <string name="recover_back">Back</string>
+    <string name="recover_intro">We send a 6-digit code to your account’s email. It gets you into the app; it doesn’t remove strict mode or locks.</string>
+    <string name="recover_send">Send the code</string>
+    <string name="recover_code">Code</string>
+    <string name="recover_check">Check</string>
+    <string name="recover_new">Correct code. Set a new PIN or pattern.</string>
+    <string name="recover_new_pattern">New pattern (at least 4 dots)</string>
+    <string name="recover_new_pin">New PIN, 4 to 8 digits</string>
+    <string name="recover_use_pin">Use a PIN</string>
+    <string name="recover_use_pattern">Use a pattern</string>
+    <string name="recover_save">Save and enter</string>
+    <string name="recover_keep">Enter without changing it</string>
+    <string name="recover_no_server">No server is configured, so the code can’t be sent.</string>
+    <string name="recover_no_session">No account is signed in on this phone, so the code can’t be sent.</string>
+    <string name="recover_sent">We sent a code to your account’s email. It’s valid for 15 minutes.</string>
+    <string name="recover_bad_pin">The PIN must be 4 to 8 digits.</string>
+    <string name="recover_bad_pattern">The pattern must connect at least 4 dots.</string>
+</resources>

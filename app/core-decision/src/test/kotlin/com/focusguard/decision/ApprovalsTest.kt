@@ -12,11 +12,13 @@ import kotlin.test.assertTrue
 
 class ApprovalsTest {
 
+    private val phrases = listOf("Primera frase, con coma.", "Segunda frase.", "La Tercera frase es esta.", "Cuarta frase.")
+
     private val created = Instant.parse("2026-10-26T10:00:00Z")
     private fun request(mode: ApprovalMode, phraseIndex: Int = 0) =
         ApprovalRequest(1, "adult_off", Approvals.ACTION_ADULT_BLOCK, mode, created, phraseIndex)
     private fun evaluate(r: ApprovalRequest, progress: ApprovalProgress = ApprovalProgress(), at: Instant = created) =
-        Approvals.evaluate(r, progress, at)
+        Approvals.evaluate(r, progress, at, phrases)
 
     @Test
     fun sinModoEsInmediato() {
@@ -41,7 +43,7 @@ class ApprovalsTest {
     @Test
     fun fraseExigeElTextoExactoSalvoEspacios() {
         val r = request(ApprovalMode.LONG_PHRASE, phraseIndex = 2)
-        val phrase = Approvals.phrase(2)
+        val phrase = Approvals.phrase(phrases, 2)
         assertEquals(ApprovalStatus.NeedPhrase, evaluate(r, ApprovalProgress(typed = "")))
         assertEquals(ApprovalStatus.Ready, evaluate(r, ApprovalProgress(typed = "  " + phrase.replace(" ", "  ") + " ")))
         assertEquals(ApprovalStatus.NeedPhrase, evaluate(r, ApprovalProgress(typed = phrase.dropLast(1))))
@@ -50,14 +52,8 @@ class ApprovalsTest {
 
     @Test
     fun laFraseSeEligeCiclicamentePorIndice() {
-        assertEquals(Approvals.phrase(0), Approvals.phrase(Approvals.PHRASES.size))
-        assertEquals(Approvals.phrase(1), Approvals.phrase(-Approvals.PHRASES.size + 1))
-    }
-
-    @Test
-    fun todasLasFrasesSonLargasYDistintas() {
-        assertTrue(Approvals.PHRASES.all { it.length >= 150 })
-        assertEquals(Approvals.PHRASES.size, Approvals.PHRASES.toSet().size)
+        assertEquals(Approvals.phrase(phrases, 0), Approvals.phrase(phrases, phrases.size))
+        assertEquals(Approvals.phrase(phrases, 1), Approvals.phrase(phrases, -phrases.size + 1))
     }
 
     @Test
@@ -99,7 +95,7 @@ class ApprovalsTest {
     fun conCompañeroNadaLocalLoAdelanta() {
         val waiting = request(ApprovalMode.PARTNER).copy(remote = RemoteStatus.WAITING)
         val later = created.plusSeconds(10 * 24 * 3600)
-        val progress = ApprovalProgress(typed = Approvals.phrase(0), steps = 10_000)
+        val progress = ApprovalProgress(typed = Approvals.phrase(phrases, 0), steps = 10_000)
         assertEquals(ApprovalStatus.WaitingPartner(sent = true), evaluate(waiting, progress, later))
     }
 

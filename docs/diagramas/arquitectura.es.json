@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Arquitectura de FocusGuard",
+  "quality_profile": "showcase",
+  "viewBox": [
+   1220,
+   660
+  ]
+ },
+ "components": [
+  {
+   "id": "imagenes",
+   "type": "security",
+   "label": "Modelos de imagen",
+   "sublabel": "GantMan + NudeNet",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "a11y",
+   "type": "frontend",
+   "label": "Accesibilidad",
+   "sublabel": "app, URL y texto",
+   "pos": [
+    40,
+    260
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "decision",
+   "type": "backend",
+   "label": "App FocusGuard",
+   "sublabel": "core-decision + Room",
+   "pos": [
+    280,
+    260
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "bloqueo",
+   "type": "frontend",
+   "label": "Pantalla de bloqueo",
+   "sublabel": "superposición",
+   "pos": [
+    280,
+    400
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "vpn",
+   "type": "security",
+   "label": "VPN DNS local",
+   "sublabel": "filtro adulto",
+   "pos": [
+    40,
+    520
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "caddy",
+   "type": "cloud",
+   "label": "Caddy",
+   "sublabel": "HTTPS",
+   "pos": [
+    560,
+    260
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "API FocusGuard",
+   "sublabel": "Node + Fastify",
+   "pos": [
+    800,
+    260
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "pg",
+   "type": "database",
+   "label": "PostgreSQL",
+   "sublabel": "cuentas y solicitudes",
+   "pos": [
+    800,
+    400
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "adguard",
+   "type": "security",
+   "label": "AdGuard Home",
+   "sublabel": "DNS sobre HTTPS",
+   "pos": [
+    560,
+    520
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "fcm",
+   "type": "external",
+   "label": "Firebase FCM",
+   "sublabel": "opcional",
+   "pos": [
+    560,
+    100
+   ],
+   "size": [
+    160,
+    68
+   ]
+  },
+  {
+   "id": "socio",
+   "type": "external",
+   "label": "Compañero",
+   "sublabel": "aprueba cambios",
+   "pos": [
+    1040,
+    260
+   ],
+   "size": [
+    160,
+    68
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Teléfono Android",
+   "wraps": [
+    "imagenes",
+    "a11y",
+    "decision",
+    "bloqueo",
+    "vpn"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "VPS (Docker Compose)",
+   "wraps": [
+    "caddy",
+    "api",
+    "pg",
+    "adguard"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "img",
+   "from": "imagenes",
+   "to": "a11y",
+   "label": "puntúa",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelDy": 50
+  },
+  {
+   "id": "ev",
+   "from": "a11y",
+   "to": "decision",
+   "label": "eventos"
+  },
+  {
+   "id": "lock",
+   "from": "decision",
+   "to": "bloqueo",
+   "label": "bloquear",
+   "variant": "emphasis",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelDy": 50
+  },
+  {
+   "id": "https",
+   "from": "decision",
+   "to": "caddy",
+   "label": "HTTPS",
+   "variant": "emphasis"
+  },
+  {
+   "id": "proxy",
+   "from": "caddy",
+   "to": "api"
+  },
+  {
+   "id": "sql",
+   "from": "api",
+   "to": "pg",
+   "label": "SQL",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelDy": 50
+  },
+  {
+   "id": "doh",
+   "from": "vpn",
+   "to": "adguard",
+   "label": "DoH (vía Caddy)",
+   "variant": "security"
+  },
+  {
+   "id": "push",
+   "from": "api",
+   "to": "fcm",
+   "label": "push",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "right"
+  },
+  {
+   "id": "push2",
+   "from": "fcm",
+   "to": "decision",
+   "label": "respuesta lista",
+   "variant": "dashed",
+   "fromSide": "left",
+   "toSide": "top"
+  },
+  {
+   "id": "mail",
+   "from": "api",
+   "to": "socio",
+   "label": "correo",
+   "variant": "security"
+  },
+  {
+   "id": "resp",
+   "from": "socio",
+   "to": "api",
+   "label": "aprueba / rechaza (web)",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "bottom"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Privacidad",
+   "items": [
+    "Texto e imágenes no salen del teléfono"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Aprobaciones",
+   "items": [
+    "Debilitar la protección pide el sí del compañero"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "DNS",
+   "items": [
+    "AdGuard Home descarga sus reglas de la API"
+   ]
+  }
+ ]
+}

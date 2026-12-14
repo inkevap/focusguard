@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_restart_title">Recommencer ?</string>
+    <string name="recovery_restart_body">Vos réponses aux sept étapes sont supprimées de ce téléphone. Irréversible.</string>
+    <string name="recovery_restart">Recommencer</string>
+    <string name="recovery_completed">Programme terminé</string>
+    <string name="recovery_seven">Sept étapes, une par jour</string>
+    <string name="recovery_intro">Pour comprendre ce qui vous pousse vers le téléphone et avoir un plan pour ces moments. Vos réponses restent sur ce téléphone.</string>
+    <string name="recovery_progress">%1$s étapes sur %2$s</string>
+    <string name="recovery_done">Fait</string>
+    <string name="recovery_now">Maintenant</string>
+    <string name="recovery_locked_previous">S’ouvre quand l’étape précédente est finie.</string>
+    <string name="recovery_locked_tomorrow">S’ouvre demain : chaque étape a le temps de s’ancrer.</string>
+    <string name="recovery_locked_on">S’ouvre le %1$s.</string>
+    <string name="recovery_step">Étape %1$s</string>
+    <string name="recovery_read">J’ai lu</string>
+    <string name="recovery_triggers">Vos déclencheurs</string>
+    <string name="recovery_moments_header">Vos moments</string>
+    <string name="recovery_to_journal">Le noter dans le journal</string>
+    <string name="recovery_see_partner">Voir mon partenaire</string>
+    <string name="recovery_done_on">Fait le %1$s.</string>
+    <string name="recovery_save_failed">Impossible d’enregistrer cette étape. Vérifiez laquelle est en cours et réessayez.</string>
+</resources>

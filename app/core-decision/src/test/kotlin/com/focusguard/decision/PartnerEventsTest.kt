@@ -4,6 +4,7 @@ import com.focusguard.model.BlockReason
 import com.focusguard.model.GuardTargets
 import com.focusguard.model.PartnerEvent
 import com.focusguard.model.PartnerEventType
+import com.focusguard.model.StrictProtection
 import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -75,5 +76,13 @@ class PartnerEventsTest {
         assertEquals(PartnerEvents.MAX_QUEUED, queue.size)
         assertTrue(grave in queue)
         assertEquals(PartnerEvents.MAX_BATCH, PartnerEvents.nextBatch(queue).size)
+    }
+
+    @Test fun lasPantallasProtegidasViajanComoCodigoYLoDemasTalCual() {
+        assertEquals("guard_settings", PartnerEvents.label(PartnerEventType.SETTINGS_ATTEMPT, StrictProtection.SETTINGS_GUARD.screenName))
+        assertEquals("guard_uninstall", PartnerEvents.label(PartnerEventType.UNINSTALL_ATTEMPT, GuardTargets.UNINSTALL))
+        assertEquals("guard_admin", PartnerEvents.label(PartnerEventType.UNINSTALL_ATTEMPT, GuardTargets.ADMIN))
+        assertEquals("guard_accessibility", PartnerEvents.label(PartnerEventType.UNINSTALL_ATTEMPT, GuardTargets.ACCESSIBILITY))
+        assertEquals("com.example.app", PartnerEvents.label(PartnerEventType.BLOCKED, "com.example.app"))
     }
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streak_goal_title">Meta</string>
+    <string name="streak_calendar">Calendario</string>
+    <string name="streak_goal_days">%1$s días</string>
+    <string name="streak_no_goal">Sin meta</string>
+    <string name="streak_last_lost">Último día perdido</string>
+    <string name="streak_restore_footer">Antes llevabas %1$s seguidos. Puedes restaurarlo una vez cada %2$s días, solo en los %3$s días siguientes, y pasa por tus aprobaciones.</string>
+    <string name="streak_restore">Restaurar %1$s</string>
+    <string name="streak_reset_footer">Empieza la cuenta de nuevo desde hoy. Tu mejor racha se conserva.</string>
+    <string name="streak_reset">Reiniciar racha</string>
+    <string name="streak_reset_title">¿Reiniciar la racha?</string>
+    <string name="streak_reset_body">Los días anteriores dejan de contar y la racha vuelve a cero. No se puede deshacer.</string>
+    <string name="streak_reset_confirm">Reiniciar</string>
+    <string name="streak_days_in_row">Días seguidos</string>
+    <string name="streak_best">Mejor racha: %1$s. %2$s</string>
+    <string name="streak_current">Racha actual: %1$s</string>
+    <string name="streak_today_done">Hoy ya lo lograste.</string>
+    <string name="streak_today_lost">Hoy se perdió: %1$s.</string>
+    <string name="streak_no_data">Aún no hay datos. %1$s Crea un perfil para empezar.</string>
+    <string name="streak_prev_month">Mes anterior</string>
+    <string name="streak_next_month">Mes siguiente</string>
+    <string name="streak_legend">Lleno: día logrado. Rojo: día perdido. Con aro: hoy.</string>
+    <string name="streak_restored">logrado (restaurado)</string>
+    <string name="streak_lost">perdido, %1$s</string>
+    <string name="streak_in_progress">hoy, en curso</string>
+    <string name="streak_not_counted">sin contar</string>
+    <string name="streak_today_suffix">, hoy</string>
+    <string name="streak_restarted">Racha reiniciada. Tu mejor racha se conserva.</string>
+    <string name="streak_day_restored">Día restaurado.</string>
+    <string name="streak_cannot_restore">Ese día ya no se puede restaurar.</string>
+</resources>

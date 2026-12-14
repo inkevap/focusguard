@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gate_pattern_word">patrón</string>
+    <string name="gate_draw">Marca tu patrón</string>
+    <string name="gate_type_pin">Escribe tu PIN</string>
+    <string name="gate_dots">Toca los puntos en orden</string>
+    <string name="gate_wrong_pattern">Patrón incorrecto. Prueba otra vez.</string>
+    <string name="gate_wrong_pin">PIN incorrecto. Prueba otra vez.</string>
+    <string name="gate_enter">Entrar</string>
+    <string name="gate_forgot">He olvidado mi %1$s</string>
+    <string name="recover_title">Recuperar la entrada</string>
+    <string name="recover_locked">Código correcto. Puedes entrar esta vez, pero tu PIN o patrón no cambia: hay un modo estricto o un candado de perfil que dependen de la protección actual.</string>
+    <string name="recover_back">Volver</string>
+    <string name="recover_intro">Te mandamos un código de 6 dígitos al correo de tu cuenta. Sirve para entrar en la app; no quita el modo estricto ni los candados.</string>
+    <string name="recover_send">Mandar el código</string>
+    <string name="recover_code">Código</string>
+    <string name="recover_check">Comprobar</string>
+    <string name="recover_new">Código correcto. Pon un PIN o patrón nuevo.</string>
+    <string name="recover_new_pattern">Nuevo patrón (al menos 4 puntos)</string>
+    <string name="recover_new_pin">Nuevo PIN de 4 a 8 dígitos</string>
+    <string name="recover_use_pin">Usar un PIN</string>
+    <string name="recover_use_pattern">Usar un patrón</string>
+    <string name="recover_save">Guardar y entrar</string>
+    <string name="recover_keep">Entrar sin cambiarlo</string>
+    <string name="recover_no_server">No hay servidor configurado, así que no se puede mandar el código.</string>
+    <string name="recover_no_session">No hay ninguna cuenta con la sesión iniciada en este teléfono, así que no se puede mandar el código.</string>
+    <string name="recover_sent">Te hemos mandado un código al correo de tu cuenta. Vale 15 minutos.</string>
+    <string name="recover_bad_pin">El PIN debe tener de 4 a 8 dígitos.</string>
+    <string name="recover_bad_pattern">El patrón debe unir al menos 4 puntos.</string>
+</resources>

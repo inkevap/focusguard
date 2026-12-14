@@ -1,5 +1,9 @@
 package com.focusguard.ui.weekly
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -11,7 +15,6 @@ import com.focusguard.ui.components.FgHero
 import com.focusguard.ui.components.FgNote
 import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.components.FgScreen
-import com.focusguard.ui.plural
 import com.focusguard.ui.stats.InsightsText
 
 @Composable
@@ -22,47 +25,48 @@ fun WeeklyScreen(viewModel: WeeklyViewModel, onBack: () -> Unit, onOpenPermissio
 
 @Composable
 internal fun WeeklyContent(ui: WeeklyUi, onOpenPermissions: () -> Unit, modifier: Modifier = Modifier, onBack: () -> Unit = {}) {
-    FgScreen("Informe semanal", modifier, onBack = onBack) {
+    val res = LocalContext.current.resources
+    FgScreen(stringResource(R.string.progress_weekly), modifier, onBack = onBack) {
         val report = ui.report
         if (report == null && ui.loaded) {
             item {
-                FgGroup(header = "Falta el acceso de uso", footer = "Concédelo para ver cuánto usas el teléfono.") {
-                    FgActionRow("Dar acceso", onOpenPermissions)
+                FgGroup(header = stringResource(R.string.stats_no_usage_access), footer = stringResource(R.string.weekly_grant)) {
+                    FgActionRow(stringResource(R.string.perm_grant), onOpenPermissions)
                 }
             }
         }
         if (report != null) {
             item {
                 FgHero(
-                    title = "de media por día",
+                    title = stringResource(R.string.weekly_daily),
                     number = InsightsText.minutes(report.thisWeek.averageUsageMs),
-                    body = InsightsText.change(report.usageChange, "la semana anterior"),
-                    pill = "Total de la semana: ${InsightsText.minutes(report.thisWeek.usageMs)}",
+                    body = InsightsText.change(res, report.usageChange, stringResource(R.string.stats_than_last_week)),
+                    pill = stringResource(R.string.weekly_total, InsightsText.minutes(report.thisWeek.usageMs)),
                 )
             }
             item {
-                FgGroup(header = "Pantalla y bloqueos") {
-                    FgRow("Desbloqueos de pantalla", value = "${report.thisWeek.unlocks} (antes ${report.lastWeek.unlocks})")
-                    FgRow("Bloqueos", value = "${report.thisWeek.blocks} (antes ${report.lastWeek.blocks})")
+                FgGroup(header = stringResource(R.string.weekly_screen)) {
+                    FgRow(stringResource(R.string.stats_unlocks), value = stringResource(R.string.weekly_before, report.thisWeek.unlocks, report.lastWeek.unlocks))
+                    FgRow(stringResource(R.string.weekly_blocks), value = stringResource(R.string.weekly_before, report.thisWeek.blocks, report.lastWeek.blocks))
                 }
             }
             if (report.bestDay != null && report.worstDay != null && report.bestDay != report.worstDay) {
                 item {
-                    FgGroup(header = "Tus días") {
-                        FgRow("Con menos uso", value = dayText(report.bestDay!!))
-                        FgRow("Con más uso", value = dayText(report.worstDay!!))
+                    FgGroup(header = stringResource(R.string.weekly_days)) {
+                        FgRow(stringResource(R.string.weekly_least), value = dayText(report.bestDay!!))
+                        FgRow(stringResource(R.string.weekly_most), value = dayText(report.worstDay!!))
                     }
                 }
             }
         }
         if (ui.loaded) item {
-            FgGroup(header = "Tu racha y tus impulsos") {
-                FgRow("Racha lograda", value = "${plural(ui.streakDays, "día", "días")} de 7")
-                FgRow("Impulsos dejados pasar", value = ui.urgesPassed.toString())
-                FgRow("Impulsos en los que cediste", value = ui.urgesGaveIn.toString())
+            FgGroup(header = stringResource(R.string.weekly_streak_urges)) {
+                FgRow(stringResource(R.string.weekly_streak), value = pluralStringResource(R.plurals.weekly_of_seven, ui.streakDays, ui.streakDays))
+                FgRow(stringResource(R.string.weekly_passed), value = ui.urgesPassed.toString())
+                FgRow(stringResource(R.string.weekly_gave_in), value = ui.urgesGaveIn.toString())
             }
         }
-        if (ui.loaded) item { FgNote("Se calcula en el teléfono con tus eventos de uso. Nada de esto sale a ningún servidor.") }
+        if (ui.loaded) item { FgNote(stringResource(R.string.weekly_note)) }
     }
 }
 

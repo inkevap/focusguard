@@ -30,12 +30,12 @@ object BrowserPrep {
 
     /** Los nombres de cada opción del desplegable: la página sale en inglés, y algunos navegadores la traducen. */
     private val labels: Map<Choice, Set<String>> = mapOf(
-        Choice.DEFAULT to setOf("default", "predeterminado", "predeterminada", "por defecto"),
-        Choice.ENABLED to setOf("enabled", "habilitado", "habilitada", "activado", "activada"),
-        Choice.DISABLED to setOf("disabled", "inhabilitado", "inhabilitada", "deshabilitado", "deshabilitada", "desactivado", "desactivada"),
+        Choice.DEFAULT to setOf("default", "predeterminado", "predeterminada", "por defecto", "padrão", "predefinição", "predefinido", "par défaut"),
+        Choice.ENABLED to setOf("enabled", "habilitado", "habilitada", "activado", "activada", "ativado", "ativada", "activé", "activée"),
+        Choice.DISABLED to setOf("disabled", "inhabilitado", "inhabilitada", "deshabilitado", "deshabilitada", "desactivado", "desactivada", "desativado", "desativada", "désactivé", "désactivée"),
     )
 
-    private val relaunchLabels = setOf("relaunch", "reiniciar", "volver a iniciar", "reiniciar ahora")
+    private val relaunchLabels = setOf("relaunch", "reiniciar", "volver a iniciar", "reiniciar ahora", "reiniciar agora", "relancer")
 
     fun choiceOf(text: String): Choice? {
         val key = text.trim().lowercase()

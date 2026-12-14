@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="urge_start">Start the countdown</string>
+    <string name="urge_lasts">An urge lasts about 20 minutes</string>
+    <string name="urge_intro">It rises, peaks and falls. You don’t have to do anything with it: just let it pass. Here you have a countdown, a breathing exercise and things to do meanwhile.</string>
+    <string name="urge_privacy">Only when it starts and how it ends are saved on this phone, so you can see when they tend to come.</string>
+    <string name="urge_see_report">See my urge report</string>
+    <string name="urge_hold_on">Hang in there</string>
+    <string name="urge_no_judgement">If you give in, that’s OK: it’s noted without judgement and tomorrow is another day.</string>
+    <string name="urge_passed">It passed</string>
+    <string name="urge_gave_in">I gave in</string>
+    <string name="urge_over">The urge should have eased by now. How are you?</string>
+    <string name="urge_time_up">The 20 minutes are up</string>
+    <string name="urge_meanwhile">Meanwhile</string>
+    <string name="urge_trigger">What triggered it?</string>
+    <string name="urge_let_pass">You let it pass</string>
+    <string name="urge_noted">It’s been noted</string>
+    <string name="urge_well_done">Every urge that passes makes you stronger. Well done.</string>
+    <string name="urge_keep_going">It happens. What matters is carrying on: the next urge is another chance.</string>
+    <string name="urge_trigger_optional">What triggered it? (optional)</string>
+    <string name="urge_write_journal">Write in the journal</string>
+    <string name="urge_report_empty">No urges yet</string>
+    <string name="urge_report_empty_body">When you use “I have an urge” and say how it ended, you’ll see here when they tend to come and what triggers them. It’s only saved on this phone.</string>
+    <string name="urge_partner">Your partner</string>
+    <string name="urge_partner_footer">Each week their daily report includes how many urges you had, how many passed, the most frequent hour and the top triggers. Never the time of each one or what you write. They must approve if you stop showing it.</string>
+    <string name="urge_share">Show them a weekly summary</string>
+    <string name="urge_pass_rate">%1$s of %2$s passed (%3$s%%). Every urge that passes is one that no longer controls you.</string>
+    <string name="urge_last_weeks">Last %1$s weeks</string>
+    <string name="urge_when">When they come</string>
+    <string name="urge_pattern">Most often around %1$s:00, and the busiest day: %2$s.</string>
+    <string name="urge_pattern_later">A few more urges and a pattern will show.</string>
+    <string name="urge_by_hour">Urges by hour of day</string>
+    <string name="urge_by_day">Urges by day of week</string>
+    <string name="urge_triggers">What triggers them</string>
+    <string name="urge_triggers_footer">What you said after each urge.</string>
+    <string name="urge_weeks">Week by week</string>
+    <string name="urge_week_of">Week of %1$s</string>
+    <string name="urge_trend_less">The last full week, fewer than the one before</string>
+    <string name="urge_trend_more">The last full week, more than the one before</string>
+    <string name="urge_trend_same">The last full week, same as the one before</string>
+    <plurals name="urge_gave_in_count">
+        <item quantity="one">You gave in %1$d time. No judgement: it helps to see when it happens.</item>
+        <item quantity="other">You gave in %1$d times. No judgement: it helps to see when it happens.</item>
+    </plurals>
+    <plurals name="urges_count">
+        <item quantity="one">%1$d urge</item>
+        <item quantity="other">%1$d urges</item>
+    </plurals>
+    <plurals name="urge_week_passed">
+        <item quantity="one">%2$d (%1$d passed)</item>
+        <item quantity="other">%2$d (%1$d passed)</item>
+    </plurals>
+    <string name="urge_share_needs_partner">You need an active partner, with notices on, to show them the summary.</string>
+    <string name="urge_share_on">Your partner will get a weekly summary: how many urges, how many passed, the most frequent hour and what triggers them most.</string>
+</resources>

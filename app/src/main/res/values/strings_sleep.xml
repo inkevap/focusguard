@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_wake_at">Wake up at %1$s</string>
+    <string name="sleep_running">Everything is blocked except calls, FocusGuard, the alarm and the apps you allowed. It unlocks by itself when you wake up.</string>
+    <string name="sleep_until">Sleep until %1$s</string>
+    <string name="sleep_morning">Good morning</string>
+    <string name="sleep_morning_body">You can use your phone as usual.</string>
+    <string name="sleep_in">In %1$s</string>
+    <string name="sleep_question">What time do you wake up?</string>
+    <string name="sleep_other_time">Another time:</string>
+    <string name="sleep_allowed">What stays allowed</string>
+    <string name="sleep_allowed_footer">The clock and alarm, so it rings when you wake; calls and emergencies, which are never blocked; and whatever you pick here, for example your journal. It can’t be removed before the time, not even with an approval.</string>
+    <string name="sleep_choose_apps">Choose other apps</string>
+    <string name="sleep_other_apps">Other allowed apps</string>
+    <string name="sleep_confirm">Sleep until %1$s?</string>
+    <string name="sleep_confirm_body">The phone will be blocked for %1$s, except the alarm and what you allowed. You can’t undo it until then.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_how">Où vous en êtes</string>
+    <string name="progress_stats">Statistiques</string>
+    <string name="progress_weekly">Bilan hebdomadaire</string>
+    <string name="progress_urges">Bilan des envies</string>
+    <string name="progress_tools">Outils</string>
+    <string name="progress_journal">Journal</string>
+    <string name="progress_recovery">Programme de rétablissement</string>
+    <string name="progress_test">Test d’addiction</string>
+    <string name="progress_habits">Habitudes et rappels</string>
+    <plurals name="progress_streak">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
+    </plurals>
+</resources>

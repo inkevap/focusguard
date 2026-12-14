@@ -24,6 +24,8 @@ class SleepViewModel(
     private val clock: TrustedClock,
     /** Los paquetes del reloj y la alarma instalados; consulta al sistema. */
     private val clockApps: () -> Set<String>,
+    /** El título del perfil que crea, en el idioma del teléfono en ese momento. */
+    private val title: () -> String,
     private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) : ViewModel() {
 
@@ -39,11 +41,6 @@ class SleepViewModel(
 
     fun start(wakeMinute: Int, extraApps: Set<String>) {
         val until = SleepPlan.wakeAt(clock.now(), wakeMinute, zone())
-        viewModelScope.launch { repository.save(Profile.panic(until, TITLE, clockApps() + extraApps)) }
-    }
-
-    companion object {
-        /** El título del perfil que crea; Inicio lo usa para abrir esta pantalla desde su tarjeta. */
-        const val TITLE = "Dormir"
+        viewModelScope.launch { repository.save(Profile.panic(until, title(), clockApps() + extraApps, sleep = true)) }
     }
 }

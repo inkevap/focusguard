@@ -1,7 +1,6 @@
 package com.focusguard.decision
 
 import com.focusguard.model.LimitKind
-import com.focusguard.model.LockMotivation
 import com.focusguard.model.Profile
 import com.focusguard.model.ProfileKind
 import com.focusguard.model.ProfileUsage
@@ -22,8 +21,10 @@ data class Notice(
     val profileId: Long = 0,
     val profileTitle: String = "",
     val minutes: Int = 0,
-    /** Frase de la motivación diaria. */
+    /** Lo que el usuario escribió en un recordatorio propio. */
     val text: String = "",
+    /** Qué frase toca en la motivación diaria; el texto lo pone quien lo publica. */
+    val phraseIndex: Int = 0,
     /** Bloqueos de la semana en el resumen semanal: lo rellena quien lo publica, porque aquí no se consulta nada. */
     val count: Int = 0,
 )
@@ -138,7 +139,7 @@ object Notices {
     private fun dailyMotivation(localNow: LocalDateTime): Notice? {
         if (!inDigestWindow(localNow)) return null
         val day = localNow.toLocalDate()
-        return Notice("daily:$day", NoticeKind.DAILY_MOTIVATION, text = LockMotivation.pick(day.dayOfYear))
+        return Notice("daily:$day", NoticeKind.DAILY_MOTIVATION, phraseIndex = day.dayOfYear)
     }
 
     private fun weeklyReport(localNow: LocalDateTime): Notice? {

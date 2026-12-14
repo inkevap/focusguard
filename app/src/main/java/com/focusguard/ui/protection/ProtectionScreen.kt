@@ -1,5 +1,9 @@
 package com.focusguard.ui.protection
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -113,13 +117,13 @@ fun ProtectionScreen(
 }
 
 /** Las subpantallas de Protección: lo que no cabe en una fila. */
-private enum class ProtectionPage(val title: String) {
-    UNINSTALL("Contra la desinstalación"),
-    NEW_APPS("Apps recién instaladas"),
-    EMBEDDED("Navegadores dentro de apps"),
-    REDIRECT("Al bloquear una web"),
-    UNSUPPORTED("Navegadores no compatibles"),
-    IGNORED("Apps ignoradas"),
+private enum class ProtectionPage(@StringRes val title: Int) {
+    UNINSTALL(R.string.protection_page_uninstall),
+    NEW_APPS(R.string.protection_page_new_apps),
+    EMBEDDED(R.string.protection_page_embedded),
+    REDIRECT(R.string.protection_page_redirect),
+    UNSUPPORTED(R.string.protection_page_unsupported),
+    IGNORED(R.string.protection_page_ignored),
 }
 
 @Composable
@@ -151,81 +155,76 @@ internal fun ProtectionContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Protección", large = true, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.protection_title), large = true, snackbar = snackbar) {
                 item { PermissionsHero(state.missingPermissions, onOpenPermissions) }
                 item {
-                    FgGroup(header = "Compromiso") {
-                        FgRow("Modo estricto", icon = FgIcons.Lock, value = if (state.strictState == StrictState.INACTIVE) "Inactivo" else state.strictState.label(), onClick = onOpenStrict)
+                    FgGroup(header = stringResource(R.string.protection_commitment)) {
+                        FgRow(stringResource(R.string.protection_strict), icon = FgIcons.Lock, value = if (state.strictState == StrictState.INACTIVE) stringResource(R.string.protection_strict_inactive) else state.strictState.label(), onClick = onOpenStrict)
                         FgRow(
-                            "Aprobaciones", icon = FgIcons.CheckCircle, value = state.approvalMode.label(),
-                            subtitle = when (state.pendingApprovals) {
-                                0 -> null
-                                1 -> "1 solicitud espera una respuesta"
-                                else -> "${state.pendingApprovals} solicitudes esperan una respuesta"
-                            },
+                            stringResource(R.string.protection_approvals), icon = FgIcons.CheckCircle, value = state.approvalMode.label(),
+                            subtitle = if (state.pendingApprovals == 0) null else pluralStringResource(R.plurals.protection_waiting, state.pendingApprovals, state.pendingApprovals),
                             onClick = onOpenApprovals,
                         )
-                        FgRow("Contra la desinstalación", icon = FgIcons.Shield, value = if (adminGranted) "Permiso abierto" else "Protegido", onClick = { page = ProtectionPage.UNINSTALL })
+                        FgRow(stringResource(R.string.protection_page_uninstall), icon = FgIcons.Shield, value = if (adminGranted) stringResource(R.string.protection_uninstall_open) else stringResource(R.string.protection_protected), onClick = { page = ProtectionPage.UNINSTALL })
                     }
                 }
                 item {
-                    FgGroup(header = "Filtros") {
+                    FgGroup(header = stringResource(R.string.protection_filters)) {
                         FgSwitchRow(
-                            "Contenido adulto", state.adultBlock, onAdultBlockChange,
-                            subtitle = "Si lo apagas con una aprobación, se enciende solo pasado un día.",
+                            stringResource(R.string.protection_adult), state.adultBlock, onAdultBlockChange,
+                            subtitle = stringResource(R.string.protection_adult_hint),
                         )
                         FgSwitchRow(
-                            "Búsqueda segura sin VPN", state.safeSearch, onSafeSearchChange,
-                            subtitle = "Reescribe las búsquedas de Google, Bing, Yahoo, Yandex y DuckDuckGo en el navegador. " +
-                                "Requiere Android 11 o superior. En YouTube solo se puede forzar por DNS.",
+                            stringResource(R.string.protection_safe_search), state.safeSearch, onSafeSearchChange,
+                            subtitle = stringResource(R.string.protection_safe_search_hint),
                         )
-                        FgRow("Listas, palabras y excepciones", subtitle = "Webs, búsquedas y páginas para adultos", onClick = onOpenAdult)
-                        FgRow("Filtro DNS", icon = FgIcons.Globe, onClick = onOpenDns)
-                        FgRow("Detección de imágenes", icon = FgIcons.Block, onClick = onOpenImages)
+                        FgRow(stringResource(R.string.protection_lists), subtitle = stringResource(R.string.protection_lists_hint), onClick = onOpenAdult)
+                        FgRow(stringResource(R.string.protection_dns), icon = FgIcons.Globe, onClick = onOpenDns)
+                        FgRow(stringResource(R.string.protection_images), icon = FgIcons.Block, onClick = onOpenImages)
                     }
                 }
                 item {
-                    FgGroup(header = "Más bloqueos") {
-                        FgRow("Apps recién instaladas", value = if (state.newApps.enabled) formatAmountOfTime(state.newApps.hours * 60L) else "No", onClick = { page = ProtectionPage.NEW_APPS })
+                    FgGroup(header = stringResource(R.string.protection_more)) {
+                        FgRow(stringResource(R.string.protection_page_new_apps), value = if (state.newApps.enabled) formatAmountOfTime(state.newApps.hours * 60L) else stringResource(R.string.common_no), onClick = { page = ProtectionPage.NEW_APPS })
                         FgRow(
-                            "Navegadores dentro de apps",
+                            stringResource(R.string.protection_page_embedded),
                             value = when {
-                                !state.embedded.enabled -> "No"
-                                state.embedded.allApps -> "Todas"
-                                else -> "Solo algunas"
+                                !state.embedded.enabled -> stringResource(R.string.common_no)
+                                state.embedded.allApps -> stringResource(R.string.protection_all)
+                                else -> stringResource(R.string.protection_some)
                             },
                             onClick = { page = ProtectionPage.EMBEDDED },
                         )
                         FgRow(
-                            "Navegadores no compatibles", value = if (state.unsupportedBrowsers.enabled) "Bloqueados" else "No",
+                            stringResource(R.string.protection_page_unsupported), value = if (state.unsupportedBrowsers.enabled) stringResource(R.string.protection_blocked_value) else stringResource(R.string.common_no),
                             onClick = { page = ProtectionPage.UNSUPPORTED },
                         )
                         FgRow(
-                            "Al bloquear una web", value = if (state.redirectAddress == RedirectAddress.BLANK) "En blanco" else "Otra web",
+                            stringResource(R.string.protection_page_redirect), value = if (state.redirectAddress == RedirectAddress.BLANK) stringResource(R.string.protection_blank) else stringResource(R.string.protection_other_web),
                             onClick = { page = ProtectionPage.REDIRECT },
                         )
-                        FgRow("Apps ignoradas", value = state.ignoredApps.size.toString(), onClick = { page = ProtectionPage.IGNORED })
+                        FgRow(stringResource(R.string.protection_page_ignored), value = state.ignoredApps.size.toString(), onClick = { page = ProtectionPage.IGNORED })
                         FgSwitchRow(
-                            "Cerrar ventanas flotantes", state.foldFloating, onFoldFloatingChange,
-                            subtitle = "Al bloquear una app, intenta cerrar también su ventana de imagen en imagen. Depende del teléfono y puede no funcionar.",
+                            stringResource(R.string.protection_floating), state.foldFloating, onFoldFloatingChange,
+                            subtitle = stringResource(R.string.protection_floating_hint),
                         )
                         FgRow(
-                            "Pausar música y vídeo", value = if (state.mediaPauseGranted) "Activado" else "Falta el permiso",
-                            subtitle = "Al bloquear una app se pausa lo que suene en ella. Usa el acceso a notificaciones.",
+                            stringResource(R.string.protection_media), value = if (state.mediaPauseGranted) stringResource(R.string.protection_media_on) else stringResource(R.string.protection_media_missing),
+                            subtitle = stringResource(R.string.protection_media_hint),
                             onClick = onGrantMediaAccess,
                         )
                     }
                 }
                 item {
                     FgGroup {
-                        FgRow("¿Algo no bloquea?", icon = FgIcons.Info, subtitle = "Revisa permisos, batería y el propio servicio", onClick = onOpenTroubleshooter)
-                        FgRow("Permisos", value = if (state.missingPermissions > 0) "Faltan ${state.missingPermissions}" else "Todo listo", onClick = onOpenPermissions)
+                        FgRow(stringResource(R.string.protection_troubleshoot), icon = FgIcons.Info, subtitle = stringResource(R.string.protection_troubleshoot_hint), onClick = onOpenTroubleshooter)
+                        FgRow(stringResource(R.string.protection_permissions), value = if (state.missingPermissions > 0) stringResource(R.string.protection_missing_value, state.missingPermissions) else stringResource(R.string.protection_ready), onClick = onOpenPermissions)
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(current.title), onBack = { page = null }, snackbar = snackbar) {
                 item {
                     when (current) {
                         ProtectionPage.UNINSTALL -> UninstallGroups(adminGranted, state.adminGrantUntilMs, onRequestAdminOff)
@@ -247,12 +246,12 @@ private fun PermissionsHero(missing: Int, onOpenPermissions: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     if (missing > 0) {
         FgHero(
-            if (missing == 1) "Falta 1 permiso" else "Faltan $missing permisos",
-            body = "Sin ellos FocusGuard no puede bloquear nada.", pill = "Dar permisos",
+            pluralStringResource(R.plurals.protection_missing_title, missing, missing),
+            body = stringResource(R.string.protection_missing_body), pill = stringResource(R.string.protection_grant),
             container = scheme.tertiaryContainer, content = scheme.onTertiaryContainer, onClick = onOpenPermissions,
         )
     } else {
-        FgHero("Todo en orden", body = "FocusGuard tiene los permisos que necesita para bloquear.", accent = true)
+        FgHero(stringResource(R.string.protection_all_good), body = stringResource(R.string.protection_all_good_body), accent = true)
     }
 }
 
@@ -260,13 +259,12 @@ private fun PermissionsHero(missing: Int, onOpenPermissions: () -> Unit) {
 private fun UninstallGroups(granted: Boolean, grantUntilMs: Long, onRequestAdminOff: () -> Unit) {
     GroupStack {
         FgNote(
-            "Mientras el administrador del dispositivo esté activo, Android no deja desinstalar FocusGuard, y sin el servicio de accesibilidad nada vigila esa pantalla. " +
-                "Desactivar cualquiera de los dos pide permiso: una aprobación, o tu compañero.",
+            stringResource(R.string.protection_uninstall_note),
         )
         if (granted) {
-            FgNote("Tienes permiso para desactivarlos en los ajustes de Android hasta las ${formatLocal(Instant.ofEpochMilli(grantUntilMs))}.")
+            FgNote(stringResource(R.string.protection_uninstall_granted, formatLocal(Instant.ofEpochMilli(grantUntilMs))))
         } else {
-            FgGroup { FgActionRow("Pedir permiso para desactivarlos", onRequestAdminOff) }
+            FgGroup { FgActionRow(stringResource(R.string.protection_uninstall_request), onRequestAdminOff) }
         }
     }
 }

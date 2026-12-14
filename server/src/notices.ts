@@ -1,9 +1,10 @@
 import type { Db } from "./db.js";
 import { DAY, HOUR, MINUTE, type Deps } from "./http.js";
+import { texts, toLang, type Lang } from "./i18n/index.js";
 import { enqueueMail } from "./mailqueue.js";
 import type { Mail } from "./mailer.js";
 import { digestMail, inactiveMail, noticeMail, reportMail } from "./mails.js";
-import { EVENT_TYPES, gapMinutes, isQuiet, NOTICE_KINDS, type EventType, type PrefKey } from "./noticeKinds.js";
+import { EVENT_TYPES, gapMinutes, isQuiet, type EventType, type PrefKey } from "./noticeKinds.js";
 import { effectivePrefs, MIN_INACTIVE_HOURS, prefsUrl, type Prefs } from "./prefs.js";
 
 export { EVENT_TYPES };
@@ -34,12 +35,14 @@ export interface PartnerInfo {
   userId: string;
   email: string;
   userEmail: string;
+  /** El idioma de la persona a la que ayuda: en él salen sus correos. */
+  lang: Lang;
   prefs: Prefs;
 }
 
-const PARTNER_SELECT = "SELECT p.id, p.user_id, p.email, p.prefs, u.email AS user_email FROM partners p JOIN users u ON u.id = p.user_id";
-type PartnerRow = { id: string; user_id: string; email: string; prefs: unknown; user_email: string };
-const toPartner = (r: PartnerRow): PartnerInfo => ({ id: r.id, userId: r.user_id, email: r.email, userEmail: r.user_email, prefs: effectivePrefs(r.prefs) });
+const PARTNER_SELECT = "SELECT p.id, p.user_id, p.email, p.prefs, u.email AS user_email, u.lang AS user_lang FROM partners p JOIN users u ON u.id = p.user_id";
+type PartnerRow = { id: string; user_id: string; email: string; prefs: unknown; user_email: string; user_lang: string };
+const toPartner = (r: PartnerRow): PartnerInfo => ({ id: r.id, userId: r.user_id, email: r.email, userEmail: r.user_email, lang: toLang(r.user_lang), prefs: effectivePrefs(r.prefs) });
 
 async function acceptedPartners(db: Db, userId: string): Promise<PartnerInfo[]> {
   const rows = await db.query<PartnerRow>(`${PARTNER_SELECT} WHERE p.user_id = $1 AND p.status = 'aceptado' ORDER BY p.confirmed_at, p.id`, [userId]);
@@ -110,7 +113,7 @@ export async function recordEvents(deps: Deps, userId: string, device: { id: str
           partner,
           e.type,
           now,
-          (url) => noticeMail({ to: partner.email, user: partner.userEmail, device: device.name, type: e.type, at, label, prefsUrl: url }),
+          (url) => noticeMail({ to: partner.email, user: partner.userEmail, lang: partner.lang, device: device.name, type: e.type, at, label, prefsUrl: url }),
           { key: `ev:${e.type}:${device.id}:${partner.id}`, gapMs: gapMinutes(e.type) * MINUTE },
         );
       }
@@ -133,12 +136,13 @@ export async function sendBlockedDigests(deps: Pick<Deps, "db" | "config" | "now
       if (!wanting.length) return;
       const counts = new Map<string, number>();
       for (const e of events) {
-        const label = e.detail.label ?? "algo bloqueado";
+        // Sin nombre se cuentan juntos; el correo pone el texto en su idioma.
+        const label = e.detail.label ?? "";
         counts.set(label, (counts.get(label) ?? 0) + 1);
       }
       const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5);
       for (const partner of wanting) {
-        if (await notifyPartner(tx, deps, partner, "blocked", now, (url) => digestMail({ to: partner.email, user: partner.userEmail, total: events.length, top, prefsUrl: url }))) sent++;
+        if (await notifyPartner(tx, deps, partner, "blocked", now, (url) => digestMail({ to: partner.email, user: partner.userEmail, lang: partner.lang, total: events.length, top, prefsUrl: url }))) sent++;
       }
     });
   }
@@ -149,7 +153,7 @@ export async function sendBlockedDigests(deps: Pick<Deps, "db" | "config" | "now
 export async function checkHeartbeats(deps: Pick<Deps, "db" | "config" | "now">): Promise<number> {
   const now = deps.now();
   const stale = await deps.db.query<PartnerRow & { device_id: string; device_name: string; last_seen: Date }>(
-    `SELECT d.id AS device_id, d.name AS device_name, d.last_seen, p.id, p.user_id, p.email, p.prefs, u.email AS user_email
+    `SELECT d.id AS device_id, d.name AS device_name, d.last_seen, p.id, p.user_id, p.email, p.prefs, u.email AS user_email, u.lang AS user_lang
        FROM devices d JOIN partners p ON p.user_id = d.user_id AND p.status = 'aceptado' JOIN users u ON u.id = d.user_id
       WHERE d.last_seen <= $1 AND d.last_seen > $3
         AND NOT EXISTS (SELECT 1 FROM notice_state s WHERE s.key = 'inactive:' || d.id || ':' || p.id AND s.last_at > $2)`,
@@ -160,7 +164,7 @@ export async function checkHeartbeats(deps: Pick<Deps, "db" | "config" | "now">)
     const partner = toPartner(r);
     if (now.getTime() - r.last_seen.getTime() < partner.prefs.inactiveHours * HOUR) continue;
     await deps.db.tx(async (tx) => {
-      const ok = await notifyPartner(tx, deps, partner, "inactive", now, (url) => inactiveMail({ to: partner.email, user: partner.userEmail, device: r.device_name, lastSeen: r.last_seen, prefsUrl: url }), {
+      const ok = await notifyPartner(tx, deps, partner, "inactive", now, (url) => inactiveMail({ to: partner.email, user: partner.userEmail, lang: partner.lang, device: r.device_name, lastSeen: r.last_seen, prefsUrl: url }), {
         // La clave lleva al compañero: uno nuevo se entera aunque el aviso anterior sea reciente.
         key: `inactive:${r.device_id}:${partner.id}`,
         gapMs: INACTIVE_REMINDER_MS,
@@ -228,15 +232,9 @@ function dnsTotals(labels: string[]): { blocked: number; allowed: number } | nul
   return found ? total : null;
 }
 
-/** Los desencadenantes que el teléfono puede nombrar (las mismas del modo impulsos), con su texto: el correo nunca lleva texto del teléfono. */
-const URGE_TRIGGERS: Record<string, string> = {
-  BOREDOM: "aburrimiento",
-  STRESS: "estrés",
-  LONELINESS: "soledad",
-  TIREDNESS: "cansancio",
-  ANXIETY: "ansiedad",
-  OTHER: "otra cosa",
-};
+/** Los desencadenantes que el teléfono puede nombrar (los mismos del modo impulsos). El texto lo pone el diccionario: el correo nunca lleva texto del teléfono. */
+type Trigger = keyof typeof texts.es.triggers;
+const isTrigger = (code: string): code is Trigger => Object.hasOwn(texts.es.triggers, code);
 
 /** `total,pasados,cedidos,hora,desencadenante`: la hora (0 a 23) y el desencadenante pueden ir vacíos. */
 const URGE_LABEL = /^(\d{1,4}),(\d{1,4}),(\d{1,4}),(\d{1,2})?,([A-Z]{0,12})$/;
@@ -246,7 +244,7 @@ export interface UrgeSummary {
   passed: number;
   gaveIn: number;
   peakHour: number | null;
-  trigger: string | null;
+  trigger: Trigger | null;
 }
 
 /** El último resumen de impulsos válido de los pendientes (el más reciente); `null` si no hay ninguno. */
@@ -261,7 +259,7 @@ function urgeSummary(labels: string[]): UrgeSummary | null {
       passed: Number(m[2]),
       gaveIn: Number(m[3]),
       peakHour: peak !== null && peak <= 23 ? peak : null,
-      trigger: URGE_TRIGGERS[m[5] ?? ""] ?? null,
+      trigger: isTrigger(m[5]!) ? m[5] : null,
     };
     // Cifras que no cuadran (más pasados y cedidos que impulsos) no se enseñan.
     if (summary.passed + summary.gaveIn > summary.total) continue;
@@ -291,7 +289,7 @@ export async function sendDailyReports(deps: Pick<Deps, "db" | "config" | "now">
           const urges = partner.prefs.flags.urge_report ? urgeSummary(await takeQuiet(tx, partner, "urge_report")) : null;
           // Se guarda lo que quiere cualquier compañero: cada informe lleva solo lo que su destinatario tiene encendido.
           const counts = Object.fromEntries(rows.filter((r) => partner.prefs.flags[r.type as PrefKey]).map((r) => [r.type, r.n]));
-          return reportMail({ to: partner.email, user: partner.userEmail, counts, dns, urges, prefsUrl: url });
+          return reportMail({ to: partner.email, user: partner.userEmail, lang: partner.lang, counts, dns, urges, prefsUrl: url });
         },
         { key: `report:${partner.id}:${today}`, gapMs: REPORT_GAP_MS },
       );

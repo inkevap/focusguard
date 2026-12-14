@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_save">Guardar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_confirm">Confirmar</string>
+    <string name="common_add">Añadir</string>
+    <string name="common_remove_item">Quitar %1$s</string>
+    <string name="common_choose_apps">Elegir apps</string>
+    <string name="common_no">No</string>
+    <string name="common_yes">Sí</string>
+    <string name="common_none">Ninguno</string>
+    <string name="common_x_of_y">%1$d de %2$d</string>
+    <string name="common_partner_invited">Invitado</string>
+    <string name="common_partner_active">Activo</string>
+    <string name="common_saved">Guardado.</string>
+    <string name="common_pending_change">Hay una solicitud de cambio pendiente de esto. Complétala o cancélala en Aprobaciones antes de cambiarlo.</string>
+    <string name="common_one_app_at_a_time">%1$s Solo se pide una app cada vez: elige las demás cuando esté aprobada.</string>
+</resources>

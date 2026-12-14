@@ -1,5 +1,8 @@
 package com.focusguard.ui.settings
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.focusguard.data.AccountRepository
 import com.focusguard.data.PartnerRepository
@@ -42,17 +46,19 @@ import com.focusguard.ui.profiles.GroupStack
 import org.koin.compose.koinInject
 
 /** Las subpantallas de Ajustes: cada bloque que no cabe en una fila. */
-private enum class SettingsPage(val title: String) {
-    NOTICES("Avisos"),
-    NOTIFICATIONS("Notificaciones de apps"),
-    LOCK("Pantalla de bloqueo"),
-    ICON("Icono de la app"),
-    PIN("PIN o patrón"),
-    DAY_START("Inicio del día"),
-    STATS("Estadísticas de navegación"),
-    FILE("Copia en un archivo"),
-    FAULTS("Registro de fallos"),
+private enum class SettingsPage(@StringRes val title: Int) {
+    NOTICES(R.string.settings_page_notices),
+    NOTIFICATIONS(R.string.settings_page_notifications),
+    LOCK(R.string.settings_page_lock),
+    ICON(R.string.settings_page_icon),
+    PIN(R.string.settings_page_pin),
+    DAY_START(R.string.settings_page_day_start),
+    STATS(R.string.settings_page_stats),
+    FILE(R.string.settings_page_file),
+    FAULTS(R.string.settings_page_faults),
 }
+
+private const val DONATE_URL = "https://ko-fi.com/kevinpocon"
 
 @Composable
 fun SettingsScreen(
@@ -74,7 +80,9 @@ fun SettingsScreen(
     // Solo para el resumen de la raíz: la cuenta y el compañero se gestionan en su pantalla.
     val account by koinInject<AccountRepository>().state.collectAsStateWithLifecycle()
     val partner by koinInject<PartnerRepository>().state.collectAsStateWithLifecycle()
+    val uriHandler = LocalUriHandler.current
 
+    val exportName = stringResource(R.string.settings_export_filename)
     LaunchedEffect(Unit) { viewModel.refreshLauncherIcon() }
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         uri?.let(viewModel::export)
@@ -89,59 +97,61 @@ fun SettingsScreen(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Ajustes", large = true, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.settings_title), large = true, snackbar = snackbar) {
                 item {
                     FgGroup {
                         FgRow(
-                            "Cuenta", icon = FgIcons.Globe, onClick = onOpenAccount,
-                            subtitle = account.email ?: "Sin cuenta",
+                            stringResource(R.string.settings_account), icon = FgIcons.Globe, onClick = onOpenAccount,
+                            subtitle = account.email ?: stringResource(R.string.settings_no_account),
                         )
                     }
                 }
                 item {
                     FgGroup {
                         FgRow(
-                            "Compañero", icon = FgIcons.Users, onClick = onOpenAccount,
+                            stringResource(R.string.settings_partner), icon = FgIcons.Users, onClick = onOpenAccount,
                             value = when (partner) {
-                                PartnerState.None -> "Ninguno"
-                                is PartnerState.Invited -> "Invitado"
-                                is PartnerState.Active -> "Activo"
+                                PartnerState.None -> stringResource(R.string.common_none)
+                                is PartnerState.Invited -> stringResource(R.string.common_partner_invited)
+                                is PartnerState.Active -> stringResource(R.string.common_partner_active)
                             },
                         )
-                        FgRow("Copia de seguridad", icon = FgIcons.Shield, onClick = onOpenBackup)
-                        FgRow("Copia en un archivo", icon = FgIcons.Book, onClick = { page = SettingsPage.FILE })
+                        FgRow(stringResource(R.string.settings_backup), icon = FgIcons.Shield, onClick = onOpenBackup)
+                        FgRow(stringResource(R.string.settings_page_file), icon = FgIcons.Book, onClick = { page = SettingsPage.FILE })
                     }
                 }
                 item {
                     FgGroup {
-                        FgRow("Avisos", icon = FgIcons.Bell, value = "${notices.activeCount()} de 8", onClick = { page = SettingsPage.NOTICES })
+                        FgRow(stringResource(R.string.settings_page_notices), icon = FgIcons.Bell, value = stringResource(R.string.common_x_of_y, notices.activeCount(), 8), onClick = { page = SettingsPage.NOTICES })
                         FgRow(
-                            "Notificaciones de apps", icon = FgIcons.Info,
-                            value = if (notifications.captureBlocked || notifications.hideBackgroundNotice) "Activadas" else "No",
+                            stringResource(R.string.settings_page_notifications), icon = FgIcons.Info,
+                            value = if (notifications.captureBlocked || notifications.hideBackgroundNotice) stringResource(R.string.settings_on_plural) else stringResource(R.string.common_no),
                             onClick = { page = SettingsPage.NOTIFICATIONS },
                         )
-                        FgRow("Pantalla de bloqueo", icon = FgIcons.Block, onClick = { page = SettingsPage.LOCK })
-                        FgRow("Icono de la app", icon = FgIcons.Apps, value = viewModel.launcherIcon.label, onClick = { page = SettingsPage.ICON })
-                        FgRow("PIN o patrón", icon = FgIcons.Lock, value = if (pinEnabled) "Activado" else "No", onClick = { page = SettingsPage.PIN })
+                        FgRow(stringResource(R.string.settings_page_lock), icon = FgIcons.Block, onClick = { page = SettingsPage.LOCK })
+                        FgRow(stringResource(R.string.settings_page_icon), icon = FgIcons.Apps, value = viewModel.launcherIcon.title(), onClick = { page = SettingsPage.ICON })
+                        FgRow(stringResource(R.string.settings_page_pin), icon = FgIcons.Lock, value = if (pinEnabled) stringResource(R.string.settings_on) else stringResource(R.string.common_no), onClick = { page = SettingsPage.PIN })
                     }
                 }
                 item {
                     FgGroup {
-                        FgRow("Inicio del día", value = formatMinutes(dayStart), onClick = { page = SettingsPage.DAY_START })
+                        FgRow(stringResource(R.string.settings_page_day_start), value = formatMinutes(dayStart), onClick = { page = SettingsPage.DAY_START })
                         FgRow(
-                            "Estadísticas de navegación",
-                            value = if (stats.webs || stats.incognito) "Activadas" else "No",
+                            stringResource(R.string.settings_page_stats),
+                            value = if (stats.webs || stats.incognito) stringResource(R.string.settings_on_plural) else stringResource(R.string.common_no),
                             onClick = { page = SettingsPage.STATS },
                         )
                     }
                 }
                 item {
                     FgGroup {
-                        FgRow("Ayuda", icon = FgIcons.Lifebuoy, onClick = onOpenHelp)
-                        FgRow("Registro de fallos", icon = FgIcons.Info, value = if (faults.isEmpty()) "Ninguno" else "${faults.size}", onClick = { page = SettingsPage.FAULTS })
+                        FgRow(stringResource(R.string.settings_help), icon = FgIcons.Lifebuoy, onClick = onOpenHelp)
+                        // Sin navegador que abra el enlace, openUri lanza.
+                        FgRow(stringResource(R.string.settings_donate), icon = FgIcons.Info, value = "Ko-fi", onClick = { runCatching { uriHandler.openUri(DONATE_URL) } })
+                        FgRow(stringResource(R.string.settings_page_faults), icon = FgIcons.Info, value = if (faults.isEmpty()) stringResource(R.string.common_none) else "${faults.size}", onClick = { page = SettingsPage.FAULTS })
                         FgActionRow(
-                            "Repetir la bienvenida", viewModel::restartOnboarding,
-                            subtitle = "Vuelve a elegir qué cuidar y cuándo, y a repasar los permisos.",
+                            stringResource(R.string.settings_restart_onboarding), viewModel::restartOnboarding,
+                            subtitle = stringResource(R.string.settings_restart_onboarding_hint),
                         )
                     }
                 }
@@ -153,7 +163,7 @@ fun SettingsScreen(
                 dayStart = dayStart, pinEnabled = pinEnabled, lockStyle = lockStyle, notices = notices, stats = stats, notifications = notifications,
                 hasNotificationAccess = hasNotificationAccess, onGrantNotificationAccess = onGrantNotificationAccess,
                 onOpenSavedNotifications = onOpenSavedNotifications,
-                onExport = { exporter.launch("focusguard-configuracion.json") },
+                onExport = { exporter.launch(exportName) },
                 onImport = { importer.launch(arrayOf("application/json", "text/plain")) },
             )
         },
@@ -182,7 +192,7 @@ private fun SettingsSubPage(
         SettingsPage.DAY_START -> DayStartPage(dayStart, viewModel::setDayStartMinute, snackbar, onBack)
         SettingsPage.PIN -> AppPinPage(viewModel, pinEnabled, snackbar, onBack)
         SettingsPage.LOCK -> LockStylePage(lockStyle, viewModel::saveLockStyle, snackbar, onBack)
-        else -> FgScreen(page.title, onBack = onBack, snackbar = snackbar) {
+        else -> FgScreen(stringResource(page.title), onBack = onBack, snackbar = snackbar) {
             item {
                 when (page) {
                     SettingsPage.NOTICES -> NoticesCard(notices, viewModel::setNotices)
@@ -210,11 +220,10 @@ private fun NoticeSettings.activeCount() = listOf(
 private fun FileGroups(onExport: () -> Unit, onImport: () -> Unit) {
     GroupStack {
         FgGroup(
-            footer = "Guarda tus perfiles y ajustes en un archivo. No incluye el modo estricto, el PIN ni los lugares (redes Wi-Fi y ubicación), que dicen dónde vives. " +
-                "Al importar solo se añaden perfiles nuevos.",
+            footer = stringResource(R.string.settings_file_footer),
         ) {
-            FgActionRow("Exportar", onExport)
-            FgActionRow("Importar", onImport)
+            FgActionRow(stringResource(R.string.settings_export), onExport)
+            FgActionRow(stringResource(R.string.settings_import), onImport)
         }
     }
 }
@@ -223,24 +232,24 @@ private fun FileGroups(onExport: () -> Unit, onImport: () -> Unit) {
 @Composable
 internal fun NoticesCard(settings: NoticeSettings, onChange: (NoticeSettings) -> Unit) {
     GroupStack {
-        FgGroup(header = "Horarios y pausas") {
-            FgSwitchRow("Antes de que empiece un horario", settings.scheduleStarting, { onChange(settings.copy(scheduleStarting = it)) }, subtitle = "Un aviso 10 minutos antes.")
-            FgSwitchRow("Cuando termina un horario", settings.scheduleEnded, { onChange(settings.copy(scheduleEnded = it)) }, subtitle = "Un aviso al acabar, para que sepas que ya puedes usar tus apps.")
-            FgSwitchRow("Cuando una pausa va a terminar", settings.pauseEnding, { onChange(settings.copy(pauseEnding = it)) }, subtitle = "Un aviso antes y otro al volver a bloquear.")
+        FgGroup(header = stringResource(R.string.settings_notices_schedules)) {
+            FgSwitchRow(stringResource(R.string.settings_notice_starting), settings.scheduleStarting, { onChange(settings.copy(scheduleStarting = it)) }, subtitle = stringResource(R.string.settings_notice_starting_hint))
+            FgSwitchRow(stringResource(R.string.settings_notice_ended), settings.scheduleEnded, { onChange(settings.copy(scheduleEnded = it)) }, subtitle = stringResource(R.string.settings_notice_ended_hint))
+            FgSwitchRow(stringResource(R.string.settings_notice_pause), settings.pauseEnding, { onChange(settings.copy(pauseEnding = it)) }, subtitle = stringResource(R.string.settings_notice_pause_hint))
         }
-        FgGroup(header = "Límites") {
-            FgSwitchRow("Antes de que se acabe un límite", settings.limitNearing, { onChange(settings.copy(limitNearing = it)) }, subtitle = "Cuando te quedan 5 minutos de tiempo.")
+        FgGroup(header = stringResource(R.string.settings_notices_limits)) {
+            FgSwitchRow(stringResource(R.string.settings_notice_limit), settings.limitNearing, { onChange(settings.copy(limitNearing = it)) }, subtitle = stringResource(R.string.settings_notice_limit_hint))
             FgSwitchRow(
-                "Cuánto te queda mientras usas una app", settings.limitStatus, { onChange(settings.copy(limitStatus = it)) },
-                subtitle = "Una notificación fija con lo que llevas y lo que queda de tu límite.",
+                stringResource(R.string.settings_notice_status), settings.limitStatus, { onChange(settings.copy(limitStatus = it)) },
+                subtitle = stringResource(R.string.settings_notice_status_hint),
             )
         }
-        FgGroup(header = "Ánimo y resúmenes") {
-            FgSwitchRow("Una frase cada día", settings.dailyMotivation, { onChange(settings.copy(dailyMotivation = it)) }, subtitle = "Una frase motivadora a las 9:00.")
-            FgSwitchRow("Resumen de la semana", settings.weeklyReport, { onChange(settings.copy(weeklyReport = it)) }, subtitle = "Los lunes a las 9:00, cuántos bloqueos hubo.")
+        FgGroup(header = stringResource(R.string.settings_notices_mood)) {
+            FgSwitchRow(stringResource(R.string.settings_notice_daily), settings.dailyMotivation, { onChange(settings.copy(dailyMotivation = it)) }, subtitle = stringResource(R.string.settings_notice_daily_hint))
+            FgSwitchRow(stringResource(R.string.settings_notice_weekly), settings.weeklyReport, { onChange(settings.copy(weeklyReport = it)) }, subtitle = stringResource(R.string.settings_notice_weekly_hint))
             FgSwitchRow(
-                "Tu racha", settings.streak, { onChange(settings.copy(streak = it)) },
-                subtitle = "Un aviso a las 20:00 si hoy aún no has llegado a la hora de bloqueo, y otro al llegar a un hito.",
+                stringResource(R.string.settings_notice_streak), settings.streak, { onChange(settings.copy(streak = it)) },
+                subtitle = stringResource(R.string.settings_notice_streak_hint),
             )
         }
     }
@@ -257,18 +266,18 @@ internal fun NotificationsCard(
 ) {
     val needsAccess = !hasAccess && (settings.captureBlocked || settings.hideBackgroundNotice)
     GroupStack {
-        FgGroup(footer = if (needsAccess) "Para que funcione hace falta darle acceso a las notificaciones." else null) {
+        FgGroup(footer = if (needsAccess) stringResource(R.string.settings_notifications_needs_access) else null) {
             FgSwitchRow(
-                "Quitar las de apps bloqueadas", settings.captureBlocked, { onChange(settings.copy(captureBlocked = it)) },
-                subtitle = "Se guardan 7 días en este teléfono, recortadas, para verlas cuando quieras.",
+                stringResource(R.string.settings_capture), settings.captureBlocked, { onChange(settings.copy(captureBlocked = it)) },
+                subtitle = stringResource(R.string.settings_capture_hint),
             )
             FgSwitchRow(
-                "Esconder el aviso de segundo plano", settings.hideBackgroundNotice, { onChange(settings.copy(hideBackgroundNotice = it)) },
-                subtitle = "Esconde 24 h el aviso del sistema de que FocusGuard sigue funcionando.",
+                stringResource(R.string.settings_hide_background), settings.hideBackgroundNotice, { onChange(settings.copy(hideBackgroundNotice = it)) },
+                subtitle = stringResource(R.string.settings_hide_background_hint),
             )
-            if (needsAccess) FgActionRow("Dar acceso", onGrantAccess)
+            if (needsAccess) FgActionRow(stringResource(R.string.settings_give_access), onGrantAccess)
         }
-        FgGroup { FgRow("Ver las guardadas", onClick = onOpenSaved) }
+        FgGroup { FgRow(stringResource(R.string.settings_see_saved), onClick = onOpenSaved) }
     }
 }
 
@@ -276,11 +285,11 @@ internal fun NotificationsCard(
 @Composable
 internal fun StatsCard(settings: StatsSettings, onChange: (StatsSettings) -> Unit, onClear: () -> Unit) {
     GroupStack {
-        FgGroup(footer = "Se guardan solo en este teléfono, solo el dominio (nunca la dirección completa) y 35 días.") {
-            FgSwitchRow("Guardar las webs que visitas", settings.webs, { onChange(settings.copy(webs = it)) }, subtitle = "Las verás en Estadísticas, con visitas y tiempo.")
-            FgSwitchRow("Contar el tiempo en incógnito", settings.incognito, { onChange(settings.copy(incognito = it)) }, subtitle = "Solo cuánto tiempo, sin saber qué webs.")
+        FgGroup(footer = stringResource(R.string.settings_stats_footer)) {
+            FgSwitchRow(stringResource(R.string.settings_stats_webs), settings.webs, { onChange(settings.copy(webs = it)) }, subtitle = stringResource(R.string.settings_stats_webs_hint))
+            FgSwitchRow(stringResource(R.string.settings_stats_incognito), settings.incognito, { onChange(settings.copy(incognito = it)) }, subtitle = stringResource(R.string.settings_stats_incognito_hint))
         }
-        FgGroup { FgActionRow("Borrar estas estadísticas", onClear, danger = true) }
+        FgGroup { FgActionRow(stringResource(R.string.settings_stats_clear), onClear, danger = true) }
     }
 }
 
@@ -289,19 +298,19 @@ private fun DayStartPage(dayStart: Int, onSave: (Int) -> Unit, snackbar: Snackba
     var text by remember(dayStart) { mutableStateOf(formatMinutes(dayStart)) }
     val minute = parseMinutes(text)?.takeIf { it < 24 * 60 }
     FgScreen(
-        "Inicio del día", onBack = onBack, snackbar = snackbar,
-        bottomBar = { BottomAction { PrimaryButton("Guardar hora", { minute?.let(onSave) }, Modifier.fillMaxWidth(), enabled = minute != null) } },
+        stringResource(R.string.settings_page_day_start), onBack = onBack, snackbar = snackbar,
+        bottomBar = { BottomAction { PrimaryButton(stringResource(R.string.settings_save_time), { minute?.let(onSave) }, Modifier.fillMaxWidth(), enabled = minute != null) } },
     ) {
         item {
-            FgGroup(footer = "Los límites diarios se reinician a esta hora. Si duermes de madrugada, pon por ejemplo 04:00.") {
+            FgGroup(footer = stringResource(R.string.settings_day_start_footer)) {
                 FgCell {
                     OutlinedTextField(
                         value = text,
                         onValueChange = { text = it },
-                        label = { Text("Hora (HH:mm)") },
+                        label = { Text(stringResource(R.string.settings_time_label)) },
                         singleLine = true,
                         isError = minute == null,
-                        supportingText = { if (minute == null) Text("Escribe una hora válida, por ejemplo 04:00") },
+                        supportingText = { if (minute == null) Text(stringResource(R.string.settings_time_invalid)) },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -332,12 +341,16 @@ private fun AppPinPage(viewModel: SettingsViewModel, enabled: Boolean, snackbar:
     val changing = enabled && choosePattern == usesPattern
 
     FgScreen(
-        "PIN o patrón", onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.settings_page_pin), onBack = onBack, snackbar = snackbar,
         bottomBar = {
             BottomAction {
-                val name = if (choosePattern) "patrón" else "PIN"
+                val label = when {
+                    changing -> if (choosePattern) R.string.settings_change_pattern else R.string.settings_change_pin
+                    enabled -> if (choosePattern) R.string.settings_use_pattern else R.string.settings_use_pin
+                    else -> if (choosePattern) R.string.settings_enable_pattern else R.string.settings_enable_pin
+                }
                 PrimaryButton(
-                    text = if (changing) "Cambiar $name" else if (enabled) "Usar $name" else "Activar $name",
+                    text = stringResource(label),
                     onClick = {
                         finish(
                             if (choosePattern) viewModel.enableAppPattern(newDots, currentPin, currentDots)
@@ -353,28 +366,28 @@ private fun AppPinPage(viewModel: SettingsViewModel, enabled: Boolean, snackbar:
             GroupStack {
                 FgRadioGroup(
                     options = listOf(
-                        Triple(false, "PIN", "Es el mismo PIN que usan el modo estricto y los candados."),
-                        Triple(true, "Patrón", "Solo sirve para entrar en la app; el PIN del modo estricto no cambia."),
+                        Triple(false, stringResource(R.string.settings_pin), stringResource(R.string.settings_pin_hint)),
+                        Triple(true, stringResource(R.string.settings_pattern), stringResource(R.string.settings_pattern_hint)),
                     ),
                     selected = choosePattern,
                     onSelect = { choosePattern = it; error = null },
-                    header = "Para entrar en FocusGuard",
+                    header = stringResource(R.string.settings_to_enter),
                 )
                 // Con patrón, el PIN actual solo hace falta para volver a entrar con PIN.
                 val asksPin = viewModel.hasPin && (!choosePattern || !usesPattern)
                 if (asksPin || usesPattern) {
-                    FgGroup(header = "Lo actual") {
-                        if (asksPin) FgCell { PinField("PIN actual", currentPin, { currentPin = it }) }
-                        if (usesPattern) FgCell { PatternPad("Patrón actual", currentDots, { currentDots = it }, Modifier.fillMaxWidth()) }
+                    FgGroup(header = stringResource(R.string.settings_current)) {
+                        if (asksPin) FgCell { PinField(stringResource(R.string.settings_current_pin), currentPin, { currentPin = it }) }
+                        if (usesPattern) FgCell { PatternPad(stringResource(R.string.settings_current_pattern), currentDots, { currentDots = it }, Modifier.fillMaxWidth()) }
                     }
                 }
-                FgGroup(footer = "Se pide al abrir FocusGuard, para que nadie cambie tus reglas.") {
+                FgGroup(footer = stringResource(R.string.settings_lock_footer)) {
                     FgCell {
                         if (choosePattern) {
-                            PatternPad("Nuevo patrón (al menos 4 puntos)", newDots, { newDots = it }, Modifier.fillMaxWidth(), error = error)
+                            PatternPad(stringResource(R.string.settings_new_pattern), newDots, { newDots = it }, Modifier.fillMaxWidth(), error = error)
                         } else {
                             PinField(
-                                label = if (viewModel.hasPin) "Nuevo PIN (déjalo vacío para conservar el actual)" else "PIN de 4 a 8 dígitos",
+                                label = if (viewModel.hasPin) stringResource(R.string.settings_new_pin) else stringResource(R.string.settings_pin_digits),
                                 value = newPin,
                                 onChange = { newPin = it },
                                 error = error,
@@ -385,7 +398,7 @@ private fun AppPinPage(viewModel: SettingsViewModel, enabled: Boolean, snackbar:
                 if (enabled) {
                     FgGroup {
                         FgActionRow(
-                            if (usesPattern) "Quitar el patrón" else "Quitar PIN",
+                            if (usesPattern) stringResource(R.string.settings_remove_pattern) else stringResource(R.string.settings_remove_pin),
                             { finish(viewModel.disableAppPin(currentPin, currentDots)) },
                             danger = true,
                         )

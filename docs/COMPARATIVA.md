@@ -1,3 +1,5 @@
+[English](en/COMPARATIVA.md) · [Español](COMPARATIVA.md)
+
 # FocusGuard frente a otras apps
 
 Comparación hecha en noviembre de 2026 a partir de lo que cuentan las propias webs de las apps y reseñas de terceros. **Los precios y funciones de los demás son orientativos**: salen de comparativas, muchas con enlaces de afiliado, y no se comprobaron en las páginas oficiales ni probando las apps. Lo que se dice de FocusGuard sale del código y de las pruebas de este repositorio. Donde no hay dato fiable, la tabla dice «sin verificar».
@@ -63,7 +65,7 @@ Android lleva **Bienestar digital** y **Family Link**; iPhone, **Tiempo de uso**
 - Hay que montar y mantener un servidor, un dominio y un correo.
 - Una sola persona la prueba, en un solo teléfono. Las demás marcas llevan años de pruebas en miles de modelos.
 - No vigila mensajes ni redes sociales, que es lo que buscan muchas familias.
-- Los falsos avisos de la detección de imágenes con la sensibilidad alta son frecuentes.
+- La detección de imágenes da falsos avisos, sobre todo con la sensibilidad alta. La 0.9.2 subió los umbrales de los pasos 3 a 5.
 - Un usuario con conocimientos puede saltarse la protección con el modo seguro, adb o un restablecimiento de fábrica.
 
 ## iPhone

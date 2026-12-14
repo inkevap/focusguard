@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adult_title">Contenu adulte</string>
+    <string name="adult_page_words">Mots et sites</string>
+    <string name="adult_page_allowed">Laisser passer</string>
+    <string name="adult_page_exempt">Applis dont le texte n’est pas lu</string>
+    <string name="adult_off_header">Désactivé pour un moment</string>
+    <string name="adult_turns_on">Se réactive tout seul</string>
+    <string name="adult_yours">À toi</string>
+    <string name="adult_your_words">Tes mots et sites</string>
+    <string name="adult_server_lists">Listes du serveur</string>
+    <string name="adult_lists_empty">Pas encore téléchargées. Elles se téléchargent seules dès qu’il y a internet ; le blocage par mots et domaines fonctionne avec ce qu’il y a sur le téléphone.</string>
+    <plurals name="adult_domains">
+        <item quantity="one">%1$d domaine</item>
+        <item quantity="other">%1$d domaines</item>
+    </plurals>
+    <plurals name="adult_words">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <string name="adult_lists_summary">%1$s et %2$s (version %3$d). Elles fonctionnent hors ligne.</string>
+    <string name="adult_updating">Mise à jour…</string>
+    <string name="adult_update">Mettre à jour</string>
+    <string name="adult_words_footer">S’ajoutent à celles du serveur. Ajouter est libre ; retirer demande une approbation.</string>
+    <string name="adult_word_or_web">Mot ou site</string>
+    <string name="adult_allowed_footer">Pour un élément bloqué qui n’est pas du contenu adulte. Pour confirmer, tape la phrase à la main.</string>
+    <string name="adult_allow_entry">Site ou mot à autoriser</string>
+    <string name="adult_allow">Autoriser</string>
+    <string name="adult_disallow">Ne plus autoriser %1$s</string>
+    <string name="adult_read_again">Relire %1$s</string>
+    <string name="adult_exempt_footer">Dans ces applis le filtre ne lit pas l’écran : y écrire à propos de ton problème ne les bloque pas. Par défaut : notes, documents, agenda, tâches, horloge et calculatrice (Obsidian, Keep, Notion, Docs…). Jamais les navigateurs : leurs sites sont toujours vérifiés. Ajouter une appli demande une approbation ; la relire, non.</string>
+    <string name="adult_lists_updated">Listes à jour.</string>
+    <string name="adult_enter_entry">Saisis un mot ou un site.</string>
+    <string name="adult_no_dot">Un site contient au moins un point, par exemple exemple.com.</string>
+    <string name="adult_web_short">Ce site est trop court.</string>
+    <string name="adult_already_blocked">Déjà bloqué : inutile de l’ajouter.</string>
+    <string name="adult_added">Ajouté.</string>
+    <string name="adult_word_short">Le mot doit avoir au moins %1$d lettres.</string>
+    <string name="adult_allow_short">Saisis ce qu’il faut laisser passer (au moins %1$d lettres).</string>
+    <string name="adult_type_phrase">Tape la phrase telle qu’affichée pour confirmer.</string>
+    <string name="adult_too_many">Trop d’éléments autorisés : retires-en un d’abord.</string>
+    <string name="adult_allowed_ok">Autorisé.</string>
+    <string name="adult_browser_exempt">Un navigateur ne peut pas être exclu de la lecture : ses sites sont toujours vérifiés.</string>
+</resources>

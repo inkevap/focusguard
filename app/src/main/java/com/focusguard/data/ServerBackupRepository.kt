@@ -2,6 +2,7 @@ package com.focusguard.data
 
 import com.focusguard.server.ApiError
 import com.focusguard.server.ApiResult
+import com.focusguard.server.LocalError
 import com.focusguard.server.ServerApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +18,7 @@ sealed interface RestoreResult {
     /** La frase no es la que cifró la copia (o la copia está dañada). */
     data object WrongPassphrase : RestoreResult
 
-    data class Failed(val message: String) : RestoreResult
+    data class Failed(val error: ApiError) : RestoreResult
 }
 
 /**
@@ -38,7 +39,7 @@ class ServerBackupRepository(
         val blob = withContext(Dispatchers.Default) {
             BackupCrypto.encrypt(backup.snapshotJson(forServer = true).toString().toByteArray(), passphrase)
         }
-        if (blob.size > MAX_BLOB) return ApiResult.Failure(ApiError.Http(413, "La copia es demasiado grande para guardarla en el servidor."))
+        if (blob.size > MAX_BLOB) return ApiResult.Failure(ApiError.Http(413, LocalError.BACKUP_TOO_LARGE.message, local = LocalError.BACKUP_TOO_LARGE))
         val result = api.uploadBackup(BackupCrypto.FORMAT, blob)
         if (result is ApiResult.Ok) settings.setLastServerBackupMs(clock.nowMs())
         return result
@@ -47,7 +48,7 @@ class ServerBackupRepository(
     suspend fun restore(passphrase: CharArray): RestoreResult {
         val remote = when (val result = api.latestBackup(BackupCrypto.FORMAT)) {
             is ApiResult.Ok -> result.value
-            is ApiResult.Failure -> return if (result.error.isNotFound) RestoreResult.NoBackup else RestoreResult.Failed(result.error.message)
+            is ApiResult.Failure -> return if (result.error.isNotFound) RestoreResult.NoBackup else RestoreResult.Failed(result.error)
         }
         val plain = withContext(Dispatchers.Default) { BackupCrypto.decrypt(remote.blob, passphrase) } ?: return RestoreResult.WrongPassphrase
         return try {
@@ -56,10 +57,12 @@ class ServerBackupRepository(
             throw e
         } catch (e: IllegalStateException) {
             // `restore` explica con un mensaje claro lo que falla (nada se aplicó: se valida todo antes).
-            RestoreResult.Failed(e.message ?: ApiError.Unexpected.message)
+            RestoreResult.Failed(
+                if (e is LocalException) ApiError.Local(e.local, e.arg) else e.message?.let { ApiError.Local(null, message = it) } ?: ApiError.Unexpected,
+            )
         } catch (e: Exception) {
             // Un fallo del disco o de la base a medias: se cuenta, no se cierra la app.
-            RestoreResult.Failed("No se pudo restaurar la copia. Inténtalo de nuevo.")
+            RestoreResult.Failed(ApiError.Local(LocalError.RESTORE_FAILED))
         }
     }
 

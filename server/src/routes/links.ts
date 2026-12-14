@@ -2,13 +2,16 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { effectiveStatus, resolveRequest, type RequestStatus } from "../approvals.js";
 import { escapeHtml, htmlRoute, invalidLink, parse, schemas, sendPage, throttleAct, throttleView, type Deps } from "../http.js";
+import { texts, toLang } from "../i18n/index.js";
 import { consumeToken, peekToken } from "../tokens.js";
+import { userLang } from "../users.js";
 
 const decisionParams = z.object({ token: schemas.token, decision: z.enum(["approve", "reject"]) });
 
+/** Qué textos usa cada respuesta. */
 const decisions = {
-  approve: { verb: "Aprobar", done: "Has aprobado el cambio." },
-  reject: { verb: "Rechazar", done: "Has rechazado el cambio." },
+  approve: { title: "approveTitle", button: "approveButton", done: "approved" },
+  reject: { title: "rejectTitle", button: "rejectButton", done: "rejected" },
 } as const;
 
 const confirmForm = (action: string, button: string, fields = "", kind = "") =>
@@ -21,17 +24,20 @@ const confirmForm = (action: string, button: string, fields = "", kind = "") =>
 export function linkPages(app: FastifyInstance, deps: Deps) {
   const { db } = deps;
 
-  type RequestRow = { summary: string; status: RequestStatus; expires_at: Date; email: string; device: string | null };
+  type RequestRow = { summary: string; status: RequestStatus; expires_at: Date; email: string; lang: string; device: string | null };
   const requestInfo = async (requestId: string) =>
     (
       await db.query<RequestRow>(
-        `SELECT r.summary, r.status, r.expires_at, u.email, d.name AS device
+        `SELECT r.summary, r.status, r.expires_at, u.email, u.lang, d.name AS device
            FROM requests r JOIN users u ON u.id = r.user_id LEFT JOIN devices d ON d.id = r.device_id WHERE r.id = $1`,
         [requestId],
       )
     )[0];
-  const requestSummary = (row: RequestRow) =>
-    `<p><strong>${escapeHtml(row.email)}</strong> quiere hacer este cambio en «${escapeHtml(row.device ?? "su cuenta")}»:</p><blockquote>${escapeHtml(row.summary)}</blockquote>`;
+  // La página sale en el idioma de quien pide: cada enlace es de una sola persona, aunque el compañero ayude a varias.
+  const requestSummary = (row: RequestRow) => {
+    const page = texts[toLang(row.lang)].page;
+    return `<p>${page.wantsChange(`<strong>${escapeHtml(row.email)}</strong>`, escapeHtml(row.device ?? page.theirAccount))}</p><blockquote>${escapeHtml(row.summary)}</blockquote>`;
+  };
 
   // ---- Invitación de compañero ----
   app.get("/partners/confirm", htmlRoute, async (req, reply) => {
@@ -39,14 +45,17 @@ export function linkPages(app: FastifyInstance, deps: Deps) {
     const { token } = parse(schemas.tokenObject, req.query);
     const owner = await peekToken(db, "partner_confirm", token, deps.now());
     if (!owner) return invalidLink(reply);
-    const [row] = await db.query<{ email: string }>("SELECT email FROM users WHERE id = $1", [owner.userId]);
+    const [row] = await db.query<{ email: string; lang: string }>("SELECT email, lang FROM users WHERE id = $1", [owner.userId]);
+    const lang = toLang(row!.lang);
+    const page = texts[lang].page;
     return sendPage(
       reply,
       200,
-      "Ser compañero de responsabilidad",
-      `<p><strong>${escapeHtml(row!.email)}</strong> te pide que seas su compañero en FocusGuard.</p>` +
-        `<p>Recibirás un correo cuando quiera quitar o debilitar una protección, y solo se hará si lo apruebas. No necesitas cuenta.</p>` +
-        confirmForm("/partners/confirm", "Aceptar", `<input type="hidden" name="token" value="${escapeHtml(token)}">`),
+      page.inviteTitle,
+      `<p>${page.inviteAsks(`<strong>${escapeHtml(row!.email)}</strong>`)}</p>` +
+        `<p>${page.inviteExplain}</p>` +
+        confirmForm("/partners/confirm", page.accept, `<input type="hidden" name="token" value="${escapeHtml(token)}">`),
+      lang,
     );
   });
 
@@ -62,7 +71,8 @@ export function linkPages(app: FastifyInstance, deps: Deps) {
     });
     if (!userId) return invalidLink(reply);
     await deps.push.notifyUser(userId, { type: "partner_confirmed" });
-    return sendPage(reply, 200, "Listo", "<p>Ya eres compañero de responsabilidad. Te escribiremos cuando haya algo que aprobar.</p>");
+    const lang = await userLang(db, userId);
+    return sendPage(reply, 200, texts[lang].page.done, `<p>${texts[lang].page.accepted}</p>`, lang);
   });
 
   // ---- Respuesta a una solicitud ----
@@ -76,14 +86,17 @@ export function linkPages(app: FastifyInstance, deps: Deps) {
     const row = await requestInfo(owner.subjectId);
     if (!row || effectiveStatus(row, now) !== "pendiente") return invalidLink(reply);
     const base = `/r/${encodeURIComponent(token)}`;
+    const lang = toLang(row.lang);
+    const page = texts[lang].page;
     return sendPage(
       reply,
       200,
-      "Solicitud de aprobación",
+      page.requestTitle,
       requestSummary(row) +
-        confirmForm(`${base}/approve`, "Aprobar el cambio") +
-        confirmForm(`${base}/reject`, "Rechazar el cambio", "", "secondary") +
-        `<p class="muted">Si dudas, habla primero con ${escapeHtml(row.email)}: aprobar quita una protección que se puso para ayudarle.</p>`,
+        confirmForm(`${base}/approve`, page.approveButton) +
+        confirmForm(`${base}/reject`, page.rejectButton, "", "secondary") +
+        `<p class="muted">${escapeHtml(texts[lang].mail.request.doubt(row.email))}</p>`,
+      lang,
     );
   });
 
@@ -95,12 +108,15 @@ export function linkPages(app: FastifyInstance, deps: Deps) {
     if (!owner?.subjectId) return invalidLink(reply);
     const row = await requestInfo(owner.subjectId);
     if (!row || effectiveStatus(row, now) !== "pendiente") return invalidLink(reply);
+    const lang = toLang(row.lang);
+    const page = texts[lang].page;
     return sendPage(
       reply,
       200,
-      `${decisions[decision].verb} solicitud`,
+      page[decisions[decision].title],
       requestSummary(row) +
-        confirmForm(`/r/${encodeURIComponent(token)}/${decision}`, `${decisions[decision].verb} el cambio`, "", decision === "reject" ? "secondary" : ""),
+        confirmForm(`/r/${encodeURIComponent(token)}/${decision}`, page[decisions[decision].button], "", decision === "reject" ? "secondary" : ""),
+      lang,
     );
   });
 
@@ -111,7 +127,9 @@ export function linkPages(app: FastifyInstance, deps: Deps) {
     if (!outcome) return invalidLink(reply);
     // A la vez: con el push caído, en fila se sumaría una espera por cada solicitud.
     await Promise.all(outcome.requestIds.map((requestId) => deps.push.notifyUser(outcome.userId, { type: "request_resolved", requestId })));
-    const done = outcome.applied ? decisions[decision].done : "Lo has aprobado, pero el cambio ya no se podía aplicar: la solicitud queda cancelada.";
-    return sendPage(reply, 200, "Respuesta enviada", `<p>${done} Ya puedes cerrar esta página.</p>`);
+    const lang = await userLang(db, outcome.userId);
+    const page = texts[lang].page;
+    const done = outcome.applied ? page[decisions[decision].done] : page.notApplied;
+    return sendPage(reply, 200, page.sentTitle, `<p>${done} ${page.canClose}</p>`, lang);
   });
 }

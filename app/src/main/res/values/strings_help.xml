@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">Help</string>
+    <string name="help_screen_search">Search help</string>
+    <string name="help_screen_empty">Nothing matches those words. Try shorter ones, for example “schedule” or “partner”.</string>
+    <string name="help_screen_example">For example</string>
+    <string name="help_screen_notes">Keep in mind</string>
+    <string name="help_screen_open">Open</string>
+    <plurals name="help_screen_total">
+        <item quantity="one">%1$d topic in total.</item>
+        <item quantity="other">%1$d topics in total.</item>
+    </plurals>
+    <string name="help_perfiles_title">Profiles</string>
+    <string name="help_perfiles_summary">A profile is a set of apps and websites that get blocked, with its schedule, its conditions and, if you like, a usage limit. You can have several at once; it takes only one of them blocking something for it to be blocked. A profile can have its own lock, without strict mode.</string>
+    <string name="help_perfiles_example">“Study”: social media and games, Monday to Friday, 9:00 to 17:00.</string>
+    <string name="help_perfiles_keywords">block apps websites rules create new</string>
+    <string-array name="help_perfiles_notes">
+        <item>In “Allow only this” the profile does the opposite: everything is blocked except what you choose.</item>
+        <item>It never blocks calls, emergencies, FocusGuard itself or the home screen, keyboard and phone app you’re using.</item>
+        <item>It needs the accessibility permission: without it, it can’t see which app you have open.</item>
+    </string-array>
+    <string name="help_horarios_title">Schedules and conditions</string>
+    <string name="help_horarios_summary">A schedule is the days and hours when the profile is active. You can also have it block only under certain conditions: connected to a Wi-Fi network, with a Bluetooth device (car, headphones), while charging or in a place.</string>
+    <string name="help_horarios_example">From 23:00 to 07:00 every day, and only if the phone is charging.</string>
+    <string name="help_horarios_keywords">time hour days slot wifi bluetooth charger place night schedule</string>
+    <string-array name="help_horarios_notes">
+        <item>If “To” is earlier than “From”, the schedule runs into the next day.</item>
+        <item>With several conditions you choose whether all of them are needed or just one.</item>
+        <item>Without the location or Bluetooth permission those conditions can’t be read and count as met.</item>
+    </string-array>
+    <string name="help_limites_title">Usage limit</string>
+    <string name="help_limites_summary">With a limit, the profile only blocks once you use it up: minutes of use, number of opens or minutes in a row without a break. You can share it across all the apps and websites in the profile (a single counter) or give one to each app. While you use an app with a limit, a notification tells you how much you’ve used and how much is left.</string>
+    <string name="help_limites_example">60 minutes a day between Instagram and TikTok; once you reach 60 they’re blocked until tomorrow.</string>
+    <string name="help_limites_keywords">time minutes opens break quota limit</string>
+    <string-array name="help_limites_notes">
+        <item>Adding a limit to a profile that always blocked weakens it, so with approvals on it asks for one.</item>
+    </string-array>
+    <string name="help_categorias_title">Categories</string>
+    <string name="help_categorias_summary">When you tick a category (social media, video, games…) the profile gets the apps of that type you have installed, and their websites. You’ll see them in the profile’s lists.</string>
+    <string name="help_categorias_example">Ticking “Social media” adds Instagram, TikTok and X, if you have them, and their web pages.</string>
+    <string name="help_categorias_keywords">social media games shopping news type group</string>
+    <string-array name="help_categorias_notes">
+        <item>The category stays active for apps you install later.</item>
+        <item>To let one through, untick the category and remove it from the list.</item>
+        <item>It only works in “Block” mode. Websites are recognised in supported browsers, not in incognito.</item>
+    </string-array>
+    <string name="help_bloquear_ya_title">Block now</string>
+    <string name="help_bloquear_ya_summary">An immediate block for as long as you choose, without creating a profile. You pick the apps and websites, the time (with the slider or with − and +) and how it can be ended, and it starts.</string>
+    <string name="help_bloquear_ya_example">“Block now” for 45 minutes with social media while you finish a report, lifting early only if you plug in the charger when you get home.</string>
+    <string name="help_bloquear_ya_keywords">quick now immediate session block</string>
+    <string-array name="help_bloquear_ya_notes">
+        <item>“How it can be ended” is decided before starting and can’t be changed afterwards: whenever you like, only when the time is up, or earlier if something happens.</item>
+        <item>The conditions are arriving at a place, plugging in the charger, connecting to a Wi-Fi, connecting a Bluetooth device, or waiting a while and asking for approval. One is enough.</item>
+        <item>If the phone can’t tell whether a condition is met (no Location or Bluetooth permission), it doesn’t count as met: the block stays.</item>
+        <item>With strict mode on you can’t end it early by hand, and with approvals on, ending it early goes through them.</item>
+        <item>Help me and Sleep never end early: this is only for Block now.</item>
+    </string-array>
+    <string name="help_enfoque_title">Focus (Pomodoro)</string>
+    <string name="help_enfoque_summary">Alternate focus time, when what you choose is blocked, with breaks, when it isn’t. You have the 25/5, 50/10 and 90/20 rhythms or set your own, and the screen shows how long it will take in total.</string>
+    <string name="help_enfoque_example">25 minutes of focus, 5 of break, 4 times: 1 h 55 min in total.</string>
+    <string name="help_enfoque_keywords">pomodoro concentration study work focus break</string>
+    <string-array name="help_enfoque_notes">
+        <item>During breaks nothing you chose is blocked.</item>
+    </string-array>
+    <string name="help_dormir_ayudame_title">Sleep and Help me: which one to use</string>
+    <string name="help_dormir_ayudame_summary">Both block the whole phone and can’t be undone, but they’re for different things. Help me is for an urge, right now: it blocks everything for a few minutes. Sleep is for the night: it blocks until your wake-up time and leaves the alarm and the apps you choose.</string>
+    <string name="help_dormir_ayudame_example">Sleep: at 22:30 you turn it on “until 7:00” and only the alarm and your journal are left. Help me: a strong urge hits and you want nothing to open for 30 minutes.</string>
+    <string name="help_dormir_ayudame_keywords">panic urge urgent sleep night wake alarm maximum block timer</string>
+    <string-array name="help_dormir_ayudame_notes">
+        <item>Sleep: you pick a wake-up time, not a duration. The clock and alarm are always allowed so it can ring, and you can add other apps. Your ignored apps aren’t blocked either, unless you turn that off in Protection → Ignored apps.</item>
+        <item>Help me: everything is blocked except calls, emergencies, FocusGuard, the home screen, the keyboard and your ignored apps (unless you turn that off in Protection → Ignored apps). It asks you to confirm (“You won’t be able to undo it until the time is up”), shows the countdown in the app and on the widget, can notify your partner and offers an optional breathing exercise with several rhythms.</item>
+        <item>With either one, it can’t be removed until the time is up, not even with approval.</item>
+        <item>To block for a set time and choose apps and websites, use Block now.</item>
+    </string-array>
+    <string name="help_adulto_title">Adult content</string>
+    <string name="help_adulto_summary">Adult content blocking is on by default: it blocks adult websites and the words on your own list, including adult manga pages. It works together with the DNS filter to cover the whole phone.</string>
+    <string name="help_adulto_example">You open an adult page in the browser and see the lock screen instead.</string>
+    <string name="help_adulto_keywords">porn adult manga filter words</string>
+    <string-array name="help_adulto_notes">
+        <item>Turning it off asks for approval, and it turns back on by itself after a while.</item>
+        <item>Notes, documents and calendar apps aren’t read for text (see “Apps whose text isn’t read”).</item>
+        <item>Allowed lists and your own words are managed in Protection → Lists, words and exceptions.</item>
+    </string-array>
+    <string name="help_dns_title">DNS filter</string>
+    <string name="help_dns_summary">A phone-wide filter: FocusGuard creates a local VPN and asks your FocusGuard server whether each address is allowed. It blocks the domains on the server’s adult content list in any app or browser, incognito included.</string>
+    <string name="help_dns_example">Even if you open an adult site on that list from a browser FocusGuard can’t read, it doesn’t load.</string>
+    <string name="help_dns_keywords">vpn domain adguard server</string>
+    <string-array name="help_dns_notes">
+        <item>It only sees domain names, not what you read or type.</item>
+        <item>It doesn’t use the websites or words in your profiles.</item>
+        <item>Android allows only one VPN at a time: with another VPN active, the filter may turn off.</item>
+        <item>Turning it off or leaving an app out of the filter asks for approval.</item>
+    </string-array>
+    <string name="help_aprobaciones_title">Approvals</string>
+    <string name="help_aprobaciones_summary">Any change that weakens a protection (turning off a profile, removing a website, raising a limit…) can require approval. You choose how: wait 24 h or 72 h, type a long phrase, walk some steps or have your partner approve it.</string>
+    <string name="help_aprobaciones_example">You want to remove Instagram from “Study”: with a 24 h wait, the change applies tomorrow if you still want it.</string>
+    <string name="help_aprobaciones_keywords">request permission wait phrase steps approval</string>
+    <string-array name="help_aprobaciones_notes">
+        <item>Adding or tightening is free: approval is only asked to loosen.</item>
+        <item>Pending requests are in Protection → Approvals and can be cancelled.</item>
+        <item>You can send your partner at most 5 approval requests every 24 h.</item>
+        <item>What your partner approves applies by itself, without tapping “Apply”.</item>
+    </string-array>
+    <string name="help_companero_title">Accountability partner</string>
+    <string name="help_companero_summary">Someone you trust who gets alerts about what happens on your phone and can approve or reject your changes from their email, with one button. You invite them from Settings → Partner and they have to accept.</string>
+    <string name="help_companero_example">You ask to turn off the DNS filter: your partner gets an email with “Approve” and “Reject”.</string>
+    <string name="help_companero_keywords">partner friend alerts email account parental companion</string>
+    <string-array name="help_companero_notes">
+        <item>When they accept, you get a notification.</item>
+        <item>With parental mode, every change goes through them.</item>
+        <item>You need an account (email) and a connection for this.</item>
+    </string-array>
+    <string name="help_modo_estricto_title">Strict mode</string>
+    <string name="help_modo_estricto_summary">While it’s active you can’t edit profiles or the settings that would turn it off. You choose when it’s active (always or on a schedule) and what it protects. To pause or turn it off you have to meet the exit methods you chose: waiting, the charger, a PIN, asking and waiting, or having your partner approve it.</string>
+    <string name="help_modo_estricto_example">Active Monday to Friday from 9 to 17; getting out takes waiting 10 minutes and your partner approving it.</string>
+    <string name="help_modo_estricto_keywords">strict lock exit turn off pause pin charger</string>
+    <string-array name="help_modo_estricto_notes">
+        <item>If you choose several methods, all of them are needed.</item>
+        <item>It doesn’t stop you from restarting the phone in safe mode or factory resetting it.</item>
+        <item>It’s best turned on after the first week, once you know which rules you want to protect.</item>
+    </string-array>
+    <string name="help_emergencia_title">Emergency unlock</string>
+    <string name="help_emergencia_summary">A limited breather for when you really need it: you calmly answer a few questions, write a commitment by hand and the block lifts for a few minutes. After that, it comes back by itself.</string>
+    <string name="help_emergencia_example">You need to open your bank app while a profile is active: you unlock it for a few minutes.</string>
+    <string name="help_emergencia_keywords">urgency unlock exception emergency</string>
+    <string-array name="help_emergencia_notes">
+        <item>There’s a weekly cap; the screen tells you how many you have left.</item>
+        <item>What you write isn’t saved.</item>
+    </string-array>
+    <string name="help_impulso_title">Urge</string>
+    <string name="help_impulso_summary">A screen for the moments when something pulls you to grab the phone: it helps you wait a few minutes with guided breathing and activities, and at the end you note whether you let it pass.</string>
+    <string name="help_impulso_example">You realise you were about to open an app without thinking: you open Urge and let the craving pass.</string>
+    <string name="help_impulso_keywords">craving breathe urge impulse temptation</string>
+    <string-array name="help_impulso_notes">
+        <item>If you give in, that’s fine: it’s noted without judgement.</item>
+        <item>Only when it starts and how it ends is saved, on the phone.</item>
+    </string-array>
+    <string name="help_racha_title">Streak</string>
+    <string name="help_racha_summary">Counts the days in a row you met your goal. You see your best record, a calendar and why a day was lost, if it happened.</string>
+    <string name="help_racha_example">You’ve gone 12 days in a row without skipping the block.</string>
+    <string name="help_racha_keywords">days in a row goal achievement streak</string>
+    <string-array name="help_racha_notes">
+        <item>You can reset it; your best streak is kept.</item>
+        <item>A lost day can be restored with an approval, if the rules allow it.</item>
+    </string-array>
+    <string name="help_estadisticas_title">Statistics and weekly summary</string>
+    <string name="help_estadisticas_summary">How much you use the phone, which apps and websites take the most time and how often something was blocked, by day and by week.</string>
+    <string name="help_estadisticas_example">You see that on Tuesday you spent 3 h on social media and the block stopped you 14 times.</string>
+    <string name="help_estadisticas_keywords">use screen time report week statistics</string>
+    <string-array name="help_estadisticas_notes">
+        <item>It’s calculated on the phone from your usage events: nothing goes to any server.</item>
+        <item>It needs the usage access permission; without it there’s no data.</item>
+    </string-array>
+    <string name="help_copia_title">Backup and sync</string>
+    <string name="help_copia_summary">Saves your setup, encrypted, on the server with a phrase only you know, and lets you recover it on another phone or after reinstalling. You can also sync several devices.</string>
+    <string name="help_copia_example">You change phones: you install FocusGuard, sign in and restore the backup with your phrase.</string>
+    <string name="help_copia_keywords">backup restore export import phrase new phone</string>
+    <string-array name="help_copia_notes">
+        <item>Without the phrase the backup can’t be opened: the server doesn’t know it.</item>
+        <item>Restoring adds your profiles and never removes or loosens a protection you already have.</item>
+    </string-array>
+    <string name="help_permisos_title">Permissions and problems</string>
+    <string name="help_permisos_summary">FocusGuard needs you to turn on a few Android permissions by hand (accessibility, display over other apps, app usage, device administrator…). Each one explains what it’s for, and the troubleshooter tells you what’s missing.</string>
+    <string name="help_permisos_example">The block doesn’t show up: the troubleshooter tells you the accessibility permission is missing.</string>
+    <string name="help_permisos_keywords">accessibility battery not working troubleshooter problems</string>
+    <string-array name="help_permisos_notes">
+        <item>The app can’t grant any permission for you: Android makes you do it from its settings.</item>
+        <item>Battery saving on some phones shuts the app down; the troubleshooter detects it.</item>
+    </string-array>
+    <string name="help_desinstalar_title">Stopping the app from being uninstalled</string>
+    <string name="help_desinstalar_summary">With the device administrator permission on, Android won’t let FocusGuard be uninstalled (not even with an adb command) until the administrator is turned off. While it’s active, the Android screens where it or FocusGuard’s accessibility gets turned off are closed: you have to ask for permission first (an approval or your partner). Strict mode also closes other settings screens.</string>
+    <string name="help_desinstalar_example">In a weak moment you try to uninstall the app: Android won’t let you.</string>
+    <string name="help_desinstalar_keywords">uninstall delete remove administrator</string>
+    <string-array name="help_desinstalar_notes">
+        <item>It doesn’t stop safe mode or a factory reset.</item>
+        <item>Once permission is granted, the administrator or accessibility can be turned off from Android settings for 10 minutes; with strict mode you can’t.</item>
+        <item>Opening Android’s accessibility screen, even for something else, gets closed while FocusGuard is listed there.</item>
+    </string-array>
+    <string name="help_privacidad_title">What stays on the phone</string>
+    <string name="help_privacidad_summary">Blocking is decided on the phone. What you see on screen, your usage and your statistics don’t leave it. Only what you turn on goes to the server: the account, the emails to your partner, encrypted backups and DNS filter lookups.</string>
+    <string name="help_privacidad_example">With a partner, the server knows you asked to turn off DNS, but not what you were looking at.</string>
+    <string name="help_privacidad_keywords">data server security privacy</string>
+    <string-array name="help_privacidad_notes">
+        <item>The backup is encrypted with your phrase.</item>
+        <item>The DNS filter only sees domain names.</item>
+    </string-array>
+    <string name="help_imagenes_title">Image detection</string>
+    <string name="help_imagenes_summary">With detection on, the app captures the screen (with the accessibility permission) and two models running on the phone, GantMan and NudeNet, score whether there is explicit or suggestive content. Explicit content is blocked with the lock screen; suggestive content warns you with a notification offering “Block now”. No image is saved and nothing leaves the phone. It needs Android 11 or later.</string>
+    <string name="help_imagenes_example">You open a social network, an explicit photo appears and the screen is blocked; if it’s only suggestive, you get a warning with a button to block it.</string>
+    <string name="help_imagenes_keywords">image images photos explicit suggestive nudenet gantman capture sensitivity watch dynamic</string>
+    <string-array name="help_imagenes_notes">
+        <item>Pace: when you enter an app or website it captures as often as it can for 2 minutes and then less and less often, up to 102 s apart (half that on social media and video, double on risk-free websites). Anything doubtful brings back 2 minutes at the fastest pace.</item>
+        <item>Sensitivity (1 to 5): raising it is free; lowering it asks for your partner’s approval if you have one. Higher sensitivity flags more, including more false alarms.</item>
+        <item>A suggestive warning isn’t repeated until N minutes have passed (1 to 30, 5 by default); explicit content is always blocked.</item>
+        <item>Watch after explicit content: for a while (5 to 60 min) anything that may be a risk is captured more often, at low, medium or high intensity.</item>
+        <item>Dynamic mode: the more often explicit content is blocked in the period (6 h to 7 days), the higher the level: it captures more often, the cooldown lasts longer and sensitivity goes up one step. It only goes down with time.</item>
+        <item>Turning it off, lowering sensitivity, watching less or adapting less asks for your partner’s approval; with strict mode you can’t.</item>
+        <item>Private (incognito) tabs protect the screen and the capture comes out black, so they can’t be checked: with “Block private tabs” (on by default) a browser in a private tab gets blocked. Turning it off asks for your partner’s approval; it only affects browsers.</item>
+        <item>“Prepare browsers” sets “Incognito Screenshot” to Enabled in Chrome, Brave and other similar browsers, and restarts them: that way their private tabs can be checked. If one stays at “Do it by hand”, the same screen explains how.</item>
+        <item>It doesn’t look at trusted apps. Windows that Android marks as secure (a bank, for example) come out black and aren’t blocked. It uses more battery during the first 2 minutes in each app.</item>
+    </string-array>
+    <string name="help_adulto_apps_title">Apps whose text isn’t read</string>
+    <string name="help_adulto_apps_summary">The adult filter reads the on-screen text of apps and blocks when two different words from its list match. In notes, documents, calendar, tasks, clock and calculator apps (Obsidian, Keep, Notion, Docs…) it doesn’t read the text, so writing there about your problem doesn’t block them. You can add more apps in Adult content.</string>
+    <string name="help_adulto_apps_example">In Obsidian you write about your problem with porn and the app isn’t blocked.</string>
+    <string name="help_adulto_apps_keywords">obsidian notes text words exclude exempt allow list whitelist matched</string>
+    <string-array name="help_adulto_apps_notes">
+        <item>Adding an app asks for approval (your partner, or strict mode prevents it); reading it again is free.</item>
+        <item>Browsers are never skipped: their pages are always checked, and so is a website’s address.</item>
+        <item>When something is blocked by text, the lock screen says “Matched:” and the words, only on your phone.</item>
+        <item>A word contained in another (like “porn” in “porno”) counts as a single mention.</item>
+    </string-array>
+    <string name="help_bloqueo_apps_title">More options for blocking apps</string>
+    <string name="help_bloqueo_apps_summary">Besides the profile’s list, FocusGuard can pause the music or video of the app it blocks, try to close its picture-in-picture window, block newly installed apps for a while, block in-app browsers and detect split screen (only a real split: opening the keyboard or switching apps doesn’t count). As optional strict mode protections, it can also close the power menu, the notification shade, the task manager, purchase dialogs and extreme battery saver.</string>
+    <string name="help_bloqueo_apps_example">You install a new app and it stays blocked for a few hours until you decide.</string>
+    <string name="help_bloqueo_apps_keywords">pip floating window music new installed ignored in-app browser split screen purchases power shade</string>
+    <string-array name="help_bloqueo_apps_notes">
+        <item>Pausing music and video needs notification access (in Protection) and only acts when the app on your screen is blocked.</item>
+        <item>“Close floating windows” is off by default; it depends on the phone and may not work.</item>
+        <item>A block profile can add new apps by itself (“Add new apps”; it doesn’t exist in “Allow only this”). Also, in Protection you can block every newly installed app for a while. Loosening it asks for approval.</item>
+        <item>In-app browsers (web views inside apps) can be blocked in the apps you choose or in all of them.</item>
+        <item>Ignored apps (in Protection): no profile blocks them, nor their sections, and they don’t count in statistics. You choose whether they’re also free during Help me and Sleep (on by default). The adult content filter and the blocking of new apps and in-app browsers still apply to them.</item>
+        <item>You can’t ignore a browser, or add ignored apps while Help me, Sleep or a profile lock is active.</item>
+        <item>Calls, emergencies, FocusGuard and the home screen, keyboard and phone app you’re using are never blocked.</item>
+    </string-array>
+    <string name="help_bloqueo_webs_title">Blocking websites</string>
+    <string name="help_bloqueo_webs_summary">FocusGuard reads the address bar of more than 30 browsers and blocks by domain (with its subdomains) or by a word anywhere in the address. You can keep allow lists, block browsers that can’t be read, import websites or words from a text and force safe search in several search engines.</string>
+    <string name="help_bloqueo_webs_example">You block “example.com” and “forum.example.com” is blocked too.</string>
+    <string name="help_bloqueo_webs_keywords">web url domain browser incognito search engine safe import csv redirect</string>
+    <string-array name="help_bloqueo_webs_notes">
+        <item>To get you off a blocked page the app goes back; if that isn’t enough, it opens a blank page or, on Android 11 or later, the address you choose in Protection → “When a website is blocked”. That address can’t be adult or blocked; if it ends up blocked anyway, the blank page is used.</item>
+        <item>To import: in a profile, under Websites, paste a text or pick a text or CSV file, up to 256 KB and 1000 entries. Anything with a dot is added as a website and the rest as a word.</item>
+        <item>“Safe search without VPN” (in Protection) is off by default, needs Android 11 or later and works on Google, Bing, Yahoo, Yandex and DuckDuckGo. On YouTube it’s only forced with the DNS filter.</item>
+        <item>“Unsupported browsers” (in Protection) is off by default: it blocks entirely any browser that can’t be read, except the exceptions you choose. Turning it off or adding exceptions asks for approval.</item>
+        <item>For private tabs there’s “Block private tabs”, in Image detection; it only acts with detection on.</item>
+        <item>If the adult content filter blocks a website by mistake, with an account the lock screen lets you report it so the list gets reviewed.</item>
+        <item>The DNS filter covers the adult sites on its list even in browsers that can’t be read.</item>
+        <item>With a server, the downloaded identifiers are added to the ones FocusGuard ships with, but a new browser requires updating the app.</item>
+    </string-array>
+    <string name="help_subapps_title">Reels, Shorts and others inside apps</string>
+    <string name="help_subapps_summary">You can block specific parts of an app without blocking all of it: YouTube Shorts and search; Instagram Reels, stories, search and messages; Snapchat stories, Spotlight and Community; Facebook Reels; WhatsApp channels and status, and X search. Each one is a switch. When detected, the app goes back.</string>
+    <string name="help_subapps_example">You can watch videos from your YouTube subscriptions but not Shorts.</string>
+    <string name="help_subapps_keywords">shorts reels stories spotlight instagram youtube snapchat subapps</string>
+    <string-array name="help_subapps_notes">
+        <item>The identifiers for those screens change with each app’s versions and may fail after an update. FocusGuard ships its own and, with a server, adds the ones it downloads.</item>
+    </string-array>
+    <string name="help_condiciones_title">Location, Wi-Fi and other conditions</string>
+    <string name="help_condiciones_summary">A profile can be active only under certain conditions: at a place (within a radius, or the other way round, outside it), connected to a Wi-Fi network, with the phone charging or with a Bluetooth device connected. Combine all of them (and) or any (or). There are also usage time limits and limits on the number of opens.</string>
+    <string name="help_condiciones_example">A “Home” profile that only blocks when you’re connected to your Wi-Fi.</string>
+    <string name="help_condiciones_keywords">location geofence wifi bluetooth charger conditions combine pause duplicate conflict</string>
+    <string-array name="help_condiciones_notes">
+        <item>Pausing a schedule for a while goes through the approval steps and warns you before the pause ends.</item>
+        <item>The app warns you if two schedules clash (same days, same mode, overlapping times).</item>
+        <item>You can duplicate a profile and preview it. With its lock you can lock it until a given time (24 h at most); it can’t be removed before then, not with a PIN or your partner.</item>
+        <item>With strict mode off, opening a schedule to edit it makes you wait 10 seconds.</item>
+    </string-array>
+    <string name="help_plantillas_title">Schedule templates</string>
+    <string name="help_plantillas_summary">In the Profiles tab, a profile can be created from a template: focus, me time, back to school, holidays and others. The template already comes with sensible schedules and conditions; then you adjust it like any profile.</string>
+    <string name="help_plantillas_example">You start with the focus template and only change which apps it blocks.</string>
+    <string name="help_plantillas_keywords">template model start quick</string>
+    <string-array name="help_plantillas_notes">
+        <item>The built-in templates are generic. Personal ones don’t come with the app.</item>
+    </string-array>
+    <string name="help_atajos_title">Widgets, quick settings and shortcuts</string>
+    <string name="help_atajos_summary">There’s a panic button in the system’s quick settings, home screen widgets (Block now, schedules, “Help me”, active days and Sleep) and four shortcuts when you long-press the icon: “Help me”, “Block now”, “Remove blocks” and “I have an urge”.</string>
+    <string name="help_atajos_example">You long-press the icon and choose “Help me” without opening the app.</string>
+    <string name="help_atajos_keywords">widget shortcut icon long press quick settings tile</string>
+    <string-array name="help_atajos_notes">
+        <item>“Remove blocks” asks to turn off each enabled profile the usual way: with strict mode you can’t, and with approvals it creates one request per profile.</item>
+        <item>From outside the app only the screen opens: nothing changes until you confirm it inside.</item>
+    </string-array>
+    <string name="help_notificaciones_title">Alerts</string>
+    <string name="help_notificaciones_summary">You can get alerts before a schedule starts, when a limit runs out or is about to, when a schedule or block ends, when a pause ends, a daily motivational phrase and a weekly summary. You can also save the notifications of blocked apps to see them later, and hide the system’s “app running in the background” notice for 24 h.</string>
+    <string name="help_notificaciones_example">It warns you ten minutes before your study schedule starts.</string>
+    <string name="help_notificaciones_keywords">alerts notifications reminders weekly summary phrase</string>
+    <string-array name="help_notificaciones_notes">
+        <item>Each alert is turned on or off separately in Settings → Alerts; saved notifications, in Settings → App notifications.</item>
+    </string-array>
+    <string name="help_insights_title">Insights, mood and time alerts</string>
+    <string name="help_insights_summary">Besides the statistics, the app compares your usage by day and week, shows your longest streak of continuous use and of rest, produces a weekly report, can ask how you feel and show a trend badge. The time alert warns you without blocking when you’ve used 15 minutes in an hour.</string>
+    <string name="help_insights_example">The weekly report tells you that you used social media 20% less than last week.</string>
+    <string name="help_insights_keywords">insights weekly mood trend time alert comparison</string>
+    <string-array name="help_insights_notes">
+        <item>Everything is calculated on the phone.</item>
+    </string-array>
+    <string name="help_recuperacion_title">Recovery program, journal and test</string>
+    <string name="help_recuperacion_summary">A step-by-step program to identify your triggers, a journal with “what could I have done better”, a planner of up to three activities a day that can’t be edited afterwards and an addiction test with a severity score saved on your server.</string>
+    <string name="help_recuperacion_example">You write in the journal what led to the urge and plan three activities for tomorrow.</string>
+    <string name="help_recuperacion_keywords">recovery journal planner test addiction program triggers</string>
+    <string-array name="help_recuperacion_notes">
+        <item>You see the urge report and, if you allow it, so does your partner (only the summary, never the detail).</item>
+    </string-array>
+    <string name="help_pantalla_bloqueo_title">Customising the lock screen</string>
+    <string name="help_pantalla_bloqueo_summary">You can choose colours, an emoji, your own message, rotating motivational messages and a different phrase for when someone tries to turn off or uninstall the app. There’s a preview.</string>
+    <string name="help_pantalla_bloqueo_example">You put “Breathe, this moment will pass” and a green background.</string>
+    <string name="help_pantalla_bloqueo_keywords">lock screen customise colours emoji motivational message boot</string>
+    <string-array name="help_pantalla_bloqueo_notes">
+        <item>Your own message replaces the built-in one, and with it the list of adult filter matches is no longer added.</item>
+        <item>The boot shield covers the screen for a few minutes after a restart until the services are ready.</item>
+    </string-array>
+    <string name="help_pin_icono_title">PIN, pattern and disguised icon</string>
+    <string name="help_pin_icono_summary">You can protect access to the app with a PIN or with a pattern of at least 4 dots. You can also change the app’s icon and name (calculator, notes or clock) to disguise it.</string>
+    <string name="help_pin_icono_example">You set a PIN on FocusGuard and change its icon to “Calculator”.</string>
+    <string name="help_pin_icono_keywords">pin pattern icon disguise hide calculator recover code</string>
+    <string-array name="help_pin_icono_notes">
+        <item>Changing the icon is approved like any weakening change, and your partner finds out.</item>
+        <item>The pattern only opens the app: it never works as the strict mode PIN.</item>
+        <item>If you forget the PIN or pattern and have an account signed in, you can request a code by email. The code opens the app; it only lets you set a new PIN or pattern if there’s no strict mode or profile lock.</item>
+        <item>If you request that code, your partner may get an alert.</item>
+        <item>The server doesn’t store your PIN.</item>
+    </string-array>
+    <string name="help_varios_companeros_title">Several partners</string>
+    <string name="help_varios_companeros_summary">You can have up to three accountability partners. Each approval request reaches all of them by email and it’s enough for one to approve it; if one rejects it, it stays open while another can still approve it. Each one gets the alerts they have turned on.</string>
+    <string name="help_varios_companeros_example">You ask to turn off the filter: your sister and your friend get the email; she rejects it, but he can still approve it.</string>
+    <string name="help_varios_companeros_keywords">partners several two three more than one approve sibling friend couple</string>
+    <string-array name="help_varios_companeros_notes">
+        <item>Once you have a partner who accepted, inviting another needs their approval.</item>
+        <item>At most 5 approval requests every 24 h.</item>
+        <item>Removing a partner has to be approved by that partner, not the others.</item>
+        <item>If you remove one, requests that were also waiting for the others stay alive.</item>
+        <item>Each partner chooses their alerts from the link in their emails.</item>
+    </string-array>
+    <string name="help_parental_title">Parental mode</string>
+    <string name="help_parental_summary">For a son’s or daughter’s phone: with the mode on and an active partner (their father or mother), every change that weakens the protection is approved by the partner, without delays or phrases. Removing the mode needs their approval too.</string>
+    <string name="help_parental_example">Your daughter asks to remove a block and you get the email to approve it or not.</string>
+    <string name="help_parental_keywords">parental son daughter father mother kids minors</string>
+    <string-array name="help_parental_notes">
+        <item>It turns off if the partner stops being active or the account is signed out.</item>
+        <item>Today it’s a switch for the account, not for a specific partner.</item>
+    </string-array>
+    <string name="help_ayudas_title">People you help</string>
+    <string name="help_ayudas_summary">If someone chose you as their partner, in Settings → Account you see who you help and how many of their requests are waiting for your answer by email. If you want a partner too, you can ask them to be yours: that way you look after each other.</string>
+    <string name="help_ayudas_example">You see “1 request is waiting for your answer” and approve it from the email.</string>
+    <string name="help_ayudas_keywords">help partner mutual pending requests</string>
+    <string-array name="help_ayudas_notes">
+        <item>Only people who confirmed their email count.</item>
+    </string-array>
+    <string name="help_sincronizacion_title">Sync and server notices</string>
+    <string name="help_sincronizacion_summary">With an account and sync turned on with a phrase (in Backup), your own filter words and the switches for adult content, new apps, in-app browsers and floating windows are kept across your devices: things are only added, never loosened. The server also notifies the phone with a push when your partner replies.</string>
+    <string name="help_sincronizacion_example">You add a word on one phone and it appears on the other.</string>
+    <string name="help_sincronizacion_keywords">sync devices push notification server account</string>
+    <string-array name="help_sincronizacion_notes">
+        <item>The public blocklists are downloaded from the server and work offline.</item>
+        <item>If the push doesn’t arrive, the reply shows when you open the app or at the next sync.</item>
+    </string-array>
+    <string name="help_ajustes_title">General settings</string>
+    <string name="help_ajustes_summary">In Settings you’ll find the account and partner, the backup, alerts, app notifications, the lock screen, the app icon and PIN, the time the day starts (when limits reset), browsing statistics and the Help section. The time alert and reminders are in Progress; in-app browsers and newly installed apps, in Protection, as are image detection and the DNS filter.</string>
+    <string name="help_ajustes_example">If you go to bed in the small hours, set the start of the day to 04:00.</string>
+    <string name="help_ajustes_keywords">settings configuration language theme start of day</string>
+    <string-array name="help_ajustes_notes">
+        <item>Turning off or loosening a protection from Settings goes through approvals.</item>
+    </string-array>
+    <string name="help_asistente_title">Permissions wizard and troubleshooter</string>
+    <string name="help_asistente_summary">When you start, a wizard walks you through the permissions FocusGuard needs: accessibility, app usage, overlay, device administrator, unrestricted battery and, on some brands, autostart. The troubleshooter tells you what’s missing and how to fix it.</string>
+    <string name="help_asistente_example">A profile blocks nothing: the troubleshooter tells you the accessibility permission is missing.</string>
+    <string name="help_asistente_keywords">permissions wizard troubleshooter accessibility battery manufacturer xiaomi samsung problem</string>
+    <string-array name="help_asistente_notes">
+        <item>The device administrator is essential: without it Android doesn’t stop uninstalling.</item>
+        <item>If you turn off the accessibility service, your partner gets an alert.</item>
+    </string-array>
+</resources>

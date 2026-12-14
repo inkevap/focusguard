@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,22 +26,22 @@ fun TroubleshooterScreen(viewModel: TroubleshooterViewModel, onFix: (Fix) -> Uni
 
 @Composable
 internal fun TroubleshooterContent(problems: List<Problem>?, onFix: (Fix) -> Unit, onBack: () -> Unit) {
-    FgScreen("¿Algo no bloquea?", onBack = onBack) {
+    FgScreen(stringResource(R.string.protection_troubleshoot), onBack = onBack) {
         when {
-            problems == null -> item { FgNote("Comprobando…") }
+            problems == null -> item { FgNote(stringResource(R.string.protection_checking)) }
             problems.isEmpty() -> item {
                 FgHero(
-                    "Todo en orden",
-                    body = "FocusGuard tiene todo lo que necesita para bloquear. Si algo sigue sin cerrarse, anota qué app es y cuándo pasa.",
+                    stringResource(R.string.protection_all_good),
+                    body = stringResource(R.string.protection_fix_all_good_body),
                     accent = true,
                 )
             }
             else -> {
-                item { FgNote("Arregla de arriba abajo: lo primero es lo que impide que FocusGuard bloquee.") }
+                item { FgNote(stringResource(R.string.protection_fix_intro)) }
                 val required = problems.filter { it.severity == Severity.REQUIRED }
                 val recommended = problems.filter { it.severity != Severity.REQUIRED }
-                if (required.isNotEmpty()) item(key = "required") { ProblemGroup("Imprescindible", required, onFix) }
-                if (recommended.isNotEmpty()) item(key = "recommended") { ProblemGroup("Recomendado", recommended, onFix) }
+                if (required.isNotEmpty()) item(key = "required") { ProblemGroup(stringResource(R.string.protection_fix_required), required, onFix) }
+                if (recommended.isNotEmpty()) item(key = "recommended") { ProblemGroup(stringResource(R.string.protection_fix_recommended), recommended, onFix) }
             }
         }
     }

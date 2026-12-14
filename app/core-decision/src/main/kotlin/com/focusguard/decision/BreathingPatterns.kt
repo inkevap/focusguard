@@ -6,8 +6,6 @@ package com.focusguard.decision
  */
 data class BreathingPattern(
     val id: String,
-    val name: String,
-    val description: String,
     val inhaleMs: Long,
     val holdMs: Long,
     val exhaleMs: Long,
@@ -42,10 +40,10 @@ data class BreathingPattern(
 
 /** Los ejercicios que se pueden elegir. El primero es el de siempre (el de «Impulso»). */
 object BreathingPatterns {
-    val CALM = BreathingPattern("calma", "Calma 4-4-6", "Inspira 4 segundos, sostén 4 y espira 6. El de siempre: alarga la salida del aire para bajar el pulso.", 4_000, 4_000, 6_000)
-    val RELAX = BreathingPattern("relajar", "Relajar 4-7-8", "Inspira 4 segundos, sostén 7 y espira 8. Más lento: pensado para antes de dormir o cuando hay mucha ansiedad.", 4_000, 7_000, 8_000)
-    val BOX = BreathingPattern("cuadrada", "Cuadrada 4-4-4-4", "Inspira 4 segundos, sostén 4, espira 4 y sostén 4 con los pulmones vacíos. Parejo y fácil de seguir.", 4_000, 4_000, 4_000, 4_000)
-    val COHERENT = BreathingPattern("coherente", "Suave 5-5", "Inspira 5 segundos y espira 5, sin pausas. El más sencillo, para empezar.", 5_000, 0, 5_000)
+    val CALM = BreathingPattern("calma", 4_000, 4_000, 6_000)
+    val RELAX = BreathingPattern("relajar", 4_000, 7_000, 8_000)
+    val BOX = BreathingPattern("cuadrada", 4_000, 4_000, 4_000, 4_000)
+    val COHERENT = BreathingPattern("coherente", 5_000, 0, 5_000)
 
     val ALL = listOf(CALM, RELAX, BOX, COHERENT)
 

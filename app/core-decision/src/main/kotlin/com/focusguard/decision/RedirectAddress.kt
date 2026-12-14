@@ -23,18 +23,20 @@ object RedirectAddress {
         return if (hostPattern.matches(host)) "$scheme://$rest" else null
     }
 
+    enum class Rejection { ADULT, IN_PROFILE }
+
     /**
      * Por qué no se puede usar [address] (ya pasada por [parse]), o null si vale: nunca una web para adultos (aunque su filtro esté
      * apagado) ni algo que esté en la lista de bloqueo de un perfil, encendido o no.
      */
-    fun rejection(address: String, adult: AdultFilter, profiles: List<Profile>, categories: CategoryTable = CategoryTable.EMPTY): String? {
+    fun rejection(address: String, adult: AdultFilter, profiles: List<Profile>, categories: CategoryTable = CategoryTable.EMPTY): Rejection? {
         if (address == BLANK) return null
-        if (adult.checkUrl(address) != null) return "Esa dirección es de contenido adulto."
+        if (adult.checkUrl(address) != null) return Rejection.ADULT
         val category = categories.ofUrl(address)
         val listed = profiles.any { profile ->
             profile.mode == BlockMode.BLOCK && (WebMatcher.firstMatch(profile.webs, address) != null || (category != null && category in profile.categories))
         }
-        return if (listed) "Esa dirección está en la lista de bloqueo de un perfil." else null
+        return if (listed) Rejection.IN_PROFILE else null
     }
 
     /**

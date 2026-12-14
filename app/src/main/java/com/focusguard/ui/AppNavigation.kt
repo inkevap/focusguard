@@ -1,5 +1,8 @@
 package com.focusguard.ui
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 import com.focusguard.ui.icons.FgIcons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -73,12 +76,12 @@ import org.koin.androidx.compose.koinViewModel
 /** En tabletas el contenido no se estira de lado a lado. */
 private val MAX_CONTENT_WIDTH = 640.dp
 
-private enum class TopLevel(val route: String, val label: String, val icon: ImageVector) {
-    Home("home", "Inicio", FgIcons.Home),
-    Profiles("profiles", "Perfiles", FgIcons.Apps),
-    Progress("progress", "Progreso", FgIcons.Chart),
-    Protection("protection", "Protección", FgIcons.Shield),
-    Settings("settings", "Ajustes", FgIcons.Sliders),
+private enum class TopLevel(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+    Home("home", R.string.nav_home, FgIcons.Home),
+    Profiles("profiles", R.string.nav_profiles, FgIcons.Apps),
+    Progress("progress", R.string.nav_progress, FgIcons.Chart),
+    Protection("protection", R.string.nav_protection, FgIcons.Shield),
+    Settings("settings", R.string.nav_settings, FgIcons.Sliders),
 }
 
 private fun NavController.goTo(route: String) = navigate(route) {
@@ -120,7 +123,7 @@ fun AppNavigation(
                             onClick = { nav.goTo(item.route) },
                             icon = { Icon(item.icon, contentDescription = null) },
                             // shortcut: sin espaciado y sin partir; con letra de accesibilidad muy grande «Protección» puede salirse de su hueco, ajustar el tamaño al ancho si pasa.
-                            label = { Text(item.label, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible, letterSpacing = 0.sp) },
+                            label = { Text(stringResource(item.label), maxLines = 1, softWrap = false, overflow = TextOverflow.Visible, letterSpacing = 0.sp) },
                         )
                     }
                 }

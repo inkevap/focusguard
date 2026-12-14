@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_finish">Concluir</string>
+    <string name="onboarding_start">Começar</string>
+    <string name="onboarding_next">Avançar</string>
+    <string name="onboarding_back">Voltar</string>
+    <string name="onboarding_skip">Pular</string>
+    <string name="onboarding_step">Passo %1$s de %2$s</string>
+    <string name="onboarding_welcome">Ajuda você a não cair no que já sabe que rouba seu tempo. Em poucos minutos deixamos um primeiro bloqueio pronto; depois dá para mudar tudo.</string>
+    <string name="onboarding_what">O que faz e o que não faz</string>
+    <string name="onboarding_does">Bloqueia os apps e sites que você escolher, nos horários que escolher, e segura você quando quiser furar suas regras.</string>
+    <string name="onboarding_does_not">Não bloqueia chamadas nem emergências. O que aparece na tela e o uso do celular ficam no celular: nada é enviado.</string>
+    <string name="onboarding_goal_footer">Escolha o mais parecido; nos próximos passos dá para ajustar.</string>
+    <string name="onboarding_categories_footer">Ao terminar, os apps instalados de cada tipo e seus sites entram no perfil; você vai vê-los e poderá tirá-los.</string>
+    <string name="onboarding_hours_footer">Você poderá escolher outros horários, e várias faixas, ao editar o perfil.</string>
+    <string name="onboarding_adult">Já vem bloqueado. O FocusGuard filtra sites adultos, também os de mangá adulto, e o filtro DNS estende isso ao celular inteiro: um app ou navegador que não conhece o bloqueio também não os carrega.</string>
+    <string name="onboarding_adult_off">Desligar depois exige aprovação, e ele volta a ligar sozinho após um tempo. Você gerencia em Proteção.</string>
+    <string name="onboarding_partner">É uma pessoa de confiança que recebe avisos e aprova suas mudanças pelo e-mail, com um botão: por exemplo, se quiser desligar um bloqueio.</string>
+    <string name="onboarding_partner_later">Para convidar, é preciso ter uma conta. Faça quando quiser em Ajustes → Conta; não precisa ser agora.</string>
+    <string name="onboarding_strict">O modo estrito impede editar seus perfis enquanto está ativo. Para sair é preciso cumprir o que você escolher: esperar, carregar o celular, um PIN ou a aprovação do parceiro.</string>
+    <string name="onboarding_strict_later">Recomendamos ativá-lo depois da primeira semana, quando já souber que regras quer proteger.</string>
+    <string name="onboarding_emergency">Se você realmente precisar de algo com um bloqueio ativo, o desbloqueio de emergência dá alguns minutos, com limite semanal.</string>
+    <string name="onboarding_try">É assim que fica quando algo está bloqueado. Se não gostar, mude a mensagem e a cor em Ajustes. Ao terminar, abra um dos apps escolhidos: esta tela deve aparecer.</string>
+    <string name="onboarding_see_block">Ver o bloqueio</string>
+    <string name="onboarding_title_welcome">Boas-vindas ao FocusGuard</string>
+    <string name="onboarding_title_goal">O que você quer alcançar?</string>
+    <string name="onboarding_title_care">O que você quer cuidar?</string>
+    <string name="onboarding_title_when">Quando?</string>
+    <string name="onboarding_title_adult">Conteúdo adulto</string>
+    <string name="onboarding_title_partner">Um parceiro (opcional)</string>
+    <string name="onboarding_title_strict">Modo estrito e emergência</string>
+    <string name="onboarding_title_permissions">Permissões</string>
+    <string name="onboarding_title_try">Experimente</string>
+    <string name="onboarding_permissions_footer">O Android pede que você ative essas permissões. Cada botão abre a tela de ajustes e, ao voltar, é verificado.</string>
+    <string name="common_done">Pronto</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_profiles">Perfis</string>
+    <string name="nav_progress">Progresso</string>
+    <string name="nav_protection">Proteção</string>
+    <string name="nav_settings">Ajustes</string>
+</resources>

@@ -1,5 +1,8 @@
 package com.focusguard.ui.backup
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -54,9 +57,9 @@ fun BackupScreen(viewModel: BackupViewModel, onBack: () -> Unit) {
 }
 
 /** Las subpantallas de la copia de seguridad. */
-private enum class BackupPage(val title: String) {
-    SAVE("Guardar o restaurar"),
-    SYNC("Sincronización"),
+private enum class BackupPage(@StringRes val title: Int) {
+    SAVE(R.string.backup_page_save),
+    SYNC(R.string.backup_page_sync),
 }
 
 @Composable
@@ -68,29 +71,29 @@ internal fun BackupContent(
     // Con `remember`, no `rememberSaveable`: la frase no debe acabar en el estado guardado de la actividad.
     var passphrase by remember { mutableStateOf("") }
     var repeat by remember { mutableStateOf("") }
-    val lastBackup = lastBackupMs?.let { "Última copia: ${formatLocal(Instant.ofEpochMilli(it), withDay = true)}." } ?: "Todavía no hay copia."
+    val lastBackup = lastBackupMs?.let { stringResource(R.string.backup_last, formatLocal(Instant.ofEpochMilli(it), withDay = true)) }
+        ?: stringResource(R.string.backup_never)
     SubPageHost(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Copia de seguridad", modifier = modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.backup_title), modifier = modifier, onBack = onBack, snackbar = snackbar) {
                 item {
                     FgHero(
-                        "Tu configuración, a salvo",
-                        body = "Guarda tus perfiles, lugares, ajustes, pantalla de bloqueo y modo estricto en tu servidor, cifrados con una frase que solo " +
-                            "sabes tú: el servidor no puede leerlos. Si olvidas la frase, la copia no se puede recuperar. No incluye el PIN ni el historial.",
+                        stringResource(R.string.backup_hero),
+                        body = stringResource(R.string.backup_hero_body),
                         pill = lastBackup,
                     )
                 }
                 item {
                     FgGroup {
-                        FgRow("Guardar o restaurar", icon = FgIcons.Shield, onClick = { page = BackupPage.SAVE })
-                        FgRow("Sincronizar con otros dispositivos", icon = FgIcons.Apps, value = if (syncEnabled) "Activada" else "No", onClick = { page = BackupPage.SYNC })
+                        FgRow(stringResource(R.string.backup_page_save), icon = FgIcons.Shield, onClick = { page = BackupPage.SAVE })
+                        FgRow(stringResource(R.string.backup_sync_row), icon = FgIcons.Apps, value = if (syncEnabled) stringResource(R.string.backup_sync_on_value) else stringResource(R.string.common_no), onClick = { page = BackupPage.SYNC })
                     }
                 }
                 item {
-                    FgGroup(footer = "Quita del servidor todas tus copias. Lo que tienes en este teléfono no cambia.") {
-                        FgActionRow("Borrar mis copias", actions.deleteAll, danger = true, enabled = !busy)
+                    FgGroup(footer = stringResource(R.string.backup_delete_footer)) {
+                        FgActionRow(stringResource(R.string.backup_delete), actions.deleteAll, danger = true, enabled = !busy)
                     }
                 }
             }
@@ -98,22 +101,22 @@ internal fun BackupContent(
         sub = { current ->
             when (current) {
                 BackupPage.SAVE -> FgScreen(
-                    current.title, onBack = { page = null }, snackbar = snackbar,
+                    stringResource(current.title), onBack = { page = null }, snackbar = snackbar,
                     bottomBar = {
                         BottomAction {
-                            PrimaryButton("Guardar ahora", { actions.save(passphrase, repeat) }, Modifier.fillMaxWidth(), enabled = !busy)
-                            SecondaryButton("Restaurar la última copia", { actions.restore(passphrase) }, Modifier.fillMaxWidth(), enabled = !busy)
+                            PrimaryButton(stringResource(R.string.backup_save_now), { actions.save(passphrase, repeat) }, Modifier.fillMaxWidth(), enabled = !busy)
+                            SecondaryButton(stringResource(R.string.backup_restore_last), { actions.restore(passphrase) }, Modifier.fillMaxWidth(), enabled = !busy)
                         }
                     },
                 ) {
                     item {
-                        FgGroup(footer = "Restaurar añade tus perfiles y nunca quita ni afloja una protección que ya tengas.") {
-                            FgCell { PasswordField("Frase de la copia", passphrase, { passphrase = it }) }
-                            FgCell { PasswordField("Repite la frase (solo al guardar)", repeat, { repeat = it }) }
+                        FgGroup(footer = stringResource(R.string.backup_restore_footer)) {
+                            FgCell { PasswordField(stringResource(R.string.backup_passphrase), passphrase, { passphrase = it }) }
+                            FgCell { PasswordField(stringResource(R.string.backup_passphrase_repeat), repeat, { repeat = it }) }
                         }
                     }
                 }
-                BackupPage.SYNC -> FgScreen(current.title, onBack = { page = null }, snackbar = snackbar) {
+                BackupPage.SYNC -> FgScreen(stringResource(current.title), onBack = { page = null }, snackbar = snackbar) {
                     item { SyncCard(syncEnabled, lastSyncMs, busy, actions) }
                 }
             }
@@ -121,39 +124,35 @@ internal fun BackupContent(
     )
 }
 
-private const val SYNC_EXPLANATION =
-    "Mantiene entre tus teléfonos las palabras propias del filtro y los interruptores de contenido adulto, apps nuevas y navegadores " +
-        "integrados, cifrados con una frase que solo sabes tú. Solo suma: lo que quitas en un teléfono no se quita en los otros, y nada afloja " +
-        "una protección. Los perfiles no se sincronizan: usa la copia de seguridad."
-
 /** La sincronización entre dispositivos (N4): activarla con una frase, o ver cuándo fue la última y dejarla. */
 @Composable
 internal fun SyncCard(syncEnabled: Boolean, lastSyncMs: Long?, busy: Boolean, actions: BackupActions) {
     // Con `remember`, no `rememberSaveable`: la frase no debe acabar en el estado guardado de la actividad.
     var syncPassphrase by remember { mutableStateOf("") }
     var syncRepeat by remember { mutableStateOf("") }
+    val explanation = stringResource(R.string.backup_sync_explanation)
     GroupStack {
         if (syncEnabled) {
-            FgGroup(footer = SYNC_EXPLANATION) {
+            FgGroup(footer = explanation) {
                 FgRow(
-                    "Sincronización activada",
-                    subtitle = lastSyncMs?.let { "Última vez: ${formatLocal(Instant.ofEpochMilli(it), withDay = true)}." } ?: "Todavía no se ha sincronizado.",
+                    stringResource(R.string.backup_sync_enabled),
+                    subtitle = lastSyncMs?.let { stringResource(R.string.backup_sync_last, formatLocal(Instant.ofEpochMilli(it), withDay = true)) }
+                        ?: stringResource(R.string.backup_sync_never),
                 )
-                FgActionRow("Sincronizar ahora", actions.syncNow, enabled = !busy)
+                FgActionRow(stringResource(R.string.backup_sync_now), actions.syncNow, enabled = !busy)
             }
             FgGroup {
-                FgActionRow("Dejar de sincronizar en este teléfono", actions.disableSync, danger = true, enabled = !busy)
-                FgActionRow("Borrar lo sincronizado del servidor", actions.deleteSyncRemote, danger = true, enabled = !busy)
+                FgActionRow(stringResource(R.string.backup_sync_stop), actions.disableSync, danger = true, enabled = !busy)
+                FgActionRow(stringResource(R.string.backup_sync_delete), actions.deleteSyncRemote, danger = true, enabled = !busy)
             }
         } else {
             FgGroup(
-                footer = "$SYNC_EXPLANATION En el primer dispositivo elige una frase; en los demás escribe la misma. " +
-                    "Se guarda cifrada en este teléfono para sincronizar sola cada pocas horas. La primera vez hay que repetirla.",
+                footer = stringResource(R.string.backup_sync_setup, explanation),
             ) {
-                FgCell { PasswordField("Frase de la sincronización", syncPassphrase, { syncPassphrase = it }) }
-                FgCell { PasswordField("Repite la frase (solo en el primer dispositivo)", syncRepeat, { syncRepeat = it }) }
+                FgCell { PasswordField(stringResource(R.string.backup_sync_passphrase), syncPassphrase, { syncPassphrase = it }) }
+                FgCell { PasswordField(stringResource(R.string.backup_sync_repeat), syncRepeat, { syncRepeat = it }) }
             }
-            PrimaryButton("Activar", { actions.enableSync(syncPassphrase, syncRepeat) }, Modifier.fillMaxWidth(), enabled = !busy)
+            PrimaryButton(stringResource(R.string.backup_activate), { actions.enableSync(syncPassphrase, syncRepeat) }, Modifier.fillMaxWidth(), enabled = !busy)
         }
     }
 }

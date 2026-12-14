@@ -3,6 +3,7 @@ package com.focusguard.ui
 import androidx.compose.material3.SnackbarHostState
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import com.focusguard.SpanishLocale
 import com.focusguard.model.ApprovalMode
 import com.focusguard.model.BlockMode
 import com.focusguard.model.ConditionMode
@@ -115,7 +116,10 @@ import org.junit.Test
 class ScreenshotTest {
 
     @get:Rule
-    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5, theme = "android:Theme.Material.Light.NoActionBar")
+    val spanish = SpanishLocale()
+
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(locale = "es"), theme = "android:Theme.Material.Light.NoActionBar")
 
     private val weekdays = (1..5).map { ScheduleInterval(DayOfWeek.of(it), 9 * 60, 17 * 60) }
     private val sample = listOf(

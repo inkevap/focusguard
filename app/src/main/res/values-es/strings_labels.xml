@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_none">Sin aprobación</string>
+    <string name="mode_delay_24">Esperar 24 horas</string>
+    <string name="mode_delay_72">Esperar 72 horas</string>
+    <string name="mode_phrase">Escribir una frase larga</string>
+    <string name="mode_steps">Caminar %1$s pasos</string>
+    <string name="mode_partner">Que lo apruebe mi compañero</string>
+    <string name="mode_none_hint">Apagar es inmediato.</string>
+    <string name="mode_delay_24_hint">Pides apagarlo y se aplica pasado un día.</string>
+    <string name="mode_delay_72_hint">Igual, pero tres días.</string>
+    <string name="mode_phrase_hint">Copiarla a mano; no se puede pegar.</string>
+    <string name="mode_steps_hint">Con el teléfono encima.</string>
+    <string name="mode_partner_hint">Tu compañero recibe un correo y aprueba o rechaza. Caduca a las 48 horas.</string>
+    <string name="strict_state_inactive">Desactivado</string>
+    <string name="strict_state_waiting">En espera, fuera de su horario</string>
+    <string name="strict_state_active">Activo ahora</string>
+    <string name="strict_state_paused">En pausa</string>
+</resources>

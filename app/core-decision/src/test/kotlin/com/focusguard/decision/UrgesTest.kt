@@ -24,17 +24,12 @@ class UrgesTest {
     }
 
     @Test
-    fun losMensajesSeTurnanCadaMinutoYEmpiezanPorElDeLos20Minutos() {
-        assertTrue("20 minutos" in Urges.messageAt(0))
-        assertEquals(Urges.MESSAGES[1], Urges.messageAt(60_000))
-        assertEquals(Urges.MESSAGES[0], Urges.messageAt(Urges.MESSAGE_EVERY_MS * Urges.MESSAGES.size))
-        assertEquals(Urges.MESSAGES[0], Urges.messageAt(-5))
-    }
-
-    @Test
-    fun hayActividadesParaDistraerse() {
-        assertTrue(Urges.DISTRACTIONS.size >= 6)
-        assertTrue(Urges.DISTRACTIONS.all { it.title.isNotBlank() && it.hint.isNotBlank() })
+    fun losMensajesSeTurnanCadaMinuto() {
+        val messages = listOf("uno", "dos", "tres")
+        assertEquals("uno", Urges.messageAt(messages, 0))
+        assertEquals("dos", Urges.messageAt(messages, 60_000))
+        assertEquals("uno", Urges.messageAt(messages, Urges.MESSAGE_EVERY_MS * messages.size))
+        assertEquals("uno", Urges.messageAt(messages, -5))
     }
 
     @Test

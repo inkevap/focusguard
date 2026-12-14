@@ -52,6 +52,8 @@ data class ProfileEntity(
     val endWaitUntilMs: Long? = null,
     /** Desde cuándo se añaden las apps nuevas al perfil; nulo si no se añaden. */
     val autoAddSinceMs: Long? = null,
+    /** El bloqueo lo creó «Dormir». */
+    @ColumnInfo(defaultValue = "0") val sleep: Boolean = false,
 )
 
 @Entity(

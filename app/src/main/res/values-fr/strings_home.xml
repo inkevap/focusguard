@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_block_now">Bloquer</string>
+    <string name="home_block_now_hint">Quoi et combien</string>
+    <string name="home_focus">Concentration</string>
+    <string name="home_focus_hint">Avec des pauses</string>
+    <string name="sleep_title">Dormir</string>
+    <string name="home_sleep_hint">Jusqu’au réveil</string>
+    <string name="home_urge">J’ai une envie</string>
+    <string name="home_urge_hint">Décompte et respiration</string>
+    <string name="home_running">En cours</string>
+    <string name="home_end">Terminer</string>
+    <string name="home_streak">Votre série</string>
+    <string name="home_panic">Aidez-moi</string>
+    <string name="home_panic_hint">Bloque tout maintenant. Irréversible.</string>
+    <string name="home_strict_on">Mode strict actif</string>
+    <string name="home_one_permission">1 autorisation manquante</string>
+    <string name="home_permissions_missing">%1$s autorisations manquantes</string>
+    <string name="home_permissions_body">Sans elles, FocusGuard ne peut rien bloquer.</string>
+    <string name="home_grant">Autoriser</string>
+    <string name="home_protected">Protection active</string>
+    <string name="home_nothing">Rien de bloqué</string>
+    <string name="home_create_profile">Créez un profil pour commencer.</string>
+    <string name="home_scheduled">Vos profils s’activent selon leur horaire.</string>
+    <string name="home_remaining">Reste %1$s</string>
+    <string name="home_focus_phase">Concentration %1$s sur %2$s : %3$s</string>
+    <string name="home_break_phase">Pause %1$s sur %2$s : %3$s</string>
+    <string name="home_not_started">Pas encore commencé</string>
+    <string name="home_finished">Terminé</string>
+    <plurals name="home_active_profiles">
+        <item quantity="one">%1$d profil bloque en ce moment</item>
+        <item quantity="other">%1$d profils bloquent en ce moment</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+</resources>

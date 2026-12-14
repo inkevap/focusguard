@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import com.focusguard.R
+import android.content.res.Resources
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.focusguard.data.AdultFilterProvider
@@ -23,6 +25,7 @@ import com.focusguard.decision.UnsupportedBrowserPolicy
 import com.focusguard.decision.Weakening
 import com.focusguard.model.ApprovalMode
 import com.focusguard.model.StrictState
+import com.focusguard.ui.redirectRejectionText
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,6 +42,7 @@ class ProtectionViewModel(
     private val profiles: ProfileRepository,
     private val adultFilter: AdultFilterProvider,
     private val categories: CategoryTable,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val adultBlockEnabled: StateFlow<Boolean> = settings.adultBlockEnabled
@@ -96,7 +100,7 @@ class ProtectionViewModel(
             return
         }
         settings.grantAdminOff(UninstallGuard.grantUntil(clock.nowMs()))
-        _message.value = "Ya puedes desactivarlo en los ajustes de Android durante 10 minutos."
+        _message.value = resources.getString(R.string.protection_admin_window)
     }
 
     fun setFoldFloating(enabled: Boolean) {
@@ -159,20 +163,20 @@ class ProtectionViewModel(
     fun setRedirectAddress(raw: String) {
         val address = RedirectAddress.parse(raw)
         if (address == null) {
-            _message.value = "Escribe una dirección web, como wikipedia.org."
+            _message.value = resources.getString(R.string.protection_enter_address)
             return
         }
         viewModelScope.launch {
             val rejection = RedirectAddress.rejection(address, adultFilter.filter.value, profiles.profiles.first(), categories)
             if (rejection == null) settings.setRedirectAddress(address)
-            _message.value = rejection ?: "Guardado."
+            _message.value = rejection?.let { redirectRejectionText(resources, it) } ?: resources.getString(R.string.common_saved)
         }
     }
 
     /** Una solicitud pendiente de esta política se aplicaría entera encima de lo que se guarde ahora: primero hay que resolverla. */
     private fun pendingBlocks(actionKey: String): Boolean {
         if (!guard.hasPending(actionKey)) return false
-        _message.value = "Hay una solicitud de cambio pendiente de esto. Complétala o cancélala en Aprobaciones antes de cambiarlo."
+        _message.value = resources.getString(R.string.common_pending_change)
         return true
     }
 

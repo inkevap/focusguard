@@ -26,7 +26,7 @@ export function partnerRoutes(app: FastifyInstance, deps: Deps) {
       const problem = inviteProblem(live, body.email);
       if (problem === "full") throw new HttpError(409, `Ya tienes ${MAX_PARTNERS} compañeros o invitaciones pendientes: quita uno antes de invitar a otro`);
       if (problem) throw new HttpError(409, "Esa persona ya es tu compañera o tiene una invitación pendiente");
-      if (!accepted) return { invited: await sendInvite(deps, tx, req.userId, me.email, body.email, now) };
+      if (!accepted) return { invited: await sendInvite(deps, tx, req.userId, me.email, body.email, now, me.lang) };
       // Con alguien ya aceptado, añadir a otra persona lo aprueban ellos: si no, bastaría invitar a una cuenta propia para aprobarlo todo.
       const [open] = await tx.query("SELECT 1 FROM requests WHERE user_id = $1 AND server_action = 'partner_add' AND status = 'pendiente' AND expires_at > $2", [req.userId, now]);
       if (open) throw new HttpError(409, "Ya hay una solicitud pendiente para añadir a otro compañero");
@@ -34,7 +34,8 @@ export function partnerRoutes(app: FastifyInstance, deps: Deps) {
         userId: req.userId,
         deviceId: null,
         origin: { serverAction: "partner_add" },
-        summary: `Añadir a ${body.email} como compañero de responsabilidad (podrá aprobar sus cambios)`,
+        code: "partner_add",
+        params: { email: body.email },
         detail: { email: body.email },
       });
       return { request };
@@ -88,7 +89,7 @@ export function partnerRoutes(app: FastifyInstance, deps: Deps) {
         deviceId: null,
         partnerId: id,
         origin: { serverAction: "partner_remove" },
-        summary: "Quitarle como compañero de responsabilidad",
+        code: "partner_remove",
       }),
     );
     return reply.code(202).send({ requestId: created.id, status: "pendiente", expiresAt: created.expiresAt });

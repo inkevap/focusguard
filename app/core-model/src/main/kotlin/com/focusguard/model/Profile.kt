@@ -236,6 +236,8 @@ data class Profile(
      * se decide por su fecha de instalación.
      */
     val addNewAppsSince: Instant? = null,
+    /** El bloqueo lo creó «Dormir»: Inicio abre esa pantalla y no la de Ayúdame. */
+    val sleep: Boolean = false,
 ) {
     /**
      * ¿Hay alguna manera de terminarlo antes de tiempo, a mano o con aprobación? El bloqueo de pánico, Dormir y un Bloquear ya «solo al acabar el tiempo»
@@ -256,7 +258,7 @@ data class Profile(
     /** Lo que se editó en pantalla; el estado (encendido, pausa, tipo, duración) se conserva como está ahora. Un campo nuevo se aplica solo. */
     fun withEditableFieldsFrom(edited: Profile) = edited.copy(
         id = id, enabled = enabled, pausedUntil = pausedUntil, kind = kind, activeUntil = activeUntil, pomodoro = pomodoro,
-        endPolicy = endPolicy, endConditions = endConditions,
+        endPolicy = endPolicy, endConditions = endConditions, sleep = sleep,
     )
 
     companion object {
@@ -264,8 +266,8 @@ data class Profile(
          * Bloqueo máximo hasta [until] que no se puede deshacer: nada permitido salvo teléfono, emergencias, la propia app y, si se dan, [allowed].
          * Sin permitidas es Ayúdame; con ellas, Dormir (el reloj y la alarma, y lo que se elija).
          */
-        fun panic(until: Instant, title: String = "Ayúdame", allowed: Set<String> = emptySet()) = Profile(
-            id = 0, title = title, kind = ProfileKind.PANIC, mode = BlockMode.ALLOW_ONLY, apps = allowed, activeUntil = until,
+        fun panic(until: Instant, title: String = "", allowed: Set<String> = emptySet(), sleep: Boolean = false) = Profile(
+            id = 0, title = title, kind = ProfileKind.PANIC, mode = BlockMode.ALLOW_ONLY, apps = allowed, activeUntil = until, sleep = sleep,
         )
     }
 }

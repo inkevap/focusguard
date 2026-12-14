@@ -145,7 +145,7 @@ describe("ficheros propios", () => {
     for (const [name, text] of Object.entries(files)) await writeFile(join(dir, name), text);
     return { ...s.deps, config: { ...s.deps.config, OWN_DIR: dir } };
   }
-  const ok = { "words_es.txt": "porno\n", "words_en.txt": "porn\n", "exceptions.txt": "# vacío\n", "own_domains.txt": "propio.example.org\n" };
+  const ok = { "words_es.txt": "porno\n", "words_en.txt": "porn\n", "words_pt.txt": "videosdesexo\n", "words_fr.txt": "videosdesexe\n", "exceptions.txt": "# vacío\n", "own_domains.txt": "propio.example.org\n" };
 
   it("un fichero que falta no publica una lista vacía: falla diciendo cuál", async () => {
     const dir = await mkdtemp(join(tmpdir(), "fg-empty-"));

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assessment_see_result">Ver mi resultado</string>
+    <string name="assessment_intro">Diez preguntas sobre el último mes</string>
+    <string name="assessment_intro_body">Contesta con sinceridad: nadie más ve tus respuestas. %1$s</string>
+    <string name="assessment_answered">%1$s de %2$s contestadas</string>
+    <string name="assessment_history">Resultados anteriores</string>
+    <string name="assessment_delete_title">¿Borrar los resultados?</string>
+    <string name="assessment_delete_body">Se borran los de este teléfono y, si tienes sesión, también los de tu cuenta. No se puede deshacer.</string>
+    <string name="common_delete">Borrar</string>
+    <string name="assessment_result">Tu resultado</string>
+    <string name="assessment_level">Nivel %1$s</string>
+    <string name="assessment_score">%1$s de %2$s</string>
+    <string name="assessment_now_what">¿Y ahora?</string>
+    <string name="assessment_urge_now">Tengo un impulso ahora</string>
+    <string name="assessment_account">En tu cuenta</string>
+    <string name="assessment_saved">Guardado en tu cuenta</string>
+    <string name="assessment_upload_footer">Si quieres, guarda la puntuación en tu cuenta. Solo la puntuación y la fecha: tus respuestas no salen de este teléfono y tu compañero no la ve.</string>
+    <string name="assessment_upload">Guardar en mi cuenta</string>
+    <string name="assessment_no_account">Con una cuenta podrías guardar la puntuación en tu servidor. Es opcional: aquí ya queda en este teléfono.</string>
+    <string name="assessment_again">Hacerlo de nuevo</string>
+    <string name="assessment_delete_mine">Borrar mis resultados</string>
+    <string name="assessment_uploaded">Guardado en tu cuenta. Solo la puntuación; las respuestas no salen del teléfono.</string>
+    <string name="assessment_cleared_local">Resultados borrados de este teléfono. Si guardaste alguno en tu cuenta, entra en ella para borrarlo también.</string>
+    <string name="assessment_cleared_all">Resultados borrados de este teléfono y de tu cuenta.</string>
+    <string name="assessment_cleared_partly">Borrados de este teléfono. En tu cuenta no se pudo: %1$s</string>
+</resources>

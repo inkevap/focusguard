@@ -14,7 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.focusguard.R
 import com.focusguard.decision.EmergencyAvailability
 import com.focusguard.decision.EmergencyStep
 import com.focusguard.decision.EmergencyUnlock
@@ -38,15 +40,15 @@ fun EmergencyScreen(viewModel: EmergencyViewModel, onBack: () -> Unit) {
     val availability = viewModel.availability
     val step = viewModel.step
     FgScreen(
-        "Desbloqueo de emergencia", onBack = onBack,
+        stringResource(R.string.emergency_title), onBack = onBack,
         bottomBar = {
             when {
-                availability is EmergencyAvailability.Unavailable -> BottomAction { PrimaryButton("Volver", onBack, Modifier.fillMaxWidth()) }
+                availability is EmergencyAvailability.Unavailable -> BottomAction { PrimaryButton(stringResource(R.string.common_back), onBack, Modifier.fillMaxWidth()) }
                 availability is EmergencyAvailability.Available && step == EmergencyStep.DONE ->
-                    BottomAction { PrimaryButton("Volver a mi app", { (context as? Activity)?.moveTaskToBack(true); onBack() }, Modifier.fillMaxWidth()) }
+                    BottomAction { PrimaryButton(stringResource(R.string.emergency_back_to_app), { (context as? Activity)?.moveTaskToBack(true); onBack() }, Modifier.fillMaxWidth()) }
                 availability is EmergencyAvailability.Available && step != EmergencyStep.WAIT -> BottomAction {
                     PrimaryButton(
-                        if (step == EmergencyStep.INTRO) "Empezar" else "Siguiente",
+                        if (step == EmergencyStep.INTRO) stringResource(R.string.onboarding_start) else stringResource(R.string.onboarding_next),
                         viewModel::advance,
                         Modifier.fillMaxWidth(),
                         enabled = viewModel.canAdvance,
@@ -75,11 +77,11 @@ private fun StepTitle(title: String, hint: String, modifier: Modifier = Modifier
 @Composable
 private fun Unavailable(state: EmergencyAvailability.Unavailable) {
     StepTitle(
-        "Ahora no se puede",
+        stringResource(R.string.emergency_unavailable),
         when (state) {
-            EmergencyAvailability.ByStrictMode -> "El modo estricto está activo: no admite desbloqueos de emergencia."
-            EmergencyAvailability.ByPanic -> "Tienes el bloqueo de pánico en marcha. Dura hasta que termine."
-            is EmergencyAvailability.QuotaSpent -> "Ya usaste todos los de esta semana. Podrás pedir otro el ${formatLocal(state.again, withDay = true)}."
+            EmergencyAvailability.ByStrictMode -> stringResource(R.string.emergency_strict)
+            EmergencyAvailability.ByPanic -> stringResource(R.string.emergency_panic)
+            is EmergencyAvailability.QuotaSpent -> stringResource(R.string.emergency_quota, formatLocal(state.again, withDay = true))
         },
     )
 }
@@ -93,25 +95,25 @@ private fun StepContent(viewModel: EmergencyViewModel, left: Int) {
         }
         when (step) {
             EmergencyStep.INTRO -> StepTitle(
-                "Antes de desbloquear",
-                "Vas a tardar un minuto. Responde con calma: nadie lo lee y no se guarda. Te quedan $left de ${viewModel.perWeek} esta semana y cada uno dura ${viewModel.minutes} min.",
+                stringResource(R.string.emergency_before),
+                stringResource(R.string.emergency_before_body, left, viewModel.perWeek, viewModel.minutes),
             )
-            EmergencyStep.WHY -> Reflection("¿Por qué lo bloqueaste?", "Piensa en lo que te llevó a ponerlo.", viewModel)
-            EmergencyStep.GAIN -> Reflection("¿Qué ganas si aguantas?", "Un poco más de tiempo, calma, algo que te importa…", viewModel)
-            EmergencyStep.FEEL -> Reflection("¿Cómo te sentirás si lo desbloqueas ahora?", "Dentro de un rato, ¿estarás contento con esa decisión?", viewModel)
+            EmergencyStep.WHY -> Reflection(stringResource(R.string.emergency_why), stringResource(R.string.emergency_why_hint), viewModel)
+            EmergencyStep.GAIN -> Reflection(stringResource(R.string.emergency_gain), stringResource(R.string.emergency_gain_hint), viewModel)
+            EmergencyStep.FEEL -> Reflection(stringResource(R.string.emergency_feel), stringResource(R.string.emergency_feel_hint), viewModel)
             EmergencyStep.PLEDGE -> {
-                StepTitle("Tu compromiso", "Escribe a mano este texto, igual que aparece:")
+                StepTitle(stringResource(R.string.emergency_commitment_title), stringResource(R.string.emergency_commitment_hint))
                 FgGroup {
                     FgCell {
-                        Text(EmergencyUnlock.COMMITMENT, style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.emergency_commitment), style = MaterialTheme.typography.bodyLarge)
                         HandTypedField(viewModel.text, viewModel::type, Modifier.padding(top = 4.dp))
                     }
                 }
             }
             EmergencyStep.WAIT -> Waiting(viewModel)
             EmergencyStep.DONE -> {
-                val until = viewModel.grantedUntil?.let { " (hasta las ${formatLocal(it)})" }.orEmpty()
-                StepTitle("Desbloqueado", "Tienes ${viewModel.minutes} minutos$until. Pasado ese tiempo, el bloqueo vuelve solo.")
+                val until = viewModel.grantedUntil?.let { stringResource(R.string.emergency_until_suffix, formatLocal(it)) }.orEmpty()
+                StepTitle(stringResource(R.string.emergency_unlocked), stringResource(R.string.emergency_unlocked_body, viewModel.minutes, until))
             }
         }
     }
@@ -125,8 +127,8 @@ private fun Reflection(title: String, hint: String, viewModel: EmergencyViewMode
             OutlinedTextField(
                 value = viewModel.text,
                 onValueChange = viewModel::type,
-                label = { Text("Tu respuesta") },
-                supportingText = { Text("Al menos ${EmergencyUnlock.MIN_ANSWER_CHARS} letras") },
+                label = { Text(stringResource(R.string.emergency_answer)) },
+                supportingText = { Text(stringResource(R.string.emergency_min_chars, EmergencyUnlock.MIN_ANSWER_CHARS)) },
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -141,5 +143,5 @@ private fun Waiting(viewModel: EmergencyViewModel) {
     val seconds = viewModel.waitLeft(nowMs)
     LaunchedEffect(seconds) { if (seconds == 0) viewModel.finish(nowMs) }
     Icon(FgIcons.Wind, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp).padding(start = 4.dp))
-    StepTitle("Respira", if (seconds > 0) "Quedan $seconds s. Si ya no lo necesitas, solo cierra esta pantalla." else "Un momento…")
+    StepTitle(stringResource(R.string.emergency_breathe), if (seconds > 0) stringResource(R.string.emergency_wait, seconds) else stringResource(R.string.emergency_moment))
 }

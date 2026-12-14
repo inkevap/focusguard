@@ -1,5 +1,6 @@
 package com.focusguard.permissions
 
+import com.focusguard.R
 import android.app.AppOpsManager
 import android.Manifest
 import android.app.admin.DevicePolicyManager
@@ -60,7 +61,7 @@ class PermissionChecker(private val context: Context) {
         )
         Permission.ADMIN -> Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
             .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent())
-            .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Impide desinstalar FocusGuard sin desactivarlo antes.")
+            .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, context.getString(R.string.perm_admin_why))
         Permission.NOTIFICATION_ACCESS -> Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
         // Los permisos de ubicación se piden con el diálogo del sistema; si se negaron, solo queda la página de la app.
         Permission.LOCATION, Permission.BACKGROUND_LOCATION, Permission.BLUETOOTH -> appDetailsIntent()

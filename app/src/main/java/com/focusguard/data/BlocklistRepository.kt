@@ -129,9 +129,11 @@ class BlocklistRepository(private val api: ServerApi, private val store: Blockli
         const val EXCEPTIONS = "exceptions"
         const val WORDS_ES = "words_es"
         const val WORDS_EN = "words_en"
-        val NAMES = listOf(DOMAINS, EXCEPTIONS, WORDS_ES, WORDS_EN)
+        const val WORDS_PT = "words_pt"
+        const val WORDS_FR = "words_fr"
+        val NAMES = listOf(DOMAINS, EXCEPTIONS, WORDS_ES, WORDS_EN, WORDS_PT, WORDS_FR)
 
-        /** Las palabras de los dos idiomas: el texto de una página no tiene por qué estar en el idioma del teléfono. */
-        val WORDS = listOf(WORDS_ES, WORDS_EN)
+        /** Las palabras de todos los idiomas: el texto de una página no tiene por qué estar en el idioma del teléfono. */
+        val WORDS = listOf(WORDS_ES, WORDS_EN, WORDS_PT, WORDS_FR)
     }
 }

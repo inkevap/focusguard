@@ -1,5 +1,7 @@
 package com.focusguard.ui.settings
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import com.focusguard.ui.icons.FgIcons
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
@@ -64,12 +66,12 @@ fun SavedNotificationsScreen(viewModel: SavedNotificationsViewModel, onBack: () 
 
 @Composable
 internal fun SavedNotificationsContent(items: List<SavedNotification>, onClear: () -> Unit, modifier: Modifier = Modifier, onBack: () -> Unit = {}) {
-    FgScreen("Notificaciones guardadas", modifier = modifier, onBack = onBack) {
-        item { FgNote("Son las notificaciones que llegaron mientras la app estaba bloqueada. Se guardan 7 días en este teléfono.", Modifier.padding(horizontal = 16.dp)) }
+    FgScreen(stringResource(R.string.saved_notifications_title), modifier = modifier, onBack = onBack) {
+        item { FgNote(stringResource(R.string.saved_notifications_note), Modifier.padding(horizontal = 16.dp)) }
         if (items.isEmpty()) {
-            item { FgNote("No hay ninguna guardada.", Modifier.padding(horizontal = 16.dp)) }
+            item { FgNote(stringResource(R.string.saved_notifications_empty), Modifier.padding(horizontal = 16.dp)) }
         } else {
-            item { FgGroup { FgActionRow("Borrar todas", onClear, danger = true) } }
+            item { FgGroup { FgActionRow(stringResource(R.string.saved_notifications_clear), onClear, danger = true) } }
         }
         items(items, key = { it.id }) { n ->
             FgGroup {

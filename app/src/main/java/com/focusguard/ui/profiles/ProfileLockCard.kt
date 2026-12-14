@@ -1,5 +1,9 @@
 package com.focusguard.ui.profiles
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -46,19 +50,20 @@ internal fun ProfileLockCard(profileId: Long, viewModel: ProfileLockViewModel) {
             UntilEditor { viewModel.lockUntil(profileId, it) }
         } else if (until != null) {
             FgGroup(
-                header = "Candado puesto",
-                footer = "No podrás apagar, pausar, editar ni borrar este perfil hasta entonces, y no se puede quitar antes.",
+                header = stringResource(R.string.lock_card_set),
+                footer = stringResource(R.string.lock_card_until_footer),
             ) {
-                FgRow("Hasta", value = formatLocal(until, withDay = true))
+                FgRow(stringResource(R.string.lock_card_until), value = formatLocal(until, withDay = true))
             }
         } else {
             FgGroup(
-                header = "Candado puesto",
-                footer = "No podrás apagar, pausar, editar ni borrar este perfil hasta quitarlo.",
+                header = stringResource(R.string.lock_card_set),
+                footer = stringResource(R.string.lock_card_footer),
             ) {
                 if (requests[profileId] == null) {
-                    FgRow("Para quitarlo tendrás que cumplir", subtitle = lock.exitMethods.joinToString(", ") { methodName(it) })
-                    FgActionRow("Pedir quitar el candado", { viewModel.requestUnlock(profileId) })
+                    val res = LocalContext.current.resources
+                    FgRow(stringResource(R.string.lock_card_needs), subtitle = lock.exitMethods.joinToString(", ") { methodName(res, it) })
+                    FgActionRow(stringResource(R.string.lock_card_ask), { viewModel.requestUnlock(profileId) })
                 }
             }
             if (requests[profileId] != null) UnlockProgress(profileId, viewModel, needsPin = lock.exitMethods.any { it is ExitMethod.Pin })
@@ -71,8 +76,8 @@ internal fun ProfileLockCard(profileId: Long, viewModel: ProfileLockViewModel) {
 internal fun profileLockValue(profileId: Long, viewModel: ProfileLockViewModel): String {
     val locks by viewModel.locks.collectAsStateWithLifecycle()
     val nowMs = rememberTrustedNowMs()
-    val lock = locks[profileId]?.takeIf { ProfileLocks.isInForce(it, Instant.ofEpochMilli(nowMs)) } ?: return "Sin candado"
-    return lock.until?.let { "Hasta ${formatLocal(it, withDay = true)}" } ?: "Puesto"
+    val lock = locks[profileId]?.takeIf { ProfileLocks.isInForce(it, Instant.ofEpochMilli(nowMs)) } ?: return stringResource(R.string.lock_card_none)
+    return lock.until?.let { stringResource(R.string.profile_until_date, formatLocal(it, withDay = true)) } ?: stringResource(R.string.lock_card_on)
 }
 
 /** E15: bloquear la edición hasta una hora de las próximas 24. Pide confirmación porque no tiene vuelta atrás. */
@@ -81,20 +86,20 @@ private fun UntilEditor(onConfirm: (minuteOfDay: Int) -> Unit) {
     var minute by remember { mutableStateOf<Int?>(null) }
     var confirm by remember { mutableStateOf(false) }
     FgGroup(
-        header = "O bloquearlo hasta una hora",
-        footer = "Como mucho 24 horas. No se puede quitar antes, tampoco con PIN ni con tu compañero.",
+        header = stringResource(R.string.lock_until_header),
+        footer = stringResource(R.string.lock_until_footer),
     ) {
-        FgCell { TimeButton("Hasta las", minute, fallbackMinute = 22 * 60, onPick = { minute = it }) }
-        FgActionRow("Bloquear hasta esa hora", { confirm = true }, enabled = minute != null)
+        FgCell { TimeButton(stringResource(R.string.lock_until_label), minute, fallbackMinute = 22 * 60, onPick = { minute = it }) }
+        FgActionRow(stringResource(R.string.lock_until_action), { confirm = true }, enabled = minute != null)
     }
     val chosen = minute
     if (confirm && chosen != null) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("¿Bloquear hasta las ${formatMinutes(chosen)}?") },
-            text = { Text("No podrás apagar, pausar, editar ni borrar este perfil hasta que llegue esa hora. No se puede deshacer.") },
-            confirmButton = { TextButton(onClick = { confirm = false; onConfirm(chosen) }) { Text("Bloquear") } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.lock_until_confirm_title, formatMinutes(chosen))) },
+            text = { Text(stringResource(R.string.lock_until_confirm_text)) },
+            confirmButton = { TextButton(onClick = { confirm = false; onConfirm(chosen) }) { Text(stringResource(R.string.profile_block)) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.profile_cancel)) } },
         )
     }
 }
@@ -112,24 +117,24 @@ private fun LockEditor(profileId: Long, viewModel: ProfileLockViewModel) {
     var error by remember { mutableStateOf<String?>(null) }
 
     FgGroup(
-        header = "Para quitarlo tendrás que",
-        footer = "Protege solo este perfil, sin activar el modo estricto. Tendrás que cumplir todos los métodos que marques para quitarlo.",
+        header = stringResource(R.string.lock_editor_header),
+        footer = stringResource(R.string.lock_editor_footer),
     ) {
-        FgCheckRow("Esperar un tiempo", timerOn, { timerOn = it })
-        if (timerOn) FgCell { StepperField("Minutos de espera", timerMinutes, { timerMinutes = it }, step = 5) }
-        FgCheckRow("Pedirlo y esperar", cooldownOn, { cooldownOn = it }, subtitle = "Se concede tras la espera y vale 10 minutos.")
-        if (cooldownOn) FgCell { StepperField("Minutos hasta concederlo", cooldownMinutes, { cooldownMinutes = it }, step = 5) }
-        FgCheckRow("Cargador conectado", chargerOn, { chargerOn = it })
-        FgCheckRow("Escribir un PIN", pinOn, { pinOn = it })
+        FgCheckRow(stringResource(R.string.lock_editor_wait), timerOn, { timerOn = it })
+        if (timerOn) FgCell { StepperField(stringResource(R.string.lock_editor_wait_minutes), timerMinutes, { timerMinutes = it }, step = 5) }
+        FgCheckRow(stringResource(R.string.lock_editor_cooldown), cooldownOn, { cooldownOn = it }, subtitle = stringResource(R.string.lock_editor_cooldown_hint))
+        if (cooldownOn) FgCell { StepperField(stringResource(R.string.lock_editor_cooldown_minutes), cooldownMinutes, { cooldownMinutes = it }, step = 5) }
+        FgCheckRow(stringResource(R.string.lock_editor_charger), chargerOn, { chargerOn = it })
+        FgCheckRow(stringResource(R.string.lock_editor_pin), pinOn, { pinOn = it })
         FgCheckRow(
-            "Que mi compañero lo apruebe", partnerOn, { partnerOn = it },
-            subtitle = "Le llega un correo con el botón de aprobar. Necesitas un compañero vinculado.",
+            stringResource(R.string.lock_editor_partner), partnerOn, { partnerOn = it },
+            subtitle = stringResource(R.string.lock_editor_partner_hint),
         )
-        if (pinOn && !viewModel.hasPin) FgCell { PinField("PIN de 4 a 8 dígitos", newPin, { newPin = it }) }
+        if (pinOn && !viewModel.hasPin) FgCell { PinField(stringResource(R.string.lock_editor_new_pin), newPin, { newPin = it }) }
     }
     error?.let { ErrorNote(it) }
     FgGroup {
-        FgActionRow("Poner el candado", onClick = {
+        FgActionRow(stringResource(R.string.lock_editor_action), onClick = {
             val methods = buildList<ExitMethod> {
                 if (timerOn) add(ExitMethod.Timer((timerMinutes.toIntOrNull() ?: 0).coerceAtLeast(1)))
                 if (cooldownOn) add(ExitMethod.Cooldown((cooldownMinutes.toIntOrNull() ?: 0).coerceAtLeast(1)))
@@ -148,20 +153,20 @@ private fun UnlockProgress(profileId: Long, viewModel: ProfileLockViewModel, nee
     val nowMs = rememberTrustedNowMs()
     var pin by remember { mutableStateOf("") }
     val status = viewModel.status(profileId, pin, Instant.ofEpochMilli(nowMs))
-    FgGroup(header = "Para quitar el candado") {
+    FgGroup(header = stringResource(R.string.lock_progress_header)) {
         status?.pending?.forEach { FgRow(requirementText(it, Instant.ofEpochMilli(nowMs))) }
         if (needsPin) FgCell { PinField("PIN", pin, { pin = it }) }
-        FgActionRow("Quitar el candado", { viewModel.confirmUnlock(profileId, pin) }, enabled = status?.satisfied == true)
-        FgActionRow("Cancelar", { viewModel.cancelRequest(profileId) })
+        FgActionRow(stringResource(R.string.lock_progress_remove), { viewModel.confirmUnlock(profileId, pin) }, enabled = status?.satisfied == true)
+        FgActionRow(stringResource(R.string.profile_cancel), { viewModel.cancelRequest(profileId) })
     }
-    if (status?.satisfied == true) FgNote("Todo cumplido. Ya puedes quitar el candado.", Modifier.padding(horizontal = 16.dp))
+    if (status?.satisfied == true) FgNote(stringResource(R.string.lock_progress_done), Modifier.padding(horizontal = 16.dp))
 }
 
-private fun methodName(method: ExitMethod) = when (method) {
-    is ExitMethod.Timer -> "esperar ${method.minutes} min"
-    is ExitMethod.Cooldown -> "pedirlo y esperar ${method.minutes} min"
-    ExitMethod.Charger -> "cargador conectado"
+private fun methodName(res: Resources, method: ExitMethod) = when (method) {
+    is ExitMethod.Timer -> res.getString(R.string.lock_method_wait, method.minutes)
+    is ExitMethod.Cooldown -> res.getString(R.string.lock_method_cooldown, method.minutes)
+    ExitMethod.Charger -> res.getString(R.string.lock_method_charger)
     ExitMethod.Pin -> "PIN"
-    ExitMethod.Partner -> "aprobación del compañero"
-    ExitMethod.FollowSchedule -> "seguir el horario"
+    ExitMethod.Partner -> res.getString(R.string.lock_method_partner)
+    ExitMethod.FollowSchedule -> res.getString(R.string.lock_method_schedule)
 }

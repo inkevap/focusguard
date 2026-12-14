@@ -35,6 +35,13 @@ object SensitiveScreens {
         "factory data reset", "factory reset", "erase all data", "reset phone",
         "restablecer datos de fábrica", "restablecer valores de fábrica", "restablecimiento de fábrica",
         "borrar todos los datos", "restablecer teléfono", "restablecer el teléfono",
+        // Portugués (pt-BR y pt-PT).
+        "redefinição de fábrica", "redefinição para configuração original", "restaurar configuração original", "padrão de fábrica",
+        "dados de fábrica", "reposição de fábrica", "apagar todos os dados", "excluir todos os dados", "eliminar todos os dados",
+        "redefinir telefone", "redefinir o telefone", "repor telemóvel", "repor o telemóvel",
+        // Francés. El apóstrofo tipográfico se iguala al recto antes de comparar.
+        "effacer toutes les données", "rétablir la configuration", "configuration d'usine", "données d'usine", "valeurs d'usine",
+        "réinitialisation d'usine", "réinitialiser le téléphone", "réinitialiser l'appareil",
     )
 
     /**
@@ -43,6 +50,8 @@ object SensitiveScreens {
      */
     private val uninstallPhrases = listOf(
         "desinstalar esta", "desinstalar la aplicación", "quieres desinstalar", "uninstall this app", "want to uninstall", "uninstall the app",
+        "desinstalar este", "deseja desinstalar", "quer desinstalar", "pretende desinstalar",
+        "désinstaller cette", "voulez-vous désinstaller",
     )
 
     /** ¿Es la confirmación de desinstalar la propia app? Distingue el intento de desinstalar del de entrar en otros ajustes. */
@@ -54,6 +63,10 @@ object SensitiveScreens {
 
     private val deviceAdminPhrases = listOf(
         "device admin", "administrador del dispositivo", "administradores del dispositivo", "administración del dispositivo", "administrador de dispositivo",
+        "administrador do dispositivo", "administradores do dispositivo", "administração do dispositivo", "administração de dispositivos",
+        "administradores de dispositivos", "gestor do dispositivo",
+        // En francés se corta antes del apóstrofo de «de l'appareil», que cambia según el fabricante.
+        "administration de l", "administrateur de l", "administrateurs de l",
     )
 
     /**
@@ -66,7 +79,7 @@ object SensitiveScreens {
         return texts.any { it.contains(appLabel.lowercase()) } && texts.any { text -> deviceAdminPhrases.any { text.contains(it) } }
     }
 
-    private val accessibilityPhrases = listOf("accesibilidad", "accessibility")
+    private val accessibilityPhrases = listOf("accesibilidad", "accessibility", "acessibilidade", "accessibilité")
 
     /**
      * La pantalla de accesibilidad donde aparece FocusGuard (su ficha, con el interruptor de «Usar», o la lista de servicios): por donde se apaga el servicio.
@@ -93,6 +106,8 @@ object SensitiveScreens {
     /** Administrador de tareas en segundo plano y cambio de usuario (A17). */
     private val taskManagerTitles = listOf(
         "Running services", "Servicios en ejecución", "Procesos en ejecución", "Add user", "Add guest", "Añadir usuario", "Añadir invitado",
+        "Serviços em execução", "Processos em execução", "Adicionar usuário", "Adicionar utilizador", "Adicionar convidado",
+        "Services en cours", "Processus en cours", "Ajouter un utilisateur", "Ajouter un invité",
     ).map(::squash)
 
     /** La tienda de Google: sus diálogos de compra (A15). Las demás tiendas se añaden probando en teléfonos reales. */
@@ -119,6 +134,8 @@ object SensitiveScreens {
     private val dateTimeTitles = listOf(
         "date & time", "date and time", "set time automatically", "use network-provided time", "time zone",
         "fecha y hora", "establecer hora automáticamente", "hora proporcionada por la red", "zona horaria",
+        "data e hora", "definir hora automaticamente", "hora fornecida pela rede", "horário fornecido pela rede", "fuso horário",
+        "date et heure", "heure automatiquement", "heure fournie par le réseau", "fuseau horaire",
     )
 
     private val recentsViewIdSuffixes = listOf(":id/recents_container", ":id/overview_panel", ":id/taskView")
@@ -183,5 +200,8 @@ object SensitiveScreens {
     }
 
     private fun containsAny(lowercaseTexts: List<String>, titles: List<String>) =
-        lowercaseTexts.any { text -> titles.any { text.contains(it) } }
+        lowercaseTexts.any { raw ->
+            val text = raw.replace('’', '\'')
+            titles.any { text.contains(it) }
+        }
 }

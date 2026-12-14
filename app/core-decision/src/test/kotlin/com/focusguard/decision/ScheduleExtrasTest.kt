@@ -26,7 +26,7 @@ class ScheduleExtrasTest {
     @Test
     fun laPlantillaCambiaNombreHorarioYLimiteSinTocarLasApps() {
         val base = Profile(1, "", apps = setOf("com.x"), mode = BlockMode.ALLOW_ONLY)
-        val applied = ScheduleTemplates.all.first { it.id == "study" }.applyTo(base)
+        val applied = ScheduleTemplates.all.first { it.id == "study" }.applyTo(base, "Estudio")
         assertEquals("Estudio", applied.title)
         assertEquals(5, applied.intervals.size)
         assertEquals(setOf("com.x"), applied.apps)

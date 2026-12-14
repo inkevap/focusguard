@@ -1,94 +1,114 @@
-# Cambios
+[English](CHANGELOG.md) · [Español](CHANGELOG.es.md)
+
+# Changelog
+
+## Unreleased
+
+- New "Support the project" («Apoyar el proyecto») button in Settings (Ajustes): opens the Ko-fi page. The app still has no paid features.
+- The app, the emails and the approval pages are available in Spanish, English, Portuguese and French, following the phone's language. Update the server before the app.
 
 ## 0.9.2 (2026-12-08)
 
-- Imágenes: umbrales más holgados en los pasos 3 a 5 de sensibilidad con los dos modelos, para que manos, vídeos y tonos piel o rosas no salten tanto (sobre todo en lo sugerente, con el modo dinámico subiendo la sensibilidad).
-- Aprobaciones: sin sesión iniciada ya no se cuenta como activo el compañero guardado de una cuenta anterior, así que los cambios no piden aprobación a quien ya no está.
+- Images: more lenient thresholds at sensitivity steps 3 to 5 with both models, so that hands, videos and skin or pink tones don't trigger as often (especially for suggestive content, with dynamic mode raising the sensitivity).
+- Approvals: when you are not signed in, a partner saved from a previous account no longer counts as active, so changes don't ask for approval from someone who is no longer there.
+
+## 0.9.1 (2026-12-01)
+
+Fixes from an audit.
+
+- Approvals: while a request is pending on a setting (policies, monitoring, sensitivity or partner panel), that setting cannot be changed until you complete or cancel the request, so that approving it doesn't overwrite what you saved afterwards.
+- Ignored apps: if the change is locked at that moment, the approval is no longer used up.
+- In an always-active profile, adding the first condition now asks for approval even with "one is enough" («basta con una»).
+- "Allow only this" («Permitir solo esto») no longer blocks the home screen picker.
+- "Remove blocks" («Quitar bloqueos»): a profile that cannot be touched no longer stops the others.
+- The PIN is not asked for again when you rotate the screen.
+- Screens protected against screenshots stay protected when you move from one to another.
+- The server changes: it no longer reports phones that have been silent for more than 60 days, and expired invitations free up their slot. Update it.
 
 ## 0.9.0 (2026-11-30)
 
-- Nuevas opciones de bloqueo: pausar la música o el vídeo de la app bloqueada (usa el acceso a notificaciones), añadir solas a un perfil las apps que instales, bloquear los navegadores que no se pueden leer, elegir a qué dirección va el navegador al bloquear una web y forzar la búsqueda segura sin VPN (Android 11 o superior).
-- Apps ignoradas editables, en Protección. Tú eliges si quedan libres también en Ayúdame y Dormir.
-- Perfiles: importar una lista, duplicar un perfil y ponerle candado hasta una hora (máximo 24 horas).
-- Entrada a la app: patrón de desbloqueo y recuperación del PIN o patrón con un código al correo de tu cuenta.
-- La app puede descargar del servidor tablas nuevas de identificadores y categorías. Solo añaden, no quitan.
-- Aprobaciones: los envíos que fallan se reintentan, el cupo es de 5 solicitudes cada 24 horas e invitar a otro compañero lo aprueba quien ya aceptó.
-- Corregido: cambiar de zona horaria ya no reinicia el uso acumulado; el lanzador, el teclado y el marcador que estés usando nunca se bloquean, aunque los hayas cambiado.
-- El servidor cambia (correos, límites de acceso y de recuperación, copias de seguridad): actualízalo, a ser posible antes que la app. Una app antigua con el servidor nuevo falla al invitar a un segundo compañero.
+- New blocking options: pause the blocked app's music or video (uses notification access), automatically add the apps you install to a profile, block browsers that cannot be read, choose which address the browser goes to when a website is blocked and force safe search without a VPN (Android 11 or later).
+- Editable ignored apps, in Protection (Protección). You choose whether they also stay free in Help me (Ayúdame) and Sleep (Dormir).
+- Profiles: import a list, duplicate a profile and lock it until a set time (24 hours at most).
+- App entry: unlock pattern, and PIN or pattern recovery with a code sent to your account's email.
+- The app can download new identifier and category tables from the server. They only add, never remove.
+- Approvals: failed sends are retried, the quota is 5 requests every 24 hours, and inviting another partner is approved by one who has already accepted.
+- Fixed: changing time zone no longer resets accumulated usage; the launcher, keyboard and dialer you are using are never blocked, even if you have changed them.
+- The server changes (emails, login and recovery limits, backups): update it, preferably before the app. An old app with the new server fails when inviting a second partner.
 
 ## 0.8.6 (2026-11-19)
 
-- Vuelve el bloqueo de pantalla dividida, ahora fiable. Solo se considera dividida cuando el sistema informa del divisor entre las dos apps (o, si el teléfono no lo informa, cuando dos ventanas reparten la pantalla sin taparse y ninguna es de pantalla completa) y la situación dura unos 0,4 segundos. Cambiar de app, abrir el teclado, ver un estado de WhatsApp o la depuración inalámbrica ya no cuentan como división ni te llevan al inicio.
-- Con el modo estricto (o el compañero) y «Impedir la pantalla dividida», cualquier división se cierra. Sin esa protección, se cierra solo si una de las dos apps está bloqueada por tus perfiles.
+- Split-screen blocking is back, now reliable. The screen only counts as split when the system reports the divider between the two apps (or, if the phone doesn't report it, when two windows share the screen without overlapping and neither is full screen) and this lasts about 0.4 seconds. Switching apps, opening the keyboard, viewing a WhatsApp status or wireless debugging no longer count as split screen or send you to the home screen.
+- With strict mode (or a partner) and "Prevent split screen" («Impedir la pantalla dividida»), any split is closed. Without that protection, it is closed only if one of the two apps is blocked by your profiles.
 
 ## 0.8.4 (2026-11-18)
 
-- Nuevo ajuste «Bloquear pestañas privadas» en la detección de imágenes (encendido de serie). Las pestañas privadas de los navegadores (Brave, incógnito de Chrome) protegen la pantalla y la captura sale negra, así que la detección no podía revisarlas y dejaba pasar lo explícito. Con la detección encendida, un navegador en una pestaña privada se bloquea con un mensaje propio. Las apps que no son navegadores no se bloquean por esto. Apagar el ajuste pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto.
-- Con ese mismo ajuste encendido se cierran las páginas de experimentos de los navegadores (`chrome://flags`, `brave://flags`, `internet://flags`…). Desde ahí se puede volver a impedir que las pestañas privadas se capturen.
-- Al bloquear una página flags, la pestaña pasa a una página en blanco. Así «Volver» no te deja en un bucle de bloqueos.
-- Nuevo asistente «Preparar navegadores» en la detección de imágenes. Abre cada navegador instalado que tiene la opción «Incognito Screenshot» (Chrome, Brave, Edge, Vivaldi, Kiwi, Ecosia), la pone en Enabled y lo reinicia, para que sus pestañas privadas se puedan capturar y revisar. Debajo se ve cómo quedó cada uno: «Activada», «Ya estaba» o «Hazlo a mano», con las instrucciones para hacerlo a mano. Para tocar por ti, el permiso de accesibilidad ahora también puede hacer gestos.
-- Corregido: FocusGuard no leía la barra de direcciones de Chrome (la tabla tenía Chrome dos veces y se quedaba con la segunda fila). Los bloqueos por dirección vuelven a funcionar en Chrome, y también en las páginas sin cifrar, a las que Chrome añade «La conexión no es segura».
+- New "Block private tabs" («Bloquear pestañas privadas») setting in image detection (on by default). Browsers' private tabs (Brave, Chrome incognito) protect the screen and the screenshot comes out black, so detection could not check them and let explicit content through. With detection on, a browser in a private tab is blocked with its own message. Apps that are not browsers are not blocked for this. Turning the setting off requires your partner's approval if you have one, and it cannot be done with strict mode.
+- With that same setting on, browsers' experiment pages are closed (`chrome://flags`, `brave://flags`, `internet://flags`…). From there you could prevent private tabs from being captured again.
+- When a flags page is blocked, the tab moves to a blank page. That way "Back" doesn't leave you in a loop of blocks.
+- New "Prepare browsers" («Preparar navegadores») assistant in image detection. It opens each installed browser that has the "Incognito Screenshot" option (Chrome, Brave, Edge, Vivaldi, Kiwi, Ecosia), sets it to Enabled and restarts it, so that its private tabs can be captured and checked. Below, you see how each one ended up: "Enabled" («Activada»), "Already enabled" («Ya estaba») or "Do it by hand" («Hazlo a mano»), with instructions for doing it manually. To tap for you, the accessibility permission can now also perform gestures.
+- Fixed: FocusGuard was not reading Chrome's address bar (the table listed Chrome twice and kept the second row). Blocking by address works again in Chrome, including on unencrypted pages, where Chrome adds "Connection is not secure" («La conexión no es segura»).
 
 ## 0.8.3 (2026-11-16)
 
-- La detección de imágenes ya no mira la cámara ni el visor de fotos del teléfono (la galería y el visor de imágenes por defecto), para no bloquear las fotos que te tomas. El resto de bloqueos sigue igual en esas apps.
+- Image detection no longer looks at the phone's camera or photo viewer (the default gallery and image viewer), so it doesn't block the photos you take. All other blocking works the same in those apps.
 
 ## 0.8.2 (2026-11-16)
 
-- Registro de fallos en Ajustes: lo que falla dentro de la app (detección de imágenes, servicio de bloqueo, filtro DNS, avisos, widgets, racha), cuándo se detiene el servicio de bloqueo y los fallos que cierran la app. Se guarda en el teléfono aunque pasen días (los 60 más recientes), no se envía a ningún sitio y se puede copiar o borrar.
+- Error log in Settings (Ajustes): what fails inside the app (image detection, blocking service, DNS filter, alerts, widgets, streak), when the blocking service stops and the errors that crash the app. It is kept on the phone even after several days (the 60 most recent), is not sent anywhere and can be copied or deleted.
 
 ## 0.8.1 (2026-11-16)
 
-Corrección de la detección de imágenes; no cambia ninguna función.
+Image detection fix; no features change.
 
-- La detección de imágenes podía quedarse parada sin avisar, con el interruptor encendido, hasta volver a abrir la app. Ahora una captura que el sistema no entrega se da por fallida a los 5 s, un fallo suelto no para la detección y, si pasa 30 s sin avanzar, se vuelve a poner en marcha sola.
-- El registro del sistema (`FGimg`) apunta también las capturas saltadas, las fallidas y cada vez que se vuelve a poner en marcha.
+- Image detection could stall without warning, with the switch on, until you reopened the app. Now a screenshot the system doesn't deliver is treated as failed after 5 s, a one-off failure doesn't stop detection and, if it makes no progress for 30 s, it restarts itself.
+- The system log (`FGimg`) now also records skipped screenshots, failed ones and each restart.
 
 ## 0.8.0 (2026-11-13)
 
-Interfaz nueva. No cambia ninguna función ni lo que se bloquea: cambia dónde está cada cosa y cómo se ve.
+New interface. No change to features or to what gets blocked: what changes is where everything is and how it looks.
 
-- Aspecto más sobrio: listas agrupadas de filas cortas, sin bordes ni tarjetas dentro de tarjetas, títulos grandes y barra de arriba centrada.
-- Cinco pestañas: Inicio, Perfiles, Progreso, Protección y Ajustes.
-- Inicio queda en lo urgente: el estado de ahora, Bloquear ya, Enfoque, Dormir, Tengo un impulso, lo que está en curso, la racha y Ayúdame.
-- Perfiles tiene su pestaña. Cada perfil es una ficha de filas (apps, webs, categorías, horario, condiciones, límite, pausa, candado) y cada fila abre su propia pantalla.
-- Progreso reúne la racha, las estadísticas, los informes, el diario, el programa de recuperación, el test y los hábitos.
-- Protección reúne modo estricto, aprobaciones, contenido adulto, filtro DNS y detección de imágenes (antes en Ajustes).
-- Ajustes y las demás pantallas largas se reparten en subpantallas: se entra a lo que se busca en vez de desplazarse por una página.
+- Plainer look: grouped lists of short rows, no borders or cards inside cards, large titles and a centered top bar.
+- Five tabs: Home (Inicio), Profiles (Perfiles), Progress (Progreso), Protection (Protección) and Settings (Ajustes).
+- Home keeps only what is urgent: the current status, Block now (Bloquear ya), Focus (Enfoque), Sleep (Dormir), I have an urge (Tengo un impulso), what is in progress, the streak and Help me (Ayúdame).
+- Profiles has its own tab. Each profile is a card of rows (apps, websites, categories, schedule, conditions, limit, break, lock) and each row opens its own screen.
+- Progress brings together the streak, statistics, reports, journal, recovery program, test and habits.
+- Protection brings together strict mode, approvals, adult content, DNS filter and image detection (previously in Settings).
+- Settings and the other long screens are split into subscreens: you go to what you're looking for instead of scrolling through one page.
 
 ## 0.7.2 (2026-11-11)
 
-Correcciones de una auditoría general; no cambia ninguna función.
+Fixes from a general audit; no features change.
 
-- El servicio de bloqueo ya no se cae por un fallo suelto al guardar o limpiar datos (disco lleno, error de la base): pierde ese segundo y sigue bloqueando.
-- Una solicitud aprobada con datos que no se entienden (editar, apagar o borrar un perfil, cambiar el método de aprobación) se descarta con un mensaje en vez de cerrar la app.
-- Pruebas del servidor: más margen para arrancar la base de pruebas. El servidor desplegado no cambia; no hace falta actualizarlo.
+- The blocking service no longer crashes because of a one-off error when saving or cleaning up data (full disk, database error): it loses that second and keeps blocking.
+- An approved request with data that cannot be understood (edit, turn off or delete a profile, change the approval method) is discarded with a message instead of closing the app.
+- Server tests: more time for the test database to start. The deployed server doesn't change; there is no need to update it.
 
 ## 0.7.1 (2026-11-09)
 
-- Panel del compañero: avisos de lo bloqueado por clase de cosa y por perfil, y una casilla por cada función de la app (perfiles, filtros, imágenes, ajustes sensibles…) cuyo cambio aprueba siempre el compañero, sin modo estricto.
+- Partner panel: alerts about what gets blocked by type of item and by profile, and a checkbox for each app feature (profiles, filters, images, sensitive settings…) whose changes the partner always approves, without strict mode.
 
 ## 0.7.0 (2026-11-09)
 
-- Varios bloques horarios el mismo día en un perfil (ya se admitían; ahora el editor los ordena y lo explica).
-- Panel del compañero (Cuenta): qué avisos manda el teléfono y qué protecciones valen con compañero sin activar el modo estricto, por separado para «Avisarle lo que pasa» y para el modo parental. Quitar algo lo aprueba el compañero.
+- Several time blocks on the same day in a profile (already supported; now the editor sorts them and explains it).
+- Partner panel (Account (Cuenta)): which alerts the phone sends and which protections apply with a partner without turning on strict mode, separately for "Tell them what happens" («Avisarle lo que pasa») and for parental mode. The partner approves removing anything.
 
 ## 0.6.0 (2026-11-08)
 
 **App**
-- Límite de uso con alcance: «Entre todas» (un contador por perfil) o «Cada app aparte».
-- Notificación fija y silenciosa con lo que llevas y lo que queda del límite más cercano (Ajustes → Avisos).
-- Candado por perfil, sin modo estricto: no se apaga, pausa, edita ni borra hasta cumplir los métodos de salida elegidos.
-- Desactivar el administrador (desinstalar) con compañero vinculado lo aprueba él por correo; la espera de Aprobaciones, si la hay, va antes del envío.
-- Detección de imágenes con menos falsos avisos: sensibilidad de serie «Baja», un bloqueo cuenta 6 h en el modo dinámico y umbrales más altos en los pasos 4 y 5.
-- Base de datos versión 20 (migración 19 → 20, sin pérdida de datos).
+- Usage limit with a scope: "Across all of them" («Entre todas») (one counter per profile) or "Each app separately" («Cada app aparte»).
+- Persistent, silent notification with your usage so far and what is left of the nearest limit (Settings → Alerts (Avisos)).
+- Per-profile lock, without strict mode: the profile cannot be turned off, paused, edited or deleted until you complete the exit methods you chose.
+- With a linked partner, turning off the administrator (uninstalling) is approved by them by email; the Approvals wait, if there is one, comes before the request is sent.
+- Image detection with fewer false alarms: default sensitivity "Low" («Baja»), a block counts for 6 h in dynamic mode and higher thresholds at steps 4 and 5.
+- Database version 20 (migration 19 → 20, no data loss).
 
-**Servidor**
-- Los correos salen con el diseño de la app (HTML y modo oscuro): la cola de envío guardaba solo el texto (migración 13).
-- El correo de solicitud lleva un solo botón que abre la página con «Aprobar» y «Rechazar».
+**Server**
+- Emails are sent with the app's design (HTML and dark mode): the send queue was saving only the text (migration 13).
+- The request email has a single button that opens the page with "Approve" («Aprobar») and "Reject" («Rechazar»).
 
-**Se actualiza así:** instala el APK encima de la versión anterior (misma firma) y, en el servidor, `git pull && docker compose up -d --build`.
+**How to update:** install the APK over the previous version (same signature) and, on the server, `git pull && docker compose up -d --build`.
 
-## 0.5.22 y anteriores
+## 0.5.22 and earlier
 
-Ver el historial de git: varios compañeros de responsabilidad (hasta 3), ayuda con 39 fichas, filtro adulto, detección de imágenes con GantMan y NudeNet, licencia AGPL-3.0.
+See the git history: several accountability partners (up to 3), help with 39 articles, adult filter, image detection with GantMan and NudeNet, AGPL-3.0 license.

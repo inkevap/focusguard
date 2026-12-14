@@ -1,5 +1,6 @@
 package com.focusguard.di
 
+import com.focusguard.R
 import com.focusguard.decision.BackupSettings
 import com.focusguard.data.UrgeReportSharing
 import com.focusguard.data.AssessmentStore
@@ -10,7 +11,6 @@ import com.focusguard.data.SyncSecrets
 import com.focusguard.data.SyncRepository
 import com.focusguard.data.KeystoreSyncSecrets
 import com.focusguard.data.AccountRepository
-import com.focusguard.decision.Approvals
 import com.focusguard.data.ApprovalApplier
 import com.focusguard.data.ApprovalsReport
 import com.focusguard.data.AdultFilterProvider
@@ -48,6 +48,8 @@ import com.focusguard.data.CategoryCatalog
 import com.focusguard.data.DatasetRepository
 import com.focusguard.data.DatasetStore
 import com.focusguard.data.TemplateCatalog
+import com.focusguard.ui.approvalText
+import com.focusguard.ui.text
 import com.focusguard.ui.templates.TemplatesViewModel
 import com.focusguard.data.ChangeGuard
 import com.focusguard.data.ProfileLockRepository
@@ -158,7 +160,7 @@ val appModule = module {
     }
     single { ApprovalGate(get()) }
     single { ProfileLockRepository(androidContext(), get<TrustedClock>()::now) }
-    single { ChangeGuard(get(), get(), get(), get(), get()) }
+    single { ChangeGuard(get(), get(), get(), get(), get(), androidContext().resources) }
     single { get<AppDatabase>().profilePauseDao() }
     single { get<AppDatabase>().dayRecordDao() }
     single { StreakStore(androidContext(), get(), get(), get()) }
@@ -167,7 +169,7 @@ val appModule = module {
     single { UrgeLog(get(), get()) }
     single { JournalStore(get(), get(), get()) }
     single { ProfilePauses(get(), get(), get(), get()) }
-    single { ApprovalExecutor(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    single { ApprovalExecutor(get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
     single { StepCounter(androidContext()) }
     single { EmergencyRepository(androidContext(), get(), get()) }
     single { LockStyleRepository(androidContext()) }
@@ -177,7 +179,8 @@ val appModule = module {
     single<AccountStore> { KeystoreAccountStore(androidContext()) }
     single {
         val settings = get<SettingsRepository>()
-        ServerApi(get(), { ServerUrl.normalize(settings.serverUrl.value, BuildConfig.DEBUG) }, get())
+        val context = androidContext()
+        ServerApi(get(), { ServerUrl.normalize(settings.serverUrl.value, BuildConfig.DEBUG) }, get(), lang = { context.getString(R.string.lang_code) })
     }
     single<PartnerStore> { PrefsPartnerStore(androidContext()) }
     single { HelpingRepository(get()) }
@@ -232,12 +235,14 @@ val appModule = module {
     }
     single { PartnerApprovals(get(), get<ApprovalRepository>(), get(), get<TrustedClock>()::now) }
     single {
+        val res = androidContext().resources
         ApprovalApplier(
             store = get<ApprovalRepository>(),
             consume = { get<PartnerApprovals>().consume(it) },
             apply = { get<ApprovalExecutor>().apply(it) },
             blockedReason = { get<ApprovalExecutor>().blockedReason(it) },
-            describe = { Approvals.describe(it.actionKey) },
+            errorText = { it.text(res) },
+            describe = { approvalText(res, it.actionKey) },
         )
     }
     single<EventStore> { PrefsEventStore(androidContext()) }
@@ -258,34 +263,34 @@ val appModule = module {
     single { PermissionChecker(androidContext()) }
     single { DeviceContextProvider(androidContext()) }
     factory { SubAppCatalog.load(androidContext()) }
-    viewModel { PinRecoveryViewModel(get(), get(), get(), get(), get()) }
-    viewModel { ProfilesViewModel(get(), get(), get(), get()) }
-    viewModel { ProfileEditViewModel(get(), get(), get(), get(), get(), get(), { installedPackages(androidContext()) }, get(), get()) }
-    viewModel { ProfileLockViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { ProfilePreviewViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { SessionViewModel(get(), get(), get(), get()) }
-    viewModel { AdultViewModel(get(), get(), get(), get()) }
-    viewModel { DnsViewModel(get(), get(), get()) }
-    viewModel { BackupViewModel(get(), get()) }
+    viewModel { PinRecoveryViewModel(get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { ProfilesViewModel(get(), get(), get(), get(), androidContext().resources) }
+    viewModel { ProfileEditViewModel(get(), get(), get(), get(), get(), get(), { installedPackages(androidContext()) }, get(), get(), androidContext().resources) }
+    viewModel { ProfileLockViewModel(get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { ProfilePreviewViewModel(get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { SessionViewModel(get(), get(), get(), get(), androidContext().resources) }
+    viewModel { AdultViewModel(get(), get(), get(), get(), androidContext().resources) }
+    viewModel { DnsViewModel(get(), get(), get(), androidContext().resources) }
+    viewModel { BackupViewModel(get(), get(), androidContext().resources) }
     viewModel { DnsLogViewModel(get()) }
-    viewModel { RecoveryViewModel(get()) }
-    viewModel { AssessmentViewModel(get(), get()) }
-    viewModel { UrgeReportViewModel(get(), get(), get(), get(), get()) }
-    viewModel { SleepViewModel(get(), get(), { clockPackages(androidContext()) }) }
-    viewModel { StreakViewModel(get(), get()) }
+    viewModel { RecoveryViewModel(get(), androidContext().resources) }
+    viewModel { AssessmentViewModel(get(), get(), androidContext().resources) }
+    viewModel { UrgeReportViewModel(get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { SleepViewModel(get(), get(), { clockPackages(androidContext()) }, { androidContext().getString(R.string.sleep_title) }) }
+    viewModel { StreakViewModel(get(), get(), androidContext().resources) }
     viewModel { UrgeViewModel(get()) }
-    viewModel { HabitsViewModel(get(), get()) }
+    viewModel { HabitsViewModel(get(), get(), androidContext().resources) }
     viewModel { WeeklyViewModel(get(), get(), get(), get()) }
-    viewModel { JournalViewModel(get(), get()) }
-    viewModel { EmergencyViewModel(get(), get(), get(), get(), get()) }
+    viewModel { JournalViewModel(get(), get(), androidContext().resources) }
+    viewModel { EmergencyViewModel(get(), get(), get(), get(), get(), androidContext().resources) }
     viewModel { TroubleshooterViewModel(get(), get(), get(), get()) }
     viewModel { TemplatesViewModel(get(), get(), get(), { installedPackages(androidContext()) }) }
-    viewModel { StrictViewModel(get(), get(), get(), get(), get<ApprovalRepository>(), get()) }
-    viewModel { ApprovalsViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { OnboardingViewModel(get(), get(), get(), { installedPackages(androidContext()) }) }
+    viewModel { StrictViewModel(get(), get(), get(), get(), get<ApprovalRepository>(), get(), androidContext().resources) }
+    viewModel { ApprovalsViewModel(get(), get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { OnboardingViewModel(get(), get(), get(), { installedPackages(androidContext()) }, androidContext().resources) }
     viewModel { SavedNotificationsViewModel(get(), androidContext()) }
     viewModel { StatsViewModel(get(), androidContext(), get(), get(), get(), get(), get()) }
-    viewModel { AccountViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { SettingsViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { ProtectionViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { AccountViewModel(get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { SettingsViewModel(get(), get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
+    viewModel { ProtectionViewModel(get(), get(), get(), get(), get(), get(), get(), get(), androidContext().resources) }
 }

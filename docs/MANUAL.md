@@ -1,6 +1,8 @@
+[English](en/MANUAL.md) · [Español](MANUAL.md)
+
 # Manual de FocusGuard
 
-Para qué sirve cada sección y cada opción de la app, con ejemplos y excepciones. Está redactado a partir de las pantallas reales; si una función cambia, este manual debe cambiar con ella (la sección **Ayuda** de la app resume lo esencial y sale de `HelpTopics.kt`).
+Para qué sirve cada sección y cada opción de la app, con ejemplos y excepciones. Al día con la versión 0.9.2 (lo que es posterior se indica). Está redactado a partir de las pantallas reales; si una función cambia, este manual debe cambiar con ella (la sección **Ayuda** de la app resume lo esencial y sale de `HelpTopics.kt`).
 
 ## Índice
 
@@ -25,13 +27,14 @@ Para qué sirve cada sección y cada opción de la app, con ejemplos y excepcion
 
 FocusGuard bloquea las apps y las webs que tú elijas, a las horas que elijas, y te frena cuando quieres saltarte tus propias reglas. Todas las funciones están disponibles siempre: no hay planes de pago ni anuncios.
 
-**Cuatro pestañas** abajo:
+**Cinco pestañas** abajo:
 
 | Pestaña | Para qué |
 |---|---|
-| **Inicio** | Ver qué está bloqueado ahora, crear perfiles y lanzar sesiones rápidas |
-| **Estadísticas** | Cuánto usas el teléfono y cuántas veces te frenó el bloqueo |
-| **Protección** | Lo que evita que te saltes tus reglas: modo estricto, aprobaciones, contenido adulto, filtro DNS |
+| **Inicio** | Ver qué está bloqueado ahora y lanzar sesiones rápidas |
+| **Perfiles** | Crear, editar, encender y apagar tus perfiles |
+| **Progreso** | Racha, estadísticas, informes, diario, programa, test y hábitos |
+| **Protección** | Lo que evita que te saltes tus reglas: modo estricto, aprobaciones, contenido adulto, filtro DNS, detección de imágenes |
 | **Ajustes** | Tu cuenta, avisos, copia de seguridad, ayuda y aspecto de la app |
 
 Tres ideas explican casi todo:
@@ -40,7 +43,7 @@ Tres ideas explican casi todo:
 - **Aprobación**: para **aflojar** una protección (apagar un perfil, quitar una web…) tienes que pedir permiso. Para **endurecer** (añadir, crear, encender) no hace falta nada.
 - **Compañero**: una persona de confianza que recibe avisos y puede aprobar o rechazar tus cambios desde su correo.
 
-**Siempre funciona, pase lo que pase:** las llamadas, las emergencias y la propia FocusGuard nunca se bloquean.
+**Siempre funciona, pase lo que pase:** las llamadas, las emergencias, la propia FocusGuard y la pantalla de inicio, el teclado y la app de teléfono que estés usando nunca se bloquean.
 
 **Lo que necesita para funcionar:** unos permisos que Android obliga a activar a mano (sección 7.9). Sin el de accesibilidad la app no puede ver qué tienes abierto.
 
@@ -50,24 +53,26 @@ Tres ideas explican casi todo:
 
 La pantalla principal. De arriba abajo:
 
-- **Titular de estado**: cuántos perfiles te están protegiendo ahora, y si falta algún permiso (con un botón para darlo).
-- **Bloquear ya** y **Enfoque**: dos accesos a sesiones rápidas (sección 4).
-- **Racha**: tus días seguidos de meta lograda (sección 9.2).
-- **Tengo un impulso**, **Dormir**, **Diario**, **Programa de recuperación**, **Test de adicción**: herramientas de bienestar (sección 9).
-- **Ayúdame**: el botón de pánico (sección 4.3).
-- **Plantillas de perfil**: perfiles listos para crear con un toque (sección 3.9).
-- **Tus perfiles**: la lista, con un interruptor para encender o apagar cada uno. Tocar un perfil lo abre para editarlo; con el modo estricto activo se abre solo para verlo.
-- **Nuevo perfil** (botón flotante): crea uno desde cero.
+- **Titular de estado**: cuántos perfiles están bloqueando ahora, o cuántos permisos faltan (con «Dar permisos»).
+- **Bloquear ya**, **Enfoque** y **Dormir**: sesiones rápidas (sección 4).
+- **Tengo un impulso**: cuenta atrás con respiración (sección 9.1).
+- **En curso**: las sesiones activas. Las que se pueden acabar antes tienen el botón «Terminar».
+- **Tu racha**: tus días seguidos de meta lograda (sección 9.2).
+- **Ayúdame**: el botón de pánico (sección 4.3). Mientras está en marcha se ve en «En curso».
 
-Sin perfiles, Inicio muestra una pantalla de arranque con «Crear mi primer perfil» y las opciones de bloquear ya.
-
-**Apagar un perfil** con su interruptor cuenta como aflojar: con aprobaciones activadas crea una solicitud, y con el modo estricto no se puede.
+Los perfiles tienen su propia pestaña (sección 3).
 
 ---
 
 ## 3. Perfiles
 
 Un perfil es un conjunto de apps y webs que se bloquean (o, al revés, las únicas permitidas), con un horario, condiciones y, si quieres, un límite de uso. Puedes tener varios a la vez: si **cualquiera** bloquea algo, se bloquea.
+
+**La pestaña Perfiles** tiene la lista, con un interruptor por perfil, y «Nuevo» arriba. Sin perfiles muestra «Crear mi primer perfil». Debajo están **Plantillas** (sección 3.9) y **Quitar bloqueos** (sección 4.5). Tocar un perfil lo abre; con el modo estricto activo no se pueden guardar cambios.
+
+**Apagar un perfil** con su interruptor cuenta como aflojar: con aprobaciones activadas crea una solicitud, y con el modo estricto no se puede.
+
+Un perfil nuevo ofrece **Empezar desde**: «Plantillas» (horarios ya preparados) o «Block Me» (días y horas en un paso, con unos minutos de emergencia al día si quieres).
 
 ### 3.1 Nombre
 
@@ -123,21 +128,21 @@ Deja de bloquear un rato (5, 10, 15, 30 min…) y se reanuda solo. Con aprobacio
 
 ### 3.8 Vista previa y modo estricto
 
-La vista previa muestra, sin poder cambiar nada, cómo está configurado el perfil, si está activo ahora y cuánto falta. Es lo que ves al tocar un perfil con el modo estricto activo.
+«Vista previa» muestra cómo está configurado el perfil, si está activo ahora y cuánto falta. Con el modo estricto activo no se puede editar desde ahí.
 
 **Candado de un perfil.** En la pantalla de edición de un perfil ya creado, la tarjeta «Candado del perfil» lo protege **sin activar el modo estricto**: mientras está puesto no se puede apagar, pausar, editar ni borrar ese perfil (los demás siguen libres). Al ponerlo eliges uno o varios métodos de salida y hay que cumplirlos **todos** para quitarlo: esperar un tiempo, pedirlo y esperar (se concede tras la espera y vale 10 minutos), cargador conectado, escribir el PIN o que lo apruebe tu compañero por correo. Con el compañero entre los métodos, «Pedir quitar el candado» le manda el correo. «Seguir el horario» no se ofrece. Si el compañero se da de baja, el candado no se queda cerrado para siempre: pasadas 72 h se puede quitar. El candado no se guarda en las copias de seguridad ni se sincroniza entre teléfonos.
 
 **Bloquear la edición hasta una hora.** Una variante del candado: eliges una hora, como mucho a 24 h, y hasta entonces no se puede apagar, pausar, editar ni borrar el perfil. No se puede quitar antes.
 
-**Duplicar un horario.** Crea una copia apagada y sin candado, con «(copia)» en el nombre.
+**Duplicar un perfil.** Crea una copia apagada y sin candado, con «(copia)» en el nombre.
 
 ### 3.9 Plantillas de perfil
 
-Inicio → **Plantillas de perfil**. Cada tarjeta dice qué incluiría **en tu teléfono** («4 apps instaladas · 6 webs · 45 min al día») y «Crear perfil» lo crea y lo abre para editarlo. Hay plantillas generales (redes, vídeo, juegos, apuestas, citas, noticias, compras, música, mensajería con horario, concentración para estudiar, descanso nocturno) y, si tu app las trae, una sección **«Para ti»**. Crear nunca afloja nada, así que no pide aprobación.
+Perfiles → **Plantillas**. Cada tarjeta dice qué incluiría **en tu teléfono** («4 apps instaladas · 6 webs · 45 min al día») y al tocarla se crea el perfil y se abre para editarlo. Hay plantillas generales (redes, vídeo, juegos, apuestas, citas, noticias, compras, música, mensajería con horario, concentración para estudiar, descanso nocturno) y, si tu app las trae, una sección **«Para ti»**. Crear nunca afloja nada, así que no pide aprobación.
 
 ### 3.10 Qué cambios piden aprobación
 
-Aflojar: quitar una app o web del perfil, quitar una categoría, apagarlo, borrarlo, ponerle un límite a uno que bloqueaba siempre, subir un límite, acortar o quitar un horario, aflojar condiciones, pausarlo. Pasar un límite de «Entre todas» a «Cada app aparte» también cuenta como aflojar. Quitar el candado de un perfil no pasa por aquí: se quita cumpliendo los métodos que se eligieron al ponerlo. Endurecer o añadir es libre.
+Aflojar: quitar una app o web del perfil, quitar una categoría, apagarlo, borrarlo, ponerle un límite a uno que bloqueaba siempre, subir un límite, acortar o quitar un horario, aflojar condiciones, pausarlo. Pasar un límite de «Entre todas» a «Cada app aparte» también cuenta como aflojar. Quitar el candado de un perfil no pasa por aquí: se quita cumpliendo los métodos que se eligieron al ponerlo. Endurecer o añadir es libre. Una excepción: en un perfil que está siempre activo, añadir la primera condición pide aprobación, también con «basta con una».
 
 ---
 
@@ -149,19 +154,25 @@ Cuatro herramientas distintas. Se confunden, así que van juntas:
 |---|---|---|---|---|
 | Qué hace | Bloquea lo que elijas ahora | Alterna foco (bloquea) y descanso (no) | Bloquea **todo** el teléfono | Bloquea todo **hasta la hora de despertar** |
 | Para qué | «45 min sin redes» | Estudiar con técnica Pomodoro | Un impulso fuerte | Que el teléfono no te quite el sueño |
-| ¿Se puede terminar antes? | Sí (con modo estricto no; con aprobaciones, pide) | Sí, igual | **No**, ni con aprobación | **No**, ni con aprobación |
+| ¿Se puede terminar antes? | Según lo que elijas al empezar (4.1) | Sí (con modo estricto no; con aprobaciones, pide) | **No**, ni con aprobación | **No**, ni con aprobación |
 
 ### 4.1 Bloquear ya
 
-Elige **qué** (apps y webs, en modo «bloquear esto» o «permitir solo esto») y **cuánto tiempo** con la rueda de horas y minutos (o los atajos 15 min, 30 min, 1 h, 2 h). Debajo ves a qué hora termina. No crea un perfil permanente: desaparece al acabar.
+Elige **qué** (apps y webs, en modo «bloquear esto» o «permitir solo esto») y **cuánto tiempo**: un atajo (15 min, 30 min, 1 h, 2 h) u «Otra duración», donde deslizas o ajustas de 5 en 5 y ves a qué hora termina. No crea un perfil permanente: desaparece al acabar.
+
+En **Cómo se puede terminar** decides, antes de empezar y sin poder cambiarlo después:
+
+- **Cuando yo quiera**: con «Terminar» en Inicio (el modo estricto o las aprobaciones lo frenan).
+- **Solo cuando acabe el tiempo**: no hay vuelta atrás, ni con aprobación.
+- **Antes, si se cumple algo**: llegar a un lugar, conectar el cargador, conectarte a un Wi-Fi o a un dispositivo Bluetooth, o esperar un rato y pedir aprobación. Basta una. Sin los permisos, las de lugar, Wi-Fi y Bluetooth no se cumplen nunca.
 
 ### 4.2 Enfoque (Pomodoro)
 
-Foco, descanso y número de bloques. Atajos 25/5, 50/10 y 90/20, con «−» y «+». Resume el total («4 bloques · 1 h 55 min») y a qué hora termina. Solo bloquea durante los focos y avisa al cambiar de fase.
+Foco, descanso y número de bloques. Atajos 25/5, 50/10 y 90/20, con «−» y «+». Resume el total («4 bloques · 1 h 55 min en total»). Solo bloquea durante los focos y avisa al cambiar de fase.
 
 ### 4.3 Ayúdame
 
-El botón de pánico. Eliges un tiempo y durante todo él se bloquea **todo el teléfono** salvo llamadas, emergencias, FocusGuard y las apps que tengas en la lista de ignoradas, si las dejas libres también aquí (7.10). Pide confirmar («No podrás deshacerlo hasta que termine el tiempo»). **No se puede deshacer**, ni con una aprobación. Muestra la cuenta atrás en la app y en el widget, y puede avisar a tu compañero. Está pensado para un impulso, no para planificar.
+El botón de pánico. Eliges un tiempo y durante todo él se bloquea **todo el teléfono** salvo llamadas, emergencias, FocusGuard, la pantalla de inicio, el teclado y las apps que tengas en la lista de ignoradas, si las dejas libres también aquí (7.10). Mientras dura tienes un ejercicio de respiración opcional. Pide confirmar («No podrás deshacerlo hasta que termine el tiempo»). **No se puede deshacer**, ni con una aprobación. Muestra la cuenta atrás en la app y en el widget, y puede avisar a tu compañero. Está pensado para un impulso, no para planificar.
 
 ### 4.4 Dormir
 
@@ -169,7 +180,7 @@ Bloquea el teléfono **hasta la hora a la que despiertas**, no durante un númer
 
 ### 4.5 Quitar todos los bloqueos
 
-Acceso (también un atajo de pulsación larga del icono) que pide apagar de una vez todos los perfiles encendidos. Cada uno sigue su camino: con el modo estricto no se hace nada, con aprobaciones crea **una solicitud por perfil**, y sin ellas se apagan. No toca las sesiones en curso ni Ayúdame.
+Perfiles → **Quitar bloqueos** (también un atajo de pulsación larga del icono) pide apagar de una vez todos los perfiles encendidos. Cada uno sigue su camino: con el modo estricto no se hace nada, con aprobaciones crea **una solicitud por perfil**, y sin ellas se apagan. Un perfil que no se puede tocar no frena a los demás. No toca las sesiones en curso ni Ayúdame.
 
 ---
 
@@ -191,11 +202,13 @@ No sirve para las protecciones (modo estricto, administrador): solo para bloqueo
 
 ### 5.3 Reportar un bloqueo erróneo
 
-Desde la pantalla de bloqueo puedes avisar de que algo no debía bloquearse; se envía al servidor para revisar las listas.
+Si el filtro de contenido adulto bloquea algo por error, puedes avisar desde la pantalla de bloqueo; se envía al servidor para revisar las listas. Hace falta cuenta.
 
 ---
 
 ## 6. Estadísticas
+
+Están en la pestaña **Progreso** → «Estadísticas» e «Informe semanal».
 
 - **Uso**: tiempo medio al día, comparación con la semana anterior, gráfico de la semana, y por día: apps más usadas, webs (si las guardas), bloqueos, evitados y desbloqueos.
 - **Informe semanal**: resumen de la semana: uso, mejor y peor día, racha lograda, impulsos dejados pasar y cedidos.
@@ -207,7 +220,12 @@ Desde la pantalla de bloqueo puedes avisar de que algo no debía bloquearse; se 
 
 ## 7. Protección
 
-La pestaña de lo que evita que te saltes tus reglas.
+La pestaña de lo que evita que te saltes tus reglas. Arriba dice si falta algún permiso. Debajo:
+
+- **Compromiso**: modo estricto, aprobaciones, contra la desinstalación.
+- **Filtros**: contenido adulto, búsqueda segura sin VPN, listas y excepciones, filtro DNS, detección de imágenes.
+- **Más bloqueos**: apps recién instaladas, navegadores, webs bloqueadas, apps ignoradas, ventanas flotantes, música y vídeo.
+- Al final: «¿Algo no bloquea?» y «Permisos».
 
 ### 7.1 Modo estricto
 
@@ -234,22 +252,28 @@ Cómo se aprueba aflojar algo. Eliges **un** método:
 
 La pantalla muestra las **solicitudes pendientes** (cuándo se pidieron, cuándo caducan) y permite **cancelarlas**. Lo que aprueba tu compañero se **aplica solo**, sin pulsar nada. Una solicitud al compañero caduca a las 48 h y puedes crear como mucho 5 en 24 h.
 
+Mientras hay una solicitud pendiente sobre un ajuste (políticas, vigilancia, sensibilidad o panel del compañero), ese ajuste no se puede cambiar hasta completarla o cancelarla.
+
 **El correo del compañero** lleva el diseño de la app (con modo oscuro) y **un solo botón**, «Revisar la solicitud», que abre una página con el cambio pedido y los dos botones, «Aprobar el cambio» y «Rechazar el cambio». Abrir el enlace no decide nada: hace falta pulsar uno. Solo en la solicitud de desactivar el administrador (desinstalar), si en Aprobaciones elegiste una espera de 24 h o 72 h, esa espera va **antes** de mandarle el correo; en el resto de cambios, el método elegido sustituye al compañero.
 
 ### 7.3 Contenido adulto
 
-**Viene activado.** Bloquea las webs de contenido adulto (incluido el manga para adultos) con las listas del servidor y las tuyas. Se actualiza solo con internet. Apagarlo pide aprobación y **se enciende solo pasado un tiempo**. Dentro:
+**Viene activado.** Bloquea las webs de contenido adulto (incluido el manga para adultos) con las listas del servidor y las tuyas. Se actualiza solo con internet. Se apaga en Protección → «Contenido adulto»; hacerlo pide aprobación y **se enciende solo pasado un día**. En «Listas, palabras y excepciones»:
 
 - **Tus palabras y webs**: añadir es libre; quitar pide aprobación.
 - **Dejar pasar**: para algo que se bloquea sin ser contenido adulto; hay que escribir a mano una frase de confirmación.
+- **Apps cuyo texto no se lee**: en apps de notas, documentos, agenda y similares no se mira el texto. Puedes añadir más (pide aprobación). Los navegadores se miran siempre.
+- **Actualizar ahora**: baja las listas sin esperar.
 
-**Detección de imágenes.** Apagada de serie. Captura la pantalla y dos modelos en el teléfono (GantMan y NudeNet) puntúan lo explícito y lo sugerente; solo el nivel explícito, tras confirmarse, tapa la pantalla. En Ajustes, en la tarjeta de detección de imágenes:
+**Detección de imágenes.** Apagada de serie. Necesita Android 11 o superior. Captura la pantalla y dos modelos en el teléfono (GantMan y NudeNet) puntúan lo explícito y lo sugerente; solo el nivel explícito, tras confirmarse, tapa la pantalla. No mira la cámara ni el visor de fotos del teléfono. Se configura en Protección → **Detección de imágenes**:
 
 - **Sensibilidad**, de «Mínima» a «Máxima»; de serie **«Baja»** (nivel 2). Subirla es libre; bajarla pide aprobación si hay compañero.
 - **Modo dinámico**: cuantos más bloqueos explícitos haya en el periodo, más sube el nivel de alerta (1 bloqueo, nivel 1; 3, nivel 2; 6, nivel 3). Cada nivel captura un 20 % más seguido y sube la sensibilidad un paso. De serie un bloqueo **cuenta 6 h** y el nivel sube hasta el 2.
 - **Vigilancia tras lo explícito** y **avisos de lo sugerente**, con sus plazos.
-- **Bloquear pestañas privadas** (encendido de serie): las pestañas privadas de los navegadores (Brave, incógnito de Chrome) protegen la pantalla y la captura sale negra, así que no se pueden revisar. Con la detección encendida, un navegador en una pestaña privada se bloquea con un motivo propio; las apps que no son navegadores no. Encenderlo es libre; apagarlo pide aprobación si hay compañero.
+- **Bloquear pestañas privadas** (encendido de serie): las pestañas privadas de los navegadores (Brave, incógnito de Chrome) protegen la pantalla y la captura sale negra, así que no se pueden revisar. Con la detección encendida, un navegador en una pestaña privada se bloquea con un motivo propio; las apps que no son navegadores no. Encenderlo es libre; apagarlo pide aprobación si hay compañero. Con él encendido también se cierran las páginas de experimentos (`chrome://flags`, `brave://flags`…).
 - **Preparar navegadores**: abre Chrome, Brave y los demás navegadores basados en Chromium que tengas, pone «Incognito Screenshot» en Enabled y los reinicia. Así sus pestañas privadas se pueden revisar en vez de bloquearse. No toques la pantalla mientras trabaja (unos 20 s por navegador). Si un navegador sale con «Hazlo a mano», sigue las instrucciones de esa pantalla. Samsung Internet y Firefox no tienen esa opción.
+
+Desde la 0.9.2 los pasos 3 a 5 de sensibilidad son más holgados, para que manos, vídeos y tonos piel salten menos.
 
 Los valores guardados en un teléfono no cambian al actualizar; solo los de serie.
 
@@ -275,7 +299,7 @@ Intenta cerrar la ventana de imagen en imagen de una app bloqueada. Depende del 
 
 ### 7.8 Contra la desinstalación
 
-Mientras el **administrador del dispositivo** esté activo, Android no deja desinstalar FocusGuard (ni con `adb`). **Desactivarlo cuesta**: la pantalla de ajustes donde se desactiva se cierra (haya o no modo estricto), salvo que pidas permiso aquí («Pedir permiso para desactivarlo»). Con aprobaciones se crea la solicitud y, al aprobarse, se abre una ventana de **10 minutos**. Entrar en esa pantalla avisa a tu compañero. **Con un compañero vinculado, pedir ese permiso siempre lo aprueba él por correo**, aunque en Aprobaciones hayas elegido otro método; si elegiste esperar 24 h o 72 h, esa espera va antes de mandarle el correo. Sin compañero se aplica el método de siempre.
+Mientras el **administrador del dispositivo** esté activo, Android no deja desinstalar FocusGuard (ni con `adb`). **Desactivarlo cuesta**: las pantallas de ajustes donde se desactivan el administrador o la accesibilidad de FocusGuard se cierran (haya o no modo estricto), salvo que pidas permiso aquí («Pedir permiso para desactivarlos»). Con aprobaciones se crea la solicitud y, al aprobarse, se abre una ventana de **10 minutos**. Entrar en esa pantalla avisa a tu compañero. **Con un compañero vinculado, pedir ese permiso siempre lo aprueba él por correo**, aunque en Aprobaciones hayas elegido otro método; si elegiste esperar 24 h o 72 h, esa espera va antes de mandarle el correo. Sin compañero se aplica el método de siempre.
 
 No frena: el modo seguro, el restablecimiento de fábrica.
 
@@ -299,17 +323,18 @@ Ninguno lo concede la app por ti: se activan desde los ajustes de Android.
 
 ### 7.10 Otras protecciones
 
-- **Pausar música o vídeo**: al bloquear en pantalla una app que está sonando, se le manda pausa. Necesita el acceso a las notificaciones.
+- **Pausar música y vídeo**: al bloquear en pantalla una app que está sonando, se le manda pausa. Necesita el acceso a las notificaciones.
+- **Pantalla dividida**: si una de las dos apps está bloqueada por tus perfiles, se cierra la división. Con «Impedir la pantalla dividida» (modo estricto o compañero) se cierra cualquier división.
 - **Apps ignoradas**: no las bloquean los perfiles y no salen en las estadísticas. Con «Libres también en Ayúdame y Dormir» (encendido de serie) eliges si también escapan de esos dos; apagarlo es libre y encenderlo pide lo mismo que añadir una app. El filtro adulto, las apps nuevas y los navegadores dentro de apps siguen valiendo. Añadir una pide aprobación y no se puede con Ayúdame, Dormir ni un candado activos; los navegadores no se pueden ignorar.
-- **Navegadores que no se pueden leer**: apagado de serie. Bloquea los navegadores cuya barra de direcciones la app no sabe leer, con excepciones. Apagarlo o añadir una excepción pide aprobación.
-- **Redirección**: en lugar de la página en blanco puedes elegir una dirección (Android 11 o superior). No puede ser adulta ni estar bloqueada; si al abrirla se bloquea, se usa la página en blanco.
+- **Navegadores no compatibles**: apagado de serie. Bloquea los navegadores cuya barra de direcciones la app no sabe leer, con excepciones. Apagarlo o añadir una excepción pide aprobación.
+- **Al bloquear una web**: en lugar de la página en blanco puedes elegir una dirección (Android 11 o superior). No puede ser adulta ni estar bloqueada; si al abrirla se bloquea, se usa la página en blanco.
 - **Búsqueda segura sin VPN**: apagada de serie (Android 11 o superior). Reescribe la dirección de las búsquedas en Google, Bing, Yahoo, Yandex y DuckDuckGo. Para YouTube hace falta el filtro DNS.
 
 ---
 
 ## 8. Cuenta, compañero y copias
 
-Ajustes → **Cuenta y compañero**.
+Ajustes → **Cuenta** (la fila «Compañero» de Ajustes abre la misma pantalla).
 
 ### 8.1 Cuenta
 
@@ -319,14 +344,18 @@ Correo y contraseña en **tu** servidor (sin inicio con redes sociales). Hay que
 
 Lo invitas por correo y **tiene que aceptar** (el enlace vale 7 días). Cuando acepta, te llega una notificación. Recibe avisos (intentos de apagar la protección, bloqueos urgentes) y aprueba o rechaza tus solicitudes con un botón en su correo. Quitarlo también lo tiene que aprobar él. Si ya tienes un compañero que aceptó, **invitar a otro también lo tiene que aprobar**; mientras nadie haya aceptado solo puede haber una invitación pendiente.
 
-- **Avisos del teléfono**: qué le llega. Se pueden apagar con aprobación.
+Puedes tener **hasta tres compañeros**. Cada solicitud les llega a todos y basta con que uno la apruebe. Quitar a un compañero lo aprueba él.
+
+Sin sesión iniciada no cuenta ningún compañero guardado de antes: los cambios no le piden aprobación.
+
+- **Avisarle de lo que pasa**: apagarlo lo tiene que aprobar él.
 - **Modo parental**: todos tus cambios pasan por él.
 - **Cerrar sesión** con un compañero activo pide aprobación (callaría sus avisos).
 - **Personas a las que ayudas**: si tú eres compañero de alguien.
 
 ### 8.3 Copia de seguridad en el servidor
 
-Guarda tu configuración **cifrada con una frase que solo tú sabes**: el servidor guarda bytes que no puede leer. Sin la frase no se recupera; se avisa antes de guardar. **Restaurar solo añade perfiles** y nunca quita ni afloja una protección que ya tengas. Se puede borrar del servidor.
+Ajustes → **Copia de seguridad**. Guarda tu configuración (perfiles, ajustes, pantalla de bloqueo y modo estricto) **cifrada con una frase que solo tú sabes**: el servidor guarda bytes que no puede leer. Sin la frase no se recupera; se avisa antes de guardar. **Restaurar solo añade perfiles** y nunca quita ni afloja una protección que ya tengas. Se puede borrar del servidor.
 
 ### 8.4 Sincronizar varios dispositivos
 
@@ -334,18 +363,18 @@ Con la misma frase en todos, se sincronizan listas e interruptores cada pocas ho
 
 ### 8.5 Copia a un archivo
 
-En Ajustes: guarda perfiles y ajustes en un archivo. **No incluye** el modo estricto, el PIN ni los lugares (Wi-Fi y ubicación). Al importar solo se añaden perfiles nuevos.
+Ajustes → **Copia en un archivo**: guarda perfiles y ajustes en un archivo. **No incluye** el modo estricto, el PIN ni los lugares (Wi-Fi y ubicación). Al importar solo se añaden perfiles nuevos.
 
 ### 8.6 Servidor
 
-La dirección de tu servidor FocusGuard. Cambiarla pide aprobación (de él salen las listas de bloqueo).
+La dirección de tu servidor FocusGuard (solo https), en Cuenta → «Servidor». Para cambiarla hay que cerrar antes la sesión. Cambiarla pide aprobación (de él salen las listas de bloqueo).
 
 ---
 
-**Qué se le avisa y qué se protege.** Con un compañero activo, la tarjeta del mismo nombre en Cuenta tiene dos pestañas, «Avisarle lo que pasa» y «Modo parental»; vale la del modo en uso. En cada una eliges:
+**Qué se le avisa y qué se protege.** Con un compañero activo, Cuenta → «Compañero de responsabilidad» → «Qué se le avisa y qué se protege» tiene dos pestañas, «Avisarle lo que pasa» y «Modo parental»; vale la del modo en uso. En cada una eliges:
 
-- **Qué se le avisa**: cada aviso que manda el teléfono (intentar abrir algo bloqueado, entrar en los ajustes que desactivan la protección, desinstalar, apagar una protección, pánico, desbloqueo de emergencia, cambiar el icono, total diario de DNS y resumen semanal de impulsos). Un aviso apagado no sale del teléfono.
-- **De lo bloqueado, de qué se le avisa**: dentro del aviso «intenta abrir algo bloqueado», eliges por clase de cosa (apps y webs de perfiles, lo no permitido, límites agotados, secciones de apps, apps recién instaladas, navegadores integrados, contenido adulto, imágenes explícitas) y por perfil.
+- **Qué se le avisa**: cada aviso que manda el teléfono (intentar abrir algo bloqueado, entrar en los ajustes que desactivan la protección, desinstalar, apagar una protección, pedir el código para recuperar el PIN o patrón, pánico, desbloqueo de emergencia, cambiar el icono, total diario de DNS y resumen semanal de impulsos). Un aviso apagado no sale del teléfono.
+- **De lo bloqueado, de qué se le avisa**: dentro del aviso «intenta abrir algo bloqueado», eliges por clase de cosa (apps y webs de perfiles, lo no permitido, límites agotados, secciones de apps, apps recién instaladas, navegadores integrados, navegadores no compatibles, contenido adulto, imágenes explícitas, pestañas privadas) y por perfil.
 - **Qué cambios aprueba él**: una casilla por cada función de la app cuyo cambio pasa siempre por el compañero, aunque no haya modo estricto: perfiles (editar, apagar, borrar, límites y horarios), pausas, filtro adulto, filtro DNS, detección de imágenes, apps recién instaladas, navegadores integrados, ventanas flotantes, modo de aprobación, inicio del día, servidor y sesión, ajustes del compañero (incluido este panel), icono de la app y restaurar la racha.
 - **Qué pantallas se cierran con tu compañero**: las mismas protecciones del modo estricto (ajustes que desactivan la app, apps recientes, pantalla dividida, menú de apagado, panel de notificaciones, compras, administrador de tareas, ahorro de batería), pero valen siempre que haya compañero, **sin activar el modo estricto**. «Los cambios de perfiles los aprueba él» manda editar, apagar o borrar perfiles y aflojar listas por su aprobación en vez de rechazarlos.
 
@@ -353,7 +382,7 @@ Poner más avisos o más protecciones es libre; apagar un aviso o quitar una pro
 
 ## 9. Bienestar y recuperación
 
-Herramientas de apoyo; **no bloquean nada** salvo donde se dice. Lo que escribes en ellas **no sale del teléfono**.
+Herramientas de apoyo; **no bloquean nada** salvo donde se dice. Lo que escribes en ellas **no sale del teléfono**. «Tengo un impulso» está en Inicio; la racha, el informe de impulsos, el diario, el programa, el test y los hábitos, en la pestaña **Progreso**.
 
 ### 9.1 Impulso («Tengo un impulso»)
 
@@ -381,7 +410,7 @@ Cuántos impulsos, a qué hora llegan y qué los desencadena. Si lo permites, tu
 
 ### 9.7 Hábitos y recordatorios
 
-Ajustes → Hábitos. Son **avisos, no bloqueos**:
+Progreso → **Hábitos y recordatorios**. Son **avisos, no bloqueos**:
 
 - **Aviso de tiempo**: una notificación cuando llevas un rato seguido con el teléfono.
 - **Recordatorios**: a la misma hora cada día (beber agua, caminar, llamar a alguien). Hasta un máximo.
@@ -393,18 +422,20 @@ Ajustes → Hábitos. Son **avisos, no bloqueos**:
 
 | Opción | Para qué |
 |---|---|
-| **Cuenta y compañero** | Sección 8 |
-| **Ayuda** | Fichas con buscador, ejemplos y excepciones, y botón para abrir cada pantalla |
-| **Repetir el asistente de bienvenida** | Vuelve al asistente. Solo crea un perfil; no afloja nada |
-| **Hábitos y recordatorios** | Sección 9.7 |
+| **Cuenta** y **Compañero** | Sección 8 |
+| **Copia de seguridad** | Sección 8.3 |
+| **Copia en un archivo** | Sección 8.5 |
 | **Pantalla de bloqueo** | Mensaje propio, mensaje distinto por app, frases motivadoras rotativas, frase cuando intentan salir de FocusGuard, color y emoji |
 | **Icono de la app** | Cambia el icono y el nombre (por ejemplo, «Notas» o «Calculadora») para pasar desapercibida. Pide aprobación |
 | **Inicio del día** | Hora a la que se reinician los límites diarios (por ejemplo 04:00 si duermes de madrugada) |
 | **Avisos** | Antes de que empiece un horario, antes de que se acabe un límite, cuánto te queda mientras usas una app con límite (notificación fija), cuando termina un horario, cuando una pausa va a terminar, una frase cada día, resumen de la semana, tu racha |
-| **Notificaciones guardadas** | Las notificaciones de apps bloqueadas se guardan 7 días en el teléfono para verlas después. Hace falta dar acceso a las notificaciones |
+| **Notificaciones de apps** | Quitar las de apps bloqueadas y guardarlas 7 días en el teléfono para verlas después; esconder 24 h el aviso del sistema de que FocusGuard sigue funcionando. Hace falta dar acceso a las notificaciones |
 | **Estadísticas de navegación** | Guardar webs visitadas (solo el dominio, 35 días) y contar el tiempo en incógnito |
-| **Copia a un archivo** | Sección 8.5 |
-| **PIN o patrón** | Se pide al abrir FocusGuard, y otra vez cada vez que sales de ella. El patrón une al menos 4 puntos y no sirve como PIN del modo estricto. Si lo olvidas, con la sesión iniciada puedes pedir un código a tu correo: abre la app y, sin modo estricto ni candado de perfil, deja poner uno nuevo. El compañero recibe un aviso |
+| **Ayuda** | Fichas con buscador, ejemplos y excepciones, y botón para abrir cada pantalla |
+| **Apoyar el proyecto** | Abre la página de Ko-fi. La app sigue sin funciones de pago (posterior a la 0.9.2) |
+| **Registro de fallos** | Los fallos de la app, los 60 más recientes. Se quedan en el teléfono; se pueden copiar o borrar |
+| **Repetir la bienvenida** | Vuelve al asistente. Solo crea un perfil; no afloja nada |
+| **PIN o patrón** | Se pide al abrir FocusGuard, y otra vez cada vez que sales de ella (girar la pantalla no cuenta). El patrón une al menos 4 puntos y no sirve como PIN del modo estricto. Si lo olvidas, con la sesión iniciada puedes pedir un código a tu correo: abre la app y, sin modo estricto ni candado de perfil, deja poner uno nuevo. El compañero recibe un aviso |
 
 ---
 
@@ -419,7 +450,7 @@ Nueve pasos la primera vez (y repetible desde Ajustes). Se puede volver atrás y
 5. **Contenido adulto**: ya activado; solo informa.
 6. **Compañero** (opcional): solo informa; lo configuras después.
 7. **Modo estricto y emergencia**: explicados; se recomienda activar el estricto tras la primera semana.
-8. **Permisos**: uno por uno, con comprobación al volver.
+8. **Permisos**: los imprescindibles, uno por uno, con comprobación al volver.
 9. **Prueba**: ves la pantalla de bloqueo de ejemplo.
 
 Al terminar queda creado **«Mi primer perfil»**. El asistente nunca apaga ni afloja nada.
@@ -428,8 +459,8 @@ Al terminar queda creado **«Mi primer perfil»**. El asistente nunca apaga ni a
 
 ## 12. Widgets y accesos directos
 
-- **Widgets** de la pantalla de inicio: estado de los perfiles y la racha, bloquear ya, y **Ayúdame** con su cuenta atrás.
-- **Pulsación larga del icono**: cuatro atajos: Ayúdame, Bloquear ya, Quitar bloqueos e Impulso. Solo abren la pantalla: no cambian nada hasta que confirmas dentro de la app.
+- **Widgets** de la pantalla de inicio: «FocusGuard: estado» (perfiles activos, el siguiente horario y los días con horario) y «FocusGuard: acciones» (Bloquear ya, Dormir y Ayúdame).
+- **Pulsación larga del icono**: cuatro atajos: Ayúdame, Bloquear ya, Quitar bloqueos y Tengo un impulso. Solo abren la pantalla: no cambian nada hasta que confirmas dentro de la app.
 - **Ajustes rápidos** del sistema (el panel que bajas desde arriba): un botón de **Ayúdame**.
 
 ---
@@ -447,20 +478,20 @@ Al terminar queda creado **«Mi primer perfil»**. El asistente nunca apaga ni a
 
 ## 14. Preguntas frecuentes
 
-**¿Cuál es la diferencia entre Bloquear ya y Ayúdame?** Bloquear ya bloquea lo que **tú eliges** y puedes terminarlo (salvo modo estricto o aprobaciones). Ayúdame bloquea **todo** y **no se puede deshacer**.
+**¿Cuál es la diferencia entre Bloquear ya y Ayúdame?** Bloquear ya bloquea lo que **tú eliges** y tú decides al empezar cómo se puede terminar (4.1). Ayúdame bloquea **todo** y **no se puede deshacer**.
 
-**¿Y entre Dormir y Ayúdame?** Los dos son irreversibles. Ayúdame es para un impulso: unos minutos y no permite ninguna app. Dormir es para la noche: dura hasta la hora de despertar y deja la alarma y las apps que elijas.
+**¿Y entre Dormir y Ayúdame?** Los dos son irreversibles. Ayúdame es para un impulso: unos minutos y no deja elegir apps (salvo las ignoradas, 4.3). Dormir es para la noche: dura hasta la hora de despertar y deja la alarma y las apps que elijas.
 
 **Quito una app de un perfil y sigue bloqueada.** Si la categoría sigue marcada, la bloquea. Desmarca la categoría y quítala de la lista.
 
 **Pedí algo y mi compañero ya lo aprobó, pero no cambió nada.** Debería aplicarse solo en cuanto llegue el aviso. Abre Aprobaciones para forzar la sincronización; si el modo estricto está activo, no se aplica.
 
-**Quiero desactivar el modo estricto.** Protección → Modo estricto → «Desactivar» y cumple los métodos que elegiste. Si incluyen a tu compañero, espera su aprobación y después confirma.
+**Quiero desactivar el modo estricto.** Protección → Modo estricto → «Desactivar el modo estricto» y cumple los métodos que elegiste. Si incluyen a tu compañero, espera su aprobación y después confirma.
 
-**No me deja desactivar el administrador.** Es a propósito. Protección → «Contra la desinstalación» → «Pedir permiso para desactivarlo».
+**No me deja desactivar el administrador.** Es a propósito. Protección → «Contra la desinstalación» → «Pedir permiso para desactivarlos».
 
 **El bloqueo no salta.** Protección → «¿Algo no bloquea?». Lo más habitual: falta el permiso de accesibilidad o el sistema apagó la app por ahorro de batería.
 
 **Cambié de teléfono.** Instala FocusGuard, inicia sesión y restaura la copia con tu frase. Sin la frase no hay forma de abrirla.
 
-**Un bloqueo es un error.** Repórtalo desde la pantalla de bloqueo o añade la excepción en Contenido adulto → «Dejar pasar».
+**Un bloqueo es un error.** Repórtalo desde la pantalla de bloqueo o añade la excepción en Protección → «Listas, palabras y excepciones» → «Dejar pasar».

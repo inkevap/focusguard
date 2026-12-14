@@ -1,5 +1,7 @@
 package com.focusguard.ui.habits
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,7 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Aviso de tiempo (K7), recordatorios propios (J4) y pregunta de ánimo (K5). Todos son avisos: encenderlos o apagarlos es libre. */
-class HabitsViewModel(private val settings: SettingsRepository, private val store: HabitsStore) : ViewModel() {
+class HabitsViewModel(private val settings: SettingsRepository, private val store: HabitsStore, private val res: Resources) : ViewModel() {
 
     val nudge: StateFlow<NudgeSettings> = settings.nudge
     val moodPrompt: StateFlow<MoodPromptSettings> = settings.moodPrompt
@@ -38,10 +40,10 @@ class HabitsViewModel(private val settings: SettingsRepository, private val stor
     fun addReminder(minuteOfDay: Int, text: String, onAdded: () -> Unit) {
         viewModelScope.launch {
             if (store.addReminder(minuteOfDay, text)) {
-                message = "Recordatorio añadido."
+                message = res.getString(R.string.habits_added)
                 onAdded()
             } else {
-                message = "No se pudo: como mucho ${Reminders.MAX} recordatorios, con hora y texto."
+                message = res.getString(R.string.habits_add_failed, Reminders.MAX)
             }
         }
     }

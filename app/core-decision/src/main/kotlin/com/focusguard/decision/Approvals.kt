@@ -8,6 +8,48 @@ import com.focusguard.model.RemoteStatus
 import java.time.Duration
 import java.time.Instant
 
+/** Qué se pide aprobar. */
+enum class ApprovalSubject {
+    ADULT_OFF,
+    APPROVAL_MODE,
+    DAY_START,
+    NEW_APPS,
+    EMBEDDED_BROWSERS,
+    IGNORED_APPS,
+    IGNORED_IN_PANIC,
+    UNSUPPORTED_BROWSERS,
+    FOLD_FLOATING,
+    SAFE_SEARCH_OFF,
+    DNS_OFF,
+    DNS_EXCLUDE,
+    ADULT_ALLOW,
+    URGE_SHARING_OFF,
+    PARENTAL_OFF,
+    LAUNCHER_ICON,
+    STREAK_RESTORE,
+    SERVER_CHANGE,
+    ADULT_WORD_REMOVE,
+    PARTNER_PANEL,
+    PARTNER_NOTICES_OFF,
+    PROFILE_UNLOCK,
+    ADMIN_OFF,
+    ADULT_TEXT_EXEMPT,
+    IMAGE_ADAPTIVE,
+    IMAGE_VIGILANCE,
+    IMAGE_PROBE_OFF,
+    IMAGE_PRIVATE_OFF,
+    IMAGE_SENSITIVITY,
+    SIGN_OUT,
+    STRICT_PAUSE,
+    STRICT_OFF,
+    PROFILE_OFF,
+    PROFILE_DELETE,
+    PROFILE_EDIT,
+    PROFILE_PAUSE,
+    SESSION_END,
+    GENERIC,
+}
+
 object Approvals {
 
     const val DEFAULT_STEPS = 250
@@ -59,14 +101,6 @@ object Approvals {
     /** Dejar de bloquear las pestañas privadas con la detección de imágenes encendida. */
     const val ACTION_PRIVATE_TABS_OFF = 2036
 
-    /** Textos largos de literatura clásica en español (dominio público), para teclear a mano. */
-    val PHRASES = listOf(
-        "En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.",
-        "Tanto se enfrascó en su lectura, que se le pasaban las noches leyendo de claro en claro, y los días de turbio en turbio; y así, del poco dormir y del mucho leer, se le secó el cerebro.",
-        "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos; con ella no pueden igualarse los tesoros que encierra la tierra ni el mar encubre.",
-        "Pensar que en esta vida las cosas han de durar siempre en un estado es error de poca prudencia; antes parece que todo anda en redondo, quiero decir, a la redonda.",
-    )
-
     /**
      * Una solicitud existente solo se reutiliza si pide exactamente lo mismo. Si cambia el contenido,
      * la espera ganada por un cambio no puede gastarse en otro más grande: se empieza de cero.
@@ -96,14 +130,15 @@ object Approvals {
         it.actionKey == new.actionKey && it.id != new.id && it.mode == ApprovalMode.PARTNER && it.remoteId != null && it.remote == RemoteStatus.WAITING
     }
 
-    fun phrase(index: Int): String = PHRASES[Math.floorMod(index, PHRASES.size)]
+    /** La frase que toca teclear. [phrases] son las del idioma del teléfono: la misma lista para enseñarla y para comprobarla. */
+    fun phrase(phrases: List<String>, index: Int): String = phrases[Math.floorMod(index, phrases.size)]
 
-    fun evaluate(request: ApprovalRequest, progress: ApprovalProgress, now: Instant): ApprovalStatus = when (request.mode) {
+    fun evaluate(request: ApprovalRequest, progress: ApprovalProgress, now: Instant, phrases: List<String>): ApprovalStatus = when (request.mode) {
         ApprovalMode.NONE -> ApprovalStatus.Ready
         ApprovalMode.DELAY_24H -> delay(request, hours = 24, now = now)
         ApprovalMode.DELAY_72H -> delay(request, hours = 72, now = now)
         ApprovalMode.LONG_PHRASE ->
-            if (matches(progress.typed, phrase(request.phraseIndex))) ApprovalStatus.Ready else ApprovalStatus.NeedPhrase
+            if (matches(progress.typed, phrase(phrases, request.phraseIndex))) ApprovalStatus.Ready else ApprovalStatus.NeedPhrase
         ApprovalMode.STEPS ->
             if (progress.steps >= request.stepsNeeded) {
                 ApprovalStatus.Ready
@@ -120,46 +155,97 @@ object Approvals {
         }
     }
 
-    /** Texto de la solicitud para quien la lee: el usuario en Aprobaciones y el compañero en el correo. */
-    fun describe(actionKey: String): String = when {
-        actionKey == "adult_off" -> "Apagar el bloqueo de contenido adulto"
-        actionKey == "approval_mode" -> "Cambiar el modo de aprobación"
-        actionKey == "day_start" -> "Cambiar el inicio del día"
-        actionKey == "new_apps" -> "Quitar o aflojar el bloqueo de apps recién instaladas"
-        actionKey == "embedded_browsers" -> "Quitar o aflojar el bloqueo de navegadores dentro de apps"
-        actionKey == "ignored_apps" -> "Dejar apps fuera de los bloqueos de perfiles y de las estadísticas"
-        actionKey == "ignored_in_panic" -> "Dejar las apps ignoradas libres también durante Ayúdame y Dormir"
-        actionKey == "unsupported_browsers" -> "Quitar o aflojar el bloqueo de navegadores no compatibles"
-        actionKey == "fold_floating" -> "Dejar de cerrar las ventanas flotantes"
-        actionKey == "safe_search_off" -> "Dejar de forzar la búsqueda segura en los buscadores"
-        actionKey == "dns_off" -> "Apagar el filtro DNS (deja de aplicarse a todo el teléfono)"
-        actionKey == "dns_exclude" -> "Dejar una app fuera del filtro DNS"
-        actionKey == "adult_allow" -> "Dejar pasar algo del filtro de contenido adulto"
-        actionKey == "urge_sharing_off" -> "Dejar de enseñarte el resumen semanal de sus impulsos"
-        actionKey == "parental_off" -> "Quitar el modo parental (los cambios dejarían de pasar por ti)"
-        actionKey == "launcher_icon" -> "Cambiar el icono y el nombre de la app en el teléfono (la disimula)"
-        actionKey.startsWith("streak_restore:") -> "Restaurar un día perdido de tu racha"
-        actionKey == "server_change" -> "Cambiar el servidor de FocusGuard (de él salen las listas de bloqueo)"
-        actionKey == "adult_word_remove" -> "Quitar una palabra o web de tu lista de contenido adulto"
-        actionKey == "partner_panel" -> "Mandarle menos avisos o quitar protecciones que valían con compañero (lo que cambie dejaría de vigilarse)"
-        actionKey == "partner_notices_off" -> "Dejar de enviarte avisos de lo que pasa en el teléfono"
-        actionKey.startsWith("profile_unlock:") -> "Quitar el candado de un perfil (dejaría de estar protegido)"
-        actionKey == "admin_off" -> "Poder desactivar el administrador del dispositivo o la accesibilidad (con ellos desactivados se podría desinstalar FocusGuard)"
-        actionKey == "adult_text_exempt" -> "Dejar de leer el texto de una app en el filtro de contenido adulto (lo que ponga ahí no se revisará)"
-        actionKey == "image_adaptive" -> "Reducir el modo dinámico de la detección de imágenes (apagarlo, acortar el periodo o bajar el nivel máximo)"
-        actionKey == "image_vigilance" -> "Vigilar menos tras detectar contenido explícito (acortar, bajar la intensidad o apagar la vigilancia)"
-        actionKey == "image_probe_off" -> "Apagar la detección de imágenes (dejaría de bloquear lo explícito en pantalla)"
-        actionKey == "image_private_off" -> "Dejar de bloquear las pestañas privadas de los navegadores (la detección de imágenes no puede revisarlas y se podría ver lo que sea en ellas)"
-        actionKey == "image_sensitivity" -> "Bajar la sensibilidad de la detección de imágenes (se marcaría menos)"
-        actionKey == "sign_out" -> "Cerrar la sesión de la cuenta en este teléfono (dejaría de enviarte avisos)"
-        actionKey.startsWith("strict_exit:pause:") -> "Pausar el modo estricto ${actionKey.substringAfterLast(':')} minutos (se salta tus reglas durante ese tiempo)"
-        actionKey.startsWith("strict_exit:") -> "Desactivar el modo estricto (dejarían de protegerse tus reglas)"
-        actionKey.startsWith("profile_off:") -> "Apagar un perfil"
-        actionKey.startsWith("profile_delete:") -> "Borrar un perfil"
-        actionKey.startsWith("profile_edit:") -> "Aplicar cambios que debilitan un perfil"
-        actionKey.startsWith("profile_pause:") -> "Pausar un perfil"
-        actionKey.startsWith("session_end:") -> "Terminar un bloqueo antes de tiempo"
-        else -> "Debilitar una protección"
+    /** De qué trata una solicitud; la pantalla pone el texto en el idioma del teléfono. */
+    fun subject(actionKey: String): ApprovalSubject = when {
+        actionKey == "adult_off" -> ApprovalSubject.ADULT_OFF
+        actionKey == "approval_mode" -> ApprovalSubject.APPROVAL_MODE
+        actionKey == "day_start" -> ApprovalSubject.DAY_START
+        actionKey == "new_apps" -> ApprovalSubject.NEW_APPS
+        actionKey == "embedded_browsers" -> ApprovalSubject.EMBEDDED_BROWSERS
+        actionKey == "ignored_apps" -> ApprovalSubject.IGNORED_APPS
+        actionKey == "ignored_in_panic" -> ApprovalSubject.IGNORED_IN_PANIC
+        actionKey == "unsupported_browsers" -> ApprovalSubject.UNSUPPORTED_BROWSERS
+        actionKey == "fold_floating" -> ApprovalSubject.FOLD_FLOATING
+        actionKey == "safe_search_off" -> ApprovalSubject.SAFE_SEARCH_OFF
+        actionKey == "dns_off" -> ApprovalSubject.DNS_OFF
+        actionKey == "dns_exclude" -> ApprovalSubject.DNS_EXCLUDE
+        actionKey == "adult_allow" -> ApprovalSubject.ADULT_ALLOW
+        actionKey == "urge_sharing_off" -> ApprovalSubject.URGE_SHARING_OFF
+        actionKey == "parental_off" -> ApprovalSubject.PARENTAL_OFF
+        actionKey == "launcher_icon" -> ApprovalSubject.LAUNCHER_ICON
+        actionKey.startsWith("streak_restore:") -> ApprovalSubject.STREAK_RESTORE
+        actionKey == "server_change" -> ApprovalSubject.SERVER_CHANGE
+        actionKey == "adult_word_remove" -> ApprovalSubject.ADULT_WORD_REMOVE
+        actionKey == "partner_panel" -> ApprovalSubject.PARTNER_PANEL
+        actionKey == "partner_notices_off" -> ApprovalSubject.PARTNER_NOTICES_OFF
+        actionKey.startsWith("profile_unlock:") -> ApprovalSubject.PROFILE_UNLOCK
+        actionKey == "admin_off" -> ApprovalSubject.ADMIN_OFF
+        actionKey == "adult_text_exempt" -> ApprovalSubject.ADULT_TEXT_EXEMPT
+        actionKey == "image_adaptive" -> ApprovalSubject.IMAGE_ADAPTIVE
+        actionKey == "image_vigilance" -> ApprovalSubject.IMAGE_VIGILANCE
+        actionKey == "image_probe_off" -> ApprovalSubject.IMAGE_PROBE_OFF
+        actionKey == "image_private_off" -> ApprovalSubject.IMAGE_PRIVATE_OFF
+        actionKey == "image_sensitivity" -> ApprovalSubject.IMAGE_SENSITIVITY
+        actionKey == "sign_out" -> ApprovalSubject.SIGN_OUT
+        actionKey.startsWith("strict_exit:pause:") -> ApprovalSubject.STRICT_PAUSE
+        actionKey.startsWith("strict_exit:") -> ApprovalSubject.STRICT_OFF
+        actionKey.startsWith("profile_off:") -> ApprovalSubject.PROFILE_OFF
+        actionKey.startsWith("profile_delete:") -> ApprovalSubject.PROFILE_DELETE
+        actionKey.startsWith("profile_edit:") -> ApprovalSubject.PROFILE_EDIT
+        actionKey.startsWith("profile_pause:") -> ApprovalSubject.PROFILE_PAUSE
+        actionKey.startsWith("session_end:") -> ApprovalSubject.SESSION_END
+        else -> ApprovalSubject.GENERIC
+    }
+
+    /** Los minutos de una [ApprovalSubject.STRICT_PAUSE]. */
+    fun pauseMinutes(actionKey: String): String = actionKey.substringAfterLast(':')
+
+    /** Código de la solicitud para el servidor, que pone el texto en el idioma de la cuenta (`server/src/i18n`). */
+    fun summaryCode(actionKey: String): String = subject(actionKey).name.lowercase()
+
+    /** Los minutos que acompañan al código de una pausa; null en lo demás. */
+    fun summaryMinutes(actionKey: String): Int? = if (subject(actionKey) == ApprovalSubject.STRICT_PAUSE) pauseMinutes(actionKey).toIntOrNull() else null
+
+    /** El `summary` en español que acompaña al código, para un servidor antiguo. Lo que se ve en el teléfono sale de [subject]. */
+    fun describe(actionKey: String): String = when (subject(actionKey)) {
+        ApprovalSubject.ADULT_OFF -> "Apagar el bloqueo de contenido adulto"
+        ApprovalSubject.APPROVAL_MODE -> "Cambiar el modo de aprobación"
+        ApprovalSubject.DAY_START -> "Cambiar el inicio del día"
+        ApprovalSubject.NEW_APPS -> "Quitar o aflojar el bloqueo de apps recién instaladas"
+        ApprovalSubject.EMBEDDED_BROWSERS -> "Quitar o aflojar el bloqueo de navegadores dentro de apps"
+        ApprovalSubject.IGNORED_APPS -> "Dejar apps fuera de los bloqueos de perfiles y de las estadísticas"
+        ApprovalSubject.IGNORED_IN_PANIC -> "Dejar las apps ignoradas libres también durante Ayúdame y Dormir"
+        ApprovalSubject.UNSUPPORTED_BROWSERS -> "Quitar o aflojar el bloqueo de navegadores no compatibles"
+        ApprovalSubject.FOLD_FLOATING -> "Dejar de cerrar las ventanas flotantes"
+        ApprovalSubject.SAFE_SEARCH_OFF -> "Dejar de forzar la búsqueda segura en los buscadores"
+        ApprovalSubject.DNS_OFF -> "Apagar el filtro DNS (deja de aplicarse a todo el teléfono)"
+        ApprovalSubject.DNS_EXCLUDE -> "Dejar una app fuera del filtro DNS"
+        ApprovalSubject.ADULT_ALLOW -> "Dejar pasar algo del filtro de contenido adulto"
+        ApprovalSubject.URGE_SHARING_OFF -> "Dejar de enseñarte el resumen semanal de sus impulsos"
+        ApprovalSubject.PARENTAL_OFF -> "Quitar el modo parental (los cambios dejarían de pasar por ti)"
+        ApprovalSubject.LAUNCHER_ICON -> "Cambiar el icono y el nombre de la app en el teléfono (la disimula)"
+        ApprovalSubject.STREAK_RESTORE -> "Restaurar un día perdido de tu racha"
+        ApprovalSubject.SERVER_CHANGE -> "Cambiar el servidor de FocusGuard (de él salen las listas de bloqueo)"
+        ApprovalSubject.ADULT_WORD_REMOVE -> "Quitar una palabra o web de tu lista de contenido adulto"
+        ApprovalSubject.PARTNER_PANEL -> "Mandarle menos avisos o quitar protecciones que valían con compañero (lo que cambie dejaría de vigilarse)"
+        ApprovalSubject.PARTNER_NOTICES_OFF -> "Dejar de enviarte avisos de lo que pasa en el teléfono"
+        ApprovalSubject.PROFILE_UNLOCK -> "Quitar el candado de un perfil (dejaría de estar protegido)"
+        ApprovalSubject.ADMIN_OFF -> "Poder desactivar el administrador del dispositivo o la accesibilidad (con ellos desactivados se podría desinstalar FocusGuard)"
+        ApprovalSubject.ADULT_TEXT_EXEMPT -> "Dejar de leer el texto de una app en el filtro de contenido adulto (lo que ponga ahí no se revisará)"
+        ApprovalSubject.IMAGE_ADAPTIVE -> "Reducir el modo dinámico de la detección de imágenes (apagarlo, acortar el periodo o bajar el nivel máximo)"
+        ApprovalSubject.IMAGE_VIGILANCE -> "Vigilar menos tras detectar contenido explícito (acortar, bajar la intensidad o apagar la vigilancia)"
+        ApprovalSubject.IMAGE_PROBE_OFF -> "Apagar la detección de imágenes (dejaría de bloquear lo explícito en pantalla)"
+        ApprovalSubject.IMAGE_PRIVATE_OFF -> "Dejar de bloquear las pestañas privadas de los navegadores (la detección de imágenes no puede revisarlas y se podría ver lo que sea en ellas)"
+        ApprovalSubject.IMAGE_SENSITIVITY -> "Bajar la sensibilidad de la detección de imágenes (se marcaría menos)"
+        ApprovalSubject.SIGN_OUT -> "Cerrar la sesión de la cuenta en este teléfono (dejaría de enviarte avisos)"
+        ApprovalSubject.STRICT_PAUSE -> "Pausar el modo estricto ${pauseMinutes(actionKey)} minutos (se salta tus reglas durante ese tiempo)"
+        ApprovalSubject.STRICT_OFF -> "Desactivar el modo estricto (dejarían de protegerse tus reglas)"
+        ApprovalSubject.PROFILE_OFF -> "Apagar un perfil"
+        ApprovalSubject.PROFILE_DELETE -> "Borrar un perfil"
+        ApprovalSubject.PROFILE_EDIT -> "Aplicar cambios que debilitan un perfil"
+        ApprovalSubject.PROFILE_PAUSE -> "Pausar un perfil"
+        ApprovalSubject.SESSION_END -> "Terminar un bloqueo antes de tiempo"
+        ApprovalSubject.GENERIC -> "Debilitar una protección"
     }
 
     private const val MAX_CHARS_PER_CHANGE = 12

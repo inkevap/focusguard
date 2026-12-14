@@ -1,5 +1,9 @@
 package com.focusguard.ui.account
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -106,13 +110,13 @@ class AccountActions(
 )
 
 /** Las subpantallas de Cuenta: lo que no cabe en una fila. */
-private enum class AccountPage(val title: String, val panel: PanelList? = null) {
-    SERVER("Servidor"),
-    SIGN_IN("Entrar o crear cuenta"),
-    PARTNER("Compañero"),
-    INVITE("Invitar a un compañero"),
-    HELPING("Personas a las que ayudas"),
-    PANEL("Qué se le avisa y qué se protege"),
+private enum class AccountPage(@StringRes val title: Int, val panel: PanelList? = null) {
+    SERVER(R.string.account_server),
+    SIGN_IN(R.string.account_sign_in_page),
+    PARTNER(R.string.account_partner_page),
+    INVITE(R.string.account_invite_page),
+    HELPING(R.string.account_helping_page),
+    PANEL(R.string.account_panel_page),
     PANEL_NOTICES(PanelList.NOTICES.title, PanelList.NOTICES),
     PANEL_BLOCKED(PanelList.BLOCKED.title, PanelList.BLOCKED),
     PANEL_AREAS(PanelList.AREAS.title, PanelList.AREAS),
@@ -153,62 +157,61 @@ internal fun AccountContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Cuenta", modifier = modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.account_title), modifier = modifier, onBack = onBack, snackbar = snackbar) {
                 if (account.signedIn) {
                     item {
                         FgHero(
                             account.email.orEmpty(),
                             pill = when (account.emailVerified) {
-                                true -> "Correo confirmado"
-                                false -> "Falta confirmar el correo"
-                                null -> "Sin comprobar"
+                                true -> stringResource(R.string.account_email_confirmed)
+                                false -> stringResource(R.string.account_email_pending)
+                                null -> stringResource(R.string.account_email_unknown)
                             },
                         )
                     }
                     item {
                         FgGroup(
                             footer = if (account.emailVerified == false) {
-                                "Abre el enlace del correo que te enviamos. Hasta entonces no podrás invitar a un compañero ni recuperar el PIN por correo."
+                                stringResource(R.string.account_verify_footer)
                             } else null,
                         ) {
-                            if (account.emailVerified == false) FgActionRow("Reenviar el enlace", actions.resendVerification, enabled = !busy)
+                            if (account.emailVerified == false) FgActionRow(stringResource(R.string.account_resend), actions.resendVerification, enabled = !busy)
                             FgActionRow(
-                                "Comprobar de nuevo", actions.refresh, enabled = !busy,
-                                subtitle = if (account.deviceRegistered) "Este teléfono está registrado en tu cuenta." else "Este teléfono aún no está registrado: se hará al tener conexión.",
+                                stringResource(R.string.account_check_again), actions.refresh, enabled = !busy,
+                                subtitle = if (account.deviceRegistered) stringResource(R.string.account_device_registered) else stringResource(R.string.account_device_pending),
                             )
                         }
                     }
                     item {
                         FgGroup {
-                            FgRow("Servidor", value = serverUrl, onClick = { page = AccountPage.SERVER })
+                            FgRow(stringResource(R.string.account_server), value = serverUrl, onClick = { page = AccountPage.SERVER })
                             FgRow(
-                                "Compañero de responsabilidad", icon = FgIcons.Users, onClick = { page = AccountPage.PARTNER },
+                                stringResource(R.string.account_partner_row), icon = FgIcons.Users, onClick = { page = AccountPage.PARTNER },
                                 value = when (partner) {
-                                    PartnerState.None -> "Ninguno"
-                                    is PartnerState.Invited -> "Invitado"
-                                    is PartnerState.Active -> "Activo"
+                                    PartnerState.None -> stringResource(R.string.common_none)
+                                    is PartnerState.Invited -> stringResource(R.string.common_partner_invited)
+                                    is PartnerState.Active -> stringResource(R.string.common_partner_active)
                                 },
                             )
-                            if (helping.isNotEmpty()) FgRow("Personas a las que ayudas", icon = FgIcons.Users, value = helping.size.toString(), onClick = { page = AccountPage.HELPING })
+                            if (helping.isNotEmpty()) FgRow(stringResource(R.string.account_helping_page), icon = FgIcons.Users, value = helping.size.toString(), onClick = { page = AccountPage.HELPING })
                             FgRow(
-                                "Copia de seguridad", icon = FgIcons.Shield, onClick = actions.openBackup,
-                                subtitle = "Guarda tu configuración cifrada en tu servidor para recuperarla si cambias de teléfono.",
+                                stringResource(R.string.account_backup), icon = FgIcons.Shield, onClick = actions.openBackup,
+                                subtitle = stringResource(R.string.account_backup_hint),
                             )
                         }
                     }
-                    item { FgGroup { FgActionRow("Cerrar sesión", actions.signOut, danger = true, enabled = !busy) } }
+                    item { FgGroup { FgActionRow(stringResource(R.string.account_sign_out), actions.signOut, danger = true, enabled = !busy) } }
                 } else {
                     item {
                         FgHero(
-                            "Sin cuenta",
-                            body = "Con una cuenta tu compañero de responsabilidad puede recibir avisos y aprobar cambios por correo, y puedes " +
-                                "guardar una copia cifrada de tu configuración. El bloqueo sigue funcionando sin cuenta y sin internet.",
+                            stringResource(R.string.account_none),
+                            body = stringResource(R.string.account_none_body),
                         )
                     }
                     item {
                         FgGroup {
-                            FgRow("Servidor", value = serverUrl.ifBlank { "Sin configurar" }, onClick = { page = AccountPage.SERVER })
-                            if (serverUrl.isNotBlank()) FgRow("Entrar o crear cuenta", icon = FgIcons.Users, onClick = { page = AccountPage.SIGN_IN })
+                            FgRow(stringResource(R.string.account_server), value = serverUrl.ifBlank { stringResource(R.string.account_server_unset) }, onClick = { page = AccountPage.SERVER })
+                            if (serverUrl.isNotBlank()) FgRow(stringResource(R.string.account_sign_in_page), icon = FgIcons.Users, onClick = { page = AccountPage.SIGN_IN })
                         }
                     }
                 }
@@ -219,7 +222,7 @@ internal fun AccountContent(
             when (current) {
                 AccountPage.SERVER -> ServerPage(serverUrl, editable = !account.signedIn, busy = busy, onSave = actions.saveServerUrl, snackbar = snackbar, onBack = back)
                 AccountPage.SIGN_IN -> SignInPage(busy, actions, snackbar, back)
-                AccountPage.PARTNER -> FgScreen(current.title, onBack = back, snackbar = snackbar) {
+                AccountPage.PARTNER -> FgScreen(stringResource(current.title), onBack = back, snackbar = snackbar) {
                     item {
                         PartnerCard(
                             partner, partnerNotices, parentalMode, verified = verified, busy = busy, actions = actions, partners = partners,
@@ -228,11 +231,11 @@ internal fun AccountContent(
                     }
                 }
                 AccountPage.INVITE -> InvitePage(partner, busy, actions, snackbar, onBack = { page = AccountPage.PARTNER })
-                AccountPage.HELPING -> FgScreen(current.title, onBack = back, snackbar = snackbar) { item { HelpingCard(helping, partner, busy, actions) } }
-                AccountPage.PANEL -> FgScreen(current.title, onBack = { page = AccountPage.PARTNER }, snackbar = snackbar) {
+                AccountPage.HELPING -> FgScreen(stringResource(current.title), onBack = back, snackbar = snackbar) { item { HelpingCard(helping, partner, busy, actions) } }
+                AccountPage.PANEL -> FgScreen(stringResource(current.title), onBack = { page = AccountPage.PARTNER }, snackbar = snackbar) {
                     item { PartnerPanelRoot(panel, parentalMode, parentalTab, { parentalTab = it }, { page = it.page() }) }
                 }
-                else -> FgScreen(current.title, onBack = { page = AccountPage.PANEL }, snackbar = snackbar) {
+                else -> FgScreen(stringResource(current.title), onBack = { page = AccountPage.PANEL }, snackbar = snackbar) {
                     item { PartnerPanelList(current.panel ?: PanelList.NOTICES, panel, parentalTab, profileNames, actions.setPanel) }
                 }
             }
@@ -244,23 +247,23 @@ internal fun AccountContent(
 private fun ServerPage(serverUrl: String, editable: Boolean, busy: Boolean, onSave: (String) -> Unit, snackbar: SnackbarHostState?, onBack: () -> Unit) {
     var text by rememberSaveable(serverUrl) { mutableStateOf(serverUrl) }
     FgScreen(
-        "Servidor", onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.account_server), onBack = onBack, snackbar = snackbar,
         bottomBar = {
             if (editable) BottomAction {
-                PrimaryButton("Guardar dirección", { onSave(text) }, Modifier.fillMaxWidth(), enabled = !busy && text.isNotBlank() && text != serverUrl)
+                PrimaryButton(stringResource(R.string.account_save_address), { onSave(text) }, Modifier.fillMaxWidth(), enabled = !busy && text.isNotBlank() && text != serverUrl)
             }
         },
     ) {
         item {
             FgGroup(
-                footer = if (editable) "La dirección de tu servidor FocusGuard. Solo se aceptan direcciones https."
-                else "Para cambiar de servidor, cierra antes la sesión.",
+                footer = if (editable) stringResource(R.string.account_server_footer)
+                else stringResource(R.string.account_server_locked),
             ) {
                 FgCell {
                     OutlinedTextField(
                         value = text,
                         onValueChange = { text = it },
-                        label = { Text("Dirección (https://…)") },
+                        label = { Text(stringResource(R.string.account_address)) },
                         singleLine = true,
                         enabled = editable && !busy,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
@@ -278,11 +281,11 @@ private fun SignInPage(busy: Boolean, actions: AccountActions, snackbar: Snackba
     // Sin rememberSaveable: la contraseña no debe acabar en el estado guardado de la actividad.
     var password by remember { mutableStateOf("") }
     FgScreen(
-        "Entrar o crear cuenta", onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.account_sign_in_page), onBack = onBack, snackbar = snackbar,
         bottomBar = {
             BottomAction {
-                PrimaryButton("Iniciar sesión", { actions.login(email, password) }, Modifier.fillMaxWidth(), enabled = !busy)
-                SecondaryButton("Crear cuenta", { actions.register(email, password) }, Modifier.fillMaxWidth(), enabled = !busy)
+                PrimaryButton(stringResource(R.string.account_sign_in), { actions.login(email, password) }, Modifier.fillMaxWidth(), enabled = !busy)
+                SecondaryButton(stringResource(R.string.account_create), { actions.register(email, password) }, Modifier.fillMaxWidth(), enabled = !busy)
             }
         },
     ) {
@@ -293,15 +296,15 @@ private fun SignInPage(busy: Boolean, actions: AccountActions, snackbar: Snackba
                         OutlinedTextField(
                             value = email,
                             onValueChange = { email = it },
-                            label = { Text("Correo") },
+                            label = { Text(stringResource(R.string.account_email)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
-                    FgCell { PasswordField("Contraseña (8 caracteres o más)", password, { password = it }) }
+                    FgCell { PasswordField(stringResource(R.string.account_password), password, { password = it }) }
                 }
-                FgGroup { FgActionRow("Olvidé mi contraseña", { actions.forgotPassword(email) }, enabled = !busy) }
+                FgGroup { FgActionRow(stringResource(R.string.account_forgot), { actions.forgotPassword(email) }, enabled = !busy) }
             }
         }
     }
@@ -312,18 +315,17 @@ private fun SignInPage(busy: Boolean, actions: AccountActions, snackbar: Snackba
 internal fun HelpingCard(helping: List<HelpedInfo>, partner: PartnerState, busy: Boolean, actions: AccountActions) {
     GroupStack {
         FgNote(
-            "Te eligieron como su compañero: te escriben por correo cuando quieren debilitar su protección y tú decides desde el enlace. " +
-                "Si tú también quieres que alguien te ayude, puede ser una de ellas: así os cuidáis los dos.",
+            stringResource(R.string.account_helping_note),
         )
         helping.forEach { person ->
             val status = buildList {
-                if (person.mutual) add("Os ayudáis los dos")
-                if (person.pending > 0) add(if (person.pending == 1) "1 solicitud espera tu respuesta en el correo." else "${person.pending} solicitudes esperan tu respuesta en el correo.")
+                if (person.mutual) add(stringResource(R.string.account_mutual))
+                if (person.pending > 0) add(pluralStringResource(R.plurals.account_waiting_requests, person.pending, person.pending))
             }.joinToString("\n").ifBlank { null }
             FgGroup {
                 FgRow(person.email, subtitle = status)
                 if (!person.mutual && partner == PartnerState.None) {
-                    FgActionRow("Que también sea mi compañero", { actions.invitePartner(person.email) }, enabled = !busy)
+                    FgActionRow(stringResource(R.string.account_make_mutual), { actions.invitePartner(person.email) }, enabled = !busy)
                 }
             }
         }
@@ -335,23 +337,23 @@ internal fun HelpingCard(helping: List<HelpedInfo>, partner: PartnerState, busy:
 private fun InvitePage(partner: PartnerState, busy: Boolean, actions: AccountActions, snackbar: SnackbarHostState?, onBack: () -> Unit) {
     var email by rememberSaveable { mutableStateOf("") }
     FgScreen(
-        "Invitar a un compañero", onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.account_invite_page), onBack = onBack, snackbar = snackbar,
         bottomBar = {
             BottomAction {
-                PrimaryButton("Invitar", { actions.invitePartner(email); email = "" }, Modifier.fillMaxWidth(), enabled = !busy && email.isNotBlank())
+                PrimaryButton(stringResource(R.string.account_invite), { actions.invitePartner(email); email = "" }, Modifier.fillMaxWidth(), enabled = !busy && email.isNotBlank())
             }
         },
     ) {
         item {
             FgGroup(
-                footer = if (partner == PartnerState.None) "Le llega un correo con un enlace para aceptar."
-                else "Hasta ${PartnerRepository.MAX_PARTNERS}. Cada cambio que pidas les llega a todos y basta con que uno lo apruebe; los avisos le llegan a cada uno según lo que haya elegido.",
+                footer = if (partner == PartnerState.None) stringResource(R.string.account_invite_footer)
+                else stringResource(R.string.account_invite_more_footer, PartnerRepository.MAX_PARTNERS),
             ) {
                 FgCell {
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
-                        label = { Text(if (partner == PartnerState.None) "Correo de tu compañero" else "Correo de otro compañero") },
+                        label = { Text(if (partner == PartnerState.None) stringResource(R.string.account_partner_email) else stringResource(R.string.account_other_partner_email)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         modifier = Modifier.fillMaxWidth(),
@@ -371,56 +373,53 @@ private fun PartnerCard(
         when (partner) {
             PartnerState.None -> {
                 FgNote(
-                    "Una persona de confianza a la que le llega un aviso cuando intentas desactivar la protección, y que aprueba " +
-                        "por correo los cambios que la debilitan. No necesita cuenta ni instalar nada.",
+                    stringResource(R.string.account_partner_intro),
                 )
-                if (!verified) FgNote("Confirma antes tu correo para poder invitarle.")
-                else FgGroup { FgRow("Invitar a un compañero", icon = FgIcons.Users, onClick = onInvite) }
+                if (!verified) FgNote(stringResource(R.string.account_confirm_first))
+                else FgGroup { FgRow(stringResource(R.string.account_invite_page), icon = FgIcons.Users, onClick = onInvite) }
             }
             is PartnerState.Invited -> {
-                FgGroup(footer = "${partner.email} tiene que abrir el enlace del correo y aceptar (vale 7 días). Hasta entonces no recibe nada.") {
-                    FgRow(partner.email, subtitle = "Invitación enviada")
-                    FgActionRow("Comprobar de nuevo", actions.refreshPartner, enabled = !busy)
-                    if (partners.size <= 1) FgActionRow("Cancelar la invitación", actions.removePartner, danger = true, enabled = !busy)
+                FgGroup(footer = stringResource(R.string.account_invited_footer, partner.email)) {
+                    FgRow(partner.email, subtitle = stringResource(R.string.account_invite_sent_row))
+                    FgActionRow(stringResource(R.string.account_check_again), actions.refreshPartner, enabled = !busy)
+                    if (partners.size <= 1) FgActionRow(stringResource(R.string.account_cancel_invite), actions.removePartner, danger = true, enabled = !busy)
                 }
             }
             is PartnerState.Active -> {
                 FgGroup(
-                    footer = "Recibe aviso cuando intentas apagar la protección o usas el pánico, y aprueba los cambios que la debilitan " +
-                        "(elígelo en Aprobaciones). Cerrar la sesión también necesita su permiso.",
-                ) { FgRow(partner.email, subtitle = "Compañero activo") }
+                    footer = stringResource(R.string.account_active_footer),
+                ) { FgRow(partner.email, subtitle = stringResource(R.string.account_active_partner)) }
                 FgGroup {
                     FgSwitchRow(
-                        "Avisarle de lo que pasa", notices, actions.setPartnerNotices,
-                        subtitle = "Solo se envía qué ocurrió, cuándo y el nombre de la app o la web; nunca lo que ves en pantalla. Apagarlo lo tiene que aprobar él.",
+                        stringResource(R.string.account_notify), notices, actions.setPartnerNotices,
+                        subtitle = stringResource(R.string.account_notify_hint),
                     )
                     FgSwitchRow(
-                        "Modo parental", parentalMode, actions.setParentalMode,
-                        subtitle = "Para un teléfono de un hijo o una hija: todo cambio que debilite la protección lo aprueba su padre o su madre, sin retardos ni frases. " +
-                            "Quitar este modo también lo tiene que aprobar.",
+                        stringResource(R.string.account_parental), parentalMode, actions.setParentalMode,
+                        subtitle = stringResource(R.string.account_parental_hint),
                     )
                 }
-                FgGroup { FgRow("Qué se le avisa y qué se protege", onClick = onOpenPanel) }
+                FgGroup { FgRow(stringResource(R.string.account_panel_page), onClick = onOpenPanel) }
             }
         }
         // Con compañero se pueden sumar más (hasta tres): una solicitud les llega a todos y basta con que uno la apruebe.
         if (partner != PartnerState.None) {
             if (partners.size > 1) {
-                FgGroup(header = "Tus compañeros") {
+                FgGroup(header = stringResource(R.string.account_your_partners)) {
                     partners.forEach { p ->
                         FgRow(
-                            p.email, subtitle = if (p.accepted) "Activo" else "Invitación pendiente",
-                            trailing = { TextButton({ actions.removePartnerById(p.id) }, enabled = !busy) { Text(if (p.accepted) "Pedir que me quite" else "Cancelar") } },
+                            p.email, subtitle = if (p.accepted) stringResource(R.string.common_partner_active) else stringResource(R.string.account_pending_invite),
+                            trailing = { TextButton({ actions.removePartnerById(p.id) }, enabled = !busy) { Text(if (p.accepted) stringResource(R.string.account_ask_removal) else stringResource(R.string.common_cancel)) } },
                         )
                     }
                 }
             }
             if (verified && partners.size < PartnerRepository.MAX_PARTNERS) {
-                FgGroup { FgRow("Añadir otro compañero", icon = FgIcons.Add, onClick = onInvite) }
+                FgGroup { FgRow(stringResource(R.string.account_add_partner), icon = FgIcons.Add, onClick = onInvite) }
             }
             if (partner is PartnerState.Active && partners.size <= 1) {
-                FgGroup(footer = "Quitarle lo tiene que aprobar él por correo.") {
-                    FgActionRow("Pedir que me quite", actions.removePartner, danger = true, enabled = !busy)
+                FgGroup(footer = stringResource(R.string.account_removal_footer)) {
+                    FgActionRow(stringResource(R.string.account_ask_removal), actions.removePartner, danger = true, enabled = !busy)
                 }
             }
         }

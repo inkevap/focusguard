@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_style_title">Écran de blocage</string>
+    <string name="lock_style_preview">Aperçu</string>
+    <string name="lock_style_preview_footer">Voici ce que tu vois quand quelque chose se ferme. Un message à toi aide souvent plus que celui par défaut.</string>
+    <string name="lock_style_message_header">Message</string>
+    <string name="lock_style_own_message">Ton message (facultatif)</string>
+    <string name="lock_style_emoji">Emoji (facultatif)</string>
+    <string name="lock_style_quotes">Phrases motivantes</string>
+    <string name="lock_style_quotes_hint">Une phrase différente à chaque blocage.</string>
+    <string name="lock_style_color">Couleur</string>
+    <string name="lock_style_guard_header">Quand on essaie de désactiver ou désinstaller</string>
+    <string name="lock_style_guard_footer">S’ajoute au motif quand le mode strict ferme les réglages de FocusGuard.</string>
+    <string name="lock_style_guard_message">Message quand on essaie de désactiver ou désinstaller l’appli (facultatif)</string>
+    <string name="lock_style_app_header">Message pour une appli</string>
+    <string name="lock_style_app_footer">Par exemple, un rappel différent quand tu essaies d’ouvrir une appli précise.</string>
+    <string name="lock_style_remove_message">Retirer le message de %1$s</string>
+    <string name="lock_style_add_app_message">Ajouter un message pour une appli</string>
+    <string name="lock_style_message_for">Message pour %1$s</string>
+    <string name="lock_style_apps_count">%1$d applis</string>
+    <string name="lock_style_preview_description">Aperçu de l’écran de blocage</string>
+    <string name="lock_style_color_item">Couleur %1$s</string>
+    <string name="lock_style_color_chosen">Couleur %1$s, choisie</string>
+</resources>

@@ -1,5 +1,8 @@
 package com.focusguard.ui.components
 
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +33,7 @@ import com.focusguard.decision.UnlockPattern
  */
 @Composable
 fun PatternPad(label: String, dots: List<Int>, onChange: (List<Int>) -> Unit, modifier: Modifier = Modifier, error: String? = null) {
+    val res = LocalContext.current.resources
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.titleSmall)
         repeat(UnlockPattern.SIDE) { row ->
@@ -42,7 +46,7 @@ fun PatternPad(label: String, dots: List<Int>, onChange: (List<Int>) -> Unit, mo
                             .size(64.dp)
                             .clip(CircleShape)
                             .toggleable(value = marked, role = Role.Checkbox, onValueChange = { if (!marked) onChange(dots + dot) })
-                            .semantics { contentDescription = "Punto fila ${row + 1}, columna ${column + 1}" },
+                            .semantics { contentDescription = res.getString(R.string.pattern_dot, row + 1, column + 1) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Box(
@@ -56,11 +60,11 @@ fun PatternPad(label: String, dots: List<Int>, onChange: (List<Int>) -> Unit, mo
             }
         }
         Text(
-            error ?: "Puntos marcados: ${dots.size}",
+            error ?: stringResource(R.string.pattern_marked, dots.size),
             color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
-        TextButton(onClick = { onChange(emptyList()) }, enabled = dots.isNotEmpty()) { Text("Borrar patrón") }
+        TextButton(onClick = { onChange(emptyList()) }, enabled = dots.isNotEmpty()) { Text(stringResource(R.string.pattern_clear)) }
     }
 }

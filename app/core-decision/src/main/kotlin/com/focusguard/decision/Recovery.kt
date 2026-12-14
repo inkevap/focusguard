@@ -15,7 +15,8 @@ enum class StepInput {
     NOTE,
 }
 
-data class RecoveryStep(val id: Int, val title: String, val intro: String, val points: List<String>, val input: StepInput, val prompt: String? = null)
+/** Un paso del programa; el título, el texto y los puntos los pone la pantalla según [id]. */
+data class RecoveryStep(val id: Int, val input: StepInput)
 
 /** Lo que el usuario contestó en un paso: el día (lógico, desde 1970) en que lo hizo y la respuesta. */
 data class StepRecord(val doneDay: Long, val answer: String)
@@ -37,7 +38,7 @@ sealed interface StepStatus {
 object Recovery {
     const val MAX_NOTE = 500
 
-    /** Momentos de riesgo que se pueden marcar en el paso 3. */
+    /** Momentos de riesgo que se pueden marcar en el paso 3. Se guardan tal cual en las respuestas: son claves; la pantalla los traduce. */
     val MOMENTS = listOf(
         "Por la noche, en la cama",
         "Al despertar",
@@ -49,51 +50,13 @@ object Recovery {
     )
 
     val STEPS = listOf(
-        RecoveryStep(
-            1, "Entiende qué pasa",
-            "Un hábito se sostiene porque da algo: alivio, distracción, compañía. Tenerlo no te hace débil. Este programa son siete pasos cortos, uno por día.",
-            listOf("Dedícale unos minutos, no más.", "No hay respuestas incorrectas.", "Puedes volver a leer cualquier paso cuando quieras."),
-            StepInput.NONE,
-        ),
-        RecoveryStep(
-            2, "Tus disparadores",
-            "Un disparador es lo que ocurre justo antes del impulso: un estado de ánimo, un lugar, una hora. Si los reconoces, los ves venir.",
-            listOf("Piensa en las últimas veces que abriste el teléfono sin querer.", "Elige los que más se repiten."),
-            StepInput.TRIGGERS,
-        ),
-        RecoveryStep(
-            3, "Tus momentos de riesgo",
-            "Además de lo que sientes, importa cuándo y dónde. Casi siempre son los mismos dos o tres momentos del día.",
-            listOf("Marca los que te suenan.", "Son los momentos en los que más te va a ayudar tener un plan."),
-            StepInput.MOMENTS,
-        ),
-        RecoveryStep(
-            4, "Tu plan alternativo",
-            "Decidir ahora qué vas a hacer, con la cabeza fría, es más fácil que decidirlo en mitad del impulso.",
-            listOf("Algo concreto y pequeño: salir a la calle, llamar a alguien, ducharte.", "También puedes apuntarlo como actividad en el diario."),
-            StepInput.NOTE,
-            "Cuando me pase, haré…",
-        ),
-        RecoveryStep(
-            5, "Quién te apoya",
-            "Contárselo a alguien cambia las cosas: dejas de aguantar a solas. No hace falta contar todo; basta con poder escribir un mensaje corto.",
-            listOf("Puede ser tu compañero de responsabilidad, un amigo o alguien de la familia."),
-            StepInput.NOTE,
-            "Si el impulso es fuerte, le escribiré a…",
-        ),
-        RecoveryStep(
-            6, "Si hay un tropiezo",
-            "Un tropiezo no borra lo que llevas. Lo que más pesa es cómo reaccionas en la hora siguiente: sin castigarte y volviendo al plan.",
-            listOf("Piensa qué te dirías a ti mismo si fuera un amigo.", "Decide ya cuál es tu primer paso después de un tropiezo."),
-            StepInput.NOTE,
-            "Después de un tropiezo, lo primero que haré es…",
-        ),
-        RecoveryStep(
-            7, "Seguir adelante",
-            "Ya tienes tus disparadores, tus momentos de riesgo y un plan. Lo que queda es mantenerlo vivo.",
-            listOf("Revisa el informe de impulsos de vez en cuando: te enseña cuándo suelen llegar.", "Si algo cambia, vuelve a cualquier paso y ajústalo."),
-            StepInput.NONE,
-        ),
+        RecoveryStep(1, StepInput.NONE),
+        RecoveryStep(2, StepInput.TRIGGERS),
+        RecoveryStep(3, StepInput.MOMENTS),
+        RecoveryStep(4, StepInput.NOTE),
+        RecoveryStep(5, StepInput.NOTE),
+        RecoveryStep(6, StepInput.NOTE),
+        RecoveryStep(7, StepInput.NONE),
     )
 
     /**

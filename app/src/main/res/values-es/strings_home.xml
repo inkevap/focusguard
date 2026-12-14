@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_block_now">Bloquear ya</string>
+    <string name="home_block_now_hint">Elige qué y cuánto</string>
+    <string name="home_focus">Enfoque</string>
+    <string name="home_focus_hint">Foco con descansos</string>
+    <string name="sleep_title">Dormir</string>
+    <string name="home_sleep_hint">Hasta que despiertes</string>
+    <string name="home_urge">Tengo un impulso</string>
+    <string name="home_urge_hint">Cuenta atrás y respirar</string>
+    <string name="home_running">En curso</string>
+    <string name="home_end">Terminar</string>
+    <string name="home_streak">Tu racha</string>
+    <string name="home_panic">Ayúdame</string>
+    <string name="home_panic_hint">Bloquea todo ahora. No se puede deshacer.</string>
+    <string name="home_strict_on">Modo estricto activo</string>
+    <string name="home_one_permission">Falta 1 permiso</string>
+    <string name="home_permissions_missing">Faltan %1$s permisos</string>
+    <string name="home_permissions_body">Sin ellos FocusGuard no puede bloquear nada.</string>
+    <string name="home_grant">Dar permisos</string>
+    <string name="home_protected">Protección activa</string>
+    <string name="home_nothing">Nada bloqueado ahora</string>
+    <string name="home_create_profile">Crea un perfil para empezar.</string>
+    <string name="home_scheduled">Tus perfiles se activan según su horario.</string>
+    <string name="home_remaining">Quedan %1$s</string>
+    <string name="home_focus_phase">Foco %1$s de %2$s: %3$s</string>
+    <string name="home_break_phase">Descanso %1$s de %2$s: %3$s</string>
+    <string name="home_not_started">Por empezar</string>
+    <string name="home_finished">Terminado</string>
+    <plurals name="home_active_profiles">
+        <item quantity="one">%1$d perfil bloqueando ahora</item>
+        <item quantity="other">%1$d perfiles bloqueando ahora</item>
+    </plurals>
+    <plurals name="days_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+</resources>

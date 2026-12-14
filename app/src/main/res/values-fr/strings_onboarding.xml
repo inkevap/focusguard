@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_finish">Terminer</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_back">Retour</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_step">Étape %1$s sur %2$s</string>
+    <string name="onboarding_welcome">Il vous aide à ne pas retomber dans ce qui vous prend du temps. En quelques minutes, un premier blocage est prêt ; tout reste modifiable.</string>
+    <string name="onboarding_what">Ce qu’il fait et ne fait pas</string>
+    <string name="onboarding_does">Bloque les applis et sites que vous choisissez, aux heures choisies, et vous freine quand vous voulez contourner vos règles.</string>
+    <string name="onboarding_does_not">Il ne bloque ni les appels ni les urgences. Ce qui s’affiche et votre usage restent sur le téléphone : rien n’est envoyé.</string>
+    <string name="onboarding_goal_footer">Choisissez le plus proche ; vous pourrez l’ajuster ensuite.</string>
+    <string name="onboarding_categories_footer">À la fin, vos applis installées de chaque type et leurs sites sont ajoutés au profil ; vous pourrez les retirer.</string>
+    <string name="onboarding_hours_footer">Vous pourrez choisir d’autres heures, et plusieurs plages, en modifiant le profil.</string>
+    <string name="onboarding_adult">C’est déjà bloqué. FocusGuard filtre les sites pour adultes, y compris les mangas pour adultes, et le filtre DNS l’étend à tout le téléphone : une appli ou un navigateur inconnu ne les charge pas non plus.</string>
+    <string name="onboarding_adult_off">Le désactiver ensuite demande une approbation, et il se réactive seul après un moment. Cela se gère dans Protection.</string>
+    <string name="onboarding_partner">Une personne de confiance qui reçoit des alertes et approuve vos changements depuis son e-mail, d’un bouton : par exemple pour désactiver un blocage.</string>
+    <string name="onboarding_partner_later">Pour l’inviter, il faut un compte. Faites-le quand vous voulez dans Réglages → Compte ; rien ne presse.</string>
+    <string name="onboarding_strict">Le mode strict empêche de modifier vos profils tant qu’il est actif. Pour en sortir, il faut remplir votre condition : attendre, charger le téléphone, un PIN ou l’accord de votre partenaire.</string>
+    <string name="onboarding_strict_later">Nous conseillons de l’activer après la première semaine, quand vous saurez quelles règles protéger.</string>
+    <string name="onboarding_emergency">Si vous avez vraiment besoin de quelque chose pendant un blocage, le déblocage d’urgence donne quelques minutes, avec un quota par semaine.</string>
+    <string name="onboarding_try">Voici ce qui s’affiche quand quelque chose est bloqué. Sinon, changez le message et la couleur dans Réglages. À la fin, ouvrez une des applis choisies : cet écran doit apparaître.</string>
+    <string name="onboarding_see_block">Voir le blocage</string>
+    <string name="onboarding_title_welcome">Bienvenue dans FocusGuard</string>
+    <string name="onboarding_title_goal">Que voulez-vous obtenir ?</string>
+    <string name="onboarding_title_care">Que voulez-vous préserver ?</string>
+    <string name="onboarding_title_when">Quand ?</string>
+    <string name="onboarding_title_adult">Contenu pour adultes</string>
+    <string name="onboarding_title_partner">Un partenaire (facultatif)</string>
+    <string name="onboarding_title_strict">Mode strict et urgence</string>
+    <string name="onboarding_title_permissions">Autorisations</string>
+    <string name="onboarding_title_try">Essayez</string>
+    <string name="onboarding_permissions_footer">Android vous demande d’activer ces autorisations. Chaque bouton ouvre ses réglages et la vérification se fait au retour.</string>
+    <string name="common_done">OK</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_profiles">Profils</string>
+    <string name="nav_progress">Progrès</string>
+    <string name="nav_protection">Protection</string>
+    <string name="nav_settings">Réglages</string>
+</resources>

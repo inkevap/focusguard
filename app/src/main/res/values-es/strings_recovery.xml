@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_restart_title">¿Empezar de nuevo?</string>
+    <string name="recovery_restart_body">Se borran tus respuestas de los siete pasos de este teléfono. No se puede deshacer.</string>
+    <string name="recovery_restart">Empezar de nuevo</string>
+    <string name="recovery_completed">Programa completado</string>
+    <string name="recovery_seven">Siete pasos, uno por día</string>
+    <string name="recovery_intro">Para entender qué te lleva a abrir el teléfono y tener un plan para esos momentos. Lo que contestas se queda en este teléfono.</string>
+    <string name="recovery_progress">%1$s de %2$s pasos</string>
+    <string name="recovery_done">Hecho</string>
+    <string name="recovery_now">Ahora</string>
+    <string name="recovery_locked_previous">Se abre cuando acabes el paso anterior.</string>
+    <string name="recovery_locked_tomorrow">Se abre mañana: así cada paso se asienta.</string>
+    <string name="recovery_locked_on">Se abre el %1$s.</string>
+    <string name="recovery_step">Paso %1$s</string>
+    <string name="recovery_read">Lo he leído</string>
+    <string name="recovery_triggers">Tus disparadores</string>
+    <string name="recovery_moments_header">Tus momentos</string>
+    <string name="recovery_to_journal">Apuntarlo en el diario</string>
+    <string name="recovery_see_partner">Ver mi compañero</string>
+    <string name="recovery_done_on">Hecho el %1$s.</string>
+    <string name="recovery_save_failed">Ese paso no se pudo guardar. Mira cuál toca ahora e inténtalo de nuevo.</string>
+</resources>

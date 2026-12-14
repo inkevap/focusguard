@@ -64,6 +64,7 @@ class ProfileRepository(private val dao: ProfileDao) {
             endLon = profile.endConditions.place?.longitude,
             endRadiusM = profile.endConditions.place?.radiusMeters,
             endWaitUntilMs = profile.endConditions.waitUntil?.toEpochMilli(),
+            sleep = profile.sleep,
         ),
         apps = profile.apps.toList(),
         webs = profile.webs.map { ProfileWebEntity(profileId = 0, value = it.value, matchType = it.matchType.name) },
@@ -139,6 +140,7 @@ private fun ProfileWithDetails.toModel() = Profile(
     subApps = profile.subApps.split(',').filter { it.isNotBlank() }.toSet(),
     categories = profile.categories.split(',').filter { it.isNotBlank() }.toSet(),
     addNewAppsSince = profile.autoAddSinceMs?.let(Instant::ofEpochMilli),
+    sleep = profile.sleep,
     bluetoothNames = profile.bluetooth.split('\n').filter { it.isNotBlank() }.toSet(),
     endPolicy = EndPolicy.valueOf(profile.endPolicy),
     endConditions = EndConditions(

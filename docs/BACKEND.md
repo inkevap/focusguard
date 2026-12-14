@@ -1,3 +1,5 @@
+[English](en/BACKEND.md) · [Español](BACKEND.md)
+
 # Diseño del backend
 
 Servidor propio en un VPS. Diseño nuevo; no replica ningún servidor existente.
@@ -18,41 +20,47 @@ Servidor propio en un VPS. Diseño nuevo; no replica ningún servidor existente.
 
 - `users`: id, correo, hash de contraseña (argon2), creado.
 - `devices`: id, user_id, nombre, token FCM, última conexión.
-- `partners`: id, user_id, correo del compañero, estado (`pendiente`, `aceptado`, `revocado`), token de confirmación, eventos activados (JSON).
+- `partners`: id, user_id, correo del compañero, estado (`pendiente`, `aceptado`, `revocado`), avisos elegidos (JSON). Hasta 3 vivos por cuenta.
 - `requests`: id, device_id, partner_id, tipo de acción (qué protección se debilita), detalle (JSON), estado (`pendiente`, `aprobada`, `rechazada`, `caducada`, `cancelada`), token de respuesta de un solo uso, creada, caduca, resuelta.
-- `events`: id, device_id, tipo (`bloqueo`, `intento_ajustes`, `intento_desinstalar`, `proteccion_apagada`), detalle (JSON), hora.
-- `backups`: id, user_id, versión, contenido cifrado (JSON), creada.
-- `blocklists`: dominios y palabras publicados, versión, firma.
-- `selectors`: tabla de identificadores de vistas por navegador y de contenido dentro de apps, versionada.
+- `events`: id, user_id, device_id, tipo (`blocked`, `settings_attempt`, `pin_recovery`, `uninstall_attempt`, `protection_off`, `panic`, `emergency_unlock`, `icon_changed`, `dns_counts`, `urge_report`), detalle (JSON), hora.
+- `backups`: id, user_id, formato, contenido cifrado, creada.
+- `list_versions` y `list_entries`: dominios, excepciones y palabras publicados, por versión (sin firma).
+- `datasets`: identificadores de vistas (`selectors`) y categorías (`categories`), versionados.
 
 ## 3. API (esquema)
 
 Autenticación: JWT de corta duración y token de refresco. Todo bajo HTTPS.
 
 Cuenta y dispositivo
-- `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/password/reset`
+- `POST /auth/register`, `/auth/login`, `/auth/refresh`, `/auth/password/reset`, `/auth/password/reset/confirm`, `/auth/email/verify/resend`
+- `GET /me`, `GET /health`
 - `PUT /devices/register` (token FCM)
 - `DELETE /devices/:id/push-token` (olvida el token de push del dispositivo; se llama al cerrar sesión)
 
 Compañero
-- `POST /partners` `{email}` (invita; envía correo de confirmación y responde 201 `{id, email, status: "pendiente"}`). Mientras nadie haya aceptado solo puede haber una invitación pendiente (409 para otra persona). Con algún compañero aceptado, añadir otro necesita aprobación: no se crea nada todavía, se pide permiso a quienes ya aceptaron (solicitud `partner_add`) y responde 202 `{requestId, status: "pendiente", expiresAt}`; solo una pendiente a la vez. Al aprobarse se envía la invitación; si en ese momento ya no se puede (tope, correo ya invitado o sin compañeros aceptados), la solicitud queda `cancelada` y no se invita a nadie.
-- `GET /partners/confirm?token=` (el compañero acepta)
+- `POST /partners` `{email}` (invita; envía correo de confirmación y responde 201 `{id, email, status: "pendiente"}`). Mientras nadie haya aceptado solo puede haber una invitación pendiente (409 para otra persona). Con algún compañero aceptado, añadir otro necesita aprobación: no se crea nada todavía, se pide permiso a quienes ya aceptaron (solicitud `partner_add`) y responde 202 `{requestId, status: "pendiente", expiresAt}`; solo una pendiente a la vez. Al aprobarse se envía la invitación; si en ese momento ya no se puede (tope, correo ya invitado o sin compañeros aceptados), la solicitud queda `cancelada` y no se invita a nadie. Una invitación sin aceptar caduca a los 7 días; al invitar de nuevo se da de baja y deja libre su plaza.
+- `GET /partners` (mis compañeros vivos)
+- `GET /partners/confirm?token=` y su `POST` (el compañero acepta)
 - `DELETE /partners/{id}` (requiere aprobación si hay compañero activo)
 
 Solicitudes de aprobación
 - `POST /requests` (el teléfono crea una; el servidor envía el correo)
 - `GET /requests/{id}` (estado)
 - `POST /requests/{id}/cancel`
+- `POST /requests/{id}/consume` (gasta una aprobación: vale una sola vez)
 - `GET /r/{token}`: la página a la que lleva el único botón del correo; enseña el cambio pedido y los dos botones (aprobar y rechazar). Un GET nunca cambia nada.
 - `GET /r/{token}/approve` y `GET /r/{token}/reject` (enlaces directos, de un solo uso, que siguen valiendo para correos ya enviados; piden confirmación por POST para evitar que un escáner de correo apruebe sin querer)
 
 Eventos y avisos
 - `POST /events` (lotes; el servidor decide si avisa por correo según las preferencias del compañero)
-- `POST /reports/daily` (o tarea programada en el servidor a partir de `events`)
+- El informe diario no tiene ruta: lo genera una tarea del servidor a partir de `events`.
+- `GET /prefs` y `POST /prefs`: página donde el compañero elige sus avisos.
 
 Datos
-- `GET /blocklists?since=` (descarga incremental)
-- `GET /selectors?since=`
+- `GET /blocklists` (manifiesto de versiones) y `GET /blocklists?list=&since=` (descarga incremental)
+- `GET /blocklists/{lista}.txt` y `/blocklists/dns-rules.txt`
+- `GET /selectors?since=`, `GET /categories?since=`
+- `GET /dns/config`
 - `POST /backups`, `GET /backups/latest`, `DELETE /backups` (se guardan las 5 últimas de cada formato y, como mucho, 10 por cuenta)
 
 ## 4. Flujo de una aprobación
@@ -69,11 +77,13 @@ Seguridad: los tokens son aleatorios de 128 bits o más, caducan, se guardan con
 
 ## 5. Correos
 
+La cola reintenta un correo que falla hasta 30 veces, con espera creciente (1, 2, 4… hasta 60 minutos); lo que lleva 2 días sin salir se borra.
+
 Todos los correos llevan versión HTML con el diseño de la app (`src/theme.ts`, la misma paleta que la app, con modo oscuro) y texto plano como alternativa. La cola `mail_outbox` guarda las dos versiones (columna `html`, migración 13) y el envío manda las dos. Antes de la migración 13 la cola guardaba solo el texto y todos los correos salían sin diseño.
 
 Plantillas en español. Cada correo trae: qué ocurrió, en qué dispositivo, a qué hora, y un enlace para dejar de recibir ese tipo de aviso. Remitente con dominio propio y SPF, DKIM y DMARC configurados, o los correos acabarán en spam.
 
-Tipos: invitación de compañero, solicitud de desbloqueo, intento bloqueado (agrupado cada 10 min), intento de desinstalar o de ajustes, protección apagada, informe diario.
+Tipos: invitación de compañero, solicitud de desbloqueo, intento bloqueado (agrupado cada 10 min), intento de desinstalar o de ajustes, protección apagada, pánico, desbloqueo de emergencia, cambio de icono, recuperación de PIN, app sin señales, informe diario.
 
 ## 6. DNS
 
@@ -81,7 +91,7 @@ Tipos: invitación de compañero, solicitud de desbloqueo, intento bloqueado (ag
 - Listas: StevenBlack unified con extensión porn, o similar, más una lista propia.
 - En el teléfono: `VpnService` local que captura solo el tráfico DNS y lo reenvía al resolvedor propio. No se enruta el resto del tráfico.
 - El servidor puede mandar al teléfono qué resolvedor usar (por si cambia la dirección).
-- Si el teléfono no llega al servidor DNS: decisión abierta entre "fallar abierto" (usar el DNS del sistema) y "fallar cerrado" (sin resolución). Propuesta: fallar abierto con aviso, para no dejar el teléfono sin internet.
+- Si el teléfono no llega al servidor DNS, falla abierto, para no dejarlo sin internet.
 
 ## 7. Operación
 
@@ -96,12 +106,12 @@ Ver `FUNCIONES_COMPLETAS.md`.
 
 - `GET /categories` y `GET /selectors`: tabla de categorías de apps y webs y de identificadores de vistas por app (B1, A12, sección C).
 - `POST /reports/wrong-block`: reporte de bloqueo erróneo (B10); la lista se revisa a mano.
-- `POST /panic`: aviso al compañero cuando se activa el botón de pánico (F6 de funciones).
+- Botón de pánico: no hay `/panic`; va como evento `panic` por `POST /events`.
 - Historial de consultas DNS (D8): **no está en el servidor**. El teléfono apunta qué dominios consulta y si se bloquearon (30 días, solo para el usuario) y al compañero le manda una vez al día solo los dos totales (`POST /events`, tipo `dns_counts`, etiqueta `bloqueadas,permitidas`), que salen en el informe diario. El resolvedor no guarda historial. Ver DECISIONES.
 - `GET /sync`, `PUT /sync`, `DELETE /sync`: ajustes entre dispositivos (N4). Un solo documento cifrado en el teléfono por cuenta (bytes opacos, hasta 256 KB) con versión: `PUT` lleva `X-Sync-Base` (la versión leída, 0 si aún no hay) y `X-Sync-Format`; si otro dispositivo escribió antes responde 409 con código `sync_conflict` y el teléfono vuelve a leer, mezclar y escribir. La mezcla (solo suma, nunca afloja) la hace el teléfono.
-- `POST /streaks/snapshot` y `GET /streaks`: copia de las rachas (L1, L2). Restaurar una racha crea una solicitud de aprobación.
+- Rachas (L1, L2): el servidor no tiene rutas para ellas.
 - Informe de impulsos (L7): **no hay `/urges` en el servidor**. Los impulsos se quedan en el teléfono y, si el usuario lo permite, una vez por semana el teléfono manda un resumen (`POST /events`, tipo `urge_report`, etiqueta `total,pasados,cedidos,hora,desencadenante`) que el servidor valida y añade al informe diario del compañero. Ver DECISIONES.
 - `POST /assessments`, `GET /assessments`, `DELETE /assessments`: puntuación total (0 a 40) del test de adicción (L6) y cuándo se hizo; las respuestas no salen del teléfono, el compañero no ve nada y solo se conservan las 50 últimas. El teléfono solo la manda si el usuario lo pide.
 - `GET /partners/helping`: las personas que me eligieron como compañero (I3), con cuántas solicitudes esperan y si la relación es mutua. Solo para cuentas con el correo confirmado. El compañero mutuo no necesita tabla nueva: cada uno invita al otro por `POST /partners`. El modo parental (I7) es local: reutiliza al compañero (ver DECISIONES).
-- `POST /heartbeat`: latido periódico del dispositivo. Si faltan latidos durante un tiempo configurable (por defecto 48 h), el servidor avisa al compañero de que la app se desinstaló o dejó de funcionar (H11).
-- `POST /recovery/pin-code`: envío del código de recuperación del PIN o patrón al correo del usuario (H9), con límite de 3 al día.
+- `POST /heartbeat`: latido periódico del dispositivo. Si faltan latidos durante un tiempo configurable (por defecto 48 h), el servidor avisa al compañero de que la app se desinstaló o dejó de funcionar (H11). Lo recuerda al mes; pasados 60 días sin señal no avisa más.
+- `POST /recovery/pin-code`: envío del código de recuperación del PIN o patrón al correo del usuario (H9), con límite de 3 al día. El código caduca a los 15 minutos y se comprueba con `POST /recovery/pin-code/verify`.

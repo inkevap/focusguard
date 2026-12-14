@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Una plantilla con el perfil que saldría en este teléfono, para enseñar qué incluye antes de crearlo. */
-data class TemplateItem(val template: ProfileTemplate, val preview: Profile)
+data class TemplateItem(val template: ProfileTemplate, val preview: Profile, val generic: Boolean = false)
 
 data class TemplateLists(val personal: List<TemplateItem> = emptyList(), val generic: List<TemplateItem> = emptyList(), val loaded: Boolean = false)
 
@@ -33,8 +33,8 @@ class TemplatesViewModel(
     init {
         viewModelScope.launch {
             val installed = withContext(Dispatchers.Default) { runCatching(installedPackages).getOrDefault(emptySet()) }
-            fun items(list: List<ProfileTemplate>) = list.map { TemplateItem(it, it.toProfile(categories, installed)) }
-            lists = TemplateLists(items(templates.personal), items(templates.generic), loaded = true)
+            fun items(list: List<ProfileTemplate>, generic: Boolean) = list.map { TemplateItem(it, it.toProfile(categories, installed), generic) }
+            lists = TemplateLists(items(templates.personal, generic = false), items(templates.generic, generic = true), loaded = true)
         }
     }
 

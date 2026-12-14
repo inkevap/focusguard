@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_locked">El modo estricto está activo: no se puede cambiar ahora.</string>
+    <string name="guard_panic">El bloqueo de pánico dura hasta que termine.</string>
+    <string name="guard_no_early_end">Elegiste que este bloqueo solo termine como dijiste al empezarlo.</string>
+    <string name="guard_requested">Solicitud creada. Ábrela en Aprobaciones para completarla.</string>
+    <string name="guard_requested_partner">Se lo hemos pedido a tu compañero. Verás su respuesta en Aprobaciones.</string>
+    <string name="guard_requested_partner_wait">Primero toca esperar el tiempo que elegiste en Aprobaciones; después se lo pediremos a tu compañero por correo.</string>
+    <string name="guard_ask_partner_again">Ahora este cambio lo tiene que aprobar tu compañero: cancela esta solicitud y pídelo de nuevo.</string>
+    <string name="guard_ignore_with_lock">Hay un perfil con candado: quítalo para poder ignorar más apps.</string>
+    <string name="guard_profile_locked">Este perfil tiene un candado puesto: mira en su pantalla cómo o cuándo se quita.</string>
+    <string name="exec_incomplete">Solicitud incompleta.</string>
+    <string name="exec_strict_gone">La solicitud de salida del modo estricto ya no existe: pídela de nuevo.</string>
+    <string name="exec_unlock_gone">La solicitud de quitar el candado ya no existe: pídela de nuevo.</string>
+    <string name="exec_server_change_failed">No se pudo cambiar: cierra la sesión y comprueba la dirección.</string>
+    <string name="exec_profile_gone">El perfil ya no existe.</string>
+    <string name="exec_pause_failed">No se pudo pausar: el perfil ya no existe o la duración no es válida.</string>
+    <string name="exec_unknown">Acción desconocida.</string>
+    <string name="exec_cannot_restore">Ese día ya no se puede restaurar.</string>
+    <string name="error_offline">No hay conexión con el servidor. Inténtalo de nuevo.</string>
+    <string name="error_not_configured">Falta la dirección del servidor.</string>
+    <string name="error_unexpected">El servidor respondió algo inesperado. Comprueba la dirección.</string>
+    <string name="error_session">La sesión caducó. Inicia sesión otra vez.</string>
+    <string name="error_too_many">Demasiados intentos. Espera un rato.</string>
+    <string name="error_server">El servidor tuvo un problema. Inténtalo más tarde.</string>
+    <string name="error_request">No se pudo completar la petición.</string>
+    <string name="error_not_registered">Este teléfono aún no está registrado en tu cuenta.</string>
+    <string name="error_not_sent">Esta solicitud no se envió al compañero.</string>
+    <string name="error_backup_too_large">La copia es demasiado grande para guardarla en el servidor.</string>
+    <string name="error_restore_failed">No se pudo restaurar la copia. Inténtalo de nuevo.</string>
+    <string name="error_sync_failed">No se pudo sincronizar. Inténtalo de nuevo.</string>
+    <string name="error_sync_busy">Otro dispositivo está sincronizando. Inténtalo de nuevo en un momento.</string>
+    <string name="error_sync_invalid">El documento de sincronización no es válido.</string>
+    <string name="error_sync_too_big">Lo que hay que sincronizar es demasiado grande.</string>
+    <string name="error_file_json">El archivo no es un JSON válido</string>
+    <string name="error_file_version">Versión de archivo no compatible</string>
+    <string name="error_file_no_profiles">El archivo no contiene perfiles</string>
+    <string name="error_file_profile">Perfil %1$d no válido</string>
+    <string name="error_file_write">No se pudo abrir el archivo para escribir</string>
+    <string name="error_file_open">No se pudo abrir el archivo</string>
+    <string name="error_restore_strict">Con el modo estricto activo no se puede restaurar una copia.</string>
+    <string name="dns_error_no_resolver">No hay resolvedor DNS: entra en tu cuenta para configurarlo.</string>
+    <string name="dns_error_no_permission">Falta el permiso de VPN.</string>
+    <string name="screen_date_time">Fecha y hora</string>
+    <string name="pomodoro_focus">Foco %1$s/%2$s</string>
+    <string name="pomodoro_focus_text">A concentrarse %1$s minutos.</string>
+    <string name="pomodoro_break">Descanso</string>
+    <string name="pomodoro_break_text">Tómate %1$s minutos.</string>
+    <string name="pomodoro_done">Pomodoro terminado</string>
+    <plurals name="pomodoro_done_text">
+        <item quantity="one">Completaste %1$d sesión.</item>
+        <item quantity="other">Completaste %1$d sesiones.</item>
+    </plurals>
+</resources>

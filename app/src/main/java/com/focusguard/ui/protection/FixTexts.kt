@@ -1,5 +1,8 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
+import androidx.compose.runtime.Composable
 import com.focusguard.decision.Fix
 import com.focusguard.permissions.Permission
 import com.focusguard.ui.PermissionInfo
@@ -18,21 +21,22 @@ internal fun Fix.permission(): Permission? = when (this) {
 }
 
 /** Título, motivo y botón de cada problema; los permisos reutilizan los textos de la pantalla de permisos. */
+@Composable
 internal fun Fix.texts(): PermissionInfo = when (this) {
     Fix.RESTART_SERVICE -> PermissionInfo(
-        "El servicio no responde",
-        "Está activado pero no da señales. Desactívalo y vuelve a activarlo.",
-        "Abrir accesibilidad",
+        stringResource(R.string.protection_fix_restart),
+        stringResource(R.string.protection_fix_restart_why),
+        stringResource(R.string.protection_fix_open_accessibility),
     )
     Fix.NOTIFICATIONS -> PermissionInfo(
-        "Avisos desactivados",
-        "Para saber cuándo cambia la fase del Pomodoro o termina un bloqueo.",
-        "Abrir ajustes de la app",
+        stringResource(R.string.protection_fix_notifications),
+        stringResource(R.string.protection_fix_notifications_why),
+        stringResource(R.string.protection_fix_open_app),
     )
     Fix.AUTOSTART -> PermissionInfo(
-        "Inicio automático",
-        "Tu marca lo exige para que FocusGuard vuelva a funcionar tras reiniciar. Android no deja comprobarlo: ábrelo y actívalo si existe.",
-        "Abrir ajustes de la app",
+        stringResource(R.string.protection_fix_autostart),
+        stringResource(R.string.protection_fix_autostart_why),
+        stringResource(R.string.protection_fix_open_app),
     )
     Fix.ACCESSIBILITY -> Permission.ACCESSIBILITY.info()
     Fix.USAGE_STATS -> Permission.USAGE_STATS.info()

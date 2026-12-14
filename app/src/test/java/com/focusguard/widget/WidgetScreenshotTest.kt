@@ -6,6 +6,7 @@ import android.widget.RemoteViews
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.android.resources.NightMode
+import com.focusguard.SpanishLocale
 import com.focusguard.decision.WidgetStatus
 import com.focusguard.model.Profile
 import com.focusguard.model.ScheduleInterval
@@ -19,7 +20,10 @@ import org.junit.Test
 class WidgetScreenshotTest {
 
     @get:Rule
-    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5, theme = "android:Theme.Material.Light.NoActionBar")
+    val spanish = SpanishLocale()
+
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(locale = "es"), theme = "android:Theme.Material.Light.NoActionBar")
 
     private val now = Instant.parse("2026-10-26T10:00:00Z")
     private val zone = ZoneOffset.UTC

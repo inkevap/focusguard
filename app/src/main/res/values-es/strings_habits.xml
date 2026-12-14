@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_nudge">Aviso de tiempo</string>
+    <string name="habits_nudge_footer">Cuando uses 15 minutos las apps que elijas dentro de una hora, un aviso. Después espera una hora antes de repetirlo.</string>
+    <string name="habits_nudge_switch">Avisarme sin bloquear</string>
+    <string name="habits_none">Ninguna</string>
+    <string name="habits_reminders">Recordatorios</string>
+    <string name="habits_reminders_footer">Un aviso a la misma hora todos los días: beber agua, salir a caminar, llamar a alguien…</string>
+    <string name="habits_off">Apagado</string>
+    <string name="habits_delete_item">Borrar %1$s</string>
+    <string name="habits_add">Añadir recordatorio</string>
+    <string name="habits_max">Ya tienes %1$s, el máximo. Borra alguno para añadir otro.</string>
+    <string name="habits_mood">Pregunta de ánimo</string>
+    <string name="habits_mood_footer">Un aviso a la hora que elijas, si ese día aún no has apuntado cómo te sientes. Se apunta en el Diario.</string>
+    <string name="habits_mood_switch">Preguntarme cómo estoy</string>
+    <string name="habits_time">Hora</string>
+    <string name="habits_note">Son avisos: no bloquean nada. Salen con la protección encendida y la app abierta o en segundo plano, y lo que escribes aquí no sale del teléfono.</string>
+    <string name="habits_reminder">Recordatorio</string>
+    <string name="habits_active">Recordatorio activo</string>
+    <string name="habits_delete_reminder">Borrar el recordatorio</string>
+    <string name="habits_delete_title">¿Borrar «%1$s»?</string>
+    <string name="habits_delete_body">Dejará de avisarte a las %1$s.</string>
+    <string name="habits_new">Nuevo recordatorio</string>
+    <string name="habits_add_action">Añadir</string>
+    <string name="habits_what">Qué</string>
+    <string name="habits_question_time">Hora de la pregunta</string>
+    <string name="habits_added">Recordatorio añadido.</string>
+    <string name="habits_add_failed">No se pudo: como mucho %1$s recordatorios, con hora y texto.</string>
+</resources>

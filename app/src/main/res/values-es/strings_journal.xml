@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_today">Plan de hoy</string>
+    <string name="journal_tomorrow">Plan de mañana</string>
+    <string name="journal_reflection">¿Qué podría haber hecho mejor?</string>
+    <string name="journal_past">Días anteriores</string>
+    <string name="journal_empty">Vacío</string>
+    <string name="journal_privacy">Lo que escribes aquí no sale del teléfono: ni a la copia de seguridad ni al servidor ni a tu compañero.</string>
+    <string name="journal_written">Escrito</string>
+    <string name="journal_no_past">Todavía no hay días anteriores.</string>
+    <string name="journal_plan_header">Qué vas a hacer en vez de usar el teléfono</string>
+    <string name="journal_plan_footer">Hasta %1$s por día. Una vez planificada no se puede cambiar ni quitar: solo marcarla como hecha.</string>
+    <string name="journal_activity">Una actividad</string>
+    <string name="journal_plan">Planificar</string>
+    <string name="journal_reflection_title">Reflexión</string>
+    <string name="journal_reflection_today">¿Qué podría haber hecho mejor hoy?</string>
+    <string name="journal_reflection_footer">Se puede cambiar hoy; mañana quedará como está.</string>
+    <string name="journal_mood">¿Cómo te sientes?</string>
+    <string name="journal_mood_today">Hoy: %1$s %2$s. Puedes cambiarlo cuando quieras.</string>
+    <string name="journal_mood_hint">Apúntalo cuando quieras: se ve cómo cambia con los días.</string>
+    <string name="journal_noted">Apuntado.</string>
+    <string name="journal_saved">Guardado.</string>
+    <string name="journal_write_first">Escribe algo antes de guardar.</string>
+    <string name="journal_planned">Planificado. Ya no se puede cambiar.</string>
+    <string name="journal_plan_failed">No se pudo: como mucho %1$s actividades por día.</string>
+    <string name="journal_same_day">Solo se marca como hecha el mismo día.</string>
+    <string name="mood_very_bad">Muy mal</string>
+    <string name="mood_bad">Mal</string>
+    <string name="mood_ok">Normal</string>
+    <string name="mood_good">Bien</string>
+    <string name="mood_great">Muy bien</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.focusguard.decision.BlockMe
 import com.focusguard.decision.ConsciousEdit
@@ -38,15 +41,18 @@ import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.components.Hint
 import com.focusguard.ui.formatMinutes
 import com.focusguard.ui.parseMinutes
+import com.focusguard.ui.templateDescription
+import com.focusguard.ui.templateTitle
 import java.time.DayOfWeek
 import kotlinx.coroutines.delay
 
 /** Lista de plantillas (E14). Al elegir una se rellenan nombre y horario o límite; las apps las elige el usuario. */
 @Composable
 internal fun TemplatePickerDialog(onPick: (ScheduleTemplate) -> Unit, onDismiss: () -> Unit) {
+    val res = LocalContext.current.resources
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Empezar con una plantilla") },
+        title = { Text(stringResource(R.string.templates_start)) },
         text = {
             LazyColumn {
                 items(ScheduleTemplates.all, key = { it.id }) { template ->
@@ -56,15 +62,15 @@ internal fun TemplatePickerDialog(onPick: (ScheduleTemplate) -> Unit, onDismiss:
                     ) {
                         Text(template.emoji, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(end = 12.dp))
                         Column {
-                            Text(template.title, style = MaterialTheme.typography.titleMedium)
-                            Text(template.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(templateTitle(res, template.id), style = MaterialTheme.typography.titleMedium)
+                            Text(templateDescription(res, template.id), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.profile_cancel)) } },
     )
 }
 
@@ -73,11 +79,11 @@ internal fun TemplatePickerDialog(onPick: (ScheduleTemplate) -> Unit, onDismiss:
 internal fun ConflictsCard(conflicts: List<ScheduleConflict>, modifier: Modifier = Modifier) {
     GroupStack(modifier) {
         FgGroup(
-            header = "Horarios que coinciden",
-            footer = "Dos perfiles del mismo modo están activos a la vez. No pasa nada: se bloquea la suma de los dos. Si no es lo que quieres, cambia uno de los horarios.",
+            header = stringResource(R.string.conflicts_header),
+            footer = stringResource(R.string.conflicts_footer),
         ) {
             conflicts.forEach {
-                FgRow("«${it.otherTitle}»", subtitle = "${Days.word(it.day)} de ${formatMinutes(it.startMinute)} a ${formatMinutes(it.endMinute)}")
+                FgRow(stringResource(R.string.conflicts_title, it.otherTitle), subtitle = stringResource(R.string.conflicts_time, Days.word(it.day), formatMinutes(it.startMinute), formatMinutes(it.endMinute)))
             }
         }
     }
@@ -95,14 +101,14 @@ internal fun ConsciousEditDialog(onContinue: () -> Unit, onCancel: () -> Unit) {
     }
     AlertDialog(
         onDismissRequest = {},
-        title = { Text("¿Seguro que quieres cambiar este horario?") },
-        text = { Text("Lo pusiste para ayudarte. Respira un momento y piensa si el cambio sigue yendo contigo.") },
+        title = { Text(stringResource(R.string.conscious_title)) },
+        text = { Text(stringResource(R.string.conscious_text)) },
         confirmButton = {
             TextButton(onClick = onContinue, enabled = seconds == 0) {
-                Text(if (seconds == 0) "Continuar" else "Continuar ($seconds)")
+                Text(if (seconds == 0) stringResource(R.string.conscious_continue) else stringResource(R.string.conscious_continue_wait, seconds))
             }
         },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Mejor no") } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.conscious_no)) } },
     )
 }
 
@@ -117,15 +123,16 @@ internal fun BlockMeDialog(onConfirm: (ScheduleTemplate) -> Unit, onDismiss: () 
     val endMinute = remember(end) { parseMinutes(end) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Block Me") },
+        title = { Text(stringResource(R.string.template_block_me)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Hint("Elige los días y las horas. Si quieres, deja unos minutos de emergencia al día.")
+                Hint(stringResource(R.string.blockme_hint))
                 DayChips(days) { days = it }
                 TimeRangeFields(start, end, { start = it }, { end = it }, startMinute != null, endMinute != null)
-                Text("Tiempo de emergencia al día", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+                Text(stringResource(R.string.blockme_emergency), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+                val none = stringResource(R.string.blockme_none)
                 ChipChoices(
-                    options = BlockMe.EMERGENCY_OPTIONS.map { it to if (it == 0) "Ninguno" else "$it min" },
+                    options = BlockMe.EMERGENCY_OPTIONS.map { it to if (it == 0) none else "$it min" },
                     selected = emergency,
                     onSelect = { emergency = it },
                     modifier = Modifier.padding(top = 8.dp),
@@ -136,8 +143,8 @@ internal fun BlockMeDialog(onConfirm: (ScheduleTemplate) -> Unit, onDismiss: () 
             TextButton(
                 onClick = { onConfirm(BlockMe.template(days, startMinute!!, endMinute!!, emergency)) },
                 enabled = days.isNotEmpty() && startMinute != null && endMinute != null,
-            ) { Text("Usar") }
+            ) { Text(stringResource(R.string.blockme_use)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.profile_cancel)) } },
     )
 }

@@ -1,5 +1,7 @@
 package com.focusguard.data
 
+import android.content.res.Resources
+import com.focusguard.R
 import com.focusguard.decision.ChangeOutcome
 import com.focusguard.decision.ChangeRule
 import com.focusguard.decision.PartnerChoices
@@ -29,6 +31,7 @@ class ChangeGuard(
     private val settings: SettingsRepository,
     private val partner: PartnerRepository,
     private val profileLocks: ProfileLockRepository,
+    private val resources: Resources,
 ) {
 
     /** Modo parental (I7) con un compañero activo: todo cambio pasa por él. */
@@ -68,8 +71,8 @@ class ChangeGuard(
      * con Ayúdame o Dormir en marcha ni con un perfil con candado.
      */
     fun ignoreAppsBlockedReason(profiles: List<Profile>, now: Instant): String? = when {
-        ProfileActivation.isPanicActive(profiles, now) -> PANIC
-        profiles.any { profileLocks.isLocked(it.id) } -> IGNORE_WITH_LOCK
+        ProfileActivation.isPanicActive(profiles, now) -> panicText
+        profiles.any { profileLocks.isLocked(it.id) } -> resources.getString(R.string.guard_ignore_with_lock)
         else -> null
     }
 
@@ -80,9 +83,9 @@ class ChangeGuard(
      */
     fun requestUninstall(actionKey: String, actionId: Int): GuardResult {
         if (!partner.isActive) return check(actionKey, actionId)
-        if (isLocked()) return GuardResult.Blocked(LOCKED)
+        if (isLocked()) return GuardResult.Blocked(lockedText)
         val request = gate.requestForPartner(actionKey, actionId)
-        return GuardResult.Blocked(if (request.sendAfter != null) REQUESTED_PARTNER_AFTER_WAIT else REQUESTED_PARTNER, requested = true)
+        return GuardResult.Blocked(resources.getString(if (request.sendAfter != null) R.string.guard_requested_partner_wait else R.string.guard_requested_partner), requested = true)
     }
 
     /** Hay un compañero vinculado y activo que puede aprobar. */
@@ -105,13 +108,13 @@ class ChangeGuard(
      * es para lo que dejaría sin efecto al propio compañero (cerrar la sesión de la cuenta).
      */
     fun check(actionKey: String, actionId: Int, payload: String? = null, viaPartner: Boolean = false): GuardResult {
-        ProfileLocks.targetOf(actionKey)?.takeIf(profileLocks::isLocked)?.let { return GuardResult.Blocked(PROFILE_LOCKED) }
+        ProfileLocks.targetOf(actionKey)?.takeIf(profileLocks::isLocked)?.let { return GuardResult.Blocked(profileLockedText) }
         val byPartner = viaPartner || goesToPartner(actionKey)
         return when (ChangeRule.decide(locked = isLocked(), approvalRequired = viaPartner || needsApproval(actionKey))) {
-            ChangeOutcome.LOCKED -> GuardResult.Blocked(LOCKED)
+            ChangeOutcome.LOCKED -> GuardResult.Blocked(lockedText)
             ChangeOutcome.NEEDS_APPROVAL -> {
                 gate.request(actionKey, actionId, payload, mode = if (byPartner) ApprovalMode.PARTNER else null)
-                GuardResult.Blocked(if (byPartner) REQUESTED_PARTNER else REQUESTED, requested = true)
+                GuardResult.Blocked(resources.getString(if (byPartner) R.string.guard_requested_partner else R.string.guard_requested), requested = true)
             }
             ChangeOutcome.ALLOWED -> GuardResult.Allowed
         }
@@ -125,15 +128,9 @@ class ChangeGuard(
     fun blockedMessage(actionKey: String, actionId: Int, payload: String? = null): String? =
         (check(actionKey, actionId, payload) as? GuardResult.Blocked)?.message
 
-    companion object {
-        const val LOCKED = "El modo estricto está activo: no se puede cambiar ahora."
-        const val PANIC = "El bloqueo de pánico dura hasta que termine."
-        const val NO_EARLY_END = "Elegiste que este bloqueo solo termine como dijiste al empezarlo."
-        const val REQUESTED = "Solicitud creada. Ábrela en Aprobaciones para completarla."
-        const val REQUESTED_PARTNER = "Se lo hemos pedido a tu compañero. Verás su respuesta en Aprobaciones."
-        const val REQUESTED_PARTNER_AFTER_WAIT = "Primero toca esperar el tiempo que elegiste en Aprobaciones; después se lo pediremos a tu compañero por correo."
-        const val ASK_PARTNER_AGAIN = "Ahora este cambio lo tiene que aprobar tu compañero: cancela esta solicitud y pídelo de nuevo."
-        const val IGNORE_WITH_LOCK = "Hay un perfil con candado: quítalo para poder ignorar más apps."
-        const val PROFILE_LOCKED = "Este perfil tiene un candado puesto: mira en su pantalla cómo o cuándo se quita."
-    }
+    val lockedText: String get() = resources.getString(R.string.guard_locked)
+    val panicText: String get() = resources.getString(R.string.guard_panic)
+    val noEarlyEndText: String get() = resources.getString(R.string.guard_no_early_end)
+    val askPartnerAgainText: String get() = resources.getString(R.string.guard_ask_partner_again)
+    val profileLockedText: String get() = resources.getString(R.string.guard_profile_locked)
 }

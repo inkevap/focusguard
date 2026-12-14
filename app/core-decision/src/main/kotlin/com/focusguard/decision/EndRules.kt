@@ -27,15 +27,17 @@ object EndRules {
         return false
     }
 
-    /** Lo que ya se cumple al empezar, con el nombre que se le enseña al usuario: así el bloqueo no acabaría en el mismo instante. */
-    fun alreadyMet(profile: Profile, context: DeviceContext): List<String> {
+    enum class Met { CHARGER, PLACE, WIFI, BLUETOOTH }
+
+    /** Lo que ya se cumple al empezar, para decírselo al usuario: así el bloqueo no acabaría en el mismo instante. */
+    fun alreadyMet(profile: Profile, context: DeviceContext): List<Met> {
         if (!watches(profile)) return emptyList()
         val ends = profile.endConditions
         return buildList {
-            if (ends.charging && context.charging) add("el cargador conectado")
-            if (ends.place?.let { placeMet(it.latitude, it.longitude, it.radiusMeters, context) } == true) add("estar en ese lugar")
-            if (ends.wifiNames.isNotEmpty() && wifiMet(ends.wifiNames, context)) add("la red Wi-Fi")
-            if (ends.bluetoothNames.isNotEmpty() && bluetoothMet(ends.bluetoothNames, context)) add("el dispositivo Bluetooth")
+            if (ends.charging && context.charging) add(Met.CHARGER)
+            if (ends.place?.let { placeMet(it.latitude, it.longitude, it.radiusMeters, context) } == true) add(Met.PLACE)
+            if (ends.wifiNames.isNotEmpty() && wifiMet(ends.wifiNames, context)) add(Met.WIFI)
+            if (ends.bluetoothNames.isNotEmpty() && bluetoothMet(ends.bluetoothNames, context)) add(Met.BLUETOOTH)
         }
     }
 

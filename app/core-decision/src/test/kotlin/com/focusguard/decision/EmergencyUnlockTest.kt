@@ -14,6 +14,8 @@ import kotlin.test.assertTrue
 
 class EmergencyUnlockTest {
 
+    private val commitment = "Me comprometo a volver a mis objetivos cuando acabe este tiempo."
+
     private val now = Instant.parse("2026-10-27T10:00:00Z")
     private val config = EmergencyConfig(perWeek = 3, minutes = 5)
 
@@ -52,12 +54,12 @@ class EmergencyUnlockTest {
 
     @Test
     fun cadaPasoExigeLoSuyoYLaFraseDebeEscribirseIgual() {
-        assertFalse(EmergencyUnlock.canAdvance(EmergencyStep.WHY, "poco"))
-        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.WHY, "Me bloqueé para estudiar mejor"))
-        val spaced = "  ${EmergencyUnlock.COMMITMENT.replace(" ", "  ")} "
-        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.PLEDGE, spaced))
-        assertFalse(EmergencyUnlock.canAdvance(EmergencyStep.PLEDGE, "me comprometo"))
-        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.INTRO, ""))
+        assertFalse(EmergencyUnlock.canAdvance(EmergencyStep.WHY, "poco", commitment))
+        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.WHY, "Me bloqueé para estudiar mejor", commitment))
+        val spaced = "  ${commitment.replace(" ", "  ")} "
+        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.PLEDGE, spaced, commitment))
+        assertFalse(EmergencyUnlock.canAdvance(EmergencyStep.PLEDGE, "me comprometo", commitment))
+        assertTrue(EmergencyUnlock.canAdvance(EmergencyStep.INTRO, "", commitment))
     }
 
     @Test

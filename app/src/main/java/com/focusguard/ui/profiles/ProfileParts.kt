@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,11 +57,11 @@ internal fun SelectedAppsGroups(apps: Set<String>, onChange: (Set<String>) -> Un
             FgGroup {
                 apps.sortedBy { labels[it]?.lowercase() }.forEach { pkg ->
                     val label = labels[pkg] ?: pkg
-                    FgCell { RemovableAppRow(pkg, label, "Quitar $label", { onChange(apps - pkg) }) }
+                    FgCell { RemovableAppRow(pkg, label, stringResource(R.string.profile_remove_app, label), { onChange(apps - pkg) }) }
                 }
             }
         }
-        FgGroup { FgActionRow(if (apps.isEmpty()) "Elegir apps" else "Cambiar las apps elegidas", onPick) }
+        FgGroup { FgActionRow(if (apps.isEmpty()) stringResource(R.string.profile_choose_apps) else stringResource(R.string.profile_change_apps), onPick) }
     }
 }
 

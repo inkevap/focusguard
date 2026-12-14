@@ -45,13 +45,12 @@ class BreathingPatternsTest {
 
     @Test fun losIdentificadoresSonUnicosYUnDesconocidoVuelveAlRitmoDeSiempre() {
         assertEquals(BreathingPatterns.ALL.size, BreathingPatterns.ALL.map { it.id }.toSet().size)
-        assertTrue(BreathingPatterns.ALL.all { it.name.isNotBlank() && it.description.isNotBlank() })
         assertEquals(BreathingPatterns.CALM, BreathingPatterns.byId("no existe"))
         assertEquals(BreathingPatterns.BOX, BreathingPatterns.byId("cuadrada"))
     }
 
     @Test fun unRitmoSinInspirarOEspirarNoSePermite() {
-        assertFailsWith<IllegalArgumentException> { BreathingPattern("x", "x", "x", 0, 1, 1) }
-        assertFailsWith<IllegalArgumentException> { BreathingPattern("x", "x", "x", 1, 1, 0) }
+        assertFailsWith<IllegalArgumentException> { BreathingPattern("x", 0, 1, 1) }
+        assertFailsWith<IllegalArgumentException> { BreathingPattern("x", 1, 1, 0) }
     }
 }

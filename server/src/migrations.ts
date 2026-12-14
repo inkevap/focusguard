@@ -265,6 +265,13 @@ const migrations: Migration[] = [
       CREATE INDEX mail_outbox_next ON mail_outbox(next_at) WHERE attempts < 30;
     `,
   },
+  {
+    id: 15,
+    sql: `
+      -- Idioma de la cuenta para sus correos, páginas y errores. Las apps antiguas no lo mandan: siguen en español.
+      ALTER TABLE users ADD COLUMN lang text NOT NULL DEFAULT 'es';
+    `,
+  },
 ];
 
 export async function migrate(db: Db): Promise<void> {

@@ -1,5 +1,9 @@
 package com.focusguard.ui.urge
 
+import android.content.res.Resources
+import androidx.compose.ui.res.pluralStringResource
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -8,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -25,8 +30,8 @@ import com.focusguard.ui.components.FgScreen
 import com.focusguard.ui.components.FgSwitchRow
 import com.focusguard.ui.components.MiniBars
 import com.focusguard.ui.components.rememberMessageSnackbar
-import com.focusguard.ui.plural
 import com.focusguard.ui.streak.StreakText
+import com.focusguard.ui.triggerLabel
 
 @Composable
 fun UrgeReportScreen(viewModel: UrgeReportViewModel, onBack: () -> Unit) {
@@ -35,7 +40,7 @@ fun UrgeReportScreen(viewModel: UrgeReportViewModel, onBack: () -> Unit) {
     val snackbar = rememberMessageSnackbar(viewModel.message, viewModel::clearMessage)
     val current = report
     if (current == null) {
-        FgScreen("Informe de impulsos", onBack = onBack, snackbar = snackbar) {}
+        FgScreen(stringResource(R.string.progress_urges), onBack = onBack, snackbar = snackbar) {}
     } else {
         UrgeReportContent(current, sharing, viewModel::setSharing, onBack = onBack, snackbar = snackbar)
     }
@@ -50,12 +55,12 @@ internal fun UrgeReportContent(
     onBack: () -> Unit = {},
     snackbar: androidx.compose.material3.SnackbarHostState? = null,
 ) {
-    FgScreen("Informe de impulsos", modifier, onBack = onBack, snackbar = snackbar) {
+    FgScreen(stringResource(R.string.progress_urges), modifier, onBack = onBack, snackbar = snackbar) {
         if (report.total == 0) {
             item {
                 FgHero(
-                    "Todavía no hay impulsos",
-                    body = "Cuando uses «Tengo un impulso» y digas cómo acabó, aquí verás cuándo suelen llegar y qué los desencadena. Solo se guarda en este teléfono.",
+                    stringResource(R.string.urge_report_empty),
+                    body = stringResource(R.string.urge_report_empty_body),
                 )
             }
         } else {
@@ -66,10 +71,10 @@ internal fun UrgeReportContent(
         }
         item {
             FgGroup(
-                header = "Tu compañero",
-                footer = "Cada semana recibe en su informe diario cuántos impulsos tuviste, cuántos pasaron, la hora más frecuente y lo que más los desencadena. Nunca la hora de cada uno ni lo que escribes. Dejar de enseñárselo lo tiene que aprobar él.",
+                header = stringResource(R.string.urge_partner),
+                footer = stringResource(R.string.urge_partner_footer),
             ) {
-                FgSwitchRow("Enseñarle un resumen semanal", sharing, onSharing)
+                FgSwitchRow(stringResource(R.string.urge_share), sharing, onSharing)
             }
         }
     }
@@ -77,13 +82,14 @@ internal fun UrgeReportContent(
 
 @Composable
 private fun SummaryHero(report: UrgeReport) {
+    val res = LocalContext.current.resources
     val notes = buildList {
-        report.passRate?.let { rate -> add("${report.passed} de ${report.total} pasaron (${(rate * 100).toInt()} %). Cada impulso que pasa es uno que ya no te manda.") }
-        if (report.gaveIn > 0) add("${plural(report.gaveIn, "vez cediste", "veces cediste")}. Sin juicio: sirve para entender cuándo pasa.")
+        report.passRate?.let { rate -> add(stringResource(R.string.urge_pass_rate, report.passed, report.total, (rate * 100).toInt())) }
+        if (report.gaveIn > 0) add(res.getQuantityString(R.plurals.urge_gave_in_count, report.gaveIn, report.gaveIn))
     }
     FgHero(
-        title = "Últimas ${UrgeReports.WEEKS_SHOWN} semanas",
-        number = plural(report.total, "impulso", "impulsos"),
+        title = stringResource(R.string.urge_last_weeks, UrgeReports.WEEKS_SHOWN),
+        number = pluralStringResource(R.plurals.urges_count, report.total, report.total),
         body = notes.joinToString(" ").ifEmpty { null },
     )
 }
@@ -93,23 +99,23 @@ private fun WhenGroup(report: UrgeReport) {
     val hour = report.peakHour
     val day = report.peakWeekday
     FgGroup(
-        header = "Cuándo llegan",
+        header = stringResource(R.string.urge_when),
         footer = if (hour != null && day != null) {
-            "Lo más frecuente es sobre las ${hour.toString().padStart(2, '0')}:00, y el día que más: ${Days.word(day)}."
+            stringResource(R.string.urge_pattern, hour.toString().padStart(2, '0'), Days.word(day))
         } else {
-            "Con unos cuantos impulsos más se verá un patrón."
+            stringResource(R.string.urge_pattern_later)
         },
     ) {
         FgCell {
             MiniBars(
                 values = report.byHour,
                 labels = mapOf(0 to "0", 6 to "6", 12 to "12", 18 to "18", 23 to "23"),
-                description = "Impulsos por hora del día",
+                description = stringResource(R.string.urge_by_hour),
             )
             MiniBars(
                 values = report.byWeekday,
                 labels = (0..6).associateWith { Days.letter(java.time.DayOfWeek.of(it + 1)) },
-                description = "Impulsos por día de la semana",
+                description = stringResource(R.string.urge_by_day),
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -118,12 +124,12 @@ private fun WhenGroup(report: UrgeReport) {
 
 @Composable
 private fun TriggersGroup(report: UrgeReport) {
-    FgGroup(header = "Qué los desencadena", footer = "Lo que tú dijiste después de cada impulso.") {
+    FgGroup(header = stringResource(R.string.urge_triggers), footer = stringResource(R.string.urge_triggers_footer)) {
         val top = report.triggers.first().second.coerceAtLeast(1)
         report.triggers.forEach { (trigger, count) ->
             // La barra es visual: el lector de pantalla lee solo la fila.
             FgCell(Modifier.semantics(mergeDescendants = true) {}) {
-                RowWithBar(trigger.label, plural(count, "vez", "veces"), count.toFloat() / top)
+                RowWithBar(triggerLabel(LocalContext.current.resources, trigger), pluralStringResource(R.plurals.times_count, count, count), count.toFloat() / top)
             }
         }
     }
@@ -131,15 +137,16 @@ private fun TriggersGroup(report: UrgeReport) {
 
 @Composable
 private fun WeeksGroup(report: UrgeReport) {
+    val res = LocalContext.current.resources
     // La semana en curso no se compara: aún no ha terminado y siempre parecería «menos».
-    val trend = report.weeks.dropLast(1).takeLast(2).takeIf { weeks -> weeks.sumOf { it.total } > 0 }?.let { trendText(it) }
-    FgGroup(header = "Semana a semana", footer = trend) {
+    val trend = report.weeks.dropLast(1).takeLast(2).takeIf { weeks -> weeks.sumOf { it.total } > 0 }?.let { trendText(res, it) }
+    FgGroup(header = stringResource(R.string.urge_weeks), footer = trend) {
         val max = report.weeks.maxOf { it.total }.coerceAtLeast(1)
         report.weeks.reversed().forEach { week ->
             FgCell(Modifier.semantics(mergeDescendants = true) {}) {
                 RowWithBar(
-                    "Semana del ${StreakText.date(week.start)}",
-                    if (week.total == 0) "ninguno" else "${week.total} (${if (week.passed == 1) "1 pasó" else "${week.passed} pasaron"})",
+                    stringResource(R.string.urge_week_of, StreakText.date(res, week.start)),
+                    if (week.total == 0) "ninguno" else res.getQuantityString(R.plurals.urge_week_passed, week.passed, week.passed, week.total),
                     week.total.toFloat() / max,
                 )
             }
@@ -160,8 +167,8 @@ private fun RowWithBar(title: String, value: String, progress: Float) {
 }
 
 /** Cómo fue la última semana completa respecto a la anterior (las dos terminadas). */
-private fun trendText(lastTwo: List<UrgeWeek>): String = when {
-    lastTwo[1].total < lastTwo[0].total -> "La última semana completa, menos que la anterior"
-    lastTwo[1].total > lastTwo[0].total -> "La última semana completa, más que la anterior"
-    else -> "La última semana completa, igual que la anterior"
+private fun trendText(res: Resources, lastTwo: List<UrgeWeek>): String = when {
+    lastTwo[1].total < lastTwo[0].total -> res.getString(R.string.urge_trend_less)
+    lastTwo[1].total > lastTwo[0].total -> res.getString(R.string.urge_trend_more)
+    else -> res.getString(R.string.urge_trend_same)
 }

@@ -8,6 +8,8 @@ import com.focusguard.model.LockPalette
 import com.focusguard.model.LockPalettes
 import com.focusguard.model.LockStyle
 import com.focusguard.ui.formatLocal
+import com.focusguard.ui.list
+import com.focusguard.ui.targetName
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.random.Random
@@ -35,7 +37,7 @@ data class LockScreenContent(
             displayName: String,
             style: LockStyle,
             now: Instant,
-            motivationIndex: Int = Random.nextInt(LockMotivation.phrases.size),
+            motivationIndex: Int = Random.nextInt(Int.MAX_VALUE),
             zone: ZoneId = ZoneId.systemDefault(),
             /** Los perfiles que bloquean, ya con su nombre; vacío si se desconocen o el motivo no es de un perfil. */
             blockers: List<String> = emptyList(),
@@ -47,11 +49,14 @@ data class LockScreenContent(
             palette = LockPalettes.byId(style.paletteId),
             emoji = style.emoji,
             body = style.messageFor(reason, target)
-                ?: (bodyFor(context, reason, displayName, blockers, moreBlockers) + detailSuffix(context, reason, detail)),
+                ?: (bodyFor(context, reason, shownName(context, reason, displayName), blockers, moreBlockers) + detailSuffix(context, reason, detail)),
             unlockLabel = availableAt?.let { unlockLabel(context, it, now, zone) }
                 ?: if (reason == BlockReason.LIMIT_REACHED) context.getString(R.string.lock_unlock_rest) else null,
-            motivation = style.guardNoteFor(reason, target) ?: if (style.rotating) LockMotivation.pick(motivationIndex) else null,
+            motivation = style.guardNoteFor(reason, target) ?: if (style.rotating) LockMotivation.pick(context.resources.list(R.array.lock_motivations), motivationIndex) else null,
         )
+
+        private fun shownName(context: Context, reason: BlockReason, name: String): String =
+            if (reason == BlockReason.STRICT_MODE || reason == BlockReason.ADMIN_PROTECTED) targetName(context.resources, name) else name
 
         /** Con perfiles conocidos y un motivo de perfil, el texto dice cuáles; si no, el genérico de siempre. */
         private fun bodyFor(context: Context, reason: BlockReason, displayName: String, blockers: List<String>, more: Int): String {

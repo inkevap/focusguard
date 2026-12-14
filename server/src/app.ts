@@ -1,5 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import { escapeHtml, HttpError, requireUser, sendPage, type Deps } from "./http.js";
+import { errorText, texts, toLang, type Lang } from "./i18n/index.js";
+import { userLang } from "./users.js";
 import { accountRoutes, verifyPages } from "./routes/account.js";
 import { authRoutes } from "./routes/auth.js";
 import { assessmentRoutes } from "./routes/assessments.js";
@@ -27,12 +29,20 @@ export function buildApp(deps: Deps): FastifyInstance {
   // Las copias de seguridad llegan como bytes opacos (ya cifrados por el teléfono).
   app.addContentTypeParser("application/octet-stream", { parseAs: "buffer" }, (_req, body, done) => done(null, body));
 
-  app.setErrorHandler((error: { statusCode?: number }, req, reply) => {
+  /** El idioma de quien hizo la petición: el de su cuenta o, sin sesión, el que diga el cuerpo. */
+  const requestLang = async (userId: string | undefined, body: unknown): Promise<Lang> => {
+    // Se llama al responder a un error: si lo que falla es la base, sale en español.
+    if (userId) return userLang(deps.db, userId).catch((): Lang => "es");
+    return toLang((body as { lang?: unknown } | null | undefined)?.lang);
+  };
+
+  app.setErrorHandler(async (error: { statusCode?: number }, req, reply) => {
     const status = error instanceof HttpError ? error.status : (error.statusCode ?? 500);
     if (status >= 500) req.log.error(error);
     const message = error instanceof HttpError ? error.message : status >= 500 ? "Error interno" : "Petición no válida";
-    if (req.routeOptions?.config?.html) return sendPage(reply, status, "No se pudo completar", `<p>${escapeHtml(message)}</p>`);
-    return reply.code(status).send({ error: message, ...(error instanceof HttpError && error.code ? { code: error.code } : {}) });
+    if (req.routeOptions?.config?.html) return sendPage(reply, status, texts.es.page.failed, `<p>${escapeHtml(message)}</p>`);
+    const lang = await requestLang(req.userId, req.body);
+    return reply.code(status).send({ error: errorText(message, lang), ...(error instanceof HttpError && error.code ? { code: error.code } : {}) });
   });
 
   // Públicas: cada ruta nueva debe decidir a conciencia estar aquí.

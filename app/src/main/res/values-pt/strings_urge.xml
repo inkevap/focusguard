@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="urge_start">Começar a contagem</string>
+    <string name="urge_lasts">Um impulso dura uns 20 minutos</string>
+    <string name="urge_intro">Ele sobe, chega ao pico e desce. Você não precisa fazer nada com ele: só deixar passar. Aqui há uma contagem, um exercício de respiração e coisas para fazer enquanto isso.</string>
+    <string name="urge_privacy">Só se guarda neste celular quando começa e como termina, para você ver quando costumam chegar.</string>
+    <string name="urge_see_report">Ver meu relatório de impulsos</string>
+    <string name="urge_hold_on">Aguente</string>
+    <string name="urge_no_judgement">Se você ceder, tudo bem: fica registrado sem julgamento e amanhã é outro dia.</string>
+    <string name="urge_passed">Passou</string>
+    <string name="urge_gave_in">Cedi ao impulso</string>
+    <string name="urge_over">O impulso já deve ter baixado. Como você está?</string>
+    <string name="urge_time_up">Os 20 minutos passaram</string>
+    <string name="urge_meanwhile">Enquanto isso</string>
+    <string name="urge_trigger">O que desencadeou?</string>
+    <string name="urge_let_pass">Você deixou passar</string>
+    <string name="urge_noted">Foi registrado</string>
+    <string name="urge_well_done">Cada impulso que passa deixa você mais forte. Muito bem.</string>
+    <string name="urge_keep_going">Acontece. O importante é seguir: o próximo impulso é outra chance.</string>
+    <string name="urge_trigger_optional">O que desencadeou? (opcional)</string>
+    <string name="urge_write_journal">Escrever no diário</string>
+    <string name="urge_report_empty">Ainda não há impulsos</string>
+    <string name="urge_report_empty_body">Quando você usar “Estou com um impulso” e disser como terminou, verá aqui quando costumam chegar e o que os desencadeia. Fica só neste celular.</string>
+    <string name="urge_partner">Seu parceiro</string>
+    <string name="urge_partner_footer">Toda semana o relatório diário dele traz quantos impulsos você teve, quantos passaram, a hora mais frequente e o que mais os desencadeia. Nunca a hora de cada um nem o que você escreve. Parar de mostrar precisa da aprovação dele.</string>
+    <string name="urge_share">Mostrar um resumo semanal</string>
+    <string name="urge_pass_rate">%1$s de %2$s passaram (%3$s%%). Cada impulso que passa é um que já não manda em você.</string>
+    <string name="urge_last_weeks">Últimas %1$s semanas</string>
+    <string name="urge_when">Quando chegam</string>
+    <string name="urge_pattern">O mais frequente é por volta das %1$s:00, e o dia com mais: %2$s.</string>
+    <string name="urge_pattern_later">Com mais alguns impulsos aparecerá um padrão.</string>
+    <string name="urge_by_hour">Impulsos por hora do dia</string>
+    <string name="urge_by_day">Impulsos por dia da semana</string>
+    <string name="urge_triggers">O que os desencadeia</string>
+    <string name="urge_triggers_footer">O que você disse depois de cada impulso.</string>
+    <string name="urge_weeks">Semana a semana</string>
+    <string name="urge_week_of">Semana de %1$s</string>
+    <string name="urge_trend_less">A última semana completa, menos que a anterior</string>
+    <string name="urge_trend_more">A última semana completa, mais que a anterior</string>
+    <string name="urge_trend_same">A última semana completa, igual à anterior</string>
+    <plurals name="urge_gave_in_count">
+        <item quantity="one">Você cedeu %1$d vez. Sem julgamento: serve para entender quando acontece.</item>
+        <item quantity="other">Você cedeu %1$d vezes. Sem julgamento: serve para entender quando acontece.</item>
+    </plurals>
+    <plurals name="urges_count">
+        <item quantity="one">%1$d impulso</item>
+        <item quantity="other">%1$d impulsos</item>
+    </plurals>
+    <plurals name="urge_week_passed">
+        <item quantity="one">%2$d (%1$d passou)</item>
+        <item quantity="other">%2$d (%1$d passaram)</item>
+    </plurals>
+    <string name="urge_share_needs_partner">Você precisa de um parceiro ativo, com os avisos ligados, para mostrar o resumo.</string>
+    <string name="urge_share_on">Seu parceiro receberá um resumo semanal: quantos impulsos, quantos passaram, a hora mais frequente e o que mais os desencadeia.</string>
+</resources>

@@ -8,6 +8,31 @@ import com.focusguard.model.RemoteStatus
 import org.json.JSONArray
 import org.json.JSONObject
 
+/**
+ * Los fallos que redacta la app (no el servidor). [message] es el texto en español que usan los registros y las pruebas; la interfaz lo
+ * traduce a partir del valor. Un `%d` se sustituye por el número que acompañe al fallo.
+ */
+enum class LocalError(val message: String) {
+    TOO_MANY("Demasiados intentos. Espera un rato."),
+    SERVER_DOWN("El servidor tuvo un problema. Inténtalo más tarde."),
+    REQUEST_FAILED("No se pudo completar la petición."),
+    NOT_REGISTERED("Este teléfono aún no está registrado en tu cuenta."),
+    NOT_SENT("Esta solicitud no se envió al compañero."),
+    BACKUP_TOO_LARGE("La copia es demasiado grande para guardarla en el servidor."),
+    RESTORE_FAILED("No se pudo restaurar la copia. Inténtalo de nuevo."),
+    SYNC_FAILED("No se pudo sincronizar. Inténtalo de nuevo."),
+    SYNC_BUSY("Otro dispositivo está sincronizando. Inténtalo de nuevo en un momento."),
+    SYNC_INVALID("El documento de sincronización no es válido."),
+    SYNC_TOO_BIG("Lo que hay que sincronizar es demasiado grande."),
+    FILE_JSON("El archivo no es un JSON válido"),
+    FILE_VERSION("Versión de archivo no compatible"),
+    FILE_NO_PROFILES("El archivo no contiene perfiles"),
+    FILE_PROFILE("Perfil %d no válido"),
+    FILE_WRITE("No se pudo abrir el archivo para escribir"),
+    FILE_OPEN("No se pudo abrir el archivo"),
+    RESTORE_STRICT("Con el modo estricto activo no se puede restaurar una copia."),
+}
+
 sealed interface ApiError {
     val message: String
 
@@ -29,7 +54,10 @@ sealed interface ApiError {
     val isRequestUnknown: Boolean get() = this is Http && code == "request_unknown"
 
     /** `code` es el identificador estable que manda el servidor en algunos errores (por ejemplo `device_unknown`). */
-    class Http(val status: Int, override val message: String, val code: String? = null) : ApiError
+    class Http(val status: Int, override val message: String, val code: String? = null, val local: LocalError? = null) : ApiError
+
+    /** Un fallo de este teléfono, sin petición de por medio. [local] es null si el texto no lo redactó la app. */
+    class Local(val local: LocalError?, val arg: Int = 0, override val message: String = local?.message?.format(arg).orEmpty()) : ApiError
     data object Offline : ApiError {
         override val message = "No hay conexión con el servidor. Inténtalo de nuevo."
     }
@@ -77,12 +105,6 @@ class DnsConfig(val dohUrl: String, val failOpen: Boolean)
 /** Cambios de una lista: con `full` los valores de `added` son la lista entera y reemplazan a la local. */
 class ListChanges(val version: Long, val full: Boolean, val added: List<String>, val removed: List<String>)
 
-/** El texto para el usuario de un resultado sin valor: [ok] si salió bien, el mensaje del fallo si no. */
-fun ApiResult<Unit>.messageOr(ok: String): String = when (this) {
-    is ApiResult.Ok -> ok
-    is ApiResult.Failure -> error.message
-}
-
 data class Me(val email: String, val emailVerified: Boolean)
 
 /** `accepted` es falso mientras la invitación espera a que el compañero la acepte desde su correo. */
@@ -112,12 +134,28 @@ class ServerApi(
     private val transport: HttpTransport,
     private val baseUrl: () -> String?,
     private val store: AccountStore,
+    /** El idioma en que se ve la app (`R.string.lang_code`); se pregunta cada vez porque puede cambiar. */
+    private val lang: () -> String = { "es" },
 ) {
     private val refreshLock = Mutex()
+
+    /** El último idioma que se mandó. Solo en memoria: al reiniciar la app se vuelve a mandar una vez. */
+    @Volatile private var sentLang: String? = null
 
     suspend fun register(email: String, password: String): ApiResult<Unit> = authenticate("/auth/register", email, password)
 
     suspend fun login(email: String, password: String): ApiResult<Unit> = authenticate("/auth/login", email, password)
+
+    /** Manda el idioma de la app si cambió desde la última vez: en él salen los correos y las páginas de la cuenta. */
+    suspend fun syncLang(): ApiResult<Unit> {
+        val current = lang()
+        if (!store.hasSession || current == sentLang) return ApiResult.Ok(Unit)
+        val result = callUnit("PUT", "/me/lang", JSONObject().put("lang", current), signedIn = true)
+        // Un servidor antiguo no tiene esta ruta: no es un fallo ni se insiste.
+        val unsupported = result is ApiResult.Failure && (result.error as? ApiError.Http)?.status == 404
+        if (result is ApiResult.Ok || unsupported) sentLang = current
+        return if (unsupported) ApiResult.Ok(Unit) else result
+    }
 
     /** El servidor responde igual exista o no la cuenta. */
     suspend fun requestPasswordReset(email: String): ApiResult<Unit> = callUnit("POST", "/auth/password/reset", JSONObject().put("email", email.trim()), signedIn = false)
@@ -162,9 +200,14 @@ class ServerApi(
 
     // ---- Solicitudes de aprobación ----
 
-    /** Pide al compañero que apruebe una acción. `summary` es el texto que verá en su correo. Devuelve el id de la solicitud. */
-    suspend fun createRequest(deviceId: String, actionType: Int, summary: String): ApiResult<String> {
+    /**
+     * Pide al compañero que apruebe una acción y devuelve el id de la solicitud. El servidor pone el texto del correo a partir de
+     * [code] (y [minutes]); [summary] es el texto en español que usa un servidor antiguo o si no conoce el código.
+     */
+    suspend fun createRequest(deviceId: String, actionType: Int, summary: String, code: String? = null, minutes: Int? = null): ApiResult<String> {
         val body = JSONObject().put("deviceId", deviceId).put("actionType", actionType).put("summary", summary)
+        code?.let { body.put("summaryCode", it) }
+        minutes?.let { body.put("summaryMinutes", it) }
         return call("POST", "/requests", body, signedIn = true).read { it.getString("requestId") }
     }
 
@@ -297,12 +340,17 @@ class ServerApi(
     /** Señal de vida: si dejan de llegar, el servidor avisa al compañero de que la app ya no funciona. */
     suspend fun heartbeat(deviceId: String): ApiResult<Unit> = callUnit("POST", "/heartbeat", JSONObject().put("deviceId", deviceId), signedIn = true)
 
-    fun signOut() = store.clearSession()
+    fun signOut() {
+        sentLang = null
+        store.clearSession()
+    }
 
     private suspend fun authenticate(path: String, email: String, password: String): ApiResult<Unit> {
-        val body = JSONObject().put("email", email.trim()).put("password", password)
+        val sent = lang()
+        val body = JSONObject().put("email", email.trim()).put("password", password).put("lang", sent)
         return call("POST", path, body, signedIn = false).read {
             store.saveSession(email.trim().lowercase(), it.getString("accessToken"), it.getString("refreshToken"))
+            sentLang = sent
         }
     }
 
@@ -351,17 +399,18 @@ class ServerApi(
         // 204: respuesta correcta sin cuerpo (por ejemplo, cancelar una invitación).
         if (response.status == 204) return ApiResult.Ok(JSONObject())
         if (response.status in 200..299) return if (json != null) ApiResult.Ok(json) else ApiResult.Failure(ApiError.Unexpected)
-        val message = json?.optString("error").orEmpty().ifBlank { genericMessage(response.status) }
-        return ApiResult.Failure(ApiError.Http(response.status, message, json?.optString("code")?.ifBlank { null }))
+        val sent = json?.optString("error").orEmpty()
+        val local = if (sent.isBlank()) genericError(response.status) else null
+        return ApiResult.Failure(ApiError.Http(response.status, local?.message ?: sent, json?.optString("code")?.ifBlank { null }, local))
     }
 
     /** El fallo que dice una respuesta que no era la esperada (su mensaje, si lo trae). */
     private fun failure(response: HttpResponse): ApiResult.Failure = parse(response) as? ApiResult.Failure ?: ApiResult.Failure(ApiError.Unexpected)
 
-    private fun genericMessage(status: Int) = when {
-        status == 429 -> "Demasiados intentos. Espera un rato."
-        status >= 500 -> "El servidor tuvo un problema. Inténtalo más tarde."
-        else -> "No se pudo completar la petición."
+    private fun genericError(status: Int) = when {
+        status == 429 -> LocalError.TOO_MANY
+        status >= 500 -> LocalError.SERVER_DOWN
+        else -> LocalError.REQUEST_FAILED
     }
 
     private suspend fun send(method: String, url: String, body: Body?, accept: String, token: String?): HttpResponse? {

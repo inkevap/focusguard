@@ -1,5 +1,7 @@
 package com.focusguard.ui.backup
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,12 +11,17 @@ import com.focusguard.data.RestoreResult
 import com.focusguard.data.ServerBackupRepository
 import com.focusguard.data.SyncRepository
 import com.focusguard.data.SyncResult
-import com.focusguard.server.messageOr
+import com.focusguard.ui.messageOr
+import com.focusguard.ui.text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class BackupViewModel(private val backups: ServerBackupRepository, private val sync: SyncRepository) : ViewModel() {
+class BackupViewModel(
+    private val backups: ServerBackupRepository,
+    private val sync: SyncRepository,
+    private val resources: Resources,
+) : ViewModel() {
     val lastBackupMs: StateFlow<Long?> = backups.lastBackupMs
     val syncEnabled: StateFlow<Boolean> = sync.enabled
     val lastSyncMs: StateFlow<Long?> = sync.lastSyncMs
@@ -31,22 +38,24 @@ class BackupViewModel(private val backups: ServerBackupRepository, private val s
     /** Guarda la copia. La frase se pide dos veces: una equivocada deja la copia sin poder abrirse. */
     fun save(passphrase: String, repeat: String) {
         val problem = passphraseProblem(passphrase, repeat, repeatRequired = true)
-        if (problem != null) message = problem else run { backups.save(passphrase.toCharArray()).messageOr("Copia guardada.") }
+        if (problem != null) message = problem else run { backups.save(passphrase.toCharArray()).messageOr(resources, resources.getString(R.string.backup_saved)) }
     }
 
     fun restore(passphrase: String) {
         if (passphrase.isEmpty()) {
-            message = "Escribe la frase con la que guardaste la copia."
+            message = resources.getString(R.string.backup_enter_passphrase)
             return
         }
         run {
             when (val result = backups.restore(passphrase.toCharArray())) {
-                is RestoreResult.Done -> "Copia restaurada: ${result.profiles} perfiles añadidos. Lo que ya tenías no se ha tocado." +
-                    (if (result.strictNeedsPin) " El modo estricto de la copia pide un PIN que aquí no hay: configúralo de nuevo." else "") +
-                    (if (result.strictNeedsPartner) " El modo estricto de la copia pide la aprobación de un compañero que aquí no hay: vincula uno y configúralo de nuevo." else "")
-                RestoreResult.NoBackup -> "No hay ninguna copia que esta versión de la app pueda leer. Si la guardaste con una versión más nueva, actualiza FocusGuard."
-                RestoreResult.WrongPassphrase -> "La frase no es la de la copia, o la copia está dañada."
-                is RestoreResult.Failed -> result.message
+                is RestoreResult.Done -> listOfNotNull(
+                    resources.getQuantityString(R.plurals.backup_restored, result.profiles, result.profiles),
+                    resources.getString(R.string.backup_strict_needs_pin).takeIf { result.strictNeedsPin },
+                    resources.getString(R.string.backup_strict_needs_partner).takeIf { result.strictNeedsPartner },
+                ).joinToString(" ")
+                RestoreResult.NoBackup -> resources.getString(R.string.backup_none_readable)
+                RestoreResult.WrongPassphrase -> resources.getString(R.string.backup_wrong_passphrase)
+                is RestoreResult.Failed -> result.error.text(resources)
             }
         }
     }
@@ -54,27 +63,27 @@ class BackupViewModel(private val backups: ServerBackupRepository, private val s
     /** Activa la sincronización. La frase tiene que ser la misma en todos los dispositivos; en el primero, repetirla evita una errata. */
     fun enableSync(passphrase: String, repeat: String) {
         val problem = passphraseProblem(passphrase, repeat, repeatRequired = false)
-        if (problem != null) message = problem else run { syncMessage(sync.enable(passphrase.toCharArray(), repeat.toCharArray()), "Sincronización activada.") }
+        if (problem != null) message = problem else run { syncMessage(sync.enable(passphrase.toCharArray(), repeat.toCharArray()), resources.getString(R.string.backup_sync_started)) }
     }
 
-    fun syncNow() = run { syncMessage(sync.syncNow(), "Sincronizado.") }
+    fun syncNow() = run { syncMessage(sync.syncNow(), resources.getString(R.string.backup_synced)) }
 
     fun disableSync() {
         sync.disable()
-        message = "Este teléfono ya no se sincroniza. Lo que hay en el servidor y en tus otros dispositivos no se ha tocado."
+        message = resources.getString(R.string.backup_sync_stopped)
     }
 
-    fun deleteSyncRemote() = run { sync.deleteRemote().messageOr("Se borró lo sincronizado del servidor y este teléfono dejó de sincronizar.") }
+    fun deleteSyncRemote() = run { sync.deleteRemote().messageOr(resources, resources.getString(R.string.backup_sync_deleted)) }
 
     private fun syncMessage(result: SyncResult, done: String) = when (result) {
         SyncResult.Done -> done
-        SyncResult.NotEnabled -> "La sincronización no está activada."
-        SyncResult.WrongPassphrase -> "La frase no es la de tus otros dispositivos. Tiene que ser la misma en todos."
-        SyncResult.NeedsRepeat -> "Es la primera vez que se sincroniza: repite la frase para evitar una errata."
-        is SyncResult.Failed -> result.message
+        SyncResult.NotEnabled -> resources.getString(R.string.backup_sync_not_enabled)
+        SyncResult.WrongPassphrase -> resources.getString(R.string.backup_sync_wrong)
+        SyncResult.NeedsRepeat -> resources.getString(R.string.backup_sync_needs_repeat)
+        is SyncResult.Failed -> result.error.text(resources)
     }
 
-    fun deleteAll() = run { backups.deleteAll().messageOr("Copias borradas del servidor.") }
+    fun deleteAll() = run { backups.deleteAll().messageOr(resources, resources.getString(R.string.backup_deleted)) }
 
     private fun run(action: suspend () -> String) {
         if (busy) return
@@ -85,7 +94,7 @@ class BackupViewModel(private val backups: ServerBackupRepository, private val s
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                message = "No se pudo completar. Inténtalo de nuevo."
+                message = resources.getString(R.string.backup_failed)
             } finally {
                 busy = false
             }
@@ -94,8 +103,8 @@ class BackupViewModel(private val backups: ServerBackupRepository, private val s
 
     /** Con [repeatRequired] la repetición tiene que coincidir siempre; sin él, solo si se escribió (en la sincronización la pide el servidor al crear el documento). */
     private fun passphraseProblem(passphrase: String, repeat: String, repeatRequired: Boolean) = when {
-        passphrase.length < MIN_PASSPHRASE -> "La frase necesita al menos $MIN_PASSPHRASE caracteres."
-        (repeatRequired || repeat.isNotEmpty()) && passphrase != repeat -> "Las dos frases no coinciden."
+        passphrase.length < MIN_PASSPHRASE -> resources.getString(R.string.backup_passphrase_short, MIN_PASSPHRASE)
+        (repeatRequired || repeat.isNotEmpty()) && passphrase != repeat -> resources.getString(R.string.backup_passphrase_mismatch)
         else -> null
     }
 

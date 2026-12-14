@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,10 +47,10 @@ internal fun DurationChoiceContent(minutes: String, onChange: (String) -> Unit, 
         ChipChoices(options = options, selected = minutes, onSelect = onChange, modifier = Modifier.padding(top = 8.dp))
         if (value != null) {
             Text(formatAmountOfTime(value.toLong()), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
-            Hint("Hasta las ${formatLocal(Instant.ofEpochMilli(nowMs).plusSeconds(value * 60L))}")
+            Hint(stringResource(R.string.profile_until_time, formatLocal(Instant.ofEpochMilli(nowMs).plusSeconds(value * 60L))))
         }
         DurationSlider(minutes, onChange, maxMinutes)
-        StepperField("Minutos", minutes, onChange, Modifier.padding(top = 4.dp), step = 5, minimum = 1, maximum = maxMinutes)
+        StepperField(stringResource(R.string.duration_minutes), minutes, onChange, Modifier.padding(top = 4.dp), step = 5, minimum = 1, maximum = maxMinutes)
     }
 }
 
@@ -65,19 +67,19 @@ internal fun IrreversibleDurationForm(presets: List<Int>, defaultMinutes: Int, h
     var confirm by rememberSaveable { mutableStateOf(false) }
     val value = minutes.toIntOrNull()?.takeIf { it in 1..MAX_LOCK_MINUTES }
     GroupStack {
-        FgGroup(header = "Cuánto tiempo", footer = hint) {
+        FgGroup(header = stringResource(R.string.profile_how_long), footer = hint) {
             FgCell { DurationChoice(minutes, { minutes = it }, presets) }
         }
-        if (value == null && minutes.isNotBlank()) ErrorNote("Entre 1 minuto y ${formatAmountOfTime(MAX_LOCK_MINUTES.toLong())}.")
+        if (value == null && minutes.isNotBlank()) ErrorNote(stringResource(R.string.duration_range, formatAmountOfTime(MAX_LOCK_MINUTES.toLong())))
         PrimaryButton(buttonLabel, { confirm = true }, Modifier.fillMaxWidth(), enabled = value != null)
     }
     if (confirm && value != null) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("¿Bloquear todo durante ${formatAmountOfTime(value.toLong())}?") },
-            text = { Text("No podrás deshacerlo hasta que termine el tiempo.") },
+            title = { Text(stringResource(R.string.duration_confirm_title, formatAmountOfTime(value.toLong()))) },
+            text = { Text(stringResource(R.string.duration_confirm_text)) },
             confirmButton = { TextButton(onClick = { confirm = false; onStart(value) }) { Text(buttonLabel) } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.profile_cancel)) } },
         )
     }
 }

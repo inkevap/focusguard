@@ -1,10 +1,12 @@
 package com.focusguard.ui.adult
 
+import android.content.res.Resources
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.focusguard.R
 import com.focusguard.data.AdultFilterProvider
 import com.focusguard.data.ApprovalExecutor
 import com.focusguard.data.BlocklistRepository
@@ -15,6 +17,7 @@ import com.focusguard.decision.AllowPhrase
 import com.focusguard.decision.Approvals
 import com.focusguard.decision.UserWebValidator
 import com.focusguard.server.ApiResult
+import com.focusguard.ui.text
 import java.util.Locale
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -39,6 +42,7 @@ class AdultViewModel(
     private val blocklists: BlocklistRepository,
     private val filter: AdultFilterProvider,
     private val guard: ChangeGuard,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val state: StateFlow<AdultUiState> = combine(
@@ -71,8 +75,8 @@ class AdultViewModel(
         viewModelScope.launch {
             try {
                 message = when (val result = blocklists.sync()) {
-                    is ApiResult.Ok -> "Listas al día."
-                    is ApiResult.Failure -> result.error.message
+                    is ApiResult.Ok -> resources.getString(R.string.adult_lists_updated)
+                    is ApiResult.Failure -> result.error.text(resources)
                 }
             } finally {
                 syncing = false
@@ -86,20 +90,20 @@ class AdultViewModel(
         val result = if ('.' in entry) UserWebValidator.validate(entry, Locale.getDefault().language, filter.filter.value) else null
         var added = false
         message = when {
-            entry.isEmpty() -> "Escribe una palabra o una web."
-            result is UserWebValidator.Result.NoDot -> "Una web lleva al menos un punto, por ejemplo ejemplo.com."
-            result is UserWebValidator.Result.TooShort -> "Esa web es demasiado corta."
-            result is UserWebValidator.Result.AlreadyBlocked -> "Ya se bloquea sola: no hace falta añadirla."
+            entry.isEmpty() -> resources.getString(R.string.adult_enter_entry)
+            result is UserWebValidator.Result.NoDot -> resources.getString(R.string.adult_no_dot)
+            result is UserWebValidator.Result.TooShort -> resources.getString(R.string.adult_web_short)
+            result is UserWebValidator.Result.AlreadyBlocked -> resources.getString(R.string.adult_already_blocked)
             result is UserWebValidator.Result.Valid -> {
                 settings.addAdultWord(result.web)
                 added = true
-                "Añadida."
+                resources.getString(R.string.adult_added)
             }
-            AdultContent.normalize(entry).joined.length < AdultContent.MIN_WORD_LENGTH -> "La palabra necesita al menos ${AdultContent.MIN_WORD_LENGTH} letras."
+            AdultContent.normalize(entry).joined.length < AdultContent.MIN_WORD_LENGTH -> resources.getString(R.string.adult_word_short, AdultContent.MIN_WORD_LENGTH)
             else -> {
                 settings.addAdultWord(entry)
                 added = true
-                "Añadida."
+                resources.getString(R.string.adult_added)
             }
         }
         return added
@@ -116,16 +120,16 @@ class AdultViewModel(
         val entry = raw.clean()
         var allowed = false
         message = when {
-            AdultContent.normalize(entry).joined.length < AdultContent.MIN_WORD_LENGTH -> "Escribe qué dejar pasar (al menos ${AdultContent.MIN_WORD_LENGTH} letras)."
-            guard.isLocked() -> ChangeGuard.LOCKED
-            !AllowPhrase.matches(phrase) -> "Escribe la frase tal como aparece para confirmar."
-            settings.adultAllowed.value.size >= MAX_ALLOWED -> "Hay demasiadas entradas permitidas: quita alguna antes."
+            AdultContent.normalize(entry).joined.length < AdultContent.MIN_WORD_LENGTH -> resources.getString(R.string.adult_allow_short, AdultContent.MIN_WORD_LENGTH)
+            guard.isLocked() -> guard.lockedText
+            !AllowPhrase.matches(phrase, resources.getString(R.string.adult_allow_phrase)) -> resources.getString(R.string.adult_type_phrase)
+            settings.adultAllowed.value.size >= MAX_ALLOWED -> resources.getString(R.string.adult_too_many)
             else -> {
                 // Dejar pasar algo debilita el filtro: además de la frase, pasa por las aprobaciones.
                 val blocked = guard.blockedMessage(ApprovalExecutor.KEY_ADULT_ALLOW, Approvals.ACTION_ADULT_ALLOW, entry)
                 if (blocked == null) settings.addAdultAllowed(entry)
                 allowed = blocked == null
-                blocked ?: "Permitido."
+                blocked ?: resources.getString(R.string.adult_allowed_ok)
             }
         }
         return allowed
@@ -135,13 +139,13 @@ class AdultViewModel(
     fun exemptApps(packages: Set<String>, isBrowser: (String) -> Boolean) {
         val added = (packages - settings.adultTextExemptApps.value).filterNot(isBrowser)
         if (added.isEmpty()) {
-            if (packages.any(isBrowser)) message = "Un navegador no se puede dejar sin leer: sus webs se miran siempre."
+            if (packages.any(isBrowser)) message = resources.getString(R.string.adult_browser_exempt)
             return
         }
         val first = added.min()
         val blocked = guard.blockedMessage(ApprovalExecutor.KEY_ADULT_TEXT_EXEMPT, Approvals.ACTION_ADULT_TEXT_EXEMPT, first)
         if (blocked != null) {
-            message = if (added.size > 1) "$blocked Solo se pide una app cada vez: elige las demás cuando esté aprobada." else blocked
+            message = if (added.size > 1) resources.getString(R.string.common_one_app_at_a_time, blocked) else blocked
             return
         }
         added.forEach(settings::addAdultTextExemptApp)

@@ -1,5 +1,7 @@
 package com.focusguard.ui.components
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -46,6 +49,7 @@ import com.focusguard.decision.DurationScale
 import com.focusguard.decision.TimeRanges
 import com.focusguard.ui.Days
 import com.focusguard.ui.formatMinutes
+import com.focusguard.ui.timeRangeText
 import java.time.DayOfWeek
 import kotlin.math.roundToInt
 
@@ -62,9 +66,9 @@ fun DayCircles(days: Set<DayOfWeek>, onChange: (Set<DayOfWeek>) -> Unit, modifie
             }
         }
         FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip(onClick = { onChange(weekdays) }, label = { Text("Laborables") })
-            AssistChip(onClick = { onChange(weekend) }, label = { Text("Fines de semana") })
-            AssistChip(onClick = { onChange(DayOfWeek.entries.toSet()) }, label = { Text("Todos") })
+            AssistChip(onClick = { onChange(weekdays) }, label = { Text(stringResource(R.string.pickers_weekdays)) })
+            AssistChip(onClick = { onChange(weekend) }, label = { Text(stringResource(R.string.pickers_weekend)) })
+            AssistChip(onClick = { onChange(DayOfWeek.entries.toSet()) }, label = { Text(stringResource(R.string.pickers_all)) })
         }
     }
 }
@@ -107,8 +111,8 @@ fun TimeButton(label: String, minute: Int?, fallbackMinute: Int, onPick: (Int) -
             onDismissRequest = { open = false },
             title = { Text(label) },
             text = { if (compact) TimeInput(state) else TimePicker(state) },
-            confirmButton = { TextButton(onClick = { onPick(state.hour * 60 + state.minute); open = false }) { Text("Aceptar") } },
-            dismissButton = { TextButton(onClick = { open = false }) { Text("Cancelar") } },
+            confirmButton = { TextButton(onClick = { onPick(state.hour * 60 + state.minute); open = false }) { Text(stringResource(R.string.common_accept)) } },
+            dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
@@ -131,7 +135,7 @@ fun DayRangeBar(startMinute: Int?, endMinute: Int?, modifier: Modifier = Modifie
             listOf("0", "6", "12", "18", "24").forEach { Text("$it h", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         if (startMinute != null && endMinute != null) {
-            Text(TimeRanges.describe(startMinute, endMinute), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+            Text(timeRangeText(LocalContext.current.resources, startMinute, endMinute), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }
@@ -150,19 +154,20 @@ fun StepperField(
     minimum: Int = 1,
     maximum: Int = 1440,
 ) {
+    val res = LocalContext.current.resources
     val current = value.toIntOrNull()
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(
             onClick = { onChange(DurationScale.step(current, -1, step, minimum, maximum).toString()) },
             enabled = current == null || current > minimum,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Menos $step: $label" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = res.getString(R.string.pickers_less, step, label) },
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
         ) { Text("−", style = MaterialTheme.typography.titleLarge) }
         NumberField(label, value, onChange, Modifier.weight(1f), minimum = minimum)
         OutlinedButton(
             onClick = { onChange(DurationScale.step(current, 1, step, minimum, maximum).toString()) },
             enabled = current == null || current < maximum,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "Más $step: $label" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = res.getString(R.string.pickers_more, step, label) },
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
         ) { Text("+", style = MaterialTheme.typography.titleLarge) }
     }
@@ -171,12 +176,13 @@ fun StepperField(
 /** Deslizador de duración con las marcas de [DurationScale]; ajusta [minutes] (texto) a la marca más cercana. */
 @Composable
 fun DurationSlider(minutes: String, onChange: (String) -> Unit, maxMinutes: Int, modifier: Modifier = Modifier) {
+    val res = LocalContext.current.resources
     val stops = remember(maxMinutes) { DurationScale.stops(maxMinutes) }
     val index = DurationScale.nearestIndex(stops, minutes.toIntOrNull() ?: stops.first())
     Slider(
         value = index.toFloat(),
         onValueChange = { onChange(stops[it.roundToInt().coerceIn(0, stops.lastIndex)].toString()) },
         valueRange = 0f..stops.lastIndex.toFloat(),
-        modifier = modifier.semantics { contentDescription = "Duración" },
+        modifier = modifier.semantics { contentDescription = res.getString(R.string.pickers_duration) },
     )
 }

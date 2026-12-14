@@ -78,7 +78,7 @@ class EndRulesTest {
     @Test fun avisaDeLoQueYaSeCumpleAlEmpezar() {
         val p = block(EndConditions(charging = true, wifiNames = setOf("Casa"), place = home))
         val met = EndRules.alreadyMet(p, DeviceContext(charging = true, wifiName = "Casa"))
-        assertEquals(listOf("el cargador conectado", "la red Wi-Fi"), met)
+        assertEquals(listOf(EndRules.Met.CHARGER, EndRules.Met.WIFI), met)
         assertTrue(EndRules.alreadyMet(p, DeviceContext(wifiName = "Otra")).isEmpty())
     }
 

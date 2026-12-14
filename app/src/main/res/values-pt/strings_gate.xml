@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gate_pattern_word">padrão</string>
+    <string name="gate_draw">Desenhe seu padrão</string>
+    <string name="gate_type_pin">Digite seu PIN</string>
+    <string name="gate_dots">Toque os pontos em ordem</string>
+    <string name="gate_wrong_pattern">Padrão incorreto. Tente de novo.</string>
+    <string name="gate_wrong_pin">PIN incorreto. Tente de novo.</string>
+    <string name="gate_enter">Entrar</string>
+    <string name="gate_forgot">Esqueci meu %1$s</string>
+    <string name="recover_title">Recuperar o acesso</string>
+    <string name="recover_locked">Código correto. Você pode entrar desta vez, mas seu PIN ou padrão não muda: há um modo estrito ou um cadeado de perfil que depende da proteção atual.</string>
+    <string name="recover_back">Voltar</string>
+    <string name="recover_intro">Enviamos um código de 6 dígitos ao e-mail da sua conta. Serve para entrar no app; não tira o modo estrito nem os cadeados.</string>
+    <string name="recover_send">Enviar o código</string>
+    <string name="recover_code">Código</string>
+    <string name="recover_check">Verificar</string>
+    <string name="recover_new">Código correto. Defina um PIN ou padrão novo.</string>
+    <string name="recover_new_pattern">Novo padrão (ao menos 4 pontos)</string>
+    <string name="recover_new_pin">Novo PIN de 4 a 8 dígitos</string>
+    <string name="recover_use_pin">Usar um PIN</string>
+    <string name="recover_use_pattern">Usar um padrão</string>
+    <string name="recover_save">Salvar e entrar</string>
+    <string name="recover_keep">Entrar sem mudar</string>
+    <string name="recover_no_server">Não há servidor configurado, então não dá para enviar o código.</string>
+    <string name="recover_no_session">Não há nenhuma conta conectada neste celular, então não dá para enviar o código.</string>
+    <string name="recover_sent">Enviamos um código ao e-mail da sua conta. Vale por 15 minutos.</string>
+    <string name="recover_bad_pin">O PIN deve ter de 4 a 8 dígitos.</string>
+    <string name="recover_bad_pattern">O padrão deve unir ao menos 4 pontos.</string>
+</resources>

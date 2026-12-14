@@ -1,5 +1,7 @@
 package com.focusguard.ui.recovery
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -15,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.focusguard.decision.Recovery
@@ -35,9 +38,12 @@ import com.focusguard.ui.components.PrimaryButton
 import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.components.rememberMessageSnackbar
 import com.focusguard.ui.icons.FgIcons
+import com.focusguard.ui.momentLabel
 import com.focusguard.ui.profiles.BottomAction
+import com.focusguard.ui.recoveryStepText
 import com.focusguard.ui.rememberTrustedNowMs
 import com.focusguard.ui.streak.StreakText
+import com.focusguard.ui.triggerLabel
 import java.time.LocalDate
 
 class RecoveryActions(val complete: (step: Int, answer: String) -> Unit, val restart: () -> Unit, val openJournal: () -> Unit, val openAccount: () -> Unit)
@@ -52,7 +58,7 @@ fun RecoveryScreen(viewModel: RecoveryViewModel, onBack: () -> Unit, onJournal: 
     // Hasta leer el disco no se enseña nada: un programa vacío por un momento daría a entender que se perdió.
     val loaded = progress
     if (loaded == null) {
-        FgScreen("Programa de recuperación", onBack = onBack, snackbar = snackbar) {}
+        FgScreen(stringResource(R.string.progress_recovery), onBack = onBack, snackbar = snackbar) {}
     } else {
         RecoveryContent(loaded, today, RecoveryActions(viewModel::complete, viewModel::restart, onJournal, onAccount), onBack = onBack, snackbar = snackbar)
     }
@@ -75,22 +81,22 @@ internal fun RecoveryContent(
     if (confirmRestart) {
         AlertDialog(
             onDismissRequest = { confirmRestart = false },
-            title = { Text("¿Empezar de nuevo?") },
-            text = { Text("Se borran tus respuestas de los siete pasos de este teléfono. No se puede deshacer.") },
-            confirmButton = { TextButton(onClick = { confirmRestart = false; actions.restart() }) { Text("Empezar de nuevo") } },
-            dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.recovery_restart_title)) },
+            text = { Text(stringResource(R.string.recovery_restart_body)) },
+            confirmButton = { TextButton(onClick = { confirmRestart = false; actions.restart() }) { Text(stringResource(R.string.recovery_restart)) } },
+            dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
     SubPageHost(
         page = stepPage,
         onBack = { stepPage = null },
         root = {
-            FgScreen("Programa de recuperación", modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.progress_recovery), modifier, onBack = onBack, snackbar = snackbar) {
                 item {
                     FgHero(
-                        title = if (done == Recovery.STEPS.size) "Programa completado" else "Siete pasos, uno por día",
-                        body = "Para entender qué te lleva a abrir el teléfono y tener un plan para esos momentos. Lo que contestas se queda en este teléfono.",
-                        pill = "$done de ${Recovery.STEPS.size} pasos",
+                        title = if (done == Recovery.STEPS.size) stringResource(R.string.recovery_completed) else stringResource(R.string.recovery_seven),
+                        body = stringResource(R.string.recovery_intro),
+                        pill = stringResource(R.string.recovery_progress, done, Recovery.STEPS.size),
                         extra = { FgProgress({ done.toFloat() / Recovery.STEPS.size }, Modifier.fillMaxWidth().padding(top = 8.dp)) },
                     )
                 }
@@ -100,7 +106,7 @@ internal fun RecoveryContent(
                     }
                 }
                 if (progress.isNotEmpty()) {
-                    item { FgGroup { FgActionRow("Empezar de nuevo", { confirmRestart = true }, danger = true) } }
+                    item { FgGroup { FgActionRow(stringResource(R.string.recovery_restart), { confirmRestart = true }, danger = true) } }
                 }
             }
         },
@@ -117,19 +123,20 @@ internal fun RecoveryContent(
 
 @Composable
 private fun StepRow(step: RecoveryStep, status: StepStatus, today: Long, onOpen: () -> Unit) {
+    val res = LocalContext.current.resources
     val scheme = MaterialTheme.colorScheme
-    val title = "${step.id}. ${step.title}"
+    val title = "${step.id}. ${recoveryStepText(res, step.id).title}"
     when (status) {
-        is StepStatus.Done -> FgRow(title, icon = FgIcons.Check, value = "Hecho", onClick = onOpen)
-        StepStatus.Open -> FgRow(title, icon = FgIcons.Target, value = "Ahora", onClick = onOpen)
+        is StepStatus.Done -> FgRow(title, icon = FgIcons.Check, value = stringResource(R.string.recovery_done), onClick = onOpen)
+        StepStatus.Open -> FgRow(title, icon = FgIcons.Target, value = stringResource(R.string.recovery_now), onClick = onOpen)
         is StepStatus.Locked -> {
             val openDay = status.openDay
             FgRow(
                 title, icon = FgIcons.Lock, iconColor = scheme.outline, titleColor = scheme.onSurfaceVariant,
                 subtitle = when {
-                    openDay == null -> "Se abre cuando acabes el paso anterior."
-                    openDay <= today + 1 -> "Se abre mañana: así cada paso se asienta."
-                    else -> "Se abre el ${StreakText.date(LocalDate.ofEpochDay(openDay))}."
+                    openDay == null -> res.getString(R.string.recovery_locked_previous)
+                    openDay <= today + 1 -> res.getString(R.string.recovery_locked_tomorrow)
+                    else -> res.getString(R.string.recovery_locked_on, StreakText.date(res, LocalDate.ofEpochDay(openDay)))
                 },
             )
         }
@@ -144,13 +151,15 @@ private fun StepPage(step: RecoveryStep, status: StepStatus, actions: RecoveryAc
     val choices = Recovery.decodeChoices(chosen).toSet()
     val answer = if (step.input == StepInput.NOTE) note else chosen
     val open = status == StepStatus.Open
+    val res = LocalContext.current.resources
+    val text = recoveryStepText(res, step.id)
     FgScreen(
-        "Paso ${step.id}", modifier, onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.recovery_step, step.id), modifier, onBack = onBack, snackbar = snackbar,
         bottomBar = {
             if (open) {
                 BottomAction {
                     PrimaryButton(
-                        if (step.input == StepInput.NONE) "Lo he leído" else "Hecho",
+                        if (step.input == StepInput.NONE) stringResource(R.string.recovery_read) else stringResource(R.string.recovery_done),
                         { actions.complete(step.id, answer); onBack() },
                         Modifier.fillMaxWidth(),
                         enabled = Recovery.canComplete(step, Recovery.normalize(step, answer)),
@@ -159,27 +168,27 @@ private fun StepPage(step: RecoveryStep, status: StepStatus, actions: RecoveryAc
             }
         },
     ) {
-        item { FgHero(title = step.title, body = step.intro) }
-        if (step.points.isNotEmpty()) item { FgGroup { step.points.forEach { FgRow("• $it") } } }
+        item { FgHero(title = text.title, body = text.intro) }
+        if (text.points.isNotEmpty()) item { FgGroup { text.points.forEach { FgRow("• $it") } } }
         if (status is StepStatus.Done) {
             item { DoneGroup(step, status.record) }
         }
         if (open) {
             when (step.input) {
                 StepInput.TRIGGERS -> item {
-                    FgGroup(header = "Tus disparadores") {
+                    FgGroup(header = stringResource(R.string.recovery_triggers)) {
                         UrgeTrigger.entries.forEach { trigger ->
                             FgCheckRow(
-                                trigger.label, trigger.name in choices,
+                                triggerLabel(res, trigger), trigger.name in choices,
                                 { on -> chosen = Recovery.encodeChoices(if (on) choices + trigger.name else choices - trigger.name) },
                             )
                         }
                     }
                 }
                 StepInput.MOMENTS -> item {
-                    FgGroup(header = "Tus momentos") {
+                    FgGroup(header = stringResource(R.string.recovery_moments_header)) {
                         Recovery.MOMENTS.forEach { moment ->
-                            FgCheckRow(moment, moment in choices, { on -> chosen = Recovery.encodeChoices(if (on) choices + moment else choices - moment) })
+                            FgCheckRow(momentLabel(res, moment), moment in choices, { on -> chosen = Recovery.encodeChoices(if (on) choices + moment else choices - moment) })
                         }
                     }
                 }
@@ -189,7 +198,7 @@ private fun StepPage(step: RecoveryStep, status: StepStatus, actions: RecoveryAc
                             OutlinedTextField(
                                 value = note,
                                 onValueChange = { note = it.take(Recovery.MAX_NOTE) },
-                                label = { Text(step.prompt ?: "Tu respuesta") },
+                                label = { Text(text.prompt ?: stringResource(R.string.emergency_answer)) },
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -197,22 +206,23 @@ private fun StepPage(step: RecoveryStep, status: StepStatus, actions: RecoveryAc
                 }
                 StepInput.NONE -> Unit
             }
-            if (step.id == 4) item { FgGroup { FgActionRow("Apuntarlo en el diario", actions.openJournal) } }
-            if (step.id == 5) item { FgGroup { FgActionRow("Ver mi compañero", actions.openAccount) } }
+            if (step.id == 4) item { FgGroup { FgActionRow(stringResource(R.string.recovery_to_journal), actions.openJournal) } }
+            if (step.id == 5) item { FgGroup { FgActionRow(stringResource(R.string.recovery_see_partner), actions.openAccount) } }
         }
     }
 }
 
 @Composable
 private fun DoneGroup(step: RecoveryStep, record: StepRecord) {
+    val res = LocalContext.current.resources
     val summary = when (step.input) {
-        StepInput.TRIGGERS -> Recovery.decodeChoices(record.answer).joinToString(", ") { name -> UrgeTrigger.entries.firstOrNull { it.name == name }?.label ?: name }
-        StepInput.MOMENTS -> Recovery.decodeChoices(record.answer).joinToString(", ")
-        StepInput.NOTE -> "${step.prompt ?: ""} ${record.answer}".trim()
+        StepInput.TRIGGERS -> Recovery.decodeChoices(record.answer).joinToString(", ") { name -> UrgeTrigger.entries.firstOrNull { it.name == name }?.let { triggerLabel(res, it) } ?: name }
+        StepInput.MOMENTS -> Recovery.decodeChoices(record.answer).joinToString(", ") { momentLabel(res, it) }
+        StepInput.NOTE -> "${recoveryStepText(res, step.id).prompt ?: ""} ${record.answer}".trim()
         StepInput.NONE -> ""
     }
     FgGroup {
-        if (summary.isNotEmpty()) FgRow("Tu respuesta", subtitle = summary)
-        FgRow("Hecho el ${StreakText.date(LocalDate.ofEpochDay(record.doneDay))}.")
+        if (summary.isNotEmpty()) FgRow(stringResource(R.string.emergency_answer), subtitle = summary)
+        FgRow(stringResource(R.string.recovery_done_on, StreakText.date(res, LocalDate.ofEpochDay(record.doneDay))))
     }
 }

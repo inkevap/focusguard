@@ -1,31 +1,37 @@
 package com.focusguard.ui
 
+import androidx.compose.runtime.Composable
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import com.focusguard.decision.Approvals
 import com.focusguard.model.ApprovalMode
 import com.focusguard.model.StrictState
 
 /** Título corto de cada modo de aprobación, igual en Protección y en Aprobaciones. */
+@Composable
 internal fun ApprovalMode.label() = when (this) {
-    ApprovalMode.NONE -> "Sin aprobación"
-    ApprovalMode.DELAY_24H -> "Esperar 24 horas"
-    ApprovalMode.DELAY_72H -> "Esperar 72 horas"
-    ApprovalMode.LONG_PHRASE -> "Escribir una frase larga"
-    ApprovalMode.STEPS -> "Caminar ${Approvals.DEFAULT_STEPS} pasos"
-    ApprovalMode.PARTNER -> "Que lo apruebe mi compañero"
+    ApprovalMode.NONE -> stringResource(R.string.mode_none)
+    ApprovalMode.DELAY_24H -> stringResource(R.string.mode_delay_24)
+    ApprovalMode.DELAY_72H -> stringResource(R.string.mode_delay_72)
+    ApprovalMode.LONG_PHRASE -> stringResource(R.string.mode_phrase)
+    ApprovalMode.STEPS -> stringResource(R.string.mode_steps, Approvals.DEFAULT_STEPS)
+    ApprovalMode.PARTNER -> stringResource(R.string.mode_partner)
 }
 
+@Composable
 internal fun ApprovalMode.hint() = when (this) {
-    ApprovalMode.NONE -> "Apagar es inmediato."
-    ApprovalMode.DELAY_24H -> "Pides apagarlo y se aplica pasado un día."
-    ApprovalMode.DELAY_72H -> "Igual, pero tres días."
-    ApprovalMode.LONG_PHRASE -> "Copiarla a mano; no se puede pegar."
-    ApprovalMode.STEPS -> "Con el teléfono encima."
-    ApprovalMode.PARTNER -> "Tu compañero recibe un correo y aprueba o rechaza. Caduca a las 48 horas."
+    ApprovalMode.NONE -> stringResource(R.string.mode_none_hint)
+    ApprovalMode.DELAY_24H -> stringResource(R.string.mode_delay_24_hint)
+    ApprovalMode.DELAY_72H -> stringResource(R.string.mode_delay_72_hint)
+    ApprovalMode.LONG_PHRASE -> stringResource(R.string.mode_phrase_hint)
+    ApprovalMode.STEPS -> stringResource(R.string.mode_steps_hint)
+    ApprovalMode.PARTNER -> stringResource(R.string.mode_partner_hint)
 }
 
+@Composable
 internal fun StrictState.label() = when (this) {
-    StrictState.INACTIVE -> "Desactivado"
-    StrictState.WAITING -> "En espera, fuera de su horario"
-    StrictState.ACTIVE -> "Activo ahora"
-    StrictState.PAUSED -> "En pausa"
+    StrictState.INACTIVE -> stringResource(R.string.strict_state_inactive)
+    StrictState.WAITING -> stringResource(R.string.strict_state_waiting)
+    StrictState.ACTIVE -> stringResource(R.string.strict_state_active)
+    StrictState.PAUSED -> stringResource(R.string.strict_state_paused)
 }

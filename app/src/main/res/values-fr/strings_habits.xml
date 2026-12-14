@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_nudge">Alerte de temps</string>
+    <string name="habits_nudge_footer">Après 15 minutes dans les applis choisies en une heure, une alerte. Elle attend ensuite une heure avant de recommencer.</string>
+    <string name="habits_nudge_switch">M’avertir sans bloquer</string>
+    <string name="habits_none">Aucune</string>
+    <string name="habits_reminders">Rappels</string>
+    <string name="habits_reminders_footer">Une alerte à la même heure chaque jour : boire de l’eau, marcher, appeler quelqu’un…</string>
+    <string name="habits_off">Désactivé</string>
+    <string name="habits_delete_item">Supprimer %1$s</string>
+    <string name="habits_add">Ajouter un rappel</string>
+    <string name="habits_max">Vous en avez %1$s, le maximum. Supprimez-en un pour en ajouter.</string>
+    <string name="habits_mood">Question d’humeur</string>
+    <string name="habits_mood_footer">Une alerte à l’heure choisie, si vous n’avez pas noté votre humeur ce jour-là. Elle va dans le Journal.</string>
+    <string name="habits_mood_switch">Me demander comment je vais</string>
+    <string name="habits_time">Heure</string>
+    <string name="habits_note">Ce sont des alertes : elles ne bloquent rien. Elles apparaissent protection activée, appli ouverte ou en arrière-plan, et vos textes restent sur le téléphone.</string>
+    <string name="habits_reminder">Rappel</string>
+    <string name="habits_active">Rappel actif</string>
+    <string name="habits_delete_reminder">Supprimer le rappel</string>
+    <string name="habits_delete_title">Supprimer « %1$s » ?</string>
+    <string name="habits_delete_body">Il ne vous alertera plus à %1$s.</string>
+    <string name="habits_new">Nouveau rappel</string>
+    <string name="habits_add_action">Ajouter</string>
+    <string name="habits_what">Quoi</string>
+    <string name="habits_question_time">Heure de la question</string>
+    <string name="habits_added">Rappel ajouté.</string>
+    <string name="habits_add_failed">Impossible : %1$s rappels au maximum, avec heure et texte.</string>
+</resources>

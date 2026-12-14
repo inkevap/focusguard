@@ -1,5 +1,7 @@
 package com.focusguard.ui.account
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,6 +20,7 @@ import com.focusguard.data.PartnerState
 import com.focusguard.decision.Approvals
 import com.focusguard.decision.PartnerPanel
 import com.focusguard.ui.askPartner
+import com.focusguard.ui.text
 import com.focusguard.server.HelpedInfo
 import com.focusguard.server.PartnerInfo
 import com.focusguard.server.PartnerInvite
@@ -41,6 +44,7 @@ class AccountViewModel(
     private val guard: ChangeGuard,
     private val helpingRepository: HelpingRepository,
     profileRepository: com.focusguard.data.ProfileRepository,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val serverUrl: StateFlow<String> = settings.serverUrl
@@ -76,12 +80,12 @@ class AccountViewModel(
     /** Guarda la dirección del servidor; solo con la sesión cerrada y solo `https` (en depuración, también `http` local). */
     fun saveServerUrl(raw: String) {
         if (account.state.value.signedIn) {
-            message = "Cierra la sesión antes de cambiar de servidor."
+            message = resources.getString(R.string.account_sign_out_to_change)
             return
         }
         val url = ServerUrl.normalize(raw, BuildConfig.DEBUG)
         if (url == null) {
-            message = "La dirección tiene que empezar por https:// y no llevar nada detrás del dominio."
+            message = resources.getString(R.string.account_bad_address)
             return
         }
         // De otro servidor salen las listas de bloqueo: cambiar uno ya puesto debilita la protección y pasa por las aprobaciones.
@@ -92,28 +96,28 @@ class AccountViewModel(
                 return
             }
         }
-        message = if (account.changeServer(url)) "Dirección guardada." else "No se pudo guardar la dirección."
+        message = if (account.changeServer(url)) resources.getString(R.string.account_address_saved) else resources.getString(R.string.account_address_failed)
     }
 
     fun register(email: String, password: String) = run(
         check = validate(email, password),
         action = { account.register(email, password) },
-        success = "Cuenta creada. Te hemos enviado un correo para confirmar tu dirección.",
+        success = resources.getString(R.string.account_created),
     )
 
     fun login(email: String, password: String) = run(
         check = validate(email, password),
         action = { account.login(email, password) },
-        success = "Sesión iniciada.",
+        success = resources.getString(R.string.account_signed_in),
     )
 
     fun forgotPassword(email: String) = run(
-        check = if (email.isBlank()) "Escribe tu correo." else null,
+        check = if (email.isBlank()) resources.getString(R.string.account_enter_email) else null,
         action = { account.requestPasswordReset(email) },
-        success = "Si ese correo tiene cuenta, te hemos enviado un enlace para elegir una contraseña nueva.",
+        success = resources.getString(R.string.account_reset_sent),
     )
 
-    fun resendVerification() = run(null, { account.resendVerification() }, "Te hemos enviado otro enlace. Mira también la carpeta de spam.")
+    fun resendVerification() = run(null, { account.resendVerification() }, resources.getString(R.string.account_link_resent))
 
     fun refresh() = run(null, { account.refresh().also { refreshPartnerAndHelping() } }, null)
 
@@ -125,7 +129,7 @@ class AccountViewModel(
         if (!partner.isActive) {
             viewModelScope.launch {
                 account.signOut()
-                message = "Sesión cerrada."
+                message = resources.getString(R.string.account_signed_out)
             }
             return
         }
@@ -140,10 +144,10 @@ class AccountViewModel(
      */
     fun setParentalMode(enabled: Boolean) {
         when {
-            enabled && !partner.isActive -> message = "Primero necesitas un compañero activo: él aprobará los cambios."
+            enabled && !partner.isActive -> message = resources.getString(R.string.account_parental_needs_partner)
             enabled -> {
                 guard.enableParental()
-                message = "Modo parental activado. Desde ahora, los cambios que debiliten la protección los aprueba tu compañero."
+                message = resources.getString(R.string.account_parental_on)
                 viewModelScope.launch { partnerApprovals.sync() }
             }
             !partner.isActive -> settings.setParentalMode(false)
@@ -164,7 +168,7 @@ class AccountViewModel(
         val current = settings.partnerPanel.value
         if (next == current) return
         if (guard.hasPending(ApprovalExecutor.KEY_PARTNER_PANEL)) {
-            message = "Hay una solicitud de cambio del panel pendiente. Complétala o cancélala en Aprobaciones antes de cambiarlo."
+            message = resources.getString(R.string.account_panel_pending)
             return
         }
         if (!current.weakens(next) || !partner.isActive) {
@@ -182,12 +186,12 @@ class AccountViewModel(
     }
 
     fun invitePartner(email: String) = run(
-        check = if (!validEmail(email)) "Escribe el correo de tu compañero." else null,
+        check = if (!validEmail(email)) resources.getString(R.string.account_bad_partner_email) else null,
         action = { partner.invite(email) },
     ) {
         when (it) {
-            is PartnerInvite.Invited -> "Invitación enviada. Tu compañero tiene que abrir el enlace del correo y aceptar."
-            is PartnerInvite.NeedsApproval -> "Tu compañero tiene que aprobarlo: le llegó un correo."
+            is PartnerInvite.Invited -> resources.getString(R.string.account_invited)
+            is PartnerInvite.NeedsApproval -> resources.getString(R.string.account_needs_approval)
         }
     }
 
@@ -202,16 +206,16 @@ class AccountViewModel(
     /** Cancelar una invitación es libre; quitar a quien ya aceptó se lo pide a él. Sin [id], al compañero principal. */
     fun removePartner(id: String? = null) = run(null, { partner.remove(id) }) {
         when (it) {
-            PartnerRemoval.Done -> "Invitación cancelada."
-            is PartnerRemoval.NeedsApproval -> "Se lo hemos pedido a tu compañero. Cuando lo apruebe por correo, dejará de serlo."
+            PartnerRemoval.Done -> resources.getString(R.string.account_invite_cancelled)
+            is PartnerRemoval.NeedsApproval -> resources.getString(R.string.account_removal_requested)
         }
     }
 
     private fun validEmail(email: String) = email.isNotBlank() && email.contains('@')
 
     private fun validate(email: String, password: String) = when {
-        !validEmail(email) -> "Escribe un correo válido."
-        password.length < 8 -> "La contraseña necesita al menos 8 caracteres."
+        !validEmail(email) -> resources.getString(R.string.account_bad_email)
+        password.length < 8 -> resources.getString(R.string.account_short_password)
         else -> null
     }
 
@@ -228,7 +232,7 @@ class AccountViewModel(
             try {
                 when (val result = action()) {
                     is ApiResult.Ok -> success(result.value)?.let { message = it }
-                    is ApiResult.Failure -> message = result.error.message
+                    is ApiResult.Failure -> message = result.error.text(resources)
                 }
             } finally {
                 busy = false

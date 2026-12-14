@@ -1,10 +1,12 @@
 package com.focusguard.ui.profiles
 
+import android.content.res.Resources
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.focusguard.R
 import com.focusguard.data.AdultFilterProvider
 import com.focusguard.data.ApprovalExecutor
 import com.focusguard.data.ChangeGuard
@@ -28,7 +30,8 @@ import com.focusguard.decision.ProfileActivation
 import com.focusguard.decision.ProfileDuplicate
 import com.focusguard.decision.Weakening
 import com.focusguard.service.DeviceContextProvider
-import com.focusguard.ui.plural
+import com.focusguard.ui.alreadyMetText
+import com.focusguard.ui.categoryLabel
 import com.focusguard.model.AppCategory
 import com.focusguard.model.BlockMode
 import com.focusguard.model.ConditionMode
@@ -43,6 +46,7 @@ import com.focusguard.model.ScheduleInterval
 import com.focusguard.model.UsageLimit
 import com.focusguard.model.WebMatchType
 import com.focusguard.model.WebRule
+import com.focusguard.ui.templateTitle
 import java.time.DayOfWeek
 import java.time.Instant
 import java.util.Locale
@@ -61,6 +65,7 @@ class ProfilesViewModel(
     private val guard: ChangeGuard,
     private val clock: TrustedClock,
     private val deviceContext: DeviceContextProvider,
+    private val resources: Resources,
 ) : ViewModel() {
 
     private val _message = MutableStateFlow<String?>(null)
@@ -99,16 +104,16 @@ class ProfilesViewModel(
     fun endSession(id: Long) {
         val session = sessions.value.firstOrNull { it.id == id }
         if (session?.canEndEarly == false) {
-            _message.value = if (session.kind == ProfileKind.PANIC) ChangeGuard.PANIC else ChangeGuard.NO_EARLY_END
+            _message.value = if (session.kind == ProfileKind.PANIC) guard.panicText else guard.noEarlyEndText
             return
         }
         if (session?.canEndNow(clock.now()) == false) {
-            _message.value = "Aún no puedes terminarlo: la espera que elegiste no ha pasado."
+            _message.value = resources.getString(R.string.session_not_yet)
             return
         }
         // Terminar un bloqueo antes de tiempo lo debilita: pide aprobación como apagar un perfil.
         if (blocked(ApprovalExecutor.sessionEnd(id), Approvals.ACTION_SESSION_END)) return
-        viewModelScope.launch { if (!repository.delete(id)) _message.value = ChangeGuard.PANIC }
+        viewModelScope.launch { if (!repository.delete(id)) _message.value = guard.panicText }
     }
 
     fun setEnabled(id: Long, enabled: Boolean) {
@@ -123,7 +128,7 @@ class ProfilesViewModel(
     fun disableAll() {
         val on = profiles.value.filter { it.enabled }
         if (on.isEmpty()) {
-            _message.value = "No hay ningún perfil encendido."
+            _message.value = resources.getString(R.string.unlock_all_none_on)
             return
         }
         val allowed = mutableListOf<Long>()
@@ -136,8 +141,8 @@ class ProfilesViewModel(
                 is GuardResult.Blocked -> if (result.requested) requested++ else refusals += result.message
             }
         }
-        val turnedOff = if (allowed.isEmpty()) null else plural(allowed.size, "perfil apagado", "perfiles apagados")
-        val asked = if (requested == 0) null else "${plural(requested, "solicitud creada", "solicitudes creadas")}: ábrelas en Aprobaciones para completarlas"
+        val turnedOff = if (allowed.isEmpty()) null else resources.getQuantityString(R.plurals.unlock_all_turned_off, allowed.size, allowed.size)
+        val asked = if (requested == 0) null else resources.getQuantityString(R.plurals.unlock_all_requested, requested, requested)
         viewModelScope.launch {
             allowed.forEach { repository.setEnabled(it, false) }
             _message.value = (listOfNotNull(turnedOff, asked) + refusals).joinToString(". ").trimEnd('.') + "."
@@ -163,6 +168,7 @@ class ProfileEditViewModel(
     private val installedPackages: () -> Set<String>,
     private val clock: TrustedClock,
     private val adultFilter: AdultFilterProvider,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val subAppRules = catalog.rules
@@ -181,7 +187,7 @@ class ProfileEditViewModel(
 
     /** Solo para perfiles nuevos: en uno existente borraría su horario y su límite. */
     fun applyTemplate(template: ScheduleTemplate) {
-        if (profile.id == 0L) profile = template.applyTo(profile)
+        if (profile.id == 0L) profile = template.applyTo(profile, templateTitle(resources, template.id))
     }
 
     private var original by mutableStateOf<Profile?>(null)
@@ -247,8 +253,8 @@ class ProfileEditViewModel(
         viewModelScope.launch {
             val bytes = withContext(Dispatchers.IO) { read() }
             when {
-                bytes == null -> message = "No se pudo leer el archivo."
-                bytes.size > ListImport.MAX_BYTES -> message = IMPORT_TOO_BIG
+                bytes == null -> message = resources.getString(R.string.import_unreadable)
+                bytes.size > ListImport.MAX_BYTES -> message = tooBig()
                 else -> importText(bytes.decodeToString())
             }
         }
@@ -266,12 +272,12 @@ class ProfileEditViewModel(
             }
             // Si la app se reabrió y el perfil aún no ha cargado, la carga pisaría lo importado.
             if (loadedId != 0L && original == null) {
-                message = "No se pudo importar todavía: inténtalo otra vez."
+                message = resources.getString(R.string.import_not_ready)
                 return@launch
             }
             message = when (result) {
-                ListImport.Result.TooBig -> IMPORT_TOO_BIG
-                ListImport.Result.NotText -> "Ese archivo no es de texto."
+                ListImport.Result.TooBig -> tooBig()
+                ListImport.Result.NotText -> resources.getString(R.string.import_not_text)
                 is ListImport.Result.Parsed -> {
                     // De una vez, y sin las que se hayan añadido a mano mientras se leía la lista.
                     val present = profile.webs.mapTo(HashSet()) { it.value.lowercase() }
@@ -282,16 +288,18 @@ class ProfileEditViewModel(
         }
     }
 
+    private fun tooBig() = resources.getString(R.string.import_too_big, ListImport.MAX_BYTES / 1024)
+
     private fun importSummary(result: ListImport.Result.Parsed) = buildString {
-        if (result.rules.isEmpty()) append("No se añadió nada.")
-        else append("Se añadieron ${plural(result.rules.size, "entrada", "entradas")}; toca «Guardar» para aplicarlas.")
-        if (result.duplicates > 0) append(" Repetidas: ${result.duplicates}.")
+        if (result.rules.isEmpty()) append(resources.getString(R.string.import_nothing))
+        else append(resources.getQuantityString(R.plurals.import_added, result.rules.size, result.rules.size))
+        if (result.duplicates > 0) append(resources.getString(R.string.import_duplicates, result.duplicates))
         if (result.rejected.isNotEmpty()) {
-            append(" No valen ${result.rejected.size} (muy cortas, mal escritas o ya cubiertas por el filtro adulto): ")
+            append(resources.getString(R.string.import_rejected, result.rejected.size))
             append(result.rejected.take(3).joinToString(", ") { it.take(30) })
             append(if (result.rejected.size > 3) "…" else ".")
         }
-        if (result.leftOut > 0) append(" Quedaron fuera ${result.leftOut}: caben ${ListImport.MAX_ENTRIES} por vez.")
+        if (result.leftOut > 0) append(resources.getString(R.string.import_left_out, result.leftOut, ListImport.MAX_ENTRIES))
     }
 
     /** Añade un intervalo por cada día elegido. */
@@ -313,8 +321,13 @@ class ProfileEditViewModel(
             val added = CategoryExpansion.expand(setOf(id), categoryTable, installed, profile.apps, profile.webs)
             if (added.isEmpty) return@launch
             profile = profile.copy(apps = profile.apps + added.apps, webs = profile.webs + added.webs)
-            val label = AppCategory.entries.firstOrNull { it.id == id }?.label ?: id
-            message = "Se añadieron ${plural(added.apps.size, "app", "apps")} y ${plural(added.webs.size, "web", "webs")} de «$label» a las listas del perfil."
+            val label = AppCategory.entries.firstOrNull { it.id == id }?.let { categoryLabel(resources, it) } ?: id
+            message = resources.getString(
+                R.string.category_added,
+                resources.getQuantityString(R.plurals.count_apps, added.apps.size, added.apps.size),
+                resources.getQuantityString(R.plurals.count_webs, added.webs.size, added.webs.size),
+                label,
+            )
         }
     }
 
@@ -379,7 +392,7 @@ class ProfileEditViewModel(
                     usageRepository.delete(profile.id)
                     onDone()
                 } else {
-                    message = ChangeGuard.PANIC
+                    message = guard.panicText
                 }
             }
         }
@@ -397,16 +410,16 @@ class ProfileEditViewModel(
     fun save(onDone: () -> Unit) {
         if (profile.title.isBlank()) return
         if (isEditLocked()) {
-            message = if (guard.isProfileLocked(profile.id)) ChangeGuard.PROFILE_LOCKED else ChangeGuard.LOCKED
+            message = if (guard.isProfileLocked(profile.id)) guard.profileLockedText else guard.lockedText
             return
         }
         if (needsConsciousWait) {
-            message = "Espera unos segundos antes de cambiar un horario."
+            message = resources.getString(R.string.edit_wait_schedule)
             return
         }
         if (profile.id != 0L && guard.hasPending(ApprovalExecutor.profileEdit(profile.id))) {
             // Evita que una edición pendiente pise cambios hechos mientras tanto.
-            message = "Este perfil tiene una solicitud de cambio pendiente. Complétala o cancélala en Aprobaciones antes de editarlo."
+            message = resources.getString(R.string.edit_pending)
             return
         }
         val before = original
@@ -427,14 +440,13 @@ class ProfileEditViewModel(
     }
 }
 
-private const val IMPORT_TOO_BIG = "La lista es demasiado grande: como mucho ${ListImport.MAX_BYTES / 1024} KB."
-
 /** Formulario de Quick Block y Pomodoro. */
 class SessionViewModel(
     private val repository: ProfileRepository,
     private val clock: TrustedClock,
     private val partnerEvents: PartnerEventOutbox,
     private val deviceContext: DeviceContextProvider,
+    private val resources: Resources,
 ) : ViewModel() {
 
     var mode by mutableStateOf(BlockMode.BLOCK)
@@ -527,7 +539,7 @@ class SessionViewModel(
         val now = clock.now()
         val conditions = endConditions.copy(waitUntil = endWaitMinutes?.let { now.plusSeconds(it * 60L) })
         val profile = Profile(
-            id = 0, title = "Bloquear ya", kind = ProfileKind.QUICK_BLOCK,
+            id = 0, title = resources.getString(R.string.session_block_now), kind = ProfileKind.QUICK_BLOCK,
             mode = mode, apps = apps, webs = webs,
             activeUntil = now.plusSeconds(minutes * 60L),
             endPolicy = endPolicy,
@@ -541,16 +553,16 @@ class SessionViewModel(
     private fun endProblem(profile: Profile, minutes: Int): String? {
         if (profile.endPolicy != EndPolicy.CONDITIONS) return null
         val ends = profile.endConditions
-        if (ends.isEmpty) return "Elige al menos una forma de terminarlo antes, o cambia a «Solo cuando acabe el tiempo»."
-        ends.waitUntil?.let { if (endWaitMinutes!! >= minutes) return "La espera tiene que ser menor que el tiempo del bloqueo." }
+        if (ends.isEmpty) return resources.getString(R.string.session_no_end)
+        ends.waitUntil?.let { if (endWaitMinutes!! >= minutes) return resources.getString(R.string.session_wait_too_long) }
         if ((ends.place != null || ends.wifiNames.isNotEmpty()) && !deviceContext.hasLocationPermission) {
-            return "Lugar y Wi-Fi necesitan el permiso de Ubicación (Protección > Permisos): sin él no se cumplirían nunca."
+            return resources.getString(R.string.session_need_location)
         }
         if (ends.bluetoothNames.isNotEmpty() && !deviceContext.hasBluetoothPermission) {
-            return "Bluetooth necesita su permiso (Protección > Permisos): sin él no se cumpliría nunca."
+            return resources.getString(R.string.session_need_bluetooth)
         }
         val met = EndRules.alreadyMet(profile, deviceContext.current())
-        if (met.isNotEmpty()) return "Ya se cumple ${met.joinToString(" y ")}: el bloqueo terminaría al instante. Quítalo o empieza cuando no se cumpla."
+        if (met.isNotEmpty()) return alreadyMetText(resources, met)
         return null
     }
 
@@ -561,7 +573,7 @@ class SessionViewModel(
 
     fun startPanic(minutes: Int, onDone: () -> Unit) {
         if (minutes !in 1..MAX_LOCK_MINUTES) return
-        save(Profile.panic(clock.now().plusSeconds(minutes * 60L))) {
+        save(Profile.panic(clock.now().plusSeconds(minutes * 60L), resources.getString(R.string.panic_tile_label))) {
             partnerEvents.record(PartnerEventType.PANIC)
             onDone()
         }
@@ -571,7 +583,7 @@ class SessionViewModel(
         if (focusMinutes <= 0 || breakMinutes < 0 || sessions <= 0) return
         save(
             Profile(
-                id = 0, title = "Enfoque", kind = ProfileKind.POMODORO,
+                id = 0, title = resources.getString(R.string.session_focus), kind = ProfileKind.POMODORO,
                 mode = mode, apps = apps, webs = webs,
                 pomodoro = PomodoroPlan(clock.now(), focusMinutes, breakMinutes, sessions),
             ),

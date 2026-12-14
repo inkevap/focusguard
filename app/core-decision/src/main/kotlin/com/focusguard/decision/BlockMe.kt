@@ -17,9 +17,7 @@ object BlockMe {
 
     fun template(days: Set<DayOfWeek>, startMinute: Int, endMinute: Int, emergencyMinutes: Int): ScheduleTemplate = ScheduleTemplate(
         id = "block_me",
-        title = "Block Me",
         emoji = "🚫",
-        description = "Un horario sencillo con tiempo de emergencia.",
         intervals = days.sorted().map { ScheduleInterval(it, startMinute, endMinute) },
         limit = emergencyMinutes.takeIf { it > 0 }?.let { UsageLimit(LimitKind.TIME, it, LimitPeriod.DAILY) },
     )

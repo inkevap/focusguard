@@ -125,7 +125,6 @@ class StreakStore(context: Context, private val dao: DayRecordDao, private val s
     )
 
     companion object {
-        const val CANNOT_RESTORE = "Ese día ya no se puede restaurar."
         private const val TAG = "StreakStore"
         private const val KEY_START = "start"
         private const val KEY_GOAL = "goal"

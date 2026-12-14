@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_none">Sans approbation</string>
+    <string name="mode_delay_24">Attendre 24 heures</string>
+    <string name="mode_delay_72">Attendre 72 heures</string>
+    <string name="mode_phrase">Écrire une longue phrase</string>
+    <string name="mode_steps">Marcher %1$s pas</string>
+    <string name="mode_partner">Mon partenaire approuve</string>
+    <string name="mode_none_hint">La désactivation est immédiate.</string>
+    <string name="mode_delay_24_hint">Vous demandez l’arrêt, il s’applique un jour plus tard.</string>
+    <string name="mode_delay_72_hint">Pareil, mais trois jours.</string>
+    <string name="mode_phrase_hint">À recopier à la main ; impossible de coller.</string>
+    <string name="mode_steps_hint">Avec le téléphone sur vous.</string>
+    <string name="mode_partner_hint">Votre partenaire reçoit un e-mail et approuve ou refuse. Expire après 48 heures.</string>
+    <string name="strict_state_inactive">Désactivé</string>
+    <string name="strict_state_waiting">En attente, hors de son horaire</string>
+    <string name="strict_state_active">Actif maintenant</string>
+    <string name="strict_state_paused">En pause</string>
+</resources>

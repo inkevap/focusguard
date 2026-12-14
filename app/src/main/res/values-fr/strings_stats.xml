@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_top_blocked">Le plus bloqué</string>
+    <string name="stats_phone_use">Usage du téléphone</string>
+    <string name="stats_webs_day">Sites de ce jour</string>
+    <string name="stats_daily_average">Moyenne par jour cette semaine</string>
+    <string name="stats_than_last_week">la semaine précédente</string>
+    <string name="stats_see_weekly">Voir le bilan hebdomadaire</string>
+    <string name="stats_last7">Blocages des 7 derniers jours</string>
+    <string name="stats_no_blocks">Aucun blocage pour l’instant</string>
+    <string name="stats_day">Jour</string>
+    <string name="stats_nothing">Rien</string>
+    <string name="stats_no_usage_access">Accès aux données d’usage manquant</string>
+    <string name="stats_grant_usage">Accordez-le pour voir le temps passé dans chaque appli.</string>
+    <string name="stats_webs">Sites</string>
+    <string name="stats_incognito">Navigation privée</string>
+    <string name="stats_today">Usage d’aujourd’hui jusqu’ici</string>
+    <string name="stats_than_yesterday_now">hier à la même heure</string>
+    <string name="stats_nothing_days">Rien ces jours-ci.</string>
+    <string name="stats_unlocks">Déverrouillages</string>
+    <string name="stats_longest_use">Plus longue utilisation d’affilée</string>
+    <string name="stats_longest_rest">Plus longue pause</string>
+    <string name="stats_block_sessions">Sessions de blocage</string>
+    <string name="stats_apps">Applis</string>
+    <string name="stats_no_use_day">Aucun usage enregistré ce jour-là.</string>
+    <string name="stats_no_webs_day">Aucun site enregistré ce jour-là.</string>
+    <string name="stats_today_label">Aujourd’hui</string>
+    <plurals name="blocks_count">
+        <item quantity="one">%1$d blocage</item>
+        <item quantity="other">%1$d blocages</item>
+    </plurals>
+    <plurals name="unlocks_count">
+        <item quantity="one">%1$d déverrouillage</item>
+        <item quantity="other">%1$d déverrouillages</item>
+    </plurals>
+    <plurals name="times_count">
+        <item quantity="one">%1$d fois</item>
+        <item quantity="other">%1$d fois</item>
+    </plurals>
+    <plurals name="opens_count">
+        <item quantity="one">%1$d ouverture</item>
+        <item quantity="other">%1$d ouvertures</item>
+    </plurals>
+    <plurals name="visits_count">
+        <item quantity="one">%1$d visite</item>
+        <item quantity="other">%1$d visites</item>
+    </plurals>
+    <string name="trend_better">Sous votre moyenne à cette heure</string>
+    <string name="trend_same">Comme d’habitude à cette heure</string>
+    <string name="trend_worse">Au-dessus de votre moyenne à cette heure</string>
+    <string name="trend_no_data">Pas encore de données à comparer</string>
+    <string name="change_no_data">Aucune donnée pour %1$s</string>
+    <string name="change_same">Comme %1$s</string>
+    <string name="change_less">%1$s %% de moins par rapport à %2$s</string>
+    <string name="change_more">%1$s %% de plus par rapport à %2$s</string>
+    <string name="weekly_grant">Accordez-le pour voir votre usage du téléphone.</string>
+    <string name="weekly_daily">par jour en moyenne</string>
+    <string name="weekly_total">Total de la semaine : %1$s</string>
+    <string name="weekly_screen">Écran et blocages</string>
+    <string name="weekly_before">%1$s (avant %2$s)</string>
+    <string name="weekly_blocks">Blocages</string>
+    <string name="weekly_days">Vos journées</string>
+    <string name="weekly_least">Le moins d’usage</string>
+    <string name="weekly_most">Le plus d’usage</string>
+    <string name="weekly_streak_urges">Votre série et vos envies</string>
+    <string name="weekly_streak">Série réalisée</string>
+    <string name="weekly_passed">Envies passées</string>
+    <string name="weekly_gave_in">Envies auxquelles vous avez cédé</string>
+    <string name="weekly_note">Calculé sur le téléphone à partir de vos événements d’usage. Rien n’est envoyé à un serveur.</string>
+    <plurals name="weekly_of_seven">
+        <item quantity="one">%1$d jour sur 7</item>
+        <item quantity="other">%1$d jours sur 7</item>
+    </plurals>
+</resources>

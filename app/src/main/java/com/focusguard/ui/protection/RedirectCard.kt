@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -22,12 +24,10 @@ internal fun RedirectCard(address: String, onChange: (String) -> Unit, modifier:
     var entry by rememberSaveable(address) { mutableStateOf(saved) }
     GroupStack(modifier) {
         FgGroup(
-            footer = "Vacía es una página en blanco. No vale una web para adultos ni una de tu lista de bloqueo; si más adelante pasa a estarlo, " +
-                "se abre la página en blanco. Se usa cuando FocusGuard tiene que escribir en la barra: si con «atrás» no basta, y en las páginas " +
-                "de ajustes ocultos del navegador. Requiere Android 11 o superior.",
+            footer = stringResource(R.string.protection_redirect_footer),
         ) {
-            FgCell { OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text("Dirección") }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
-            FgActionRow("Guardar", { onChange(entry) }, enabled = entry.trim() != saved)
+            FgCell { OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text(stringResource(R.string.protection_address)) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
+            FgActionRow(stringResource(R.string.common_save), { onChange(entry) }, enabled = entry.trim() != saved)
         }
     }
 }

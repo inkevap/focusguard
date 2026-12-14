@@ -1,5 +1,7 @@
 package com.focusguard.ui.sleep
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.provider.AlarmClock
@@ -60,12 +62,12 @@ fun SleepScreen(viewModel: SleepViewModel, onDone: () -> Unit) {
 private fun Running(end: Instant, nowMs: Long, onBack: () -> Unit) {
     val left = Duration.ofMillis((end.toEpochMilli() - nowMs).coerceAtLeast(0))
     val wake = end.atZone(ZoneId.systemDefault()).toLocalTime()
-    FgScreen("Dormir", onBack = onBack) {
+    FgScreen(stringResource(R.string.sleep_title), onBack = onBack) {
         item {
             FgHero(
-                title = "Despertar a las ${formatMinutes(wake.hour * 60 + wake.minute)}",
+                title = stringResource(R.string.sleep_wake_at, formatMinutes(wake.hour * 60 + wake.minute)),
                 number = formatRemaining(left, alwaysHours = left.toHours() > 0),
-                body = "Todo está bloqueado menos las llamadas, FocusGuard, la alarma y las apps que permitiste. Se desbloquea solo al despertar.",
+                body = stringResource(R.string.sleep_running),
             )
         }
     }
@@ -80,46 +82,46 @@ private fun Chooser(viewModel: SleepViewModel, finished: Boolean, nowMs: Long, o
     val minutes = viewModel.minutesUntil(wake, Instant.ofEpochMilli(nowMs))
 
     FgScreen(
-        "Dormir", onBack = onDone,
-        bottomBar = { BottomAction { PrimaryButton("Dormir hasta las ${formatMinutes(wake)}", { confirm = true }, Modifier.fillMaxWidth()) } },
+        stringResource(R.string.sleep_title), onBack = onDone,
+        bottomBar = { BottomAction { PrimaryButton(stringResource(R.string.sleep_until, formatMinutes(wake)), { confirm = true }, Modifier.fillMaxWidth()) } },
     ) {
-        if (finished) item { FgHero("Buenos días", body = "Ya puedes usar el teléfono con normalidad.") }
+        if (finished) item { FgHero(stringResource(R.string.sleep_morning), body = stringResource(R.string.sleep_morning_body)) }
         item {
             FgHero(
-                title = "Dentro de ${formatAmountOfTime(minutes.toLong())}",
+                title = stringResource(R.string.sleep_in, formatAmountOfTime(minutes.toLong())),
                 number = formatMinutes(wake),
-                body = "¿A qué hora despiertas?",
+                body = stringResource(R.string.sleep_question),
             )
         }
         item {
             FgGroup {
                 FgCell { ChipChoices(options = SleepPlan.WAKE_PRESETS.map { it to formatMinutes(it) }, selected = wake, onSelect = { wake = it }) }
-                FgCell { TimeButton("Otra hora:", wake, SleepPlan.DEFAULT_WAKE_MINUTE, { wake = it }, Modifier.fillMaxWidth()) }
+                FgCell { TimeButton(stringResource(R.string.sleep_other_time), wake, SleepPlan.DEFAULT_WAKE_MINUTE, { wake = it }, Modifier.fillMaxWidth()) }
             }
         }
         item {
             FgGroup(
-                header = "Qué sigue permitido",
-                footer = "El reloj y la alarma, para que suene al despertar; las llamadas y las emergencias, que nunca se bloquean; y lo que elijas aquí, por ejemplo tu diario. No se puede quitar antes de la hora, ni con una aprobación.",
+                header = stringResource(R.string.sleep_allowed),
+                footer = stringResource(R.string.sleep_allowed_footer),
             ) {
                 FgRow(
-                    if (extra.isEmpty()) "Elegir otras apps" else "Otras apps permitidas",
+                    if (extra.isEmpty()) stringResource(R.string.sleep_choose_apps) else stringResource(R.string.sleep_other_apps),
                     value = if (extra.isEmpty()) null else extra.size.toString(),
                     onClick = { picking = true },
                 )
             }
         }
-        if (finished) item { FgGroup { FgActionRow("Volver", onDone) } }
+        if (finished) item { FgGroup { FgActionRow(stringResource(R.string.common_back), onDone) } }
     }
 
     if (picking) AppPickerDialog(selected = extra, onConfirm = { extra = it; picking = false }, onDismiss = { picking = false })
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("¿Dormir hasta las ${formatMinutes(wake)}?") },
-            text = { Text("El teléfono quedará bloqueado ${formatAmountOfTime(minutes.toLong())}, menos la alarma y lo que permitiste. No podrás deshacerlo hasta entonces.") },
-            confirmButton = { TextButton(onClick = { confirm = false; viewModel.start(wake, extra) }) { Text("Dormir") } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.sleep_confirm, formatMinutes(wake))) },
+            text = { Text(stringResource(R.string.sleep_confirm_body, formatAmountOfTime(minutes.toLong()))) },
+            confirmButton = { TextButton(onClick = { confirm = false; viewModel.start(wake, extra) }) { Text(stringResource(R.string.sleep_title)) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }

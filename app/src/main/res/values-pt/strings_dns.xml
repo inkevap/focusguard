@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_title">Filtro DNS</string>
+    <string name="dns_page_excluded">Apps fora do filtro</string>
+    <string name="dns_footer">As consultas de nomes de todo o telefone vão criptografadas ao seu servidor, que recusa domínios adultos e força a pesquisa segura. Precisa da sua conta. Desligar pede aprovação.</string>
+    <string name="dns_own">Filtro DNS próprio</string>
+    <string name="dns_fail_open_note">O resolvedor não responde: enquanto isso usa-se o DNS do sistema, sem filtrar.</string>
+    <string name="dns_always_on">Para que não seja desligado sem aviso, ative “VPN sempre ativa” para o FocusGuard nos ajustes de VPN do sistema.</string>
+    <string name="dns_queries_footer">As consultas são os domínios que o telefone pediu nos últimos 30 dias. Só você os vê, neste telefone.</string>
+    <string name="dns_see_queries">Ver as consultas</string>
+    <string name="dns_filter_again">Voltar a filtrar %1$s</string>
+    <string name="dns_excluded_footer">As consultas deles não passam pelo filtro (alguns apps não funcionam com VPN). Deixar um de fora pede aprovação; voltar a filtrar, não.</string>
+    <string name="dns_status_fail_open">Sem filtrar (o resolvedor não responde)</string>
+    <string name="dns_status_running">Filtrando</string>
+    <string name="dns_status_starting">Ligado, iniciando…</string>
+    <string name="dns_status_off">Desligado</string>
+    <string name="dns_log_title">Consultas DNS</string>
+    <string name="dns_log_clear_title">Apagar o histórico?</string>
+    <string name="dns_log_clear_text">Apaga as consultas dos últimos 30 dias deste telefone. Não dá para desfazer.</string>
+    <string name="dns_log_clear">Apagar</string>
+    <string name="dns_log_note">Só para você. Aqui você vê os domínios que o telefone pediu, bloqueados e permitidos, nos últimos 30 dias. Fica só neste telefone. No relatório diário, seu parceiro recebe apenas quantas consultas foram bloqueadas e permitidas: nunca os domínios.</string>
+    <string name="dns_log_empty">Ainda não há consultas. Aparecem quando o filtro DNS está ligado e o telefone as faz.</string>
+    <string name="dns_log_day">Dia</string>
+    <string name="dns_log_blocked">Bloqueadas</string>
+    <string name="dns_log_allowed">Permitidas</string>
+    <plurals name="dns_log_queries">
+        <item quantity="one">%1$d consulta</item>
+        <item quantity="other">%1$d consultas</item>
+    </plurals>
+    <plurals name="dns_log_times">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="other">%1$d vezes</item>
+    </plurals>
+    <string name="dns_log_view">Ver</string>
+    <string name="dns_log_none_blocked">Nada foi bloqueado nesse dia.</string>
+    <string name="dns_log_none_allowed">Não houve consultas permitidas nesse dia.</string>
+    <string name="dns_log_clear_row">Apagar o histórico deste telefone</string>
+    <string name="dns_log_today">Hoje</string>
+    <string name="dns_log_yesterday">Ontem</string>
+</resources>

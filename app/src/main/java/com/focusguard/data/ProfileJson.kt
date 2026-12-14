@@ -29,6 +29,7 @@ object ProfileJson {
         put("enabled", profile.enabled)
         put("mode", profile.mode.name)
         put("kind", profile.kind.name)
+        if (profile.sleep) put("sleep", true)
         put("apps", JSONArray(profile.apps.sorted()))
         put("webs", JSONArray().also { array ->
             profile.webs.forEach { array.put(JSONObject().put("value", it.value).put("type", it.matchType.name)) }
@@ -67,6 +68,7 @@ object ProfileJson {
         enabled = json.optBoolean("enabled", true),
         mode = BlockMode.valueOf(json.optString("mode", BlockMode.BLOCK.name)),
         kind = ProfileKind.valueOf(json.optString("kind", ProfileKind.NORMAL.name)),
+        sleep = json.optBoolean("sleep", false),
         apps = json.stringSet("apps"),
         webs = json.optJSONArray("webs")?.let { a ->
             (0 until a.length()).map {

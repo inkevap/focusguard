@@ -15,17 +15,6 @@ data class LimitStatus(val kind: LimitKind, val amount: Int, val used: Int, val 
     /** Fracción gastada, de 0 a 1. */
     val fraction: Float get() = (used.toFloat() / amount).coerceIn(0f, 1f)
 
-    /** Texto corto para la notificación y las pantallas. */
-    fun describe(): String = when (kind) {
-        LimitKind.TIME -> if (exhausted) "Límite agotado: $used de $amount min" else "Llevas $used de $amount min · quedan $left min"
-        LimitKind.OPENS -> when {
-            exhausted -> "Límite agotado: $used aperturas (máximo $amount)"
-            left == 0 -> "Llevas $used de $amount aperturas · la próxima bloquea"
-            else -> "Llevas $used de $amount aperturas · quedan $left"
-        }
-        LimitKind.CONTINUOUS -> if (exhausted) "Llevas $used min seguidos: toca descansar" else "Llevas $used de $amount min seguidos · quedan $left min"
-    }
-
     companion object {
         /** Estado del límite con el [usage] dado; un uso de otro periodo cuenta como cero. */
         fun of(

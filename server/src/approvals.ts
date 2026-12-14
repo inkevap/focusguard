@@ -1,5 +1,6 @@
 import type { Db } from "./db.js";
 import { DAY, HOUR, HttpError, limit, type Deps } from "./http.js";
+import { summaryText, texts, toLang, translateSummary } from "./i18n/index.js";
 import { inviteProblem, lockLivePartners, sendInvite } from "./invites.js";
 import { enqueueMail } from "./mailqueue.js";
 import { requestMail } from "./mails.js";
@@ -37,7 +38,7 @@ const serverEffects: Record<ServerAction, (deps: Deps, tx: Db, request: Approved
     const live = await lockLivePartners(tx, r.userId, now);
     if (!live.some((p) => p.status === "aceptado") || inviteProblem(live, email)) return null;
     const user = await getUser(tx, r.userId);
-    await sendInvite(deps, tx, r.userId, user.email, email, now);
+    await sendInvite(deps, tx, r.userId, user.email, email, now, user.lang);
     return [];
   },
 };
@@ -92,7 +93,11 @@ export interface NewRequest {
   /** Si se indica, la solicitud es solo de ese compañero (por ejemplo quitarle a él); si no, la reciben todos los que aceptaron y basta con que uno responda. */
   partnerId?: string;
   origin: { actionType: number } | { serverAction: ServerAction };
-  summary: string;
+  /** El texto en español de una app antigua (o sin código conocido). */
+  summary?: string;
+  /** Código del resumen y, si lo lleva, su dato: el texto lo pone el servidor en el idioma de la cuenta. */
+  code?: string | undefined;
+  params?: { minutes?: number | undefined; email?: string };
   detail?: Record<string, unknown>;
 }
 
@@ -109,7 +114,9 @@ export async function createRequest(deps: Deps, tx: Db, r: NewRequest) {
   if (!partner) throw new HttpError(409, "Aún no tienes un compañero que haya aceptado");
   // El cupo se gasta aquí, pasadas todas las comprobaciones: lo que se rechaza no cuenta.
   limit(deps, `request-user:${r.userId}`, REQUESTS_PER_DAY, DAY);
-  const summary = tidy(r.summary, SUMMARY_MAX);
+  const [account] = await tx.query<{ lang: string }>("SELECT lang FROM users WHERE id = $1", [r.userId]);
+  const lang = toLang(account?.lang);
+  const summary = tidy((r.code ? summaryText(r.code, lang, r.params) : null) ?? translateSummary(r.summary ?? "", lang), SUMMARY_MAX);
   const [row] = await tx.query<{ id: string }>(
     `INSERT INTO requests (user_id, device_id, partner_id, action_type, server_action, summary, detail, status, created_at, expires_at)
      VALUES ($1,$2,$3,$4,$5,$6,$7,'pendiente',$8,$9) RETURNING id`,
@@ -135,7 +142,7 @@ export async function createRequest(deps: Deps, tx: Db, r: NewRequest) {
     const token = await issueToken(tx, "request_respond", r.userId, REQUEST_TTL_MS, now, id, p.id);
     await enqueueMail(
       tx,
-      requestMail(deps.config, { to: p.email, user: info!.user_email, device: info!.device_name ?? "cuenta", summary, expiresAt, token }),
+      requestMail(deps.config, { to: p.email, user: info!.user_email, device: info!.device_name ?? texts[lang].account, summary, expiresAt, token, lang }),
       now,
     );
   }

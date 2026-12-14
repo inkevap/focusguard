@@ -1,5 +1,9 @@
 package com.focusguard.ui.profiles
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,10 +26,11 @@ import kotlinx.coroutines.withContext
 private val WAIT_OPTIONS = listOf(15, 30, 60, 120).map { it to "$it min" }
 
 /** El nombre corto de cada forma de terminar, para la fila de Bloquear ya. */
-internal fun endPolicyLabel(policy: EndPolicy) = when (policy) {
-    EndPolicy.ANYTIME -> "Cuando yo quiera"
-    EndPolicy.TIME_ONLY -> "Solo al acabar"
-    EndPolicy.CONDITIONS -> "Si se cumple algo"
+@StringRes
+internal fun endPolicyLabel(policy: EndPolicy): Int = when (policy) {
+    EndPolicy.ANYTIME -> R.string.end_policy_anytime
+    EndPolicy.TIME_ONLY -> R.string.end_policy_time
+    EndPolicy.CONDITIONS -> R.string.end_policy_conditions
 }
 
 /**
@@ -37,13 +42,13 @@ internal fun EndPolicyCard(viewModel: SessionViewModel, modifier: Modifier = Mod
     GroupStack(modifier) {
         FgRadioGroup(
             options = listOf(
-                Triple(EndPolicy.ANYTIME, "Cuando yo quiera", "Con «Terminar» en Inicio (el modo estricto o las aprobaciones lo frenan)."),
-                Triple(EndPolicy.TIME_ONLY, "Solo cuando acabe el tiempo", "No hay vuelta atrás, ni con una aprobación. Es el modo más firme."),
-                Triple(EndPolicy.CONDITIONS, "Antes, si se cumple algo", "Con cualquiera de las condiciones que elijas, el bloqueo se levanta."),
+                Triple(EndPolicy.ANYTIME, stringResource(R.string.end_policy_anytime), stringResource(R.string.end_policy_anytime_hint)),
+                Triple(EndPolicy.TIME_ONLY, stringResource(R.string.end_policy_time_title), stringResource(R.string.end_policy_time_hint)),
+                Triple(EndPolicy.CONDITIONS, stringResource(R.string.end_policy_conditions_title), stringResource(R.string.end_policy_conditions_hint)),
             ),
             selected = policy,
             onSelect = viewModel::chooseEndPolicy,
-            footer = "Lo decides ahora, antes de empezar. Después no se cambia.",
+            footer = stringResource(R.string.end_policy_footer),
         )
         if (policy == EndPolicy.CONDITIONS) EndConditionsEditor(viewModel)
     }
@@ -57,65 +62,66 @@ private fun EndConditionsEditor(viewModel: SessionViewModel) {
     var bluetoothOpen by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
     val wait = viewModel.endWaitMinutes
+    val res = LocalContext.current.resources
 
-    FgGroup(header = "Se levanta si", footer = "Lugar, Wi-Fi y Bluetooth necesitan sus permisos: sin ellos esas condiciones no se cumplen nunca.") {
-        FgSwitchRow("Llego a un lugar", placeOpen || ends.place != null, {
+    FgGroup(header = stringResource(R.string.end_lifted_if), footer = stringResource(R.string.end_permissions_footer)) {
+        FgSwitchRow(stringResource(R.string.end_place), placeOpen || ends.place != null, {
             placeOpen = it
             if (!it) viewModel.clearEndPlace()
-        }, subtitle = "Se levanta al entrar en el círculo que elijas.")
+        }, subtitle = stringResource(R.string.end_place_hint))
         if (placeOpen || ends.place != null) {
             ends.place?.let { fence ->
                 FgCell {
-                    Text("Lugar guardado. Si cambias de sitio, vuelve a pulsar «Usar mi ubicación actual».", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.conditions_place_saved), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ChipChoices(options = RADIUS_OPTIONS, selected = fence.radiusMeters, onSelect = viewModel::setEndRadius)
                 }
             }
-            FgActionRow("Usar mi ubicación actual", onClick = {
-                notice = if (!viewModel.hasLocationPermission) "Falta el permiso de Ubicación (Protección > Permisos)."
-                else if (!viewModel.useCurrentLocationAsEnd()) "Aún no hay posición. Abre un mapa un momento y vuelve a intentarlo."
+            FgActionRow(stringResource(R.string.conditions_use_location), onClick = {
+                notice = if (!viewModel.hasLocationPermission) res.getString(R.string.conditions_location_needed)
+                else if (!viewModel.useCurrentLocationAsEnd()) res.getString(R.string.conditions_no_position)
                 else null
             })
         }
 
-        FgSwitchRow("Conecto el cargador", ends.charging, viewModel::setEndCharging, subtitle = "Se levanta al enchufar el teléfono.")
+        FgSwitchRow(stringResource(R.string.end_charger), ends.charging, viewModel::setEndCharging, subtitle = stringResource(R.string.end_charger_hint))
 
-        FgSwitchRow("Me conecto a un Wi-Fi", wifiOpen || ends.wifiNames.isNotEmpty(), {
+        FgSwitchRow(stringResource(R.string.end_wifi), wifiOpen || ends.wifiNames.isNotEmpty(), {
             wifiOpen = it
             if (!it) viewModel.clearEndWifi()
-        }, subtitle = "Se levanta al conectarte a una de las redes que elijas.")
+        }, subtitle = stringResource(R.string.end_wifi_hint))
         if (wifiOpen || ends.wifiNames.isNotEmpty()) {
-            ends.wifiNames.sorted().forEach { name -> RemovableFgRow(name, "Quitar la red $name") { viewModel.removeEndWifi(name) } }
-            FgCell { AddNameRow("Nombre de la red", viewModel::addEndWifi) }
-            FgActionRow("Usar la red actual", onClick = {
+            ends.wifiNames.sorted().forEach { name -> RemovableFgRow(name, stringResource(R.string.conditions_remove_network, name)) { viewModel.removeEndWifi(name) } }
+            FgCell { AddNameRow(stringResource(R.string.conditions_network_name), viewModel::addEndWifi) }
+            FgActionRow(stringResource(R.string.conditions_use_network), onClick = {
                 val current = viewModel.currentWifi()
-                if (current == null) notice = "No se pudo leer la red. Conéctate a una y comprueba el permiso de Ubicación."
+                if (current == null) notice = res.getString(R.string.conditions_network_unread)
                 else { viewModel.addEndWifi(current); notice = null }
             })
         }
 
-        FgSwitchRow("Conecto un dispositivo Bluetooth", bluetoothOpen || ends.bluetoothNames.isNotEmpty(), {
+        FgSwitchRow(stringResource(R.string.end_bluetooth), bluetoothOpen || ends.bluetoothNames.isNotEmpty(), {
             bluetoothOpen = it
             if (!it) viewModel.clearEndBluetooth()
-        }, subtitle = "Se levanta al conectar el coche, unos auriculares…")
+        }, subtitle = stringResource(R.string.end_bluetooth_hint))
         if (bluetoothOpen || ends.bluetoothNames.isNotEmpty()) {
             // Consultar los emparejados habla con el sistema: una vez y fuera del hilo principal.
             val paired by produceState(emptyList<String>(), viewModel.hasBluetoothPermission) { value = withContext(Dispatchers.IO) { viewModel.pairedBluetooth() } }
-            ends.bluetoothNames.sorted().forEach { name -> RemovableFgRow(name, "Quitar el dispositivo $name") { viewModel.removeEndBluetooth(name) } }
+            ends.bluetoothNames.sorted().forEach { name -> RemovableFgRow(name, stringResource(R.string.conditions_remove_device, name)) { viewModel.removeEndBluetooth(name) } }
             val toAdd = paired.filter { it !in ends.bluetoothNames }
             if (toAdd.isNotEmpty()) {
                 FgCell {
-                    Text("Emparejados: toca uno para añadirlo.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.conditions_paired), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ChipChoices<String?>(options = toAdd.map { it to it }, selected = null, onSelect = { it?.let(viewModel::addEndBluetooth) })
                 }
             }
-            FgCell { AddNameRow("Nombre del dispositivo", viewModel::addEndBluetooth) }
+            FgCell { AddNameRow(stringResource(R.string.conditions_device_name), viewModel::addEndBluetooth) }
         }
 
         FgSwitchRow(
-            title = "Pasa un rato y pido aprobación",
+            title = stringResource(R.string.end_wait),
             checked = wait != null,
             onCheckedChange = { viewModel.setEndWait(if (it) WAIT_OPTIONS[1].first else null) },
-            subtitle = "Tras esa espera aparece «Terminar». Si tienes aprobaciones activadas, hará falta que te aprueben.",
+            subtitle = stringResource(R.string.end_wait_hint),
         )
         if (wait != null) FgCell { ChipChoices(options = WAIT_OPTIONS, selected = wait, onSelect = viewModel::setEndWait) }
     }

@@ -1,5 +1,8 @@
 package com.focusguard.ui.journal
 
+import androidx.annotation.StringRes
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -40,11 +44,11 @@ import com.focusguard.ui.streak.StreakText
 import java.time.LocalDate
 
 /** Las subpantallas del diario. */
-private enum class JournalPage(val title: String) {
-    PLAN_TODAY("Plan de hoy"),
-    PLAN_TOMORROW("Plan de mañana"),
-    REFLECTION("¿Qué podría haber hecho mejor?"),
-    HISTORY("Días anteriores"),
+private enum class JournalPage(@StringRes val title: Int) {
+    PLAN_TODAY(R.string.journal_today),
+    PLAN_TOMORROW(R.string.journal_tomorrow),
+    REFLECTION(R.string.journal_reflection),
+    HISTORY(R.string.journal_past),
 }
 
 @Composable
@@ -76,6 +80,7 @@ internal fun JournalContent(
     onBack: () -> Unit = {},
     snackbar: SnackbarHostState? = null,
 ) {
+    val res = LocalContext.current.resources
     val todayEntry = entries.firstOrNull { it.epochDay == today.toEpochDay() }
     val past = entries.filter { it.epochDay != today.toEpochDay() }
     val tomorrow = today.plusDays(1)
@@ -83,21 +88,21 @@ internal fun JournalContent(
 
     fun planSummary(day: LocalDate): String {
         val planned = activities.filter { it.epochDay == day.toEpochDay() }
-        return if (planned.isEmpty()) "Vacío" else "${planned.count { it.doneMs != null }} de ${planned.size}"
+        return if (planned.isEmpty()) res.getString(R.string.journal_empty) else res.getString(R.string.assessment_score, planned.count { it.doneMs != null }, planned.size)
     }
 
     SubPageHost(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Diario", modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.progress_journal), modifier, onBack = onBack, snackbar = snackbar) {
                 item { MoodGroup(moods, today, onMood) }
                 item {
-                    FgGroup(footer = "Lo que escribes aquí no sale del teléfono: ni a la copia de seguridad ni al servidor ni a tu compañero.") {
-                        FgRow(JournalPage.PLAN_TODAY.title, value = planSummary(today), onClick = { page = JournalPage.PLAN_TODAY })
-                        FgRow(JournalPage.PLAN_TOMORROW.title, value = planSummary(tomorrow), onClick = { page = JournalPage.PLAN_TOMORROW })
-                        FgRow(JournalPage.REFLECTION.title, value = if (todayEntry != null) "Escrito" else null, onClick = { page = JournalPage.REFLECTION })
-                        FgRow(JournalPage.HISTORY.title, value = past.size.toString(), onClick = { page = JournalPage.HISTORY })
+                    FgGroup(footer = stringResource(R.string.journal_privacy)) {
+                        FgRow(stringResource(JournalPage.PLAN_TODAY.title), value = planSummary(today), onClick = { page = JournalPage.PLAN_TODAY })
+                        FgRow(stringResource(JournalPage.PLAN_TOMORROW.title), value = planSummary(tomorrow), onClick = { page = JournalPage.PLAN_TOMORROW })
+                        FgRow(stringResource(JournalPage.REFLECTION.title), value = if (todayEntry != null) stringResource(R.string.journal_written) else null, onClick = { page = JournalPage.REFLECTION })
+                        FgRow(stringResource(JournalPage.HISTORY.title), value = past.size.toString(), onClick = { page = JournalPage.HISTORY })
                     }
                 }
             }
@@ -106,16 +111,16 @@ internal fun JournalContent(
             when (p) {
                 JournalPage.PLAN_TODAY, JournalPage.PLAN_TOMORROW -> {
                     val day = if (p == JournalPage.PLAN_TODAY) today else tomorrow
-                    FgScreen(p.title, modifier, onBack = { page = null }, snackbar = snackbar) {
+                    FgScreen(stringResource(p.title), modifier, onBack = { page = null }, snackbar = snackbar) {
                         item { PlannerGroup(day, today, activities, onPlan, onComplete) }
                     }
                 }
                 JournalPage.REFLECTION -> ReflectionPage(todayEntry?.text.orEmpty(), onSave, modifier, onBack = { page = null }, snackbar = snackbar)
-                JournalPage.HISTORY -> FgScreen(p.title, modifier, onBack = { page = null }, snackbar = snackbar) {
+                JournalPage.HISTORY -> FgScreen(stringResource(p.title), modifier, onBack = { page = null }, snackbar = snackbar) {
                     item {
                         FgGroup {
-                            if (past.isEmpty()) FgRow("Todavía no hay días anteriores.")
-                            past.forEach { entry -> FgRow(StreakText.date(LocalDate.ofEpochDay(entry.epochDay)), subtitle = entry.text) }
+                            if (past.isEmpty()) FgRow(stringResource(R.string.journal_no_past))
+                            past.forEach { entry -> FgRow(StreakText.date(res, LocalDate.ofEpochDay(entry.epochDay)), subtitle = entry.text) }
                         }
                     }
                 }
@@ -135,8 +140,8 @@ private fun PlannerGroup(
     val planned = all.filter { it.epochDay == day.toEpochDay() }
     var text by rememberSaveable(day) { mutableStateOf("") }
     FgGroup(
-        header = "Qué vas a hacer en vez de usar el teléfono",
-        footer = "Hasta ${Journal.MAX_ACTIVITIES_PER_DAY} por día. Una vez planificada no se puede cambiar ni quitar: solo marcarla como hecha.",
+        header = stringResource(R.string.journal_plan_header),
+        footer = stringResource(R.string.journal_plan_footer, Journal.MAX_ACTIVITIES_PER_DAY),
     ) {
         planned.forEach { activity ->
             FgCheckRow(
@@ -151,12 +156,12 @@ private fun PlannerGroup(
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it.take(Journal.MAX_ACTIVITY_CHARS) },
-                    label = { Text("Una actividad") },
+                    label = { Text(stringResource(R.string.journal_activity)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 SecondaryButton(
-                    "Planificar",
+                    stringResource(R.string.journal_plan),
                     { onPlan(day, text); text = "" },
                     Modifier.fillMaxWidth(),
                     enabled = Journal.cleanActivity(text).isNotEmpty(),
@@ -170,11 +175,11 @@ private fun PlannerGroup(
 private fun ReflectionPage(saved: String, onSave: (String) -> Unit, modifier: Modifier, onBack: () -> Unit, snackbar: SnackbarHostState?) {
     var text by rememberSaveable(saved) { mutableStateOf(saved) }
     FgScreen(
-        "Reflexión", modifier, onBack = onBack, snackbar = snackbar,
-        actions = { FgTextAction("Guardar", { onSave(text) }, enabled = text.isNotBlank() && text.trim() != saved) },
+        stringResource(R.string.journal_reflection_title), modifier, onBack = onBack, snackbar = snackbar,
+        actions = { FgTextAction(stringResource(R.string.common_save), { onSave(text) }, enabled = text.isNotBlank() && text.trim() != saved) },
     ) {
         item {
-            FgGroup(header = "¿Qué podría haber hecho mejor hoy?", footer = "Se puede cambiar hoy; mañana quedará como está.") {
+            FgGroup(header = stringResource(R.string.journal_reflection_today), footer = stringResource(R.string.journal_reflection_footer)) {
                 FgCell {
                     OutlinedTextField(
                         value = text,
@@ -194,13 +199,14 @@ private fun MoodGroup(moods: List<MoodEntity>, today: LocalDate, onMood: (Mood) 
     val perDay = remember(moods, today) { moods.filter { it.epochDay > today.toEpochDay() - 7 } }
     val todayMood = perDay.firstOrNull { it.epochDay == today.toEpochDay() }?.let { Mood.of(it.level) }
     FgGroup(
-        header = "¿Cómo te sientes?",
-        footer = todayMood?.let { "Hoy: ${it.emoji} ${it.label}. Puedes cambiarlo cuando quieras." } ?: "Apúntalo cuando quieras: se ve cómo cambia con los días.",
+        header = stringResource(R.string.journal_mood),
+        footer = todayMood?.let { stringResource(R.string.journal_mood_today, it.emoji, it.label) } ?: stringResource(R.string.journal_mood_hint),
     ) {
         FgCell {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Mood.entries.forEach { mood ->
-                    SecondaryButton(mood.emoji, { onMood(mood) }, Modifier.weight(1f).semantics { contentDescription = mood.label })
+                    val moodLabel = mood.label
+                    SecondaryButton(mood.emoji, { onMood(mood) }, Modifier.weight(1f).semantics { contentDescription = moodLabel })
                 }
             }
             val before = perDay.filter { it.epochDay != today.toEpochDay() }

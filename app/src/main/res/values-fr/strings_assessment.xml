@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assessment_see_result">Voir mon résultat</string>
+    <string name="assessment_intro">Dix questions sur le mois écoulé</string>
+    <string name="assessment_intro_body">Répondez sincèrement : personne d’autre ne voit vos réponses. %1$s</string>
+    <string name="assessment_answered">%1$s sur %2$s répondues</string>
+    <string name="assessment_history">Résultats précédents</string>
+    <string name="assessment_delete_title">Supprimer les résultats ?</string>
+    <string name="assessment_delete_body">Ceux de ce téléphone sont supprimés et, si vous êtes connecté, ceux de votre compte aussi. Irréversible.</string>
+    <string name="common_delete">Supprimer</string>
+    <string name="assessment_result">Votre résultat</string>
+    <string name="assessment_level">Niveau %1$s</string>
+    <string name="assessment_score">%1$s sur %2$s</string>
+    <string name="assessment_now_what">Et maintenant ?</string>
+    <string name="assessment_urge_now">J’ai une envie maintenant</string>
+    <string name="assessment_account">Dans votre compte</string>
+    <string name="assessment_saved">Enregistré dans votre compte</string>
+    <string name="assessment_upload_footer">Si vous le souhaitez, enregistrez le score dans votre compte. Seuls le score et la date : vos réponses restent sur le téléphone et votre partenaire ne le voit pas.</string>
+    <string name="assessment_upload">Enregistrer dans mon compte</string>
+    <string name="assessment_no_account">Avec un compte, vous pourriez enregistrer le score sur votre serveur. C’est facultatif : il est déjà gardé ici.</string>
+    <string name="assessment_again">Recommencer</string>
+    <string name="assessment_delete_mine">Supprimer mes résultats</string>
+    <string name="assessment_uploaded">Enregistré dans votre compte. Seulement le score ; les réponses restent sur le téléphone.</string>
+    <string name="assessment_cleared_local">Résultats supprimés de ce téléphone. Si vous en avez enregistré dans votre compte, connectez-vous pour les supprimer aussi.</string>
+    <string name="assessment_cleared_all">Résultats supprimés de ce téléphone et de votre compte.</string>
+    <string name="assessment_cleared_partly">Supprimés de ce téléphone. Impossible dans votre compte : %1$s</string>
+</resources>

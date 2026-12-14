@@ -1,5 +1,7 @@
 package com.focusguard.ui.settings
 
+import android.content.res.Resources
+import com.focusguard.R
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +28,7 @@ import com.focusguard.decision.NoticeSettings
 import com.focusguard.decision.NotificationSettings
 import com.focusguard.decision.StatsSettings
 import com.focusguard.model.LockStyle
+import com.focusguard.ui.userText
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -38,6 +41,7 @@ class SettingsViewModel(
     private val webStats: WebStats,
     private val launcherIcons: LauncherIconManager,
     private val imageProbeStats: ImageProbeStats,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val imageProbe: StateFlow<Boolean> = settings.imageProbe
@@ -63,7 +67,7 @@ class SettingsViewModel(
     /** Una solicitud pendiente de este ajuste se aplicaría encima de lo que se guarde ahora: primero hay que resolverla. */
     private fun pendingBlocks(actionKey: String): Boolean {
         if (!guard.hasPending(actionKey)) return false
-        message = "Hay una solicitud de cambio pendiente de esto. Complétala o cancélala en Aprobaciones antes de cambiarlo."
+        message = resources.getString(R.string.common_pending_change)
         return true
     }
 
@@ -172,7 +176,7 @@ class SettingsViewModel(
     fun clearWebStats() {
         viewModelScope.launch {
             webStats.clear()
-            message = "Estadísticas de navegación borradas."
+            message = resources.getString(R.string.settings_stats_cleared)
         }
     }
 
@@ -219,7 +223,7 @@ class SettingsViewModel(
             is GuardResult.Blocked -> result.message
             GuardResult.Allowed -> {
                 settings.setDayStartMinute(minute)
-                "Guardado."
+                resources.getString(R.string.common_saved)
             }
         }
     }
@@ -227,19 +231,21 @@ class SettingsViewModel(
     fun export(uri: Uri) {
         viewModelScope.launch {
             message = runCatching { backup.export(uri) }
-                .fold({ "Configuración exportada." }, { "No se pudo exportar: ${it.message}" })
+                .fold({ resources.getString(R.string.settings_exported) }, { resources.getString(R.string.settings_export_failed, it.userText(resources)) })
         }
     }
 
     fun import(uri: Uri) {
         // Importar solo añade perfiles, pero con el modo estricto activo no se toca la configuración.
         if (guard.isLocked()) {
-            message = "El modo estricto está activo: no se puede importar ahora."
+            message = resources.getString(R.string.settings_import_locked)
             return
         }
         viewModelScope.launch {
             message = runCatching { backup.import(uri) }
-                .fold({ "Se añadieron $it perfiles." }, { "No se pudo importar: ${it.message}" })
+                .fold({ resources.getQuantityString(R.plurals.settings_imported, it, it) },
+                    { resources.getString(R.string.settings_import_failed, it.userText(resources)) },
+               )
         }
     }
 
@@ -251,11 +257,11 @@ class SettingsViewModel(
      * Devuelve un mensaje de error o null si todo fue bien.
      */
     fun enableAppPin(newPin: String, currentPin: String, currentPattern: List<Int>): String? {
-        if (strict.hasPin && !strict.verifyPin(currentPin)) return "El PIN actual no es correcto."
+        if (strict.hasPin && !strict.verifyPin(currentPin)) return resources.getString(R.string.settings_wrong_current_pin)
         // Sin PIN todavía pero con patrón: cambiar de uno a otro pide el patrón.
-        if (!strict.hasPin && strict.hasPattern && !strict.verifyPattern(currentPattern)) return "El patrón actual no es correcto."
-        if (newPin.isNotBlank() && !strict.setPin(newPin)) return "El PIN debe tener de 4 a 8 dígitos."
-        if (!strict.hasPin) return "Define un PIN de 4 a 8 dígitos."
+        if (!strict.hasPin && strict.hasPattern && !strict.verifyPattern(currentPattern)) return resources.getString(R.string.settings_wrong_current_pattern)
+        if (newPin.isNotBlank() && !strict.setPin(newPin)) return resources.getString(R.string.settings_pin_length)
+        if (!strict.hasPin) return resources.getString(R.string.settings_define_pin)
         strict.clearPattern()
         settings.setAppPinEnabled(true)
         return null
@@ -264,11 +270,11 @@ class SettingsViewModel(
     /** Pone o cambia el patrón de entrada. Pide lo que abre la app ahora: el patrón actual o, si no lo hay, el PIN. No toca el PIN. */
     fun enableAppPattern(dots: List<Int>, currentPin: String, currentPattern: List<Int>): String? {
         if (strict.hasPattern) {
-            if (!strict.verifyPattern(currentPattern)) return "El patrón actual no es correcto."
+            if (!strict.verifyPattern(currentPattern)) return resources.getString(R.string.settings_wrong_current_pattern)
         } else if (strict.hasPin && !strict.verifyPin(currentPin)) {
-            return "El PIN actual no es correcto."
+            return resources.getString(R.string.settings_wrong_current_pin)
         }
-        if (!strict.setPattern(dots)) return "El patrón debe unir al menos 4 puntos."
+        if (!strict.setPattern(dots)) return resources.getString(R.string.settings_pattern_short)
         settings.setAppPinEnabled(true)
         return null
     }
@@ -276,9 +282,9 @@ class SettingsViewModel(
     /** Quita el bloqueo de entrada, con lo que la abre ahora. */
     fun disableAppPin(currentPin: String, currentPattern: List<Int>): String? {
         if (strict.hasPattern) {
-            if (!strict.verifyPattern(currentPattern)) return "El patrón no es correcto."
+            if (!strict.verifyPattern(currentPattern)) return resources.getString(R.string.settings_wrong_pattern)
         } else if (!strict.verifyPin(currentPin)) {
-            return "El PIN no es correcto."
+            return resources.getString(R.string.settings_wrong_pin)
         }
         settings.setAppPinEnabled(false)
         strict.clearPattern()

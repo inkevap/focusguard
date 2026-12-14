@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -50,28 +52,28 @@ internal fun EmbeddedBrowsersCard(
     val suggestions = remember(installedApps, detected) { (EmbeddedBrowsers.KNOWN.filter { it in installedApps } + detected).distinct() }
 
     GroupStack(modifier) {
-        FgGroup(footer = "Facebook, Instagram o Line abren las webs en su propia vista y se saltan tu bloqueo de webs. Con esto se bloquea la app mientras enseña una.") {
-            FgSwitchRow("Navegadores dentro de apps", policy.enabled, { onChange(policy.copy(enabled = it)) })
+        FgGroup(footer = stringResource(R.string.protection_embedded_footer)) {
+            FgSwitchRow(stringResource(R.string.protection_page_embedded), policy.enabled, { onChange(policy.copy(enabled = it)) })
         }
         if (policy.enabled) {
             FgGroup(
-                footer = if (policy.allApps) "Cualquier app con una vista web se bloquea, también las de inicio de sesión. Si molesta, elige solo algunas." else null,
+                footer = if (policy.allApps) stringResource(R.string.protection_embedded_all_footer) else null,
             ) {
-                FgRadioRow("Todas las apps", policy.allApps, { onChange(policy.copy(allApps = true)) })
-                FgRadioRow("Solo las que elija", !policy.allApps, { onChange(policy.copy(allApps = false)) })
+                FgRadioRow(stringResource(R.string.protection_embedded_all), policy.allApps, { onChange(policy.copy(allApps = true)) })
+                FgRadioRow(stringResource(R.string.protection_embedded_chosen), !policy.allApps, { onChange(policy.copy(allApps = false)) })
             }
             if (!policy.allApps) {
                 if (policy.apps.isNotEmpty()) {
                     val chosenLabels = rememberAppLabels(policy.apps)
-                    FgGroup(header = "Apps elegidas") {
+                    FgGroup(header = stringResource(R.string.protection_embedded_header)) {
                         policy.apps.sortedBy { chosenLabels[it]?.lowercase() }.forEach { pkg ->
-                            FgCell { RemovableAppRow(pkg, chosenLabels[pkg] ?: pkg, "Quitar ${chosenLabels[pkg] ?: pkg}", { onChange(policy.copy(apps = policy.apps - pkg)) }) }
+                            FgCell { RemovableAppRow(pkg, chosenLabels[pkg] ?: pkg, stringResource(R.string.common_remove_item, chosenLabels[pkg] ?: pkg), { onChange(policy.copy(apps = policy.apps - pkg)) }) }
                         }
                     }
                 }
-                FgGroup { FgActionRow(if (policy.apps.isEmpty()) "Elegir apps" else "Cambiar las apps elegidas", { picking = true }) }
+                FgGroup { FgActionRow(if (policy.apps.isEmpty()) stringResource(R.string.common_choose_apps) else stringResource(R.string.protection_embedded_change), { picking = true }) }
                 if (suggestions.isNotEmpty()) {
-                    FgGroup(header = "Sugeridas") {
+                    FgGroup(header = stringResource(R.string.protection_suggested)) {
                         FgCell {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 suggestions.forEach { pkg ->

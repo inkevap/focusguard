@@ -1,10 +1,12 @@
 package com.focusguard
 
 import android.app.Application
+import android.content.res.Configuration
 import com.focusguard.data.AdultFilterProvider
 import com.focusguard.di.appModule
 import com.focusguard.diagnostics.Faults
 import com.focusguard.dns.DnsFilter
+import com.focusguard.server.ServerApi
 import com.focusguard.service.PartnerSync
 import com.focusguard.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -31,5 +33,11 @@ class FocusGuardApp : Application() {
         CoroutineScope(Dispatchers.Default).launch { GlobalContext.get().get<DnsFilter>().ensureRunning() }
         PartnerSync.syncAtStart(this)
         WidgetUpdater.start(this)
+    }
+
+    /** Un cambio de idioma (del teléfono o de la app) llega hasta los correos; sin cambio no se manda nada. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        CoroutineScope(Dispatchers.IO).launch { GlobalContext.get().get<ServerApi>().syncLang() }
     }
 }

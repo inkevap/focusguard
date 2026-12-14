@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Voltar</string>
+    <string name="components_help">Ajuda desta tela</string>
+    <string name="components_positive">Digite um número maior que zero</string>
+    <string name="components_number">Digite um número</string>
+    <string name="components_text">Texto</string>
+    <string name="components_total">%1$s: %2$s no total</string>
+    <string name="pattern_dot">Ponto linha %1$s, coluna %2$s</string>
+    <string name="pattern_marked">Pontos marcados: %1$s</string>
+    <string name="pattern_clear">Apagar padrão</string>
+    <string name="pickers_weekdays">Dias úteis</string>
+    <string name="pickers_weekend">Fins de semana</string>
+    <string name="pickers_all">Todos</string>
+    <string name="common_accept">OK</string>
+    <string name="pickers_less">Menos %1$s: %2$s</string>
+    <string name="pickers_more">Mais %1$s: %2$s</string>
+    <string name="pickers_duration">Duração</string>
+</resources>

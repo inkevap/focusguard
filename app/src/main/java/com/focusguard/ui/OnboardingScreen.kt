@@ -1,5 +1,7 @@
 package com.focusguard.ui
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,11 +17,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.focusguard.decision.Onboarding
 import com.focusguard.decision.OnboardingGoal
 import com.focusguard.decision.OnboardingWhen
 import com.focusguard.permissions.Permission
+import com.focusguard.ui.categoryLabel
 import com.focusguard.ui.components.FgActionRow
 import com.focusguard.ui.components.FgCell
 import com.focusguard.ui.components.FgCheckRow
@@ -29,8 +33,12 @@ import com.focusguard.ui.components.FgRadioGroup
 import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.components.FgScreen
 import com.focusguard.ui.components.PrimaryButton
+import com.focusguard.ui.goalHint
+import com.focusguard.ui.goalLabel
 import com.focusguard.ui.icons.FgIcons
 import com.focusguard.ui.profiles.BottomAction
+import com.focusguard.ui.whenHint
+import com.focusguard.ui.whenLabel
 
 internal const val ONBOARDING_STEPS = 9
 
@@ -55,43 +63,44 @@ fun OnboardingScreen(
     var whenToBlock by rememberSaveable { mutableStateOf(OnboardingWhen.WORK_HOURS) }
     val last = step == ONBOARDING_STEPS - 1
 
+    val res = LocalContext.current.resources
     FgScreen(
         title = stepTitle(step),
         large = true,
         bottomBar = {
             BottomAction {
                 PrimaryButton(
-                    text = if (last) "Terminar" else if (step == 0) "Empezar" else "Siguiente",
+                    text = if (last) stringResource(R.string.onboarding_finish) else if (step == 0) stringResource(R.string.onboarding_start) else stringResource(R.string.onboarding_next),
                     onClick = { if (last) onFinish(categories, whenToBlock) else step++ },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    if (step > 0) TextButton(onClick = { step-- }) { Text("Atrás") } else Spacer(Modifier)
-                    TextButton(onClick = onSkip) { Text("Saltar") }
+                    if (step > 0) TextButton(onClick = { step-- }) { Text(stringResource(R.string.onboarding_back)) } else Spacer(Modifier)
+                    TextButton(onClick = onSkip) { Text(stringResource(R.string.onboarding_skip)) }
                 }
             }
         },
     ) {
-        item { FgNote("Paso ${step + 1} de $ONBOARDING_STEPS", Modifier.padding(horizontal = 4.dp)) }
+        item { FgNote(stringResource(R.string.onboarding_step, step + 1, ONBOARDING_STEPS), Modifier.padding(horizontal = 4.dp)) }
         when (step) {
             0 -> {
                 item {
                     Text(
-                        "Te ayuda a no caer en lo que ya sabes que te quita tiempo. En un par de minutos dejamos listo un primer bloqueo; luego lo puedes cambiar todo.",
+                        stringResource(R.string.onboarding_welcome),
                         style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 4.dp),
                     )
                 }
                 item {
                     InfoGroup(
-                        "Qué hace y qué no",
-                        "Bloquea las apps y las webs que tú elijas, a las horas que elijas, y te frena cuando quieres saltarte tus propias reglas.",
-                        "No bloquea las llamadas ni las emergencias. Lo que ves en pantalla y tu uso del teléfono se quedan en el teléfono: no se envían a ningún sitio.",
+                        stringResource(R.string.onboarding_what),
+                        stringResource(R.string.onboarding_does),
+                        stringResource(R.string.onboarding_does_not),
                     )
                 }
             }
             1 -> item {
                 FgRadioGroup<OnboardingGoal?>(
-                    options = OnboardingGoal.entries.map { Triple<OnboardingGoal?, String, String?>(it, it.label, it.hint) },
+                    options = OnboardingGoal.entries.map { Triple<OnboardingGoal?, String, String?>(it, goalLabel(res, it), goalHint(res, it)) },
                     selected = goal,
                     onSelect = { picked ->
                         picked?.let {
@@ -100,14 +109,14 @@ fun OnboardingScreen(
                             whenToBlock = it.whenToBlock
                         }
                     },
-                    footer = "Elige lo más parecido; en los pasos siguientes puedes ajustarlo.",
+                    footer = stringResource(R.string.onboarding_goal_footer),
                 )
             }
             2 -> item {
-                FgGroup(footer = "Al terminar se añadirán al perfil las apps que tienes instaladas de cada tipo y sus webs; las verás y podrás quitarlas.") {
+                FgGroup(footer = stringResource(R.string.onboarding_categories_footer)) {
                     Onboarding.SUGGESTED_CATEGORIES.forEach { category ->
                         FgCheckRow(
-                            title = category.label,
+                            title = categoryLabel(res, category),
                             checked = category.id in categories,
                             onCheckedChange = { categories = if (it) categories + category.id else categories - category.id },
                         )
@@ -116,32 +125,32 @@ fun OnboardingScreen(
             }
             3 -> item {
                 FgRadioGroup(
-                    options = OnboardingWhen.entries.map { Triple<OnboardingWhen, String, String?>(it, it.label, it.hint) },
+                    options = OnboardingWhen.entries.map { Triple<OnboardingWhen, String, String?>(it, whenLabel(res, it), whenHint(res, it)) },
                     selected = whenToBlock,
                     onSelect = { whenToBlock = it },
-                    footer = "Podrás elegir otras horas, y varias franjas, al editar el perfil.",
+                    footer = stringResource(R.string.onboarding_hours_footer),
                 )
             }
             4 -> item {
                 InfoGroup(
                     null,
-                    "Ya viene bloqueado. FocusGuard filtra las webs de contenido adulto, también las de manga para adultos, y el filtro DNS lo extiende a todo el teléfono: una app o un navegador que no conoce el bloqueo tampoco las carga.",
-                    "Apagarlo después pide aprobación, y se vuelve a encender solo pasado un tiempo. Lo gestionas en Protección.",
+                    stringResource(R.string.onboarding_adult),
+                    stringResource(R.string.onboarding_adult_off),
                 )
             }
             5 -> item {
                 InfoGroup(
                     null,
-                    "Es una persona de confianza que recibe avisos y aprueba tus cambios desde su correo, con un botón: por ejemplo, si quieres apagar un bloqueo.",
-                    "Para invitarle necesitas una cuenta. Puedes hacerlo cuando quieras en Ajustes → Cuenta; no hace falta ahora.",
+                    stringResource(R.string.onboarding_partner),
+                    stringResource(R.string.onboarding_partner_later),
                 )
             }
             6 -> item {
                 InfoGroup(
                     null,
-                    "El modo estricto impide editar tus perfiles mientras está activo. Para salir hay que cumplir lo que tú elijas: esperar, cargar el teléfono, un PIN o la aprobación de tu compañero.",
-                    "Te recomendamos activarlo después de la primera semana, cuando ya sepas qué reglas quieres proteger.",
-                    "Si de verdad necesitas algo con un bloqueo activo, el desbloqueo de emergencia da un respiro de unos minutos, con un tope por semana.",
+                    stringResource(R.string.onboarding_strict),
+                    stringResource(R.string.onboarding_strict_later),
+                    stringResource(R.string.onboarding_emergency),
                 )
             }
             7 -> item { PermissionRows(Permission.entries.filter { it.required }, granted, onGrant) }
@@ -149,25 +158,26 @@ fun OnboardingScreen(
                 item {
                     InfoGroup(
                         null,
-                        "Así se verá cuando algo esté bloqueado. Si no te gusta, podrás cambiar el mensaje y el color en Ajustes. Al terminar, abre una de las apps que elegiste: debería aparecer esta pantalla.",
+                        stringResource(R.string.onboarding_try),
                     )
                 }
-                item { FgGroup { FgActionRow("Ver el bloqueo", onTestLock) } }
+                item { FgGroup { FgActionRow(stringResource(R.string.onboarding_see_block), onTestLock) } }
             }
         }
     }
 }
 
+@Composable
 private fun stepTitle(step: Int) = when (step) {
-    0 -> "Bienvenido a FocusGuard"
-    1 -> "¿Qué quieres conseguir?"
-    2 -> "¿Qué quieres cuidar?"
-    3 -> "¿Cuándo?"
-    4 -> "Contenido adulto"
-    5 -> "Un compañero (opcional)"
-    6 -> "Modo estricto y emergencia"
-    7 -> "Permisos"
-    else -> "Pruébalo"
+    0 -> stringResource(R.string.onboarding_title_welcome)
+    1 -> stringResource(R.string.onboarding_title_goal)
+    2 -> stringResource(R.string.onboarding_title_care)
+    3 -> stringResource(R.string.onboarding_title_when)
+    4 -> stringResource(R.string.onboarding_title_adult)
+    5 -> stringResource(R.string.onboarding_title_partner)
+    6 -> stringResource(R.string.onboarding_title_strict)
+    7 -> stringResource(R.string.onboarding_title_permissions)
+    else -> stringResource(R.string.onboarding_title_try)
 }
 
 /** Un grupo de párrafos cortos. */
@@ -181,7 +191,7 @@ private fun InfoGroup(header: String?, vararg paragraphs: String) {
 /** Android pide que actives tú estos permisos: cada fila abre su pantalla de ajustes y, al volver, se comprueba sola. */
 @Composable
 private fun PermissionRows(permissions: List<Permission>, granted: Map<Permission, Boolean>, onGrant: (Permission) -> Unit) {
-    FgGroup(footer = "Android pide que actives tú estos permisos. Cada botón abre su pantalla de ajustes y, al volver, se comprueba solo.") {
+    FgGroup(footer = stringResource(R.string.onboarding_permissions_footer)) {
         permissions.forEach { permission ->
             val info = permission.info()
             val ok = granted[permission] == true
@@ -189,7 +199,7 @@ private fun PermissionRows(permissions: List<Permission>, granted: Map<Permissio
                 info.title, subtitle = info.reason,
                 icon = if (ok) FgIcons.CheckCircle else FgIcons.Warning,
                 iconColor = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
-                value = if (ok) "Listo" else null,
+                value = if (ok) stringResource(R.string.common_done) else null,
                 trailing = if (ok) null else {
                     { TextButton(onClick = { onGrant(permission) }) { Text(info.action) } }
                 },

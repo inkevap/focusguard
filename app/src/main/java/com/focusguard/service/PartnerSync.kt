@@ -25,6 +25,7 @@ import com.focusguard.data.SyncRepository
 import com.focusguard.model.ApprovalRequest
 import com.focusguard.server.ApiError
 import com.focusguard.server.ApiResult
+import com.focusguard.server.ServerApi
 import java.time.Duration
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -107,9 +108,12 @@ class PartnerSyncWorker(context: Context, params: WorkerParameters) : CoroutineW
     private val urgeSharing: UrgeReportSharing by inject()
     private val partnerApprovals: PartnerApprovals by inject()
     private val applier: ApprovalApplier by inject()
+    private val api: ServerApi by inject()
     private val notifier: Notifier by inject()
 
     override suspend fun doWork(): Result {
+        // Antes que nada de lo que pueda mandar un correo.
+        val language = api.syncLang()
         // El compañero pudo aceptar (o irse) sin que se abriera la app: sin esto el teléfono no se enteraría.
         partner.refresh()
         // Un aviso que no llegó (teléfono apagado, sin Google Play) no deja una aprobación sin aplicar.
@@ -136,7 +140,7 @@ class PartnerSyncWorker(context: Context, params: WorkerParameters) : CoroutineW
         val sessionExpired = approvalsSync is ApiResult.Failure && approvalsSync.error == ApiError.SessionExpired
         val unsent = sendsApprovals && !sessionExpired &&
             (partnerApprovals.hasUnsent() || partnerApprovals.isHeld(inputData.getLong(PartnerSync.KEY_REQUEST_ID, -1L)))
-        val retry = unsent || listOf(flushed, beat, lists, tables).any { it is ApiResult.Failure && it.error.retryable }
+        val retry = unsent || listOf(language, flushed, beat, lists, tables).any { it is ApiResult.Failure && it.error.retryable }
         return if (retry) Result.retry() else Result.success()
     }
 }

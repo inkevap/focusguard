@@ -1,7 +1,9 @@
 package com.focusguard.ui
 
+import android.content.res.Resources
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.focusguard.R
 import com.focusguard.data.ProfileRepository
 import com.focusguard.data.SettingsRepository
 import com.focusguard.decision.CategoryExpansion
@@ -23,6 +25,7 @@ class OnboardingViewModel(
     private val profiles: ProfileRepository,
     private val categoryTable: CategoryTable,
     private val installedPackages: () -> Set<String>,
+    private val resources: Resources,
 ) : ViewModel() {
 
     private val _needed = MutableStateFlow<Boolean?>(if (settings.onboardingDone.value) false else null)
@@ -54,7 +57,7 @@ class OnboardingViewModel(
         if (categories.isNotEmpty()) {
             viewModelScope.launch {
                 // Igual que al marcar una categoría en un perfil: sus apps instaladas y sus webs entran en las listas, a la vista.
-                val first = Onboarding.firstProfile(categories, whenToBlock)
+                val first = Onboarding.firstProfile(categories, whenToBlock, resources.getString(R.string.onboarding_first_profile))
                 val installed = withContext(Dispatchers.Default) { runCatching(installedPackages).getOrDefault(emptySet()) }
                 val added = CategoryExpansion.expand(categories, categoryTable, installed, first.apps, first.webs)
                 profiles.save(first.copy(apps = first.apps + added.apps, webs = first.webs + added.webs))

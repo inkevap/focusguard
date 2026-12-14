@@ -50,14 +50,6 @@ object ImageSensitivity {
 
     fun clamp(level: Int): Int = level.coerceIn(MIN, MAX)
 
-    fun label(level: Int): String = when (clamp(level)) {
-        1 -> "Mínima"
-        2 -> "Baja"
-        3 -> "Media"
-        4 -> "Alta"
-        else -> "Máxima"
-    }
-
     fun thresholds(tier: ImageTier, level: Int, models: ImageModels = ImageModels.GANTMAN): ImageThresholds {
         val flagAt = FLAGS.getValue(models to tier)[clamp(level) - MIN]
         // Por debajo de la mitad del umbral, claramente seguro; por encima de medio camino hasta 0,99, claramente marcado; en medio, dudoso.

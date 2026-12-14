@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_top_blocked">Blocked the most</string>
+    <string name="stats_phone_use">Phone use</string>
+    <string name="stats_webs_day">Websites that day</string>
+    <string name="stats_daily_average">Daily average this week</string>
+    <string name="stats_than_last_week">last week</string>
+    <string name="stats_see_weekly">See the weekly report</string>
+    <string name="stats_last7">Blocks in the last 7 days</string>
+    <string name="stats_no_blocks">No blocks yet</string>
+    <string name="stats_day">Day</string>
+    <string name="stats_nothing">Nothing</string>
+    <string name="stats_no_usage_access">Usage access missing</string>
+    <string name="stats_grant_usage">Grant it to see how much time you spend in each app.</string>
+    <string name="stats_webs">Websites</string>
+    <string name="stats_incognito">Incognito browsing</string>
+    <string name="stats_today">Use today so far</string>
+    <string name="stats_than_yesterday_now">yesterday at this time</string>
+    <string name="stats_nothing_days">Nothing on these days.</string>
+    <string name="stats_unlocks">Screen unlocks</string>
+    <string name="stats_longest_use">Longest stretch of use</string>
+    <string name="stats_longest_rest">Longest break</string>
+    <string name="stats_block_sessions">Block sessions</string>
+    <string name="stats_apps">Apps</string>
+    <string name="stats_no_use_day">No usage recorded that day.</string>
+    <string name="stats_no_webs_day">No websites saved that day.</string>
+    <string name="stats_today_label">Today</string>
+    <plurals name="blocks_count">
+        <item quantity="one">%1$d block</item>
+        <item quantity="other">%1$d blocks</item>
+    </plurals>
+    <plurals name="unlocks_count">
+        <item quantity="one">%1$d unlock</item>
+        <item quantity="other">%1$d unlocks</item>
+    </plurals>
+    <plurals name="times_count">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <plurals name="opens_count">
+        <item quantity="one">%1$d open</item>
+        <item quantity="other">%1$d opens</item>
+    </plurals>
+    <plurals name="visits_count">
+        <item quantity="one">%1$d visit</item>
+        <item quantity="other">%1$d visits</item>
+    </plurals>
+    <string name="trend_better">Below your average at this time</string>
+    <string name="trend_same">Same as usual at this time</string>
+    <string name="trend_worse">Above your average at this time</string>
+    <string name="trend_no_data">Not enough data to compare yet</string>
+    <string name="change_no_data">No data for %1$s</string>
+    <string name="change_same">Same as %1$s</string>
+    <string name="change_less">%1$s%% less than %2$s</string>
+    <string name="change_more">%1$s%% more than %2$s</string>
+    <string name="weekly_grant">Grant it to see how much you use your phone.</string>
+    <string name="weekly_daily">a day on average</string>
+    <string name="weekly_total">Week total: %1$s</string>
+    <string name="weekly_screen">Screen and blocks</string>
+    <string name="weekly_before">%1$s (before %2$s)</string>
+    <string name="weekly_blocks">Blocks</string>
+    <string name="weekly_days">Your days</string>
+    <string name="weekly_least">Least use</string>
+    <string name="weekly_most">Most use</string>
+    <string name="weekly_streak_urges">Your streak and urges</string>
+    <string name="weekly_streak">Streak achieved</string>
+    <string name="weekly_passed">Urges let pass</string>
+    <string name="weekly_gave_in">Urges you gave in to</string>
+    <string name="weekly_note">Calculated on the phone from your usage events. None of this goes to any server.</string>
+    <plurals name="weekly_of_seven">
+        <item quantity="one">%1$d day of 7</item>
+        <item quantity="other">%1$d days of 7</item>
+    </plurals>
+</resources>

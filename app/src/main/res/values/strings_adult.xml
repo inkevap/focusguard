@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adult_title">Adult content</string>
+    <string name="adult_page_words">Words and websites</string>
+    <string name="adult_page_allowed">Let through</string>
+    <string name="adult_page_exempt">Apps whose text isn’t read</string>
+    <string name="adult_off_header">Off for a while</string>
+    <string name="adult_turns_on">Turns back on by itself</string>
+    <string name="adult_yours">Yours</string>
+    <string name="adult_your_words">Your words and websites</string>
+    <string name="adult_server_lists">Server lists</string>
+    <string name="adult_lists_empty">Not downloaded yet. They download by themselves when there’s internet; word and domain blocking works with whatever is on the phone.</string>
+    <plurals name="adult_domains">
+        <item quantity="one">%1$d domain</item>
+        <item quantity="other">%1$d domains</item>
+    </plurals>
+    <plurals name="adult_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="adult_lists_summary">%1$s and %2$s (version %3$d). They work offline.</string>
+    <string name="adult_updating">Updating…</string>
+    <string name="adult_update">Update now</string>
+    <string name="adult_words_footer">Added to the server’s. Adding is free; removing one asks for approval.</string>
+    <string name="adult_word_or_web">Word or website</string>
+    <string name="adult_allowed_footer">For something blocked that isn’t adult content. To confirm, type the sentence by hand.</string>
+    <string name="adult_allow_entry">Website or word to allow</string>
+    <string name="adult_allow">Allow</string>
+    <string name="adult_disallow">Stop allowing %1$s</string>
+    <string name="adult_read_again">Read %1$s again</string>
+    <string name="adult_exempt_footer">In these apps the filter doesn’t read the screen, so writing there about your problem won’t block them. Notes, documents, calendar, tasks, clock and calculator apps are included by default (Obsidian, Keep, Notion, Docs…). Browsers never are: their websites are always checked. Adding an app asks for approval; reading it again doesn’t.</string>
+    <string name="adult_lists_updated">Lists are up to date.</string>
+    <string name="adult_enter_entry">Type a word or a website.</string>
+    <string name="adult_no_dot">A website has at least one dot, for example example.com.</string>
+    <string name="adult_web_short">That website is too short.</string>
+    <string name="adult_already_blocked">It’s already blocked: no need to add it.</string>
+    <string name="adult_added">Added.</string>
+    <string name="adult_word_short">The word needs at least %1$d letters.</string>
+    <string name="adult_allow_short">Type what to let through (at least %1$d letters).</string>
+    <string name="adult_type_phrase">Type the sentence exactly as shown to confirm.</string>
+    <string name="adult_too_many">Too many allowed entries: remove one first.</string>
+    <string name="adult_allowed_ok">Allowed.</string>
+    <string name="adult_browser_exempt">A browser can’t be left unread: its websites are always checked.</string>
+</resources>

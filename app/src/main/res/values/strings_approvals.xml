@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals_title">Approvals</string>
+    <string name="approvals_empty">No pending requests. When you ask to turn off something that needs approval, it will show up here.</string>
+    <string name="approvals_pending">Pending requests (%1$d)</string>
+    <string name="approvals_mode_header">How turning something off is approved</string>
+    <string name="approvals_mode_footer">Turning off adult blocking, turning off or deleting a profile, or removing things from a list asks for approval. Adding or tightening is free.</string>
+    <string name="approvals_invite_hint">For a partner to approve, invite them from Account.</string>
+    <string name="approvals_ready">Ready to apply.</string>
+    <string name="approvals_available_in">Available in %1$s</string>
+    <string name="approvals_send_in_short">Will be sent to your partner in %1$s</string>
+    <string name="approvals_send_in">First you wait: your partner will be emailed in %1$s.</string>
+    <string name="approvals_waiting">Waiting for your partner’s answer.</string>
+    <string name="approvals_waiting_sent">They’ve been emailed.</string>
+    <string name="approvals_not_sent">Not sent to your partner yet.</string>
+    <string name="approvals_will_send">It will be sent as soon as there’s a connection.</string>
+    <string name="approvals_rejected">Your partner rejected it.</string>
+    <string name="approvals_expired">Expired with no answer. You can ask again.</string>
+    <string name="approvals_steps">Steps: %1$d of %2$d</string>
+    <string name="approvals_need_text_short">Text not typed yet</string>
+    <string name="approvals_need_text">Type this text by hand, exactly as shown:</string>
+    <string name="approvals_cancel_title">Cancel this request?</string>
+    <string name="approvals_cancel_text">Your partner won’t be able to approve it (the email link will stop working). If you still want the change, you’ll have to ask again.</string>
+    <string name="approvals_cancel_request">Cancel request</string>
+    <string name="approvals_keep">Keep it</string>
+    <string name="approvals_requested_at">Requested %1$s · expires %2$s</string>
+    <string name="approvals_ask_again">Ask again</string>
+    <string name="approvals_remove">Remove</string>
+    <string name="approvals_apply">Apply</string>
+    <string name="approvals_no_step_counter">This phone has no step counter. Choose another mode.</string>
+    <string name="approvals_allow_steps">Allow step counting</string>
+    <string name="approvals_applied">Applied.</string>
+    <string name="approvals_applied_list">Applied: %1$s.</string>
+    <string name="approvals_cancel_offline">Offline: couldn’t cancel. Your partner could still approve it; try again when connected.</string>
+    <string name="approvals_cancelled">Request cancelled. Your partner can no longer approve it.</string>
+    <string name="approvals_invite_first">First invite a partner and wait for them to accept (Account).</string>
+    <string name="approvals_mode_change_requested">Request created: changing the approval mode also needs approval.</string>
+</resources>

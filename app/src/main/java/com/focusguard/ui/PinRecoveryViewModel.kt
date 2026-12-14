@@ -1,5 +1,7 @@
 package com.focusguard.ui
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -22,6 +24,7 @@ class PinRecoveryViewModel(
     private val strict: StrictRepository,
     private val locks: ProfileLockRepository,
     private val partnerEvents: PartnerEventOutbox,
+    private val res: Resources,
 ) : ViewModel() {
 
     var message by mutableStateOf<String?>(null)
@@ -39,8 +42,8 @@ class PinRecoveryViewModel(
     /** Por qué no se puede pedir el código en este teléfono, o null si se puede. */
     val unavailableReason: String?
         get() = when {
-            api.serverUrl == null -> "No hay servidor configurado, así que no se puede mandar el código."
-            !account.hasSession -> "No hay ninguna cuenta con la sesión iniciada en este teléfono, así que no se puede mandar el código."
+            api.serverUrl == null -> res.getString(R.string.recover_no_server)
+            !account.hasSession -> res.getString(R.string.recover_no_session)
             else -> null
         }
 
@@ -51,7 +54,7 @@ class PinRecoveryViewModel(
         // H11: el compañero se entera de que se olvidó (si los avisos están encendidos).
         // shortcut: un servidor anterior a este tipo lo rechaza y el aviso se pierde (la cola sigue); actualizar el servidor antes que la app.
         partnerEvents.record(PartnerEventType.PIN_RECOVERY)
-        message = "Te hemos mandado un código al correo de tu cuenta. Vale 15 minutos."
+        message = res.getString(R.string.recover_sent)
     }
 
     fun verify(code: String) {
@@ -69,7 +72,7 @@ class PinRecoveryViewModel(
     fun newPin(pin: String): Boolean {
         if (!mayReset()) return false
         if (!strict.setPin(pin)) {
-            message = "El PIN debe tener de 4 a 8 dígitos."
+            message = res.getString(R.string.recover_bad_pin)
             return false
         }
         strict.clearPattern()
@@ -80,7 +83,7 @@ class PinRecoveryViewModel(
     fun newPattern(dots: List<Int>): Boolean {
         if (!mayReset()) return false
         if (!strict.setPattern(dots)) {
-            message = "El patrón debe unir al menos 4 puntos."
+            message = res.getString(R.string.recover_bad_pattern)
             return false
         }
         strict.clearPin()
@@ -103,7 +106,7 @@ class PinRecoveryViewModel(
         viewModelScope.launch {
             when (val result = request()) {
                 is ApiResult.Ok -> onOk()
-                is ApiResult.Failure -> message = result.error.message
+                is ApiResult.Failure -> message = result.error.text(res)
             }
             busy = false
         }

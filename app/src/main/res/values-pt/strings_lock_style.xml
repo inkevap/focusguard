@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_style_title">Tela de bloqueio</string>
+    <string name="lock_style_preview">Prévia</string>
+    <string name="lock_style_preview_footer">É assim que o bloqueio aparece quando algo fecha. Uma mensagem sua costuma ajudar mais que a de sempre.</string>
+    <string name="lock_style_message_header">Mensagem</string>
+    <string name="lock_style_own_message">Mensagem própria (opcional)</string>
+    <string name="lock_style_emoji">Emoji (opcional)</string>
+    <string name="lock_style_quotes">Frases motivadoras</string>
+    <string name="lock_style_quotes_hint">Uma frase diferente a cada bloqueio.</string>
+    <string name="lock_style_color">Cor</string>
+    <string name="lock_style_guard_header">Ao tentar desligar ou desinstalar</string>
+    <string name="lock_style_guard_footer">Soma-se ao motivo quando o modo estrito fecha os ajustes do FocusGuard.</string>
+    <string name="lock_style_guard_message">Mensagem ao tentar desligar ou desinstalar o app (opcional)</string>
+    <string name="lock_style_app_header">Mensagem para um app</string>
+    <string name="lock_style_app_footer">Por exemplo, um lembrete diferente ao tentar abrir um app específico.</string>
+    <string name="lock_style_remove_message">Remover a mensagem de %1$s</string>
+    <string name="lock_style_add_app_message">Adicionar mensagem para um app</string>
+    <string name="lock_style_message_for">Mensagem para %1$s</string>
+    <string name="lock_style_apps_count">%1$d apps</string>
+    <string name="lock_style_preview_description">Prévia da tela de bloqueio</string>
+    <string name="lock_style_color_item">Cor %1$s</string>
+    <string name="lock_style_color_chosen">Cor %1$s, escolhida</string>
+</resources>

@@ -1,3 +1,5 @@
+[English](en/ROADMAP.md) · [Español](ROADMAP.md)
+
 # Hoja de ruta
 
 ## Decisiones tomadas
@@ -40,4 +42,6 @@ Programa por pasos, test de adicción, informe de impulsos para el compañero.
 
 ## Estado actual
 
-Versión **0.7.0** (ver `CHANGELOG.md`): las fases F1 a F6 están hechas en lo local y en el servidor; lo que queda por probar o decidir está en `PENDIENTES.md`.
+Versión **0.9.2** (ver `CHANGELOG.md`): las fases F1 a F6 están hechas en lo local y en el servidor; lo que queda por probar o decidir está en `PENDIENTES.md`. El temporizador de la pantalla de bloqueo (F4) lo sustituyó Dormir.
+
+Desde la 0.7.0: interfaz nueva (0.8.0), pestañas privadas (0.8.4), funciones pendientes y correcciones de auditoría (0.9.0 y 0.9.1) y umbrales de imagen más holgados (0.9.2).

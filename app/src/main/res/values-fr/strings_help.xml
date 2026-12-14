@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="help_screen_title">Aide</string>
+    <string name="help_screen_search">Rechercher dans l’aide</string>
+    <string name="help_screen_empty">Rien avec ces mots. Essaie avec des mots plus courts, par exemple « horaire » ou « partenaire ».</string>
+    <string name="help_screen_example">Par exemple</string>
+    <string name="help_screen_notes">À savoir</string>
+    <string name="help_screen_open">Ouvrir</string>
+    <plurals name="help_screen_total">
+        <item quantity="one">%1$d sujet au total.</item>
+        <item quantity="other">%1$d sujets au total.</item>
+    </plurals>
+    <string name="help_perfiles_title">Profils</string>
+    <string name="help_perfiles_summary">Un profil est un ensemble d’applis et de sites bloqués, avec son horaire, ses conditions et, si tu veux, une limite d’utilisation. Tu peux en avoir plusieurs à la fois ; il suffit que l’un bloque quelque chose pour que ce soit bloqué. Un profil peut avoir son propre verrou, sans mode strict.</string>
+    <string name="help_perfiles_example">« Études » : réseaux et jeux, du lundi au vendredi de 9 h à 17 h.</string>
+    <string name="help_perfiles_keywords">bloquer applis sites règles créer nouveau</string>
+    <string-array name="help_perfiles_notes">
+        <item>Avec « Autoriser seulement ceci », le profil fait l’inverse : tout est bloqué sauf ce que tu choisis.</item>
+        <item>Il ne bloque jamais les appels, les urgences, FocusGuard lui-même ni l’écran d’accueil, le clavier et l’appli Téléphone que tu utilises.</item>
+        <item>Il a besoin de l’autorisation d’accessibilité : sans elle, il ne voit pas quelle appli est ouverte.</item>
+    </string-array>
+    <string name="help_horarios_title">Horaires et conditions</string>
+    <string name="help_horarios_summary">Un horaire, ce sont les jours et les heures où le profil est actif. Tu peux aussi demander qu’il ne bloque qu’à certaines conditions : connecté à un réseau Wi-Fi, avec un appareil Bluetooth (voiture, écouteurs), en charge ou à un endroit.</string>
+    <string name="help_horarios_example">De 23 h à 7 h tous les jours, et seulement si le téléphone est en charge.</string>
+    <string name="help_horarios_keywords">heure jours plage wifi bluetooth chargeur lieu nuit horaire</string>
+    <string-array name="help_horarios_notes">
+        <item>Si « À » est avant « De », l’horaire continue le lendemain.</item>
+        <item>Avec plusieurs conditions, tu choisis s’il les faut toutes ou si une seule suffit.</item>
+        <item>Sans l’autorisation de localisation ou de Bluetooth, ces conditions ne peuvent pas être lues et sont considérées comme remplies.</item>
+    </string-array>
+    <string name="help_limites_title">Limite d’utilisation</string>
+    <string name="help_limites_summary">Avec une limite, le profil ne bloque qu’une fois qu’elle est épuisée : minutes d’utilisation, nombre d’ouvertures ou minutes d’affilée sans pause. Tu peux la partager entre toutes les applis et tous les sites du profil (un seul compteur) ou en donner une à chaque appli. Quand tu utilises une appli avec limite, une notification indique ce que tu as consommé et ce qu’il te reste.</string>
+    <string name="help_limites_example">60 minutes par jour entre Instagram et TikTok ; à 60, elles sont bloquées jusqu’à demain.</string>
+    <string name="help_limites_keywords">temps minutes ouvertures pause quota limite</string>
+    <string-array name="help_limites_notes">
+        <item>Mettre une limite à un profil qui bloquait tout le temps l’affaiblit : avec les approbations activées, il en demande une.</item>
+    </string-array>
+    <string name="help_categorias_title">Catégories</string>
+    <string name="help_categorias_summary">Quand tu coches une catégorie (réseaux sociaux, vidéo, jeux…), le profil reçoit les applis de ce type que tu as installées, et leurs sites. Tu les verras dans les listes du profil.</string>
+    <string name="help_categorias_example">Cocher « Réseaux sociaux » ajoute Instagram, TikTok et X, si tu les as, et leurs pages web.</string>
+    <string name="help_categorias_keywords">réseaux sociaux jeux achats actualités type groupe</string>
+    <string-array name="help_categorias_notes">
+        <item>La catégorie reste active pour les applis que tu installes plus tard.</item>
+        <item>Pour en laisser passer une, décoche la catégorie et retire-la de la liste.</item>
+        <item>Seulement en mode « Bloquer ». Les sites sont reconnus dans les navigateurs compatibles, pas en navigation privée.</item>
+    </string-array>
+    <string name="help_bloquear_ya_title">Bloquer</string>
+    <string name="help_bloquear_ya_summary">Un blocage immédiat de la durée de ton choix, sans créer de profil. Tu choisis les applis et les sites, la durée (avec le curseur ou avec − et +), la façon de le terminer, et il démarre.</string>
+    <string name="help_bloquear_ya_example">« Bloquer » 45 minutes les réseaux pendant que tu finis un rapport, avec une levée anticipée seulement si tu branches le chargeur en rentrant chez toi.</string>
+    <string name="help_bloquear_ya_keywords">rapide maintenant immédiat session quick blocage</string>
+    <string-array name="help_bloquear_ya_notes">
+        <item>« Comment il peut se terminer » se décide avant de commencer et ne change plus : quand tu veux, seulement à la fin du temps, ou avant si quelque chose se produit.</item>
+        <item>Les conditions : arriver à un endroit, brancher le chargeur, te connecter à un Wi-Fi, connecter un appareil Bluetooth, ou attendre un moment et demander une approbation. Une seule suffit.</item>
+        <item>Si le téléphone ne peut pas savoir si une condition est remplie (sans autorisation de localisation ou de Bluetooth), elle n’est pas considérée comme remplie : le blocage continue.</item>
+        <item>Avec le mode strict activé, tu ne peux pas l’arrêter avant à la main, et avec les approbations activées, l’arrêter avant passe par elles.</item>
+        <item>Aide-moi et Dormir ne se terminent jamais avant : ceci ne vaut que pour Bloquer.</item>
+    </string-array>
+    <string name="help_enfoque_title">Concentration (Pomodoro)</string>
+    <string name="help_enfoque_summary">Alterne des temps de concentration, où ce que tu choisis est bloqué, et des pauses, où ça ne l’est pas. Tu as les rythmes 25/5, 50/10 et 90/20 ou tu choisis les tiens, et l’écran indique la durée totale.</string>
+    <string name="help_enfoque_example">25 minutes de concentration, 5 de pause, 4 fois : 1 h 55 min au total.</string>
+    <string name="help_enfoque_keywords">pomodoro concentration étudier travail focus pause</string>
+    <string-array name="help_enfoque_notes">
+        <item>Pendant les pauses, rien de ce que tu as choisi n’est bloqué.</item>
+    </string-array>
+    <string name="help_dormir_ayudame_title">Dormir et Aide-moi : lequel utiliser</string>
+    <string name="help_dormir_ayudame_summary">Les deux bloquent tout le téléphone et ne peuvent pas être annulés, mais ils servent à des choses différentes. Aide-moi est pour une envie, maintenant : il bloque tout pendant quelques minutes. Dormir est pour la nuit : il bloque jusqu’à l’heure du réveil et laisse l’alarme et les applis que tu choisis.</string>
+    <string name="help_dormir_ayudame_example">Dormir : à 22 h 30 tu l’actives « jusqu’à 7 h » et il ne reste que l’alarme et ton journal. Aide-moi : une forte envie arrive et tu veux que rien ne s’ouvre pendant 30 minutes.</string>
+    <string name="help_dormir_ayudame_keywords">panique envie urgent dormir sommeil nuit réveil alarme blocage maximal minuteur</string>
+    <string-array name="help_dormir_ayudame_notes">
+        <item>Dormir : tu choisis une heure de réveil, pas une durée. L’horloge et l’alarme restent toujours autorisées pour qu’elle sonne, et tu peux ajouter d’autres applis. Tes applis ignorées ne sont pas bloquées non plus, sauf si tu le désactives dans Protection → Applis ignorées.</item>
+        <item>Aide-moi : tout est bloqué sauf les appels, les urgences, FocusGuard, l’écran d’accueil, le clavier et tes applis ignorées (sauf si tu le désactives dans Protection → Applis ignorées). Une confirmation est demandée (« Tu ne pourras pas l’annuler avant la fin du temps »), le compte à rebours s’affiche dans l’appli et sur le widget, ton partenaire peut être prévenu et un exercice de respiration facultatif à plusieurs rythmes est proposé.</item>
+        <item>Avec les deux, impossible de l’enlever avant la fin du temps, même avec une approbation.</item>
+        <item>Pour bloquer pendant une durée en choisissant applis et sites, utilise Bloquer.</item>
+    </string-array>
+    <string name="help_adulto_title">Contenu adulte</string>
+    <string name="help_adulto_summary">Le blocage du contenu adulte est activé d’office : il bloque les sites pour adultes et les mots de ta propre liste, y compris les pages de manga pour adultes. Il fonctionne avec le filtre DNS pour couvrir tout le téléphone.</string>
+    <string name="help_adulto_example">Tu ouvres une page pour adultes dans le navigateur et tu vois l’écran de blocage à la place.</string>
+    <string name="help_adulto_keywords">porno adulte manga filtre mots</string>
+    <string-array name="help_adulto_notes">
+        <item>Le désactiver demande une approbation, et il se réactive tout seul au bout d’un moment.</item>
+        <item>Les applis de notes, de documents et d’agenda ne sont pas lues (voir « Applis dont le texte n’est pas lu »).</item>
+        <item>Les listes autorisées et tes mots se gèrent dans Protection → Listes, mots et exceptions.</item>
+    </string-array>
+    <string name="help_dns_title">Filtre DNS</string>
+    <string name="help_dns_summary">Un filtre au niveau du téléphone : FocusGuard crée un VPN local et demande à ton serveur FocusGuard si chaque adresse est autorisée. Il bloque les domaines de la liste de contenu adulte du serveur dans toute appli ou tout navigateur, navigation privée comprise.</string>
+    <string name="help_dns_example">Même si tu ouvres un site pour adultes de cette liste dans un navigateur que FocusGuard ne sait pas lire, il ne se charge pas.</string>
+    <string name="help_dns_keywords">vpn domaine adguard serveur</string>
+    <string-array name="help_dns_notes">
+        <item>Il ne voit que des noms de domaine, pas ce que tu lis ni ce que tu écris.</item>
+        <item>Il n’utilise ni les sites ni les mots de tes profils.</item>
+        <item>Android n’autorise qu’un VPN à la fois : avec un autre VPN actif, le filtre peut se désactiver.</item>
+        <item>Le désactiver ou exclure une appli du filtre demande une approbation.</item>
+    </string-array>
+    <string name="help_aprobaciones_title">Approbations</string>
+    <string name="help_aprobaciones_summary">Tout changement qui affaiblit une protection (désactiver un profil, retirer un site, augmenter une limite…) peut demander une approbation. Tu choisis comment : attendre 24 h ou 72 h, taper une longue phrase, marcher quelques pas ou faire approuver par ton partenaire.</string>
+    <string name="help_aprobaciones_example">Tu veux retirer Instagram d’« Études » : avec 24 h d’attente, le changement s’applique demain si tu le veux toujours.</string>
+    <string name="help_aprobaciones_keywords">demande permission attente phrase pas approbation</string>
+    <string-array name="help_aprobaciones_notes">
+        <item>Ajouter ou durcir est libre : on ne demande que pour assouplir.</item>
+        <item>Les demandes en attente sont dans Protection → Approbations et peuvent être annulées.</item>
+        <item>Tu peux envoyer à ton partenaire au maximum 5 demandes d’approbation par 24 h.</item>
+        <item>Ce que ton partenaire approuve s’applique tout seul, sans toucher « Appliquer ».</item>
+    </string-array>
+    <string name="help_companero_title">Partenaire de responsabilité</string>
+    <string name="help_companero_summary">Une personne de confiance qui reçoit des alertes sur ce qui se passe sur ton téléphone et peut approuver ou refuser tes changements depuis son e-mail, avec un bouton. Tu l’invites dans Réglages → Partenaire et elle doit accepter.</string>
+    <string name="help_companero_example">Tu demandes à désactiver le filtre DNS : ton partenaire reçoit un e-mail avec « Approuver » et « Refuser ».</string>
+    <string name="help_companero_keywords">partenaire ami alertes e-mail compte parental compagnon</string>
+    <string-array name="help_companero_notes">
+        <item>Quand il accepte, tu reçois une notification.</item>
+        <item>Avec le mode parental, tous les changements passent par lui.</item>
+        <item>Il te faut un compte (e-mail) et une connexion pour cela.</item>
+    </string-array>
+    <string name="help_modo_estricto_title">Mode strict</string>
+    <string name="help_modo_estricto_summary">Tant qu’il est actif, tu ne peux pas modifier les profils ni les réglages qui le désactiveraient. Tu choisis quand il est actif (toujours ou sur un horaire) et ce qu’il protège. Pour le mettre en pause ou le désactiver, il faut remplir les méthodes de sortie choisies : attendre, le chargeur, un code PIN, demander et attendre, ou l’approbation de ton partenaire.</string>
+    <string name="help_modo_estricto_example">Actif du lundi au vendredi de 9 h à 17 h ; pour sortir, il faut attendre 10 minutes et que ton partenaire approuve.</string>
+    <string name="help_modo_estricto_keywords">blocage strict sortir désactiver pause pin chargeur</string>
+    <string-array name="help_modo_estricto_notes">
+        <item>Si tu choisis plusieurs méthodes, elles sont toutes nécessaires.</item>
+        <item>Il n’empêche pas de redémarrer le téléphone en mode sans échec ni de le réinitialiser.</item>
+        <item>Mieux vaut l’activer après la première semaine, quand tu sais quelles règles tu veux protéger.</item>
+    </string-array>
+    <string name="help_emergencia_title">Déblocage d’urgence</string>
+    <string name="help_emergencia_summary">Une pause limitée pour quand tu en as vraiment besoin : tu réponds calmement à quelques questions, tu écris un engagement à la main et le blocage est levé quelques minutes. Ensuite, il revient tout seul.</string>
+    <string name="help_emergencia_example">Tu dois ouvrir l’appli de ta banque avec un profil actif : tu la débloques quelques minutes.</string>
+    <string name="help_emergencia_keywords">urgence débloquer exception</string>
+    <string-array name="help_emergencia_notes">
+        <item>Il y a un plafond par semaine ; l’écran t’indique ce qu’il te reste.</item>
+        <item>Ce que tu écris n’est pas enregistré.</item>
+    </string-array>
+    <string name="help_impulso_title">Envie</string>
+    <string name="help_impulso_summary">Un écran pour les moments où quelque chose te pousse à prendre le téléphone : il t’aide à patienter quelques minutes avec une respiration guidée et des activités, et à la fin tu notes si tu as laissé passer.</string>
+    <string name="help_impulso_example">Tu te rends compte que tu allais ouvrir une appli sans réfléchir : tu ouvres Envie et tu la laisses passer.</string>
+    <string name="help_impulso_keywords">envie pulsion respirer impulsion tentation</string>
+    <string-array name="help_impulso_notes">
+        <item>Si tu craques, ce n’est pas grave : c’est noté sans jugement.</item>
+        <item>Seuls le début et la façon dont ça finit sont enregistrés, sur le téléphone.</item>
+    </string-array>
+    <string name="help_racha_title">Série</string>
+    <string name="help_racha_summary">Compte les jours d’affilée où tu as atteint ton objectif. Tu vois ton record, un calendrier et pourquoi un jour a été perdu, le cas échéant.</string>
+    <string name="help_racha_example">Tu en es à 12 jours d’affilée sans contourner le blocage.</string>
+    <string name="help_racha_keywords">jours d’affilée objectif réussite série</string>
+    <string-array name="help_racha_notes">
+        <item>Tu peux la remettre à zéro ; ta meilleure série est conservée.</item>
+        <item>Un jour perdu peut être restauré avec une approbation, si les règles le permettent.</item>
+    </string-array>
+    <string name="help_estadisticas_title">Statistiques et résumé hebdomadaire</string>
+    <string name="help_estadisticas_summary">Combien tu utilises le téléphone, quelles applis et quels sites prennent le plus de temps et combien de fois quelque chose a été bloqué, par jour et par semaine.</string>
+    <string name="help_estadisticas_example">Tu vois que mardi tu as passé 3 h sur les réseaux et que le blocage t’a arrêté 14 fois.</string>
+    <string name="help_estadisticas_keywords">utilisation temps d’écran rapport semaine statistiques</string>
+    <string-array name="help_estadisticas_notes">
+        <item>Tout est calculé sur le téléphone à partir de tes événements d’utilisation : rien ne part vers un serveur.</item>
+        <item>Il faut l’autorisation d’accès aux données d’utilisation ; sans elle, pas de données.</item>
+    </string-array>
+    <string name="help_copia_title">Sauvegarde et synchronisation</string>
+    <string name="help_copia_summary">Enregistre ta configuration chiffrée sur le serveur avec une phrase que toi seul connais, et permet de la récupérer sur un autre téléphone ou après réinstallation. Tu peux aussi synchroniser plusieurs appareils.</string>
+    <string name="help_copia_example">Tu changes de téléphone : tu installes FocusGuard, tu te connectes et tu restaures la sauvegarde avec ta phrase.</string>
+    <string name="help_copia_keywords">sauvegarde restaurer exporter importer phrase nouveau téléphone</string>
+    <string-array name="help_copia_notes">
+        <item>Sans la phrase, la sauvegarde ne peut pas être ouverte : le serveur ne la connaît pas.</item>
+        <item>Restaurer ajoute tes profils et n’enlève ni n’assouplit jamais une protection que tu as déjà.</item>
+    </string-array>
+    <string name="help_permisos_title">Autorisations et problèmes</string>
+    <string name="help_permisos_summary">FocusGuard a besoin que tu actives à la main quelques autorisations Android (accessibilité, superposition aux autres applis, données d’utilisation, administrateur de l’appareil…). Chacune explique à quoi elle sert, et le dépanneur te dit ce qui manque.</string>
+    <string name="help_permisos_example">Le blocage ne s’affiche pas : le dépanneur signale qu’il manque l’autorisation d’accessibilité.</string>
+    <string name="help_permisos_keywords">accessibilité batterie ne marche pas dépanneur problèmes</string>
+    <string-array name="help_permisos_notes">
+        <item>L’appli n’accorde aucune autorisation à ta place : Android oblige à le faire dans ses réglages.</item>
+        <item>L’économiseur de batterie de certains téléphones arrête l’appli ; le dépanneur le détecte.</item>
+    </string-array>
+    <string name="help_desinstalar_title">Empêcher la désinstallation de l’appli</string>
+    <string name="help_desinstalar_summary">Avec l’autorisation d’administrateur de l’appareil active, Android ne laisse pas désinstaller FocusGuard (même avec une commande adb) tant que l’administrateur n’est pas désactivé. Tant qu’il est actif, les écrans Android où l’on désactive l’administrateur ou l’accessibilité de FocusGuard se ferment : il faut d’abord demander la permission (une approbation ou ton partenaire). Le mode strict ferme aussi d’autres écrans de réglages.</string>
+    <string name="help_desinstalar_example">Dans un moment de faiblesse, tu essaies de désinstaller l’appli : Android t’en empêche.</string>
+    <string name="help_desinstalar_keywords">désinstaller supprimer retirer administrateur</string>
+    <string-array name="help_desinstalar_notes">
+        <item>Cela n’empêche ni le mode sans échec ni la réinitialisation d’usine.</item>
+        <item>Une fois la permission accordée, on peut désactiver l’administrateur ou l’accessibilité dans les réglages Android pendant 10 minutes ; pas avec le mode strict.</item>
+        <item>Ouvrir l’écran d’accessibilité d’Android, même pour autre chose, le referme tant que FocusGuard y figure.</item>
+    </string-array>
+    <string name="help_privacidad_title">Ce qui reste sur le téléphone</string>
+    <string name="help_privacidad_summary">Le blocage se décide sur le téléphone. Ce que tu vois à l’écran, ton utilisation et tes statistiques n’en sortent pas. Seul ce que tu actives va au serveur : le compte, les e-mails au partenaire, les sauvegardes chiffrées et les requêtes du filtre DNS.</string>
+    <string name="help_privacidad_example">Avec un partenaire, le serveur sait que tu as demandé à désactiver le DNS, mais pas ce que tu regardais.</string>
+    <string name="help_privacidad_keywords">données serveur sécurité confidentialité</string>
+    <string-array name="help_privacidad_notes">
+        <item>La sauvegarde est chiffrée avec ta phrase.</item>
+        <item>Le filtre DNS ne voit que des noms de domaine.</item>
+    </string-array>
+    <string name="help_imagenes_title">Détection d’images</string>
+    <string name="help_imagenes_summary">Avec la détection activée, l’appli capture l’écran (avec l’autorisation d’accessibilité) et deux modèles exécutés sur le téléphone, GantMan et NudeNet, évaluent s’il y a du contenu explicite ou suggestif. L’explicite est bloqué par l’écran de blocage ; le suggestif déclenche une notification proposant « Bloquer maintenant ». Aucune image n’est enregistrée et rien ne sort du téléphone. Il faut Android 11 ou plus.</string>
+    <string name="help_imagenes_example">Tu ouvres un réseau social, une photo explicite apparaît et l’écran se bloque ; si elle est seulement suggestive, tu reçois une alerte avec un bouton pour la bloquer.</string>
+    <string name="help_imagenes_keywords">image images photos explicite suggestive nudenet gantman capture sensibilité surveillance dynamique</string>
+    <string-array name="help_imagenes_notes">
+        <item>Rythme : à l’entrée dans une appli ou un site, la capture est aussi fréquente que possible pendant 2 minutes puis de plus en plus espacée, jusqu’à un maximum de 102 s (la moitié sur les réseaux et la vidéo, le double sur les sites sans risque). Un doute remet 2 minutes au rythme le plus rapide.</item>
+        <item>Sensibilité (1 à 5) : l’augmenter est libre ; la baisser demande l’approbation de ton partenaire si tu en as un. Plus elle est haute, plus on signale, y compris de fausses alertes.</item>
+        <item>Une alerte pour du suggestif ne se répète pas avant N minutes (1 à 30, 5 par défaut) ; l’explicite est toujours bloqué.</item>
+        <item>Surveillance après l’explicite : pendant un temps (5 à 60 min), ce qui peut être un risque est capturé plus souvent, avec une intensité douce, moyenne ou forte.</item>
+        <item>Mode dynamique : plus un contenu explicite est bloqué sur la période (6 h à 7 jours), plus le niveau monte : captures plus fréquentes, refroidissement plus long et sensibilité d’un cran de plus. Il ne redescend qu’avec le temps.</item>
+        <item>La désactiver, baisser la sensibilité, surveiller moins ou adapter moins demande l’approbation du partenaire ; avec le mode strict, c’est impossible.</item>
+        <item>Les onglets privés protègent l’écran et la capture sort noire, ils ne peuvent donc pas être vérifiés : avec « Bloquer les onglets privés » (activé par défaut), un navigateur sur un onglet privé est bloqué. Le désactiver demande l’approbation du partenaire ; cela ne concerne que les navigateurs.</item>
+        <item>« Préparer les navigateurs » met « Incognito Screenshot » sur Enabled dans Chrome, Brave et les navigateurs similaires, puis les redémarre : leurs onglets privés peuvent alors être vérifiés. Si l’un reste sur « À faire à la main », le même écran explique comment.</item>
+        <item>Elle ne regarde pas les applis de confiance. Les fenêtres qu’Android marque comme sécurisées (une banque, par exemple) sortent noires et ne sont pas bloquées. Elle consomme plus de batterie pendant les 2 premières minutes dans chaque appli.</item>
+    </string-array>
+    <string name="help_adulto_apps_title">Applis dont le texte n’est pas lu</string>
+    <string name="help_adulto_apps_summary">Le filtre adulte lit le texte affiché par les applis et bloque quand deux mots différents de sa liste apparaissent. Dans les applis de notes, de documents, d’agenda, de tâches, d’horloge et de calculatrice (Obsidian, Keep, Notion, Docs…), il ne lit pas le texte, pour qu’écrire sur ton problème ne les bloque pas. Tu peux ajouter d’autres applis dans Contenu adulte.</string>
+    <string name="help_adulto_apps_example">Dans Obsidian, tu écris sur ton problème avec la pornographie et l’appli n’est pas bloquée.</string>
+    <string name="help_adulto_apps_keywords">obsidian notes texte mots exclure exemptée liste blanche whitelist correspondance</string>
+    <string-array name="help_adulto_apps_notes">
+        <item>Ajouter une appli demande une approbation (ton partenaire, ou le mode strict l’empêche) ; la relire est libre.</item>
+        <item>Les navigateurs ne sont jamais ignorés : leurs pages sont toujours vérifiées, l’adresse d’un site aussi.</item>
+        <item>Quand le blocage vient du texte, l’écran indique « Correspondance : » et les mots, uniquement sur ton téléphone.</item>
+        <item>Un mot contenu dans un autre (comme « porn » dans « porno ») ne compte qu’une fois.</item>
+    </string-array>
+    <string name="help_bloqueo_apps_title">Plus d’options pour bloquer des applis</string>
+    <string name="help_bloqueo_apps_summary">En plus de la liste du profil, FocusGuard peut mettre en pause la musique ou la vidéo de l’appli bloquée, essayer de fermer sa fenêtre d’incrustation, bloquer les applis récemment installées pendant un délai, bloquer les navigateurs intégrés et détecter l’écran partagé (seulement un vrai partage : ouvrir le clavier ou changer d’appli ne compte pas). En protections facultatives du mode strict, il peut aussi fermer le menu d’arrêt, le volet des notifications, le gestionnaire de tâches, les fenêtres d’achat et l’économie de batterie extrême.</string>
+    <string name="help_bloqueo_apps_example">Tu installes une nouvelle appli et elle reste bloquée quelques heures, le temps que tu décides.</string>
+    <string name="help_bloqueo_apps_keywords">pip fenêtre flottante musique nouvelles installées ignorées navigateur intégré écran partagé achats arrêt volet</string>
+    <string-array name="help_bloqueo_apps_notes">
+        <item>Mettre en pause la musique et la vidéo nécessite l’accès aux notifications (dans Protection) et n’agit que si l’appli à l’écran est bloquée.</item>
+        <item>« Fermer les fenêtres flottantes » est désactivé par défaut ; cela dépend du téléphone et peut ne pas fonctionner.</item>
+        <item>Un profil de blocage peut ajouter tout seul les nouvelles applis (« Ajouter les nouvelles applis » ; absent d’« Autoriser seulement ceci »). Dans Protection, tu peux aussi bloquer toute appli récemment installée pendant un délai. L’assouplir demande une approbation.</item>
+        <item>Les navigateurs intégrés (vues web dans les applis) peuvent être bloqués dans les applis que tu choisis ou dans toutes.</item>
+        <item>Applis ignorées (dans Protection) : aucun profil ne les bloque, ni leurs sections, et elles ne comptent pas dans les statistiques. Tu choisis si elles restent aussi libres pendant Aide-moi et Dormir (activé par défaut). Le filtre de contenu adulte et le blocage des nouvelles applis et des navigateurs intégrés continuent de s’appliquer.</item>
+        <item>On ne peut pas ignorer un navigateur, ni ajouter des applis ignorées quand Aide-moi, Dormir ou le verrou d’un profil sont actifs.</item>
+        <item>Les appels, les urgences, FocusGuard, l’écran d’accueil, le clavier et l’appli Téléphone que tu utilises ne sont jamais bloqués.</item>
+    </string-array>
+    <string name="help_bloqueo_webs_title">Bloquer des sites</string>
+    <string name="help_bloqueo_webs_summary">FocusGuard lit la barre d’adresse de plus de 30 navigateurs et bloque par domaine (avec ses sous-domaines) ou par mot n’importe où dans l’adresse. Tu peux avoir des listes autorisées, bloquer les navigateurs illisibles, importer des sites ou des mots depuis un texte et forcer la recherche sécurisée dans plusieurs moteurs.</string>
+    <string name="help_bloqueo_webs_example">Tu bloques « exemple.com » et « forum.exemple.com » est bloqué aussi.</string>
+    <string name="help_bloqueo_webs_keywords">web site url domaine navigateur privé moteur recherche sécurisée importer csv rediriger</string>
+    <string-array name="help_bloqueo_webs_notes">
+        <item>Pour te sortir d’une page bloquée, l’appli revient en arrière ; si cela ne suffit pas, elle ouvre une page vide ou, à partir d’Android 11, l’adresse choisie dans Protection → « Quand un site est bloqué ». Cette adresse ne peut être ni pour adultes ni bloquée ; si elle finit quand même bloquée, la page vide est utilisée.</item>
+        <item>Pour importer : dans un profil, sous Sites, colle un texte ou choisis un fichier texte ou CSV, jusqu’à 256 Ko et 1000 entrées. Ce qui contient un point est ajouté comme site, le reste comme mot.</item>
+        <item>« Recherche sécurisée sans VPN » (dans Protection) est désactivée par défaut, nécessite Android 11 ou plus et vaut pour Google, Bing, Yahoo, Yandex et DuckDuckGo. Sur YouTube, elle n’est forcée qu’avec le filtre DNS.</item>
+        <item>« Navigateurs non compatibles » (dans Protection) est désactivé par défaut : il bloque entièrement tout navigateur illisible, sauf les exceptions choisies. Le désactiver ou ajouter des exceptions demande une approbation.</item>
+        <item>Pour les onglets privés, il y a « Bloquer les onglets privés », dans Détection d’images ; il n’agit que si la détection est activée.</item>
+        <item>Si le filtre de contenu adulte bloque un site par erreur, avec un compte l’écran de blocage permet de le signaler pour que la liste soit revue.</item>
+        <item>Le filtre DNS couvre les sites pour adultes de sa liste, même dans les navigateurs illisibles.</item>
+        <item>Avec un serveur, les identifiants téléchargés s’ajoutent à ceux de FocusGuard, mais un nouveau navigateur exige de mettre à jour l’appli.</item>
+    </string-array>
+    <string name="help_subapps_title">Reels, Shorts et autres dans les applis</string>
+    <string name="help_subapps_summary">Tu peux bloquer certaines parties d’une appli sans la bloquer en entier : les Shorts et la recherche de YouTube ; les Reels, les stories, la recherche et les messages d’Instagram ; les stories, Spotlight et Communauté de Snapchat ; les Reels de Facebook ; les chaînes et statuts de WhatsApp, et la recherche de X. Chacune a son interrupteur. Quand elle est détectée, l’appli revient en arrière.</string>
+    <string name="help_subapps_example">Tu peux regarder les vidéos de tes abonnements YouTube mais pas les Shorts.</string>
+    <string name="help_subapps_keywords">shorts reels stories spotlight instagram youtube snapchat subapps</string>
+    <string-array name="help_subapps_notes">
+        <item>Les identifiants de ces écrans changent avec les versions de chaque appli et peuvent échouer après une mise à jour. FocusGuard fournit les siens et, avec un serveur, y ajoute ceux qu’il télécharge.</item>
+    </string-array>
+    <string name="help_condiciones_title">Position, Wi-Fi et autres conditions</string>
+    <string name="help_condiciones_summary">Un profil peut n’être actif qu’à certaines conditions : à un endroit (dans un rayon, ou au contraire en dehors), connecté à un réseau Wi-Fi, téléphone en charge ou avec un appareil Bluetooth connecté. Elles se combinent toutes (et) ou au choix (ou). Il existe aussi des limites de temps d’utilisation et de nombre d’ouvertures.</string>
+    <string name="help_condiciones_example">Un profil « Maison » qui ne bloque que quand tu es connecté à ton Wi-Fi.</string>
+    <string name="help_condiciones_keywords">position géorepérage wifi bluetooth chargeur conditions combiner pause dupliquer conflit</string>
+    <string-array name="help_condiciones_notes">
+        <item>Mettre un horaire en pause passe par les étapes des approbations et prévient avant la fin de la pause.</item>
+        <item>L’appli prévient si deux horaires se chevauchent (mêmes jours, même mode, plages qui se recoupent).</item>
+        <item>Tu peux dupliquer un profil et en voir l’aperçu. Avec son verrou, tu peux le verrouiller jusqu’à une heure (24 h au plus) ; impossible de l’enlever avant, ni avec un code PIN ni avec ton partenaire.</item>
+        <item>Avec le mode strict désactivé, ouvrir un horaire pour le modifier oblige à attendre 10 secondes.</item>
+    </string-array>
+    <string name="help_plantillas_title">Modèles d’horaire</string>
+    <string name="help_plantillas_summary">Dans l’onglet Profils, un profil peut être créé à partir d’un modèle : concentration, temps pour moi, rentrée, vacances et d’autres. Le modèle apporte déjà des horaires et des conditions raisonnables ; tu l’ajustes ensuite comme n’importe quel profil.</string>
+    <string name="help_plantillas_example">Tu pars du modèle de concentration et tu changes seulement les applis qu’il bloque.</string>
+    <string name="help_plantillas_keywords">modèle gabarit commencer rapide</string>
+    <string-array name="help_plantillas_notes">
+        <item>Les modèles fournis sont génériques. Les modèles personnels ne sont pas inclus dans l’appli.</item>
+    </string-array>
+    <string name="help_atajos_title">Widgets, réglages rapides et raccourcis</string>
+    <string name="help_atajos_summary">Il y a un bouton de panique dans les réglages rapides du système, des widgets d’écran d’accueil (Bloquer, horaires, « Aide-moi », jours actifs et Dormir) et quatre raccourcis en appuyant longuement sur l’icône : « Aide-moi », « Bloquer », « Lever les blocages » et « J’ai une envie ».</string>
+    <string name="help_atajos_example">Tu appuies longuement sur l’icône et tu choisis « Aide-moi » sans ouvrir l’appli.</string>
+    <string name="help_atajos_keywords">widget raccourci icône appui long réglages rapides tuile</string>
+    <string-array name="help_atajos_notes">
+        <item>« Lever les blocages » demande à désactiver chaque profil activé par le chemin habituel : impossible avec le mode strict, et avec les approbations une demande est créée par profil.</item>
+        <item>Depuis l’extérieur de l’appli, seul l’écran s’ouvre : rien ne change tant que tu n’as pas confirmé dedans.</item>
+    </string-array>
+    <string name="help_notificaciones_title">Alertes</string>
+    <string name="help_notificaciones_summary">Tu peux recevoir des alertes avant le début d’un horaire, quand une limite est épuisée ou sur le point de l’être, à la fin d’un horaire ou d’un blocage, quand une pause se termine, une phrase motivante chaque jour et un résumé hebdomadaire. Tu peux aussi conserver les notifications des applis bloquées pour les voir plus tard, et masquer 24 h l’avis système « appli en arrière-plan ».</string>
+    <string name="help_notificaciones_example">Il te prévient dix minutes avant le début de ton horaire d’études.</string>
+    <string name="help_notificaciones_keywords">alertes notifications rappels résumé hebdomadaire phrase</string>
+    <string-array name="help_notificaciones_notes">
+        <item>Chaque alerte s’active ou se désactive séparément dans Réglages → Alertes ; les notifications conservées, dans Réglages → Notifications des applis.</item>
+    </string-array>
+    <string name="help_insights_title">Insights, humeur et alertes de temps</string>
+    <string name="help_insights_summary">En plus des statistiques, l’appli compare ton utilisation par jour et par semaine, montre ta plus longue série d’utilisation continue et de repos, génère un rapport hebdomadaire, peut te demander comment tu te sens et afficher un badge de tendance. L’alerte de temps te prévient sans bloquer quand tu atteins 15 minutes d’utilisation dans une heure.</string>
+    <string name="help_insights_example">Le rapport hebdomadaire t’indique que tu as utilisé les réseaux 20 % de moins que la semaine dernière.</string>
+    <string name="help_insights_keywords">insights hebdomadaire humeur tendance alerte temps comparaison</string>
+    <string-array name="help_insights_notes">
+        <item>Tout est calculé sur le téléphone.</item>
+    </string-array>
+    <string name="help_recuperacion_title">Programme de rétablissement, journal et test</string>
+    <string name="help_recuperacion_summary">Un programme par étapes pour identifier tes déclencheurs, un journal avec « qu’aurais-je pu faire de mieux », un planificateur de trois activités par jour au maximum, non modifiables ensuite, et un test de dépendance avec un score de gravité enregistré sur ton serveur.</string>
+    <string name="help_recuperacion_example">Tu notes dans le journal ce qui t’a mené à l’envie et tu planifies trois activités pour demain.</string>
+    <string name="help_recuperacion_keywords">rétablissement journal planificateur test dépendance programme déclencheurs</string>
+    <string-array name="help_recuperacion_notes">
+        <item>Le rapport des envies, c’est toi qui le vois et, si tu le permets, ton partenaire (seulement le résumé, jamais le détail).</item>
+    </string-array>
+    <string name="help_pantalla_bloqueo_title">Personnaliser l’écran de blocage</string>
+    <string name="help_pantalla_bloqueo_summary">Tu peux choisir les couleurs, un emoji, ton propre message, des messages motivants qui tournent et une phrase différente quand quelqu’un essaie de désactiver ou désinstaller l’appli. Il y a un aperçu.</string>
+    <string name="help_pantalla_bloqueo_example">Tu mets « Respire, ce moment va passer » et un fond vert.</string>
+    <string name="help_pantalla_bloqueo_keywords">écran blocage personnaliser couleurs emoji message motivant démarrage</string>
+    <string-array name="help_pantalla_bloqueo_notes">
+        <item>Ton message remplace celui d’origine, et avec lui la liste des correspondances du filtre adulte n’est plus ajoutée.</item>
+        <item>Le blocage au démarrage couvre l’écran quelques minutes après un redémarrage, le temps que les services soient prêts.</item>
+    </string-array>
+    <string name="help_pin_icono_title">Code PIN, schéma et icône camouflée</string>
+    <string name="help_pin_icono_summary">Tu peux protéger l’accès à l’appli avec un code PIN ou un schéma d’au moins 4 points. Tu peux aussi changer l’icône et le nom de l’appli (calculatrice, notes ou horloge) pour la camoufler.</string>
+    <string name="help_pin_icono_example">Tu mets un code PIN à FocusGuard et tu changes son icône en « Calculatrice ».</string>
+    <string name="help_pin_icono_keywords">pin schéma icône camoufler cacher calculatrice récupérer code</string>
+    <string-array name="help_pin_icono_notes">
+        <item>Changer l’icône s’approuve comme tout changement qui affaiblit, et le partenaire en est informé.</item>
+        <item>Le schéma ne sert qu’à ouvrir l’appli : jamais de code PIN du mode strict.</item>
+        <item>Si tu oublies le code ou le schéma et qu’un compte est connecté, tu peux demander un code par e-mail. Il ouvre l’appli ; il ne permet d’en définir un nouveau que sans mode strict ni verrou de profil.</item>
+        <item>Si tu demandes ce code, ton partenaire peut recevoir une alerte.</item>
+        <item>Le serveur n’enregistre pas ton code PIN.</item>
+    </string-array>
+    <string name="help_varios_companeros_title">Plusieurs partenaires</string>
+    <string name="help_varios_companeros_summary">Tu peux avoir jusqu’à trois partenaires de responsabilité. Chaque demande d’approbation leur parvient à tous par e-mail et il suffit qu’un seul approuve ; si l’un refuse, elle reste ouverte tant qu’un autre peut approuver. Chacun reçoit les alertes qu’il a activées.</string>
+    <string name="help_varios_companeros_example">Tu demandes à désactiver le filtre : ta sœur et ton ami reçoivent l’e-mail ; elle refuse, mais lui peut encore approuver.</string>
+    <string name="help_varios_companeros_keywords">partenaires plusieurs deux trois plus d’un approuver frère sœur ami couple</string>
+    <string-array name="help_varios_companeros_notes">
+        <item>Quand tu as déjà un partenaire qui a accepté, en inviter un autre exige son approbation.</item>
+        <item>Au maximum 5 demandes d’approbation par 24 h.</item>
+        <item>Retirer un partenaire doit être approuvé par lui, pas par les autres.</item>
+        <item>Si tu en retires un, les demandes qui attendaient aussi les autres restent actives.</item>
+        <item>Chaque partenaire choisit ses alertes depuis le lien de ses e-mails.</item>
+    </string-array>
+    <string name="help_parental_title">Mode parental</string>
+    <string name="help_parental_summary">Pour le téléphone d’un fils ou d’une fille : avec le mode activé et un partenaire actif (son père ou sa mère), tout changement qui affaiblit la protection est approuvé par le partenaire, sans délais ni phrases. Retirer le mode exige aussi son approbation.</string>
+    <string name="help_parental_example">Ta fille demande à retirer un blocage et tu reçois l’e-mail pour l’approuver ou non.</string>
+    <string name="help_parental_keywords">parental fils fille père mère enfants mineurs</string>
+    <string-array name="help_parental_notes">
+        <item>Il se désactive si le partenaire n’est plus actif ou si le compte est déconnecté.</item>
+        <item>Pour l’instant, c’est un réglage du compte, pas d’un partenaire en particulier.</item>
+    </string-array>
+    <string name="help_ayudas_title">Les personnes que tu aides</string>
+    <string name="help_ayudas_summary">Si quelqu’un t’a choisi comme partenaire, dans Réglages → Compte tu vois qui tu aides et combien de ses demandes attendent ta réponse par e-mail. Si tu veux aussi un partenaire, tu peux lui demander de l’être : vous veillez ainsi l’un sur l’autre.</string>
+    <string name="help_ayudas_example">Tu vois « 1 demande attend ta réponse » et tu l’approuves depuis l’e-mail.</string>
+    <string name="help_ayudas_keywords">aider partenaire mutuel demandes en attente</string>
+    <string-array name="help_ayudas_notes">
+        <item>Seuls comptent ceux qui ont confirmé leur e-mail.</item>
+    </string-array>
+    <string name="help_sincronizacion_title">Synchronisation et avis du serveur</string>
+    <string name="help_sincronizacion_summary">Avec un compte et la synchronisation activée avec une phrase (dans Sauvegarde), tes mots du filtre et les réglages de contenu adulte, nouvelles applis, navigateurs intégrés et fenêtres flottantes sont conservés entre tes appareils : on ne fait qu’ajouter, jamais assouplir. Le serveur prévient aussi le téléphone par un push quand ton partenaire répond.</string>
+    <string name="help_sincronizacion_example">Tu ajoutes un mot sur un téléphone et il apparaît sur l’autre.</string>
+    <string name="help_sincronizacion_keywords">synchroniser appareils push notification serveur compte</string>
+    <string-array name="help_sincronizacion_notes">
+        <item>Les listes de blocage publiques sont téléchargées depuis le serveur et fonctionnent hors ligne.</item>
+        <item>Si le push n’arrive pas, la réponse s’affiche à l’ouverture de l’appli ou à la synchronisation suivante.</item>
+    </string-array>
+    <string name="help_ajustes_title">Réglages généraux</string>
+    <string name="help_ajustes_summary">Dans Réglages, tu trouves le compte et le partenaire, la sauvegarde, les alertes, les notifications des applis, l’écran de blocage, l’icône et le code PIN de l’appli, l’heure de début de journée (quand les limites sont remises à zéro), les statistiques de navigation et la section Aide. L’alerte de temps et les rappels sont dans Progrès ; les navigateurs intégrés et les applis récemment installées, dans Protection, comme la détection d’images et le filtre DNS.</string>
+    <string name="help_ajustes_example">Si tu te couches au milieu de la nuit, mets le début de journée à 04:00.</string>
+    <string name="help_ajustes_keywords">réglages configuration langue thème début de journée</string>
+    <string-array name="help_ajustes_notes">
+        <item>Désactiver ou assouplir une protection depuis les Réglages passe par les approbations.</item>
+    </string-array>
+    <string name="help_asistente_title">Assistant d’autorisations et dépanneur</string>
+    <string name="help_asistente_summary">Au début, un assistant te guide à travers les autorisations dont FocusGuard a besoin : accessibilité, données d’utilisation, superposition, administrateur de l’appareil, batterie sans optimisation et, chez certains fabricants, démarrage automatique. Le dépanneur te dit ce qui manque et comment le régler.</string>
+    <string name="help_asistente_example">Un profil ne bloque rien : le dépanneur indique qu’il manque l’autorisation d’accessibilité.</string>
+    <string name="help_asistente_keywords">autorisations assistant dépanneur accessibilité batterie fabricant xiaomi samsung problème</string>
+    <string-array name="help_asistente_notes">
+        <item>L’administrateur de l’appareil est indispensable : sans lui, Android n’empêche pas la désinstallation.</item>
+        <item>Si tu désactives le service d’accessibilité, ton partenaire reçoit une alerte.</item>
+    </string-array>
+</resources>

@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.focusguard.data.ApprovalExecutor
@@ -34,6 +36,7 @@ class ProfilePreviewViewModel(
     private val guard: ChangeGuard,
     private val deviceContext: DeviceContextProvider,
     private val pauses: ProfilePauses,
+    private val resources: Resources,
 ) : ViewModel() {
 
     private val _message = MutableStateFlow<String?>(null)
@@ -48,7 +51,8 @@ class ProfilePreviewViewModel(
     fun pause(profileId: Long, minutes: Int) {
         when (val result = guard.check(ApprovalExecutor.profilePause(profileId), Weakening.ACTION_PROFILE_PAUSE, minutes.toString())) {
             GuardResult.Allowed -> viewModelScope.launch {
-                _message.value = if (pauses.pause(profileId, minutes)) "Pausa de ${formatAmountOfTime(minutes.toLong())} iniciada." else "No se pudo pausar."
+                _message.value = if (pauses.pause(profileId, minutes)) resources.getString(R.string.pause_started, formatAmountOfTime(minutes.toLong()))
+                else resources.getString(R.string.pause_failed)
             }
             is GuardResult.Blocked -> _message.value = result.message
         }

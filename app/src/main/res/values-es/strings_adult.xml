@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adult_title">Contenido adulto</string>
+    <string name="adult_page_words">Palabras y webs</string>
+    <string name="adult_page_allowed">Dejar pasar</string>
+    <string name="adult_page_exempt">Apps cuyo texto no se lee</string>
+    <string name="adult_off_header">Apagado por un rato</string>
+    <string name="adult_turns_on">Se enciende solo</string>
+    <string name="adult_yours">Lo tuyo</string>
+    <string name="adult_your_words">Tus palabras y webs</string>
+    <string name="adult_server_lists">Listas del servidor</string>
+    <string name="adult_lists_empty">Aún no se han descargado. Se bajan solas cuando hay internet; el bloqueo por palabras y por dominios funciona con lo que haya en el teléfono.</string>
+    <plurals name="adult_domains">
+        <item quantity="one">%1$d dominio</item>
+        <item quantity="other">%1$d dominios</item>
+    </plurals>
+    <plurals name="adult_words">
+        <item quantity="one">%1$d palabra</item>
+        <item quantity="other">%1$d palabras</item>
+    </plurals>
+    <string name="adult_lists_summary">%1$s y %2$s (versión %3$d). Funcionan sin conexión.</string>
+    <string name="adult_updating">Actualizando…</string>
+    <string name="adult_update">Actualizar ahora</string>
+    <string name="adult_words_footer">Se suman a las del servidor. Añadir es libre; quitar una pide aprobación.</string>
+    <string name="adult_word_or_web">Palabra o web</string>
+    <string name="adult_allowed_footer">Para algo que se bloquea sin ser contenido adulto. Para confirmarlo, escribe a mano la frase.</string>
+    <string name="adult_allow_entry">Web o palabra a permitir</string>
+    <string name="adult_allow">Permitir</string>
+    <string name="adult_disallow">Dejar de permitir %1$s</string>
+    <string name="adult_read_again">Volver a leer %1$s</string>
+    <string name="adult_exempt_footer">En estas apps el filtro no lee lo que sale en pantalla, así que escribir ahí sobre el problema que tienes no las bloquea. De serie están las de notas, documentos, agenda, tareas, reloj y calculadora (Obsidian, Keep, Notion, Docs…). Los navegadores nunca: sus webs se miran siempre. Añadir una app pide aprobación; volver a leerla, no.</string>
+    <string name="adult_lists_updated">Listas al día.</string>
+    <string name="adult_enter_entry">Escribe una palabra o una web.</string>
+    <string name="adult_no_dot">Una web lleva al menos un punto, por ejemplo ejemplo.com.</string>
+    <string name="adult_web_short">Esa web es demasiado corta.</string>
+    <string name="adult_already_blocked">Ya se bloquea sola: no hace falta añadirla.</string>
+    <string name="adult_added">Añadida.</string>
+    <string name="adult_word_short">La palabra necesita al menos %1$d letras.</string>
+    <string name="adult_allow_short">Escribe qué dejar pasar (al menos %1$d letras).</string>
+    <string name="adult_type_phrase">Escribe la frase tal como aparece para confirmar.</string>
+    <string name="adult_too_many">Hay demasiadas entradas permitidas: quita alguna antes.</string>
+    <string name="adult_allowed_ok">Permitido.</string>
+    <string name="adult_browser_exempt">Un navegador no se puede dejar sin leer: sus webs se miran siempre.</string>
+</resources>

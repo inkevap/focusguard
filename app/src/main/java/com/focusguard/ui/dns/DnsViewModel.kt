@@ -1,5 +1,7 @@
 package com.focusguard.ui.dns
 
+import android.content.res.Resources
+import com.focusguard.R
 import android.content.Intent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +19,7 @@ class DnsViewModel(
     private val settings: SettingsRepository,
     private val filter: DnsFilter,
     private val guard: ChangeGuard,
+    private val resources: Resources,
 ) : ViewModel() {
     val enabled: StateFlow<Boolean> = settings.dnsFilterEnabled
     val status: StateFlow<DnsStatus> = filter.status
@@ -49,7 +52,7 @@ class DnsViewModel(
         val blocked = guard.blockedMessage(ApprovalExecutor.KEY_DNS_EXCLUDE, Approvals.ACTION_DNS_EXCLUDE, first)
         if (blocked != null) {
             // Una solicitud por acción: con varias apps a la vez solo se pide la primera.
-            message = if (added.size > 1) "$blocked Solo se pide una app cada vez: elige las demás cuando esté aprobada." else blocked
+            message = if (added.size > 1) resources.getString(R.string.common_one_app_at_a_time, blocked) else blocked
             return
         }
         added.forEach(settings::addDnsExcludedApp)

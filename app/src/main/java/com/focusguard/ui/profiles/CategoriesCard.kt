@@ -1,8 +1,12 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.focusguard.model.AppCategory
+import com.focusguard.ui.categoryLabel
 import com.focusguard.ui.components.FgCheckRow
 import com.focusguard.ui.components.FgGroup
 
@@ -11,10 +15,10 @@ import com.focusguard.ui.components.FgGroup
 internal fun CategoriesCard(selected: Set<String>, onToggle: (id: String, blocked: Boolean) -> Unit, modifier: Modifier = Modifier) {
     GroupStack(modifier) {
         FgGroup(
-            footer = "Al marcar una categoría se añaden a este perfil las apps que tienes instaladas y las webs de ese tipo: las verás en sus listas. La categoría sigue activa para las apps que instales más adelante; para dejar pasar alguna, desmarca la categoría y quítala de la lista. Las webs se reconocen en los navegadores compatibles, no en incógnito.",
+            footer = stringResource(R.string.profile_categories_footer),
         ) {
             AppCategory.entries.forEach { category ->
-                FgCheckRow(category.label, category.id in selected, { onToggle(category.id, it) })
+                FgCheckRow(categoryLabel(LocalContext.current.resources, category), category.id in selected, { onToggle(category.id, it) })
             }
         }
     }

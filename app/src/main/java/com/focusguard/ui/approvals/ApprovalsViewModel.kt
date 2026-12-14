@@ -1,10 +1,12 @@
 package com.focusguard.ui.approvals
 
+import android.content.res.Resources
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.focusguard.R
 import com.focusguard.data.ApprovalApplier
 import com.focusguard.data.ApprovalExecutor
 import com.focusguard.data.AppliedReport
@@ -21,6 +23,8 @@ import com.focusguard.model.ApprovalProgress
 import com.focusguard.model.ApprovalRequest
 import com.focusguard.model.ApprovalStatus
 import com.focusguard.service.StepCounter
+import com.focusguard.ui.list
+import com.focusguard.ui.text
 import java.time.Instant
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -34,6 +38,7 @@ class ApprovalsViewModel(
     private val partner: PartnerRepository,
     private val guard: ChangeGuard,
     private val applier: ApprovalApplier,
+    private val resources: Resources,
 ) : ViewModel() {
 
     init {
@@ -54,8 +59,13 @@ class ApprovalsViewModel(
 
     val stepsAvailable: Boolean get() = stepCounter.isAvailable
 
+    /** Las frases del idioma del teléfono: la que se enseña y la que se comprueba salen de aquí. */
+    private val phrases: List<String> get() = resources.list(R.array.approval_phrases)
+
+    fun phrase(request: ApprovalRequest): String = Approvals.phrase(phrases, request.phraseIndex)
+
     fun status(request: ApprovalRequest, typed: String, now: Instant): ApprovalStatus =
-        Approvals.evaluate(request, ApprovalProgress(typed, steps[request.id] ?: 0), now)
+        Approvals.evaluate(request, ApprovalProgress(typed, steps[request.id] ?: 0), now, phrases)
 
     /** Lee el contador y actualiza el avance de las solicitudes por pasos. */
     fun refreshSteps() {
@@ -100,13 +110,13 @@ class ApprovalsViewModel(
             reportApplied(applier.applyApproved())
             return
         }
-        message = executor.apply(request) ?: "Aplicado."
+        message = executor.apply(request) ?: resources.getString(R.string.approvals_applied)
     }
 
     private fun reportApplied(report: AppliedReport) {
         message = when {
             report.failed.isNotEmpty() -> report.failed.first()
-            report.applied.isNotEmpty() -> "Aplicado: ${report.applied.joinToString("; ")}."
+            report.applied.isNotEmpty() -> resources.getString(R.string.approvals_applied_list, report.applied.joinToString("; "))
             else -> message
         }
     }
@@ -123,11 +133,11 @@ class ApprovalsViewModel(
         viewModelScope.launch {
             val result = partnerApprovals.cancel(request)
             if (result is ApiResult.Failure && result.error.retryable) {
-                message = "Sin conexión: no se pudo cancelar. Tu compañero aún podría aprobarla; inténtalo de nuevo con conexión."
+                message = resources.getString(R.string.approvals_cancel_offline)
             } else {
                 // Cancelada, o el servidor ya no la tiene (resuelta o caducada): se quita de la lista.
                 repository.remove(request.id)
-                message = "Solicitud cancelada. Tu compañero ya no puede aprobarla."
+                message = resources.getString(R.string.approvals_cancelled)
             }
         }
     }
@@ -136,7 +146,7 @@ class ApprovalsViewModel(
     fun syncPartner() {
         viewModelScope.launch {
             val result = partnerApprovals.sync()
-            if (result is ApiResult.Failure) message = result.error.message
+            if (result is ApiResult.Failure) message = result.error.text(resources)
             // Con la pantalla abierta lo aprobado se aplica en cuanto llega, sin botón.
             reportApplied(applier.applyApproved())
         }
@@ -156,7 +166,7 @@ class ApprovalsViewModel(
         val current = repository.mode.value
         if (newMode == current) return
         if (newMode == ApprovalMode.PARTNER && partner.state.value !is PartnerState.Active) {
-            message = "Primero invita a un compañero y espera a que acepte (Cuenta)."
+            message = resources.getString(R.string.approvals_invite_first)
             return
         }
         if (current == ApprovalMode.NONE) {
@@ -166,7 +176,7 @@ class ApprovalsViewModel(
             val viaPartner = guard.goesToPartner(ApprovalExecutor.KEY_APPROVAL_MODE)
             repository.create(ApprovalExecutor.KEY_APPROVAL_MODE, Approvals.ACTION_APPROVAL_MODE, newMode.name, if (viaPartner) ApprovalMode.PARTNER else null)
             if (viaPartner) syncPartner()
-            message = "Solicitud creada: cambiar el modo de aprobación también necesita aprobación."
+            message = resources.getString(R.string.approvals_mode_change_requested)
         }
     }
 }

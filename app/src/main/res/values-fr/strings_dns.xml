@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_title">Filtre DNS</string>
+    <string name="dns_page_excluded">Applis hors du filtre</string>
+    <string name="dns_footer">Toutes les requêtes de noms du téléphone partent chiffrées vers ton serveur, qui refuse les domaines pour adultes et impose la recherche sécurisée. Nécessite ton compte. Le désactiver demande une approbation.</string>
+    <string name="dns_own">Filtre DNS personnel</string>
+    <string name="dns_fail_open_note">Le résolveur ne répond pas : en attendant, le DNS du système est utilisé, sans filtre.</string>
+    <string name="dns_always_on">Pour qu’il ne puisse pas être coupé discrètement, active « VPN permanent » pour FocusGuard dans les réglages VPN du système.</string>
+    <string name="dns_queries_footer">Les requêtes sont les domaines demandés par le téléphone ces 30 derniers jours. Toi seul les vois, sur ce téléphone.</string>
+    <string name="dns_see_queries">Voir les requêtes</string>
+    <string name="dns_filter_again">Filtrer à nouveau %1$s</string>
+    <string name="dns_excluded_footer">Leurs requêtes ne passent pas par le filtre (certaines applis ne marchent pas avec un VPN). En exclure une demande une approbation ; la filtrer à nouveau, non.</string>
+    <string name="dns_status_fail_open">Sans filtre (le résolveur ne répond pas)</string>
+    <string name="dns_status_running">Filtrage actif</string>
+    <string name="dns_status_starting">Activé, démarrage…</string>
+    <string name="dns_status_off">Désactivé</string>
+    <string name="dns_log_title">Requêtes DNS</string>
+    <string name="dns_log_clear_title">Effacer l’historique ?</string>
+    <string name="dns_log_clear_text">Supprime les requêtes des 30 derniers jours de ce téléphone. Action irréversible.</string>
+    <string name="dns_log_clear">Effacer</string>
+    <string name="dns_log_note">Rien que pour toi. Tu vois ici les domaines demandés, bloqués et autorisés, sur les 30 derniers jours. Conservé uniquement sur ce téléphone. Le rapport quotidien de ton partenaire ne contient que les nombres de requêtes bloquées et autorisées : jamais les domaines.</string>
+    <string name="dns_log_empty">Aucune requête pour l’instant. Elles apparaissent quand le filtre DNS est activé et que le téléphone en fait.</string>
+    <string name="dns_log_day">Jour</string>
+    <string name="dns_log_blocked">Bloquées</string>
+    <string name="dns_log_allowed">Autorisées</string>
+    <plurals name="dns_log_queries">
+        <item quantity="one">%1$d requête</item>
+        <item quantity="other">%1$d requêtes</item>
+    </plurals>
+    <plurals name="dns_log_times">
+        <item quantity="one">%1$d fois</item>
+        <item quantity="other">%1$d fois</item>
+    </plurals>
+    <string name="dns_log_view">Afficher</string>
+    <string name="dns_log_none_blocked">Rien n’a été bloqué ce jour-là.</string>
+    <string name="dns_log_none_allowed">Aucune requête autorisée ce jour-là.</string>
+    <string name="dns_log_clear_row">Effacer l’historique de ce téléphone</string>
+    <string name="dns_log_today">Aujourd’hui</string>
+    <string name="dns_log_yesterday">Hier</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="urge_start">Lancer le décompte</string>
+    <string name="urge_lasts">Une envie dure environ 20 minutes</string>
+    <string name="urge_intro">Elle monte, culmine puis retombe. Rien à faire : laissez-la passer. Voici un décompte, un exercice de respiration et des choses à faire en attendant.</string>
+    <string name="urge_privacy">Seuls le début et l’issue sont gardés sur ce téléphone, pour voir quand elles arrivent.</string>
+    <string name="urge_see_report">Voir mon bilan des envies</string>
+    <string name="urge_hold_on">Tenez bon</string>
+    <string name="urge_no_judgement">Si vous cédez, ce n’est pas grave : c’est noté sans jugement et demain est un autre jour.</string>
+    <string name="urge_passed">C’est passé</string>
+    <string name="urge_gave_in">J’ai cédé</string>
+    <string name="urge_over">L’envie devrait être retombée. Comment ça va ?</string>
+    <string name="urge_time_up">Les 20 minutes sont passées</string>
+    <string name="urge_meanwhile">En attendant</string>
+    <string name="urge_trigger">Qu’est-ce qui l’a déclenchée ?</string>
+    <string name="urge_let_pass">Vous l’avez laissée passer</string>
+    <string name="urge_noted">C’est noté</string>
+    <string name="urge_well_done">Chaque envie qui passe vous renforce. Bravo.</string>
+    <string name="urge_keep_going">Ça arrive. L’important est de continuer : la prochaine envie est une autre chance.</string>
+    <string name="urge_trigger_optional">Qu’est-ce qui l’a déclenchée ? (facultatif)</string>
+    <string name="urge_write_journal">Écrire dans le journal</string>
+    <string name="urge_report_empty">Aucune envie pour l’instant</string>
+    <string name="urge_report_empty_body">Quand vous utilisez « J’ai une envie » et dites comment cela a fini, vous verrez ici quand elles viennent et ce qui les déclenche. Gardé sur ce téléphone.</string>
+    <string name="urge_partner">Votre partenaire</string>
+    <string name="urge_partner_footer">Chaque semaine, son rapport quotidien indique le nombre d’envies, celles passées, l’heure la plus fréquente et les principaux déclencheurs. Jamais l’heure de chacune ni vos écrits. Cesser de le montrer exige son accord.</string>
+    <string name="urge_share">Lui montrer un résumé hebdomadaire</string>
+    <string name="urge_pass_rate">%1$s sur %2$s sont passées (%3$s %%). Chaque envie qui passe est une de moins qui vous commande.</string>
+    <string name="urge_last_weeks">%1$s dernières semaines</string>
+    <string name="urge_when">Quand elles viennent</string>
+    <string name="urge_pattern">Le plus souvent vers %1$s:00, et le jour le plus chargé : %2$s.</string>
+    <string name="urge_pattern_later">Encore quelques envies et une tendance apparaîtra.</string>
+    <string name="urge_by_hour">Envies par heure</string>
+    <string name="urge_by_day">Envies par jour de la semaine</string>
+    <string name="urge_triggers">Ce qui les déclenche</string>
+    <string name="urge_triggers_footer">Ce que vous avez dit après chaque envie.</string>
+    <string name="urge_weeks">Semaine par semaine</string>
+    <string name="urge_week_of">Semaine du %1$s</string>
+    <string name="urge_trend_less">La dernière semaine complète, moins que la précédente</string>
+    <string name="urge_trend_more">La dernière semaine complète, plus que la précédente</string>
+    <string name="urge_trend_same">La dernière semaine complète, autant que la précédente</string>
+    <plurals name="urge_gave_in_count">
+        <item quantity="one">Vous avez cédé %1$d fois. Sans jugement : cela aide à comprendre quand ça arrive.</item>
+        <item quantity="other">Vous avez cédé %1$d fois. Sans jugement : cela aide à comprendre quand ça arrive.</item>
+    </plurals>
+    <plurals name="urges_count">
+        <item quantity="one">%1$d envie</item>
+        <item quantity="other">%1$d envies</item>
+    </plurals>
+    <plurals name="urge_week_passed">
+        <item quantity="one">%2$d (%1$d passée)</item>
+        <item quantity="other">%2$d (%1$d passées)</item>
+    </plurals>
+    <string name="urge_share_needs_partner">Il faut un partenaire actif, alertes activées, pour lui montrer le résumé.</string>
+    <string name="urge_share_on">Votre partenaire recevra un résumé hebdomadaire : nombre d’envies, celles passées, l’heure la plus fréquente et les principaux déclencheurs.</string>
+</resources>

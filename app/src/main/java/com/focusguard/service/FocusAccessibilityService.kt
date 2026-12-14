@@ -71,6 +71,7 @@ import com.focusguard.decision.EmergencyUnlock
 import com.focusguard.decision.CaptureRiskClassifier
 import com.focusguard.decision.EndRules
 import com.focusguard.decision.ImageAlerts
+import com.focusguard.ui.limitStatusText
 import com.focusguard.vision.ImageActions
 import com.focusguard.vision.GantManScorer
 import com.focusguard.vision.ImageHistory
@@ -628,7 +629,7 @@ class FocusAccessibilityService : AccessibilityService(), KoinComponent {
     override fun onDestroy() {
         // Si lo apagó el usuario (y no es un reinicio del servicio por una actualización), el compañero lo sabe.
         val granted = permissionChecker.isGranted(Permission.ACCESSIBILITY)
-        if (!granted) partnerEvents.record(PartnerEventType.PROTECTION_OFF, "accesibilidad")
+        if (!granted) partnerEvents.record(PartnerEventType.PROTECTION_OFF, "accessibility")
         // Mientras está detenido no se bloquea ni se detectan imágenes: queda apuntado para saber cuándo pasó.
         Faults.record(SOURCE_FAULTS, if (granted) "el servicio de bloqueo se detuvo (el permiso sigue dado)" else "el servicio de bloqueo se detuvo: se quitó el permiso de accesibilidad")
         health.clear()
@@ -973,7 +974,7 @@ class FocusAccessibilityService : AccessibilityService(), KoinComponent {
         ioScope.launch {
             // Que no se pueda apuntar el bloqueo no deja al compañero sin su aviso.
             runCatching { blockLog.record(event) }.onFailure { Faults.record(SOURCE_FAULTS, "no se pudo apuntar un bloqueo", it) }
-            partnerEvent?.takeIf { it != PartnerEventType.BLOCKED || partnerAllowsBlock(decision) }?.let { partnerEvents.record(it, decision.target) }
+            partnerEvent?.takeIf { it != PartnerEventType.BLOCKED || partnerAllowsBlock(decision) }?.let { partnerEvents.record(it, PartnerEvents.label(it, decision.target)) }
         }
     }
 
@@ -1148,7 +1149,7 @@ class FocusAccessibilityService : AccessibilityService(), KoinComponent {
         }
         val (profile, target, status) = closest
         val name = if (target == state!!.packageName) appLabel(target) else target
-        notifier.showLimitStatus("$name · ${blockerLabel(profile)}", status.describe())
+        notifier.showLimitStatus("$name · ${blockerLabel(profile)}", limitStatusText(resources, status))
         limitStatusShown = true
     }
 
@@ -1288,9 +1289,9 @@ class FocusAccessibilityService : AccessibilityService(), KoinComponent {
             val previous = lastPhase.put(profile.id, key)
             if (previous == null || previous == key) return@forEach
             val (title, text) = when (phase) {
-                is PomodoroPhase.Focus -> "Foco ${phase.session}/${plan.sessions}" to "A concentrarse ${plan.focusMinutes} minutos."
-                is PomodoroPhase.Break -> "Descanso" to "Tómate ${plan.breakMinutes} minutos."
-                PomodoroPhase.Finished -> "Pomodoro terminado" to "Completaste ${plan.sessions} ${if (plan.sessions == 1) "sesión" else "sesiones"}."
+                is PomodoroPhase.Focus -> getString(R.string.pomodoro_focus, phase.session, plan.sessions) to getString(R.string.pomodoro_focus_text, plan.focusMinutes)
+                is PomodoroPhase.Break -> getString(R.string.pomodoro_break) to getString(R.string.pomodoro_break_text, plan.breakMinutes)
+                PomodoroPhase.Finished -> getString(R.string.pomodoro_done) to resources.getQuantityString(R.plurals.pomodoro_done_text, plan.sessions, plan.sessions)
                 PomodoroPhase.NotStarted -> return@forEach
             }
             notifier.notifySession(NOTIFICATION_ID_BASE + profile.id.toInt(), title, text)

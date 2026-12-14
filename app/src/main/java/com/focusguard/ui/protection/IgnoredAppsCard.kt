@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,19 +37,16 @@ internal fun IgnoredAppsCard(
             val labels = rememberAppLabels(apps)
             FgGroup {
                 apps.sortedBy { labels[it]?.lowercase() }.forEach { pkg ->
-                    FgCell { RemovableAppRow(pkg, labels[pkg] ?: pkg, "Dejar de ignorar ${labels[pkg] ?: pkg}", { onChange(apps - pkg) }) }
+                    FgCell { RemovableAppRow(pkg, labels[pkg] ?: pkg, stringResource(R.string.protection_stop_ignoring, labels[pkg] ?: pkg), { onChange(apps - pkg) }) }
                 }
             }
         }
         FgGroup(
-            footer = "No salen en las estadísticas y ningún perfil las bloquea. El filtro de contenido adulto, " +
-                "las apps recién instaladas y los navegadores dentro de apps siguen valiendo. Los navegadores no se pueden ignorar. " +
-                "Añadir una pide aprobación si las tienes activadas, y no se puede con Ayúdame, Dormir o un perfil con candado; quitarla es libre.",
-        ) { FgActionRow("Elegir apps", { picking = true }) }
+            footer = stringResource(R.string.protection_ignored_footer),
+        ) { FgActionRow(stringResource(R.string.common_choose_apps), { picking = true }) }
         FgGroup(
-            footer = "Si lo apagas, Ayúdame y Dormir también las bloquean. Apagarlo es libre; encenderlo pide aprobación si las tienes " +
-                "activadas, y no se puede con Ayúdame, Dormir o un perfil con candado.",
-        ) { FgSwitchRow("Libres también en Ayúdame y Dormir", inPanic, onInPanicChange) }
+            footer = stringResource(R.string.protection_panic_footer),
+        ) { FgSwitchRow(stringResource(R.string.protection_panic_free), inPanic, onInPanicChange) }
     }
 
     if (picking) {

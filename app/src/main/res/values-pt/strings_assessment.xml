@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assessment_see_result">Ver meu resultado</string>
+    <string name="assessment_intro">Dez perguntas sobre o último mês</string>
+    <string name="assessment_intro_body">Responda com sinceridade: ninguém mais vê suas respostas. %1$s</string>
+    <string name="assessment_answered">%1$s de %2$s respondidas</string>
+    <string name="assessment_history">Resultados anteriores</string>
+    <string name="assessment_delete_title">Apagar os resultados?</string>
+    <string name="assessment_delete_body">São apagados os deste celular e, se houver sessão, também os da sua conta. Não dá para desfazer.</string>
+    <string name="common_delete">Apagar</string>
+    <string name="assessment_result">Seu resultado</string>
+    <string name="assessment_level">Nível %1$s</string>
+    <string name="assessment_score">%1$s de %2$s</string>
+    <string name="assessment_now_what">E agora?</string>
+    <string name="assessment_urge_now">Estou com um impulso agora</string>
+    <string name="assessment_account">Na sua conta</string>
+    <string name="assessment_saved">Salvo na sua conta</string>
+    <string name="assessment_upload_footer">Se quiser, salve a pontuação na sua conta. Só a pontuação e a data: suas respostas não saem deste celular e seu parceiro não a vê.</string>
+    <string name="assessment_upload">Salvar na minha conta</string>
+    <string name="assessment_no_account">Com uma conta você poderia salvar a pontuação no seu servidor. É opcional: aqui já fica salva.</string>
+    <string name="assessment_again">Fazer de novo</string>
+    <string name="assessment_delete_mine">Apagar meus resultados</string>
+    <string name="assessment_uploaded">Salvo na sua conta. Só a pontuação; as respostas não saem do celular.</string>
+    <string name="assessment_cleared_local">Resultados apagados deste celular. Se salvou algum na conta, entre nela para apagá-lo também.</string>
+    <string name="assessment_cleared_all">Resultados apagados deste celular e da sua conta.</string>
+    <string name="assessment_cleared_partly">Apagados deste celular. Na sua conta não deu: %1$s</string>
+</resources>

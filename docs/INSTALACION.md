@@ -1,3 +1,5 @@
+[English](en/INSTALACION.md) · [Español](INSTALACION.md)
+
 # Instalación
 
 Cómo poner FocusGuard en marcha de principio a fin: los servicios que necesita, el servidor, la app y lo que cambia según el teléfono. Es una app de uso personal: tú pones tu servidor y tú firmas tu APK. No pasa por Google Play.
@@ -14,7 +16,7 @@ Lo único probado de punta a punta es un **Motorola edge 40 neo con Android 14**
 | Un proyecto de Firebase | Push (opcional) | Gratis; sin él no hay push |
 | Una nube para copias (opcional) | Copias cifradas de la base | Cualquiera que admita rclone |
 | Un PC con JDK 17 y el SDK de Android | Compilar el APK | También sirve Android Studio |
-| Un teléfono con Android 8 o superior | La app | La detección de imágenes necesita Android 11 o superior |
+| Un teléfono con Android 8 o superior | La app | La detección de imágenes y la búsqueda segura sin VPN necesitan Android 11 o superior |
 
 ## 2. Servicios externos
 
@@ -117,7 +119,7 @@ services:
 git pull && docker compose up -d --build
 ```
 
-Antes de actualizar, haz una copia de la base. Las migraciones solo añaden; no se deshacen.
+Antes de actualizar, haz una copia de la base. Las migraciones no se deshacen. Actualiza el servidor, a ser posible antes que la app: una app anterior a la 0.9.0 con el servidor nuevo falla al invitar a un segundo compañero.
 
 ## 4. La app
 
@@ -214,8 +216,10 @@ Para el resto de marcas, la web [dontkillmyapp.com](https://dontkillmyapp.com) r
 
 ### Permisos que pide la app (en cualquier teléfono)
 
-- **Accesibilidad:** detecta la app en primer plano, lee la barra de direcciones y el texto de pantalla (se procesa solo en el teléfono) y captura la pantalla para la detección de imágenes.
+- **Accesibilidad:** detecta la app en primer plano, lee la barra de direcciones y el texto de pantalla (se procesa solo en el teléfono), captura la pantalla para la detección de imágenes y hace gestos en el asistente «Preparar navegadores».
 - **Acceso al uso, superposición, notificaciones, batería sin restricciones y VPN:** los explica el asistente y el solucionador de problemas.
+- **Acceso a notificaciones (opcional):** entre otras cosas, pausa la música o el vídeo de la app bloqueada.
+- **Ubicación y Bluetooth (opcionales):** para las condiciones de lugar, Wi-Fi y Bluetooth.
 - **Administrador del dispositivo:** impide desinstalar sin permiso. No frena el modo seguro ni el restablecimiento de fábrica.
 - **Android 14:** para algunas pantallas de ajustes, el nombre exacto de los textos cambia con el fabricante y el idioma; si una pantalla protegida no se cierra, anótalo.
 
@@ -225,5 +229,5 @@ Para el resto de marcas, la web [dontkillmyapp.com](https://dontkillmyapp.com) r
 2. Filtro DNS: encender la VPN y comprobar que un dominio de la lista no carga.
 3. Cuenta y compañero: crear cuenta, confirmar el correo, invitar a un compañero y probar una aprobación de principio a fin (con la app cerrada, para ver el push).
 4. Reiniciar el teléfono: el bloqueo debe volver solo.
-5. Detección de imágenes: encenderla en Ajustes y ver en la tarjeta que cuenta capturas.
+5. Detección de imágenes: encenderla en Protección → Detección de imágenes y ver en la tarjeta que cuenta capturas.
 6. Anotar lo que falle en [PENDIENTES.md](PENDIENTES.md).

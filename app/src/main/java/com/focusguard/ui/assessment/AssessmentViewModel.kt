@@ -1,5 +1,8 @@
 package com.focusguard.ui.assessment
 
+import com.focusguard.ui.text
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,9 +21,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class AssessmentViewModel(private val store: AssessmentStore, private val account: AccountRepository) : ViewModel() {
+class AssessmentViewModel(private val store: AssessmentStore, private val account: AccountRepository, private val res: Resources) : ViewModel() {
     /** Las respuestas de ahora, una por pregunta; no se guardan en ningún sitio. */
-    val answers = mutableStateListOf<Int?>().apply { repeat(Assessment.QUESTIONS.size) { add(null) } }
+    val answers = mutableStateListOf<Int?>().apply { repeat(Assessment.QUESTION_COUNT) { add(null) } }
 
     /** El resultado del test que se acaba de hacer; `null` mientras se contesta. */
     var result by mutableStateOf<SavedResult?>(null)
@@ -66,8 +69,8 @@ class AssessmentViewModel(private val store: AssessmentStore, private val accoun
         viewModelScope.launch {
             try {
                 message = when (val r = store.upload(row)) {
-                    is ApiResult.Ok -> "Guardado en tu cuenta. Solo la puntuación; las respuestas no salen del teléfono."
-                    is ApiResult.Failure -> r.error.message
+                    is ApiResult.Ok -> res.getString(R.string.assessment_uploaded)
+                    is ApiResult.Failure -> r.error.text(res)
                 }
             } finally {
                 busy = false
@@ -87,9 +90,9 @@ class AssessmentViewModel(private val store: AssessmentStore, private val accoun
         viewModelScope.launch {
             try {
                 message = when (val remote = store.clear()) {
-                    null -> "Resultados borrados de este teléfono. Si guardaste alguno en tu cuenta, entra en ella para borrarlo también."
-                    is ApiResult.Ok -> "Resultados borrados de este teléfono y de tu cuenta."
-                    is ApiResult.Failure -> "Borrados de este teléfono. En tu cuenta no se pudo: ${remote.error.message}"
+                    null -> res.getString(R.string.assessment_cleared_local)
+                    is ApiResult.Ok -> res.getString(R.string.assessment_cleared_all)
+                    is ApiResult.Failure -> res.getString(R.string.assessment_cleared_partly, remote.error.text(res))
                 }
                 // Lo que se enseñaba ya no existe: se vuelve a las preguntas.
                 again()

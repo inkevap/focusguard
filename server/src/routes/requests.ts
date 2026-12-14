@@ -9,8 +9,11 @@ const createBody = z.object({
   deviceId: z.string().uuid(),
   // Códigos de acción del teléfono (ver `Weakening.kt`); el servidor no les da significado.
   actionType: z.number().int().min(1).max(9999),
-  // Texto legible que el compañero verá en el correo; lo redacta el teléfono.
+  // Texto en español que redacta el teléfono: es lo único que entiende un servidor antiguo y el respaldo si el código no se conoce.
   summary: z.string().trim().min(1).max(200),
+  // Código de lo que se pide (y los minutos de una pausa): con él el servidor pone el texto en el idioma de la cuenta.
+  summaryCode: z.string().max(60).optional(),
+  summaryMinutes: z.number().int().min(0).max(100_000).optional(),
   // Datos que el teléfono necesita para aplicar la acción cuando se apruebe; el servidor solo los guarda.
   detail: z.record(z.string(), z.unknown()).refine((d) => JSON.stringify(d).length <= 2000).default({}),
 });
@@ -23,7 +26,7 @@ export function requestRoutes(app: FastifyInstance, deps: Deps) {
     limit(deps, `request-ip:${req.ip}`, 20, HOUR);
     await ownedDevice(db, req.userId, body.deviceId);
     const created = await db.tx((tx) =>
-      createRequest(deps, tx, { userId: req.userId, deviceId: body.deviceId, origin: { actionType: body.actionType }, summary: body.summary, detail: body.detail }),
+      createRequest(deps, tx, { userId: req.userId, deviceId: body.deviceId, origin: { actionType: body.actionType }, summary: body.summary, code: body.summaryCode, params: { minutes: body.summaryMinutes }, detail: body.detail }),
     );
     return reply.code(201).send({ requestId: created.id, status: "pendiente", expiresAt: created.expiresAt });
   });

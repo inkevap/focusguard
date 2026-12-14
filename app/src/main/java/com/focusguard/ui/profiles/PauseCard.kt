@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,13 +48,13 @@ internal fun PauseCard(
     var minutes by rememberSaveable { mutableIntStateOf(Pauses.PRESET_MINUTES[1]) }
     GroupStack(modifier) {
         if (status is ProfileStatus.Paused) {
-            FgGroup(header = "Pausa", footer = "En pausa hasta las ${formatLocal(status.until)}.") {
-                FgActionRow("Volver a bloquear ya", onResume)
+            FgGroup(header = stringResource(R.string.pause_title), footer = stringResource(R.string.pause_until, formatLocal(status.until))) {
+                FgActionRow(stringResource(R.string.pause_resume), onResume)
             }
         } else {
             FgGroup(
-                header = "Pausa",
-                footer = "Deja de bloquear un rato y vuelve solo. Si tienes aprobaciones, pedirá una; con el modo estricto no se puede.",
+                header = stringResource(R.string.pause_title),
+                footer = stringResource(R.string.pause_footer),
             ) {
                 FgCell {
                     ChipChoices(
@@ -61,11 +63,11 @@ internal fun PauseCard(
                         onSelect = { minutes = it },
                     )
                 }
-                FgActionRow("Pausar", { onPause(minutes) }, enabled = enabled && status != ProfileStatus.Off)
+                FgActionRow(stringResource(R.string.pause_action), { onPause(minutes) }, enabled = enabled && status != ProfileStatus.Off)
             }
         }
         if (history.isNotEmpty()) {
-            FgGroup(header = "Pausas anteriores") {
+            FgGroup(header = stringResource(R.string.pause_history)) {
                 history.forEach { FgRow(formatLocal(it.startedAt, withDay = true), value = formatAmountOfTime(it.minutes.toLong())) }
             }
         }

@@ -1,5 +1,7 @@
 package com.focusguard.ui.urge
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -33,6 +35,7 @@ class UrgeReportViewModel(
     private val partner: PartnerRepository,
     private val guard: ChangeGuard,
     private val partnerApprovals: PartnerApprovals,
+    private val res: Resources,
 ) : ViewModel() {
     private val zone = ZoneId.systemDefault()
 
@@ -62,10 +65,10 @@ class UrgeReportViewModel(
     /** Encenderlo es libre (se ve más) pero necesita un compañero activo; apagarlo con compañero lo tiene que aprobar él. */
     fun setSharing(enabled: Boolean) {
         when {
-            enabled && !canShare -> message = "Necesitas un compañero activo, con los avisos encendidos, para enseñarle el resumen."
+            enabled && !canShare -> message = res.getString(R.string.urge_share_needs_partner)
             enabled -> {
                 settings.setShareUrgeReport(true)
-                message = "Tu compañero recibirá cada semana un resumen: cuántos impulsos, cuántos pasaron, la hora más frecuente y lo que más los desencadena."
+                message = res.getString(R.string.urge_share_on)
             }
             !partner.isActive -> settings.setShareUrgeReport(false)
             // Si el compañero dejó de estar activo justo ahora ya no hay a quién pedírselo.

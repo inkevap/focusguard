@@ -1,5 +1,7 @@
 package com.focusguard.ui.streak
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,7 +21,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Rachas (L1, L2). Restaurar un día perdido pasa por el guardián de cambios; la meta y el reinicio no debilitan nada y son libres. */
-class StreakViewModel(private val store: StreakStore, private val guard: ChangeGuard) : ViewModel() {
+class StreakViewModel(private val store: StreakStore, private val guard: ChangeGuard, private val res: Resources) : ViewModel() {
 
     val records: StateFlow<Map<LocalDate, DayRecord>> = store.records.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
     val config: StateFlow<StreakConfig> = store.config
@@ -38,7 +40,7 @@ class StreakViewModel(private val store: StreakStore, private val guard: ChangeG
 
     fun reset() {
         store.reset()
-        message = "Racha reiniciada. Tu mejor racha se conserva."
+        message = res.getString(R.string.streak_restarted)
     }
 
     fun restore(day: LocalDate) {
@@ -48,7 +50,7 @@ class StreakViewModel(private val store: StreakStore, private val guard: ChangeG
             return
         }
         viewModelScope.launch {
-            message = if (store.restore(day)) "Día restaurado." else StreakStore.CANNOT_RESTORE
+            message = if (store.restore(day)) res.getString(R.string.streak_day_restored) else res.getString(R.string.streak_cannot_restore)
         }
     }
 }

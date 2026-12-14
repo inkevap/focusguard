@@ -91,12 +91,12 @@ class PerTargetLimitTest {
         val status = LimitStatus.of(time, spent(18), nowMs, local, zone = zone)
         assertEquals(18, status.used)
         assertEquals(12, status.left)
-        assertEquals("Llevas 18 de 30 min · quedan 12 min", status.describe())
-        assertEquals("Límite agotado: 30 de 30 min", LimitStatus.of(time, spent(30), nowMs, local, zone = zone).describe())
+        assertEquals(false, status.exhausted)
+        assertEquals(true, LimitStatus.of(time, spent(30), nowMs, local, zone = zone).exhausted)
 
         val opens = UsageLimit(LimitKind.OPENS, 3)
         val three = ProfileUsage(periodStartMs = periodStart, opens = 3)
-        assertEquals("Llevas 3 de 3 aperturas · la próxima bloquea", LimitStatus.of(opens, three, nowMs, local, zone = zone).describe())
+        assertEquals(0, LimitStatus.of(opens, three, nowMs, local, zone = zone).left)
         assertEquals(1, LimitStatus.of(opens, three.copy(opens = 2), nowMs, local, zone = zone).left)
     }
 
@@ -116,10 +116,10 @@ class PerTargetLimitTest {
         assertNull(Approvals.partnerSendAfter(ApprovalMode.NONE, created))
 
         val request = ApprovalRequest(1, "admin_off", Approvals.ACTION_ADMIN_OFF, ApprovalMode.PARTNER, created, sendAfter = Approvals.partnerSendAfter(ApprovalMode.DELAY_24H, created))
-        val holding = Approvals.evaluate(request, com.focusguard.model.ApprovalProgress(), created.plusSeconds(3600))
+        val holding = Approvals.evaluate(request, com.focusguard.model.ApprovalProgress(), created.plusSeconds(3600), emptyList())
         assertEquals(ApprovalStatus.HoldingBeforePartner(created.plusSeconds(24 * 3600)), holding)
-        assertEquals(ApprovalStatus.WaitingPartner(sent = false), Approvals.evaluate(request, com.focusguard.model.ApprovalProgress(), created.plusSeconds(25 * 3600)))
-        assertEquals(ApprovalStatus.WaitingPartner(sent = false), Approvals.evaluate(request.copy(sendAfter = null), com.focusguard.model.ApprovalProgress(), created))
+        assertEquals(ApprovalStatus.WaitingPartner(sent = false), Approvals.evaluate(request, com.focusguard.model.ApprovalProgress(), created.plusSeconds(25 * 3600), emptyList()))
+        assertEquals(ApprovalStatus.WaitingPartner(sent = false), Approvals.evaluate(request.copy(sendAfter = null), com.focusguard.model.ApprovalProgress(), created, emptyList()))
     }
 
     @Test
@@ -143,7 +143,7 @@ class PerTargetLimitTest {
         assertNull(ProfileLocks.targetOf("admin_off"))
         assertNull(ProfileLocks.targetOf("profile_unlock:7"))
         assertNull(ProfileLocks.invalidReason(listOf(ExitMethod.Pin)))
-        assertEquals("Elige al menos un método para poder quitar el candado.", ProfileLocks.invalidReason(emptyList()))
-        assertTrue(ProfileLocks.invalidReason(listOf(ExitMethod.FollowSchedule)) != null)
+        assertEquals(ProfileLocks.Invalid.NO_METHOD, ProfileLocks.invalidReason(emptyList()))
+        assertEquals(ProfileLocks.Invalid.FOLLOW_SCHEDULE, ProfileLocks.invalidReason(listOf(ExitMethod.FollowSchedule)))
     }
 }

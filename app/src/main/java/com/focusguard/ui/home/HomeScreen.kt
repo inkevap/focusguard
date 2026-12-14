@@ -1,5 +1,9 @@
 package com.focusguard.ui.home
 
+import androidx.compose.ui.res.pluralStringResource
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -29,11 +33,9 @@ import com.focusguard.ui.components.FgTile
 import com.focusguard.ui.components.rememberMessageSnackbar
 import com.focusguard.ui.formatRemaining
 import com.focusguard.ui.icons.FgIcons
-import com.focusguard.ui.plural
 import com.focusguard.ui.profiles.ProfilesViewModel
 import com.focusguard.ui.profiles.endSummary
 import com.focusguard.ui.rememberTrustedNowMs
-import com.focusguard.ui.sleep.SleepViewModel
 import com.focusguard.ui.streak.StreakViewModel
 import java.time.Duration
 import java.time.Instant
@@ -105,32 +107,32 @@ internal fun HomeContent(
     onEndSession: (Long) -> Unit,
 ) {
     val now = Instant.ofEpochMilli(state.nowMs)
-    FgScreen("Inicio", large = true, snackbar = snackbar) {
+    FgScreen(stringResource(R.string.nav_home), large = true, snackbar = snackbar) {
         item { StatusHero(state, onOpenPermissions, onOpenProfiles) }
         item {
             Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                FgTile("Bloquear ya", "Elige qué y cuánto", FgIcons.Block, { onNewSession(false) }, Modifier.weight(1f).fillMaxHeight())
-                FgTile("Enfoque", "Foco con descansos", FgIcons.Target, { onNewSession(true) }, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.secondary)
+                FgTile(stringResource(R.string.home_block_now), stringResource(R.string.home_block_now_hint), FgIcons.Block, { onNewSession(false) }, Modifier.weight(1f).fillMaxHeight())
+                FgTile(stringResource(R.string.home_focus), stringResource(R.string.home_focus_hint), FgIcons.Target, { onNewSession(true) }, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.secondary)
             }
         }
         item {
             Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                FgTile("Dormir", "Hasta que despiertes", FgIcons.Timer, onSleep, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.outline)
-                FgTile("Tengo un impulso", "Cuenta atrás y respirar", FgIcons.Wind, onUrge, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.tertiary)
+                FgTile(stringResource(R.string.sleep_title), stringResource(R.string.home_sleep_hint), FgIcons.Timer, onSleep, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.outline)
+                FgTile(stringResource(R.string.home_urge), stringResource(R.string.home_urge_hint), FgIcons.Wind, onUrge, Modifier.weight(1f).fillMaxHeight(), iconColor = MaterialTheme.colorScheme.tertiary)
             }
         }
         if (state.sessions.isNotEmpty()) {
             item {
-                FgGroup(header = "En curso") {
+                FgGroup(header = stringResource(R.string.home_running)) {
                     state.sessions.forEach { session ->
                         // Ayúdame en curso abre su pantalla (cuenta atrás y respiración); Dormir, la suya.
-                        val open = if (session.kind == ProfileKind.PANIC) { if (session.title == SleepViewModel.TITLE) onSleep else onPanic } else null
+                        val open = if (session.kind == ProfileKind.PANIC) { if (session.sleep) onSleep else onPanic } else null
                         FgRow(
                             session.title,
-                            subtitle = listOfNotNull(sessionStatus(session, now).ifEmpty { null }, endSummary(session, now)).joinToString(" · ").ifEmpty { null },
+                            subtitle = listOfNotNull(sessionStatus(session, now).ifEmpty { null }, endSummary(LocalContext.current.resources, session, now)).joinToString(" · ").ifEmpty { null },
                             onClick = open,
                             trailing = if (session.canEndEarly) {
-                                { TextButton(onClick = { onEndSession(session.id) }, enabled = !state.editLocked && session.canEndNow(now)) { Text("Terminar") } }
+                                { TextButton(onClick = { onEndSession(session.id) }, enabled = !state.editLocked && session.canEndNow(now)) { Text(stringResource(R.string.home_end)) } }
                             } else {
                                 null
                             },
@@ -142,13 +144,13 @@ internal fun HomeContent(
         item {
             FgGroup {
                 FgRow(
-                    "Tu racha", icon = FgIcons.Flame, iconColor = MaterialTheme.colorScheme.tertiary,
-                    value = plural(state.streak, "día", "días"), onClick = onStreak,
+                    stringResource(R.string.home_streak), icon = FgIcons.Flame, iconColor = MaterialTheme.colorScheme.tertiary,
+                    value = pluralStringResource(R.plurals.days_count, state.streak, state.streak), onClick = onStreak,
                 )
                 // Con Ayúdame ya en curso, la fila sobra: se ve arriba, en «En curso».
                 if (!ProfileActivation.isPanicActive(state.sessions, now)) {
                     FgRow(
-                        "Ayúdame", subtitle = "Bloquea todo ahora. No se puede deshacer.",
+                        stringResource(R.string.home_panic), subtitle = stringResource(R.string.home_panic_hint),
                         icon = FgIcons.Lifebuoy, iconColor = MaterialTheme.colorScheme.error, onClick = onPanic,
                     )
                 }
@@ -160,32 +162,33 @@ internal fun HomeContent(
 @Composable
 private fun StatusHero(state: HomeUiState, onOpenPermissions: () -> Unit, onOpenProfiles: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val strict = if (state.editLocked) "Modo estricto activo" else null
+    val strict = if (state.editLocked) stringResource(R.string.home_strict_on) else null
     when {
         state.missingPermissions > 0 -> FgHero(
-            if (state.missingPermissions == 1) "Falta 1 permiso" else "Faltan ${state.missingPermissions} permisos",
-            body = "Sin ellos FocusGuard no puede bloquear nada.", pill = "Dar permisos",
+            if (state.missingPermissions == 1) stringResource(R.string.home_one_permission) else stringResource(R.string.home_permissions_missing, state.missingPermissions),
+            body = stringResource(R.string.home_permissions_body), pill = stringResource(R.string.home_grant),
             container = scheme.tertiaryContainer, content = scheme.onTertiaryContainer, onClick = onOpenPermissions,
         )
         state.activeNow > 0 -> FgHero(
-            "Protección activa", body = "${plural(state.activeNow, "perfil", "perfiles")} bloqueando ahora",
+            stringResource(R.string.home_protected), body = pluralStringResource(R.plurals.home_active_profiles, state.activeNow, state.activeNow),
             pill = strict, accent = true, onClick = onOpenProfiles,
         )
         else -> FgHero(
-            "Nada bloqueado ahora",
-            body = if (state.profiles.isEmpty() && state.sessions.isEmpty()) "Crea un perfil para empezar." else "Tus perfiles se activan según su horario.",
+            stringResource(R.string.home_nothing),
+            body = if (state.profiles.isEmpty() && state.sessions.isEmpty()) stringResource(R.string.home_create_profile) else stringResource(R.string.home_scheduled),
             pill = strict, onClick = onOpenProfiles,
         )
     }
 }
 
+@Composable
 private fun sessionStatus(session: Profile, now: Instant): String {
-    session.activeUntil?.let { return "Quedan ${formatRemaining(Duration.between(now, it))}" }
+    session.activeUntil?.let { return stringResource(R.string.home_remaining, formatRemaining(Duration.between(now, it))) }
     val plan = session.pomodoro ?: return ""
     return when (val phase = Pomodoro.phaseAt(plan, now)) {
-        is PomodoroPhase.Focus -> "Foco ${phase.session} de ${plan.sessions}: ${formatRemaining(Duration.between(now, phase.endsAt))}"
-        is PomodoroPhase.Break -> "Descanso ${phase.session} de ${plan.sessions}: ${formatRemaining(Duration.between(now, phase.endsAt))}"
-        PomodoroPhase.NotStarted -> "Por empezar"
-        PomodoroPhase.Finished -> "Terminado"
+        is PomodoroPhase.Focus -> stringResource(R.string.home_focus_phase, phase.session, plan.sessions, formatRemaining(Duration.between(now, phase.endsAt)))
+        is PomodoroPhase.Break -> stringResource(R.string.home_break_phase, phase.session, plan.sessions, formatRemaining(Duration.between(now, phase.endsAt)))
+        PomodoroPhase.NotStarted -> stringResource(R.string.home_not_started)
+        PomodoroPhase.Finished -> stringResource(R.string.home_finished)
     }
 }

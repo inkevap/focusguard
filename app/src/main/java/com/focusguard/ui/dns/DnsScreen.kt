@@ -1,5 +1,8 @@
 package com.focusguard.ui.dns
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.SnackbarHostState
@@ -65,7 +68,7 @@ fun DnsScreen(viewModel: DnsViewModel, onBack: () -> Unit, onOpenLog: () -> Unit
 }
 
 /** Subpantalla de Filtro DNS. */
-private enum class DnsPage(val title: String) { EXCLUDED("Apps fuera del filtro") }
+private enum class DnsPage(@StringRes val title: Int) { EXCLUDED(R.string.dns_page_excluded) }
 
 @Composable
 internal fun DnsContent(
@@ -82,41 +85,40 @@ internal fun DnsContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Filtro DNS", modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.dns_title), modifier, onBack = onBack, snackbar = snackbar) {
                 item {
                     GroupStack {
                         FgGroup(
-                            footer = "Las consultas de nombres de todo el teléfono van cifradas a tu servidor, que rechaza los dominios para adultos y fuerza la búsqueda segura. " +
-                                "Necesita tu cuenta. Apagarlo pide aprobación.",
+                            footer = stringResource(R.string.dns_footer),
                         ) {
-                            FgSwitchRow("Filtro DNS propio", enabled, actions.setEnabled, subtitle = statusText(enabled, status))
+                            FgSwitchRow(stringResource(R.string.dns_own), enabled, actions.setEnabled, subtitle = statusText(enabled, status))
                         }
-                        if (status is DnsStatus.FailOpen) FgNote("El resolvedor no contesta: mientras tanto se usa el DNS del sistema, sin filtrar.")
-                        FgNote("Para que no se pueda apagar sin avisar, activa «VPN siempre activa» para FocusGuard en los ajustes de VPN del sistema.")
+                        if (status is DnsStatus.FailOpen) FgNote(stringResource(R.string.dns_fail_open_note))
+                        FgNote(stringResource(R.string.dns_always_on))
                     }
                 }
                 item {
-                    FgGroup(footer = "Las consultas son los dominios que pidió el teléfono en los últimos 30 días. Solo los ves tú, en este teléfono.") {
-                        FgRow("Ver las consultas", onClick = actions.openLog)
-                        FgRow("Apps fuera del filtro", value = excluded.size.toString(), onClick = { page = DnsPage.EXCLUDED })
+                    FgGroup(footer = stringResource(R.string.dns_queries_footer)) {
+                        FgRow(stringResource(R.string.dns_see_queries), onClick = actions.openLog)
+                        FgRow(stringResource(R.string.dns_page_excluded), value = excluded.size.toString(), onClick = { page = DnsPage.EXCLUDED })
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, modifier, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(current.title), modifier, onBack = { page = null }, snackbar = snackbar) {
                 item {
                     GroupStack {
                         if (excluded.isNotEmpty()) {
                             val labels = rememberAppLabels(excluded)
                             FgGroup {
                                 excluded.forEach { app ->
-                                    FgCell { RemovableAppRow(app, labels[app] ?: app, "Volver a filtrar ${labels[app] ?: app}", { actions.include(app) }) }
+                                    FgCell { RemovableAppRow(app, labels[app] ?: app, stringResource(R.string.dns_filter_again, labels[app] ?: app), { actions.include(app) }) }
                                 }
                             }
                         }
-                        FgGroup(footer = "Sus consultas no pasan por el filtro (algunas apps no funcionan con una VPN). Dejar una fuera pide aprobación; volver a filtrarla, no.") {
-                            FgActionRow("Elegir apps", actions.exclude)
+                        FgGroup(footer = stringResource(R.string.dns_excluded_footer)) {
+                            FgActionRow(stringResource(R.string.common_choose_apps), actions.exclude)
                         }
                     }
                 }
@@ -125,10 +127,11 @@ internal fun DnsContent(
     )
 }
 
+@Composable
 private fun statusText(enabled: Boolean, status: DnsStatus): String = when {
     status is DnsStatus.Error -> status.message
-    status is DnsStatus.FailOpen -> "Sin filtrar (el resolvedor no contesta)"
-    status is DnsStatus.Running -> "Filtrando"
-    enabled -> "Encendido, arrancando…"
-    else -> "Apagado"
+    status is DnsStatus.FailOpen -> stringResource(R.string.dns_status_fail_open)
+    status is DnsStatus.Running -> stringResource(R.string.dns_status_running)
+    enabled -> stringResource(R.string.dns_status_starting)
+    else -> stringResource(R.string.dns_status_off)
 }

@@ -1,5 +1,7 @@
 package com.focusguard.ui.habits
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -40,7 +42,6 @@ import com.focusguard.ui.formatMinutes
 import com.focusguard.ui.parseTimeOfDay
 import com.focusguard.ui.profiles.AppPickerDialog
 
-private const val TITLE = "Hábitos y recordatorios"
 
 // Las subpantallas se guardan como texto: «add», «mood» o «r:<id del recordatorio>».
 private const val PAGE_ADD = "add"
@@ -82,42 +83,42 @@ internal fun HabitsContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen(TITLE, modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.progress_habits), modifier, onBack = onBack, snackbar = snackbar) {
                 item {
-                    FgGroup(header = "Aviso de tiempo", footer = "Cuando uses 15 minutos las apps que elijas dentro de una hora, un aviso. Después espera una hora antes de repetirlo.") {
-                        FgSwitchRow("Avisarme sin bloquear", nudge.enabled, { onNudge(nudge.copy(enabled = it)) })
+                    FgGroup(header = stringResource(R.string.habits_nudge), footer = stringResource(R.string.habits_nudge_footer)) {
+                        FgSwitchRow(stringResource(R.string.habits_nudge_switch), nudge.enabled, { onNudge(nudge.copy(enabled = it)) })
                         if (nudge.enabled) {
-                            FgRow("Apps", value = if (nudge.apps.isEmpty()) "Ninguna" else nudge.apps.size.toString(), onClick = { picking = true })
+                            FgRow(stringResource(R.string.stats_apps), value = if (nudge.apps.isEmpty()) stringResource(R.string.habits_none) else nudge.apps.size.toString(), onClick = { picking = true })
                         }
                     }
                 }
                 item {
-                    FgGroup(header = "Recordatorios", footer = "Un aviso a la misma hora todos los días: beber agua, salir a caminar, llamar a alguien…") {
+                    FgGroup(header = stringResource(R.string.habits_reminders), footer = stringResource(R.string.habits_reminders_footer)) {
                         reminders.forEach { reminder ->
                             FgRow(
-                                reminder.text, subtitle = formatMinutes(reminder.minuteOfDay), value = if (reminder.enabled) null else "Apagado",
+                                reminder.text, subtitle = formatMinutes(reminder.minuteOfDay), value = if (reminder.enabled) null else stringResource(R.string.habits_off),
                                 onClick = { page = PAGE_REMINDER + reminder.id },
                                 trailing = {
-                                    IconButton(onClick = { deleting = reminder }) { Icon(FgIcons.Delete, contentDescription = "Borrar ${reminder.text}") }
+                                    IconButton(onClick = { deleting = reminder }) { Icon(FgIcons.Delete, contentDescription = stringResource(R.string.habits_delete_item, reminder.text)) }
                                 },
                             )
                         }
                         if (reminders.size < Reminders.MAX) {
-                            FgActionRow("Añadir recordatorio", { page = PAGE_ADD })
+                            FgActionRow(stringResource(R.string.habits_add), { page = PAGE_ADD })
                         } else {
-                            FgRow("Ya tienes ${Reminders.MAX}, el máximo. Borra alguno para añadir otro.")
+                            FgRow(stringResource(R.string.habits_max, Reminders.MAX))
                         }
                     }
                 }
                 item {
-                    FgGroup(header = "Pregunta de ánimo", footer = "Un aviso a la hora que elijas, si ese día aún no has apuntado cómo te sientes. Se apunta en el Diario.") {
-                        FgSwitchRow("Preguntarme cómo estoy", moodPrompt.enabled, { onMoodPrompt(moodPrompt.copy(enabled = it)) })
+                    FgGroup(header = stringResource(R.string.habits_mood), footer = stringResource(R.string.habits_mood_footer)) {
+                        FgSwitchRow(stringResource(R.string.habits_mood_switch), moodPrompt.enabled, { onMoodPrompt(moodPrompt.copy(enabled = it)) })
                         if (moodPrompt.enabled) {
-                            FgRow("Hora", value = formatMinutes(moodPrompt.minuteOfDay), onClick = { page = PAGE_MOOD })
+                            FgRow(stringResource(R.string.habits_time), value = formatMinutes(moodPrompt.minuteOfDay), onClick = { page = PAGE_MOOD })
                         }
                     }
                 }
-                item { FgNote("Son avisos: no bloquean nada. Salen con la protección encendida y la app abierta o en segundo plano, y lo que escribes aquí no sale del teléfono.") }
+                item { FgNote(stringResource(R.string.habits_note)) }
             }
         },
         sub = { p ->
@@ -129,15 +130,15 @@ internal fun HabitsContent(
                     if (reminder == null) {
                         // Se borró (o aún no ha llegado): se vuelve a la lista.
                         LaunchedEffect(Unit) { page = null }
-                        FgScreen("Recordatorio", modifier, onBack = { page = null }) {}
+                        FgScreen(stringResource(R.string.habits_reminder), modifier, onBack = { page = null }) {}
                     } else {
-                        FgScreen("Recordatorio", modifier, onBack = { page = null }, snackbar = snackbar) {
+                        FgScreen(stringResource(R.string.habits_reminder), modifier, onBack = { page = null }, snackbar = snackbar) {
                             item {
                                 FgGroup(header = "${formatMinutes(reminder.minuteOfDay)} · ${reminder.text}") {
-                                    FgSwitchRow("Recordatorio activo", reminder.enabled, { onToggle(reminder.id, it) })
+                                    FgSwitchRow(stringResource(R.string.habits_active), reminder.enabled, { onToggle(reminder.id, it) })
                                 }
                             }
-                            item { FgGroup { FgActionRow("Borrar el recordatorio", { onDelete(reminder.id); page = null }, danger = true) } }
+                            item { FgGroup { FgActionRow(stringResource(R.string.habits_delete_reminder), { onDelete(reminder.id); page = null }, danger = true) } }
                         }
                     }
                 }
@@ -155,10 +156,10 @@ internal fun HabitsContent(
     deleting?.let { reminder ->
         AlertDialog(
             onDismissRequest = { deleting = null },
-            title = { Text("¿Borrar «${reminder.text}»?") },
-            text = { Text("Dejará de avisarte a las ${formatMinutes(reminder.minuteOfDay)}.") },
-            confirmButton = { TextButton(onClick = { deleting = null; onDelete(reminder.id) }) { Text("Borrar", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.habits_delete_title, reminder.text)) },
+            text = { Text(stringResource(R.string.habits_delete_body, formatMinutes(reminder.minuteOfDay))) },
+            confirmButton = { TextButton(onClick = { deleting = null; onDelete(reminder.id) }) { Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
@@ -169,9 +170,9 @@ private fun AddReminderPage(onAdd: (Int, String, () -> Unit) -> Unit, modifier: 
     var text by rememberSaveable { mutableStateOf("") }
     val minute = parseTimeOfDay(time)
     FgScreen(
-        "Nuevo recordatorio", modifier, onBack = onBack, snackbar = snackbar,
+        stringResource(R.string.habits_new), modifier, onBack = onBack, snackbar = snackbar,
         actions = {
-            FgTextAction("Añadir", { minute?.let { onAdd(it, text) { time = ""; text = ""; onBack() } } }, enabled = minute != null && Reminders.clean(text).isNotEmpty())
+            FgTextAction(stringResource(R.string.habits_add_action), { minute?.let { onAdd(it, text) { time = ""; text = ""; onBack() } } }, enabled = minute != null && Reminders.clean(text).isNotEmpty())
         },
     ) {
         item {
@@ -179,13 +180,13 @@ private fun AddReminderPage(onAdd: (Int, String, () -> Unit) -> Unit, modifier: 
                 FgCell {
                     Row(Modifier.fillMaxWidth()) {
                         OutlinedTextField(
-                            value = time, onValueChange = { time = it.take(5) }, label = { Text("Hora") }, placeholder = { Text("09:00") }, singleLine = true,
+                            value = time, onValueChange = { time = it.take(5) }, label = { Text(stringResource(R.string.habits_time)) }, placeholder = { Text("09:00") }, singleLine = true,
                             isError = time.isNotEmpty() && minute == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f),
                         )
                     }
                     OutlinedTextField(
-                        value = text, onValueChange = { text = it.take(Reminders.MAX_TEXT_CHARS) }, label = { Text("Qué") }, singleLine = true,
+                        value = text, onValueChange = { text = it.take(Reminders.MAX_TEXT_CHARS) }, label = { Text(stringResource(R.string.habits_what)) }, singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -200,8 +201,8 @@ private fun MoodTimePage(settings: MoodPromptSettings, onChange: (MoodPromptSett
     var time by rememberSaveable { mutableStateOf(formatMinutes(settings.minuteOfDay)) }
     val minute = parseTimeOfDay(time)
     FgScreen(
-        "Hora de la pregunta", modifier, onBack = onBack, snackbar = snackbar,
-        actions = { FgTextAction("Guardar", { minute?.let { onChange(settings.copy(minuteOfDay = it)) } }, enabled = minute != null && minute != settings.minuteOfDay) },
+        stringResource(R.string.habits_question_time), modifier, onBack = onBack, snackbar = snackbar,
+        actions = { FgTextAction(stringResource(R.string.common_save), { minute?.let { onChange(settings.copy(minuteOfDay = it)) } }, enabled = minute != null && minute != settings.minuteOfDay) },
     ) {
         item {
             FgGroup {
@@ -209,7 +210,7 @@ private fun MoodTimePage(settings: MoodPromptSettings, onChange: (MoodPromptSett
                     OutlinedTextField(
                         value = time,
                         onValueChange = { time = it.take(5) },
-                        label = { Text("Hora") }, singleLine = true, isError = minute == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        label = { Text(stringResource(R.string.habits_time)) }, singleLine = true, isError = minute == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

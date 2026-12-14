@@ -202,3 +202,11 @@ val MIGRATION_19_20 = object : Migration(19, 20) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `target_usage` (`profileId` INTEGER NOT NULL, `target` TEXT NOT NULL, `periodStartMs` INTEGER NOT NULL, `timeMs` INTEGER NOT NULL, `opens` INTEGER NOT NULL, `continuousMs` INTEGER NOT NULL, `lastActiveMs` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `target`))")
     }
 }
+
+/** v21 → v22: marca de «Dormir», que antes se reconocía por el título. Los bloqueos ya guardados con ese título la reciben. */
+val MIGRATION_21_22 = object : Migration(21, 22) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `profiles` ADD COLUMN `sleep` INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("UPDATE `profiles` SET `sleep` = 1 WHERE `kind` = 'PANIC' AND `title` = 'Dormir'")
+    }
+}

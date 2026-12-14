@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { texts, type Lang } from "./i18n/index.js";
 
 /** Colores de un tema (claro u oscuro) tal como los define `data/theme/tokens.json`. */
 export type Scheme = Record<string, string>;
@@ -54,9 +55,9 @@ export function pageCss(): string {
 }
 
 /** Página completa con la cabecera de la marca y el contenido en una tarjeta. */
-export function pageHtml(title: string, body: string): string {
+export function pageHtml(title: string, body: string, lang: Lang = "es"): string {
   return (
-    `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<meta name="color-scheme" content="light dark"><title>${esc(title)}</title><style>${pageCss()}</style></head>` +
     `<body><div class="top">FocusGuard</div><main><div class="card"><h1>${esc(title)}</h1>${body}</div></main></body></html>`
   );
@@ -82,6 +83,8 @@ export interface EmailDoc {
   fine?: string;
   /** Enlace a las preferencias de avisos, si procede. */
   prefsUrl?: string;
+  /** Idioma del correo; `es` si no se dice. */
+  lang?: Lang;
 }
 
 const btnStyle = (kind: EmailButton["kind"]) => {
@@ -99,6 +102,8 @@ const btnClass = (kind: EmailButton["kind"]) => (kind === "secondary" ? "btn2" :
  * propio y, debajo, la dirección en texto por si el cliente no los pinta. Todo lo que viene de usuarios se escapa.
  */
 export function renderEmail(doc: EmailDoc): string {
+  const lang = doc.lang ?? "es";
+  const footer = texts[lang].mail.footer;
   const p = (text: string) => `<p class="t" style="margin:0 0 14px;color:${L.onSurface};font:400 16px/1.55 ${FONT}">${esc(text)}</p>`;
   const list = doc.list?.length
     ? `<ul style="margin:0 0 14px;padding-left:20px;color:${L.onSurface};font:400 16px/1.55 ${FONT}" class="t">${doc.list.map((i) => `<li style="margin:0 0 6px">${esc(i)}</li>`).join("")}</ul>`
@@ -113,7 +118,7 @@ export function renderEmail(doc: EmailDoc): string {
     .join("");
   const fine = doc.fine ? `<p class="m" style="margin:18px 0 0;color:${L.onSurfaceVariant};font:400 13px/1.5 ${FONT}">${esc(doc.fine)}</p>` : "";
   const prefs = doc.prefsUrl
-    ? `<p class="m" style="margin:18px 0 0;color:${L.onSurfaceVariant};font:400 13px/1.5 ${FONT}">Elige qué avisos quieres recibir, o déjalos de recibir, <a href="${esc(doc.prefsUrl)}" style="color:${L.primary}">aquí</a>.</p>`
+    ? `<p class="m" style="margin:18px 0 0;color:${L.onSurfaceVariant};font:400 13px/1.5 ${FONT}">${esc(footer.before)}<a href="${esc(doc.prefsUrl)}" style="color:${L.primary}">${esc(footer.link)}</a>.</p>`
     : "";
   const dark =
     `@media (prefers-color-scheme: dark){` +
@@ -124,7 +129,7 @@ export function renderEmail(doc: EmailDoc): string {
     `.btn3{background:${D.error}!important;color:${D.onError}!important;border-color:${D.error}!important}` +
     `.top{background:${tokens.brand.dark.start}!important;color:${tokens.brand.dark.onBrand}!important}a{color:${D.primary}!important}}`;
   return (
-    `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${esc(doc.title)}</title><style>${dark}</style></head>` +
     `<body class="bg" style="margin:0;padding:0;background:${L.background}">` +
     (doc.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(doc.preheader)}</div>` : "") +

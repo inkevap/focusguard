@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup</string>
+    <string name="backup_page_save">Save or restore</string>
+    <string name="backup_page_sync">Sync</string>
+    <string name="backup_last">Last backup: %1$s.</string>
+    <string name="backup_never">No backup yet.</string>
+    <string name="backup_hero">Your settings, safe</string>
+    <string name="backup_hero_body">Saves your profiles, places, settings, lock screen and strict mode on your server, encrypted with a passphrase only you know: the server can’t read them. If you forget it, the backup can’t be recovered. It doesn’t include the PIN or history.</string>
+    <string name="backup_sync_row">Sync with other devices</string>
+    <string name="backup_sync_on_value">On</string>
+    <string name="backup_delete_footer">Removes all your backups from the server. What’s on this phone doesn’t change.</string>
+    <string name="backup_delete">Delete my backups</string>
+    <string name="backup_save_now">Save now</string>
+    <string name="backup_restore_last">Restore the latest backup</string>
+    <string name="backup_restore_footer">Restoring adds your profiles and never removes or loosens a protection you already have.</string>
+    <string name="backup_passphrase">Backup passphrase</string>
+    <string name="backup_passphrase_repeat">Repeat the passphrase (only when saving)</string>
+    <string name="backup_sync_explanation">Keeps your own filter words and the adult content, new apps and in-app browser switches in step across your phones, encrypted with a passphrase only you know. It only adds: what you remove on one phone isn’t removed on the others, and nothing loosens a protection. Profiles aren’t synced: use the backup.</string>
+    <string name="backup_sync_enabled">Sync is on</string>
+    <string name="backup_sync_last">Last time: %1$s.</string>
+    <string name="backup_sync_never">Not synced yet.</string>
+    <string name="backup_sync_now">Sync now</string>
+    <string name="backup_sync_stop">Stop syncing on this phone</string>
+    <string name="backup_sync_delete">Delete synced data from the server</string>
+    <string name="backup_sync_setup">%1$s On the first device choose a passphrase; on the others type the same one. It’s stored encrypted on this phone to sync by itself every few hours. The first time you have to repeat it.</string>
+    <string name="backup_sync_passphrase">Sync passphrase</string>
+    <string name="backup_sync_repeat">Repeat the passphrase (first device only)</string>
+    <string name="backup_activate">Turn on</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_enter_passphrase">Type the passphrase you saved the backup with.</string>
+    <plurals name="backup_restored">
+        <item quantity="one">Backup restored: %1$d profile added. What you already had wasn’t touched.</item>
+        <item quantity="other">Backup restored: %1$d profiles added. What you already had wasn’t touched.</item>
+    </plurals>
+    <string name="backup_strict_needs_pin">The backup’s strict mode needs a PIN that isn’t set here: set it up again.</string>
+    <string name="backup_strict_needs_partner">The backup’s strict mode needs approval from a partner you don’t have here: link one and set it up again.</string>
+    <string name="backup_none_readable">There’s no backup this version of the app can read. If you saved it with a newer one, update FocusGuard.</string>
+    <string name="backup_wrong_passphrase">Wrong passphrase, or the backup is damaged.</string>
+    <string name="backup_sync_started">Sync turned on.</string>
+    <string name="backup_synced">Synced.</string>
+    <string name="backup_sync_stopped">This phone no longer syncs. What’s on the server and your other devices wasn’t touched.</string>
+    <string name="backup_sync_deleted">Synced data was deleted from the server and this phone stopped syncing.</string>
+    <string name="backup_sync_not_enabled">Sync isn’t on.</string>
+    <string name="backup_sync_wrong">That isn’t your other devices’ passphrase. It must be the same on all of them.</string>
+    <string name="backup_sync_needs_repeat">First sync: repeat the passphrase to avoid a typo.</string>
+    <string name="backup_deleted">Backups deleted from the server.</string>
+    <string name="backup_failed">Couldn’t complete it. Try again.</string>
+    <string name="backup_passphrase_short">The passphrase needs at least %1$d characters.</string>
+    <string name="backup_passphrase_mismatch">The two passphrases don’t match.</string>
+</resources>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="images_title">Detecção de imagens</string>
+    <string name="images_prep_done">Ativada</string>
+    <string name="images_prep_already">Já estava</string>
+    <string name="images_prep_failed">Faça à mão</string>
+    <string name="images_page_alerts">Avisos de conteúdo sugestivo</string>
+    <string name="images_page_vigilance">Vigilância após conteúdo explícito</string>
+    <string name="images_page_adaptive">Modo dinâmico</string>
+    <string name="images_page_counters">Contadores</string>
+    <string name="images_needs_android">Precisa de Android 11 ou superior.</string>
+    <string name="images_footer">Experimental. Ao entrar num app ou site, a tela é capturada o mais seguido possível durante %1$d minutos e depois cada vez mais espaçado (até %2$d segundos) enquanto tudo parecer seguro. Dois modelos neste telefone (GantMan e NudeNet) a avaliam. O explícito é bloqueado; o sugestivo gera uma notificação que oferece bloquear. Nenhuma imagem é salva e nada sai do telefone.</string>
+    <string name="images_detect">Detectar imagens</string>
+    <string name="images_detect_hint">Desligada de fábrica. Desligar pede a aprovação do parceiro, se houver, e não dá com o modo estrito.</string>
+    <string name="images_private_footer">As abas anônimas protegem a tela e a captura sai preta: a detecção não consegue verificá-las. Com isto ligado, um navegador em aba anônima é bloqueado. Só age com a detecção ligada e só em navegadores. Desligar pede a aprovação do parceiro, se houver, e não dá com o modo estrito.</string>
+    <string name="images_block_private">Bloquear abas anônimas</string>
+    <string name="images_on_by_default">Ligado de fábrica.</string>
+    <string name="images_prepare_footer">Chrome, Brave e Edge podem permitir capturar abas anônimas com a opção “Incognito Screenshot”. O assistente abre cada navegador, coloca em Enabled e reinicia; não toque na tela enquanto trabalha. À mão: digite chrome://flags na barra, procure “screenshot”, coloque “Incognito Screenshot” em Enabled e toque em Reiniciar (antes desligue “Bloquear abas anônimas”, que fecha essa página). Samsung Internet e Firefox não têm a opção: suas abas anônimas continuam bloqueadas.</string>
+    <string name="images_preparing">Preparando navegadores…</string>
+    <string name="images_prepare">Preparar navegadores</string>
+    <string name="images_prepare_hint">Usa a permissão de acessibilidade para tocar por você.</string>
+    <string name="images_no_nudenet">O NudeNet não está nesta versão: só o GantMan avalia, com menos precisão.</string>
+    <string name="images_no_model">Falta o modelo: não está incluído nesta versão.</string>
+    <string name="images_alerts_value">Um a cada %1$d min</string>
+    <string name="images_attempts_value">%1$d tentativas</string>
+    <string name="images_sum_rhythm">Agora: uma captura a cada %1$s s (%2$s)</string>
+    <string name="images_sum_vigilance">Vigilância ativa: restam %1$d min</string>
+    <string name="images_sum_adaptive">Modo dinâmico: nível %1$d (%2$d bloqueios no período) · sensibilidade aplicada: %3$s</string>
+    <string name="images_sum_attempts">Tentativas: %1$d · avaliadas: %2$d</string>
+    <string name="images_sum_skipped">Puladas: %1$d · sem mudança: %2$d · com falha: %3$d</string>
+    <string name="images_sum_last_error">(último erro %1$s)</string>
+    <string name="images_sum_timing">Captura: %1$d ms em média · modelo: %2$d ms em média, %3$d ms no máximo</string>
+    <string name="images_sum_found">Explícitas: %1$d · sugestivas: %2$d · duvidosas: %3$d</string>
+    <string name="images_sum_blocked">Bloqueios: %1$d · avisos enviados: %2$d</string>
+    <string name="images_sum_buckets">Pontuações por faixa (0 a 1): %1$s</string>
+    <string name="images_risk_low">navegador, mais espaçado</string>
+    <string name="images_risk_normal">ritmo normal</string>
+    <string name="images_risk_high">redes ou vídeo, mais seguido</string>
+    <string name="images_reset">Zerar contadores</string>
+    <string name="images_sensitivity_header">Sensibilidade: %1$s</string>
+    <string name="images_sensitivity_footer">Mais sensibilidade marca mais, mas também dá mais alarmes falsos. Aumentar é livre; baixar pede a aprovação do parceiro, se houver, e não dá com o modo estrito. Os valores são provisórios.</string>
+    <string name="images_sensitivity_description">Sensibilidade da detecção de imagens</string>
+    <string name="images_alerts_header">No máximo um a cada…</string>
+    <string name="images_alerts_footer">Se já saiu um aviso nesse prazo, não sai outro. O explícito é sempre bloqueado, sem avisar.</string>
+    <string name="images_vigilance_footer">Se for detectado conteúdo explícito, provavelmente é um momento de impulso: por um tempo, o que é arriscado é capturado mais seguido. Vigiar mais é livre; vigiar menos pede a aprovação do parceiro, se houver, e não dá com o modo estrito.</string>
+    <string name="images_vigilance_switch">Vigiar mais após conteúdo explícito</string>
+    <string name="images_vigilance_switch_hint">Renova-se a cada detecção.</string>
+    <string name="images_vigilance_duration">Quanto dura</string>
+    <string name="images_vigilance_intensity">Quanto mais seguido</string>
+    <string name="images_intensity_soft" formatted="false">Suave (30% a mais)</string>
+    <string name="images_intensity_medium">Média (o dobro)</string>
+    <string name="images_intensity_high">Alta (o triplo)</string>
+    <string name="images_scope_header">O que se vigia mais seguido</string>
+    <string name="images_scope_risky">O arriscado: redes, vídeo e sites</string>
+    <string name="images_scope_all">Tudo</string>
+    <string name="images_after_suggestive">Também após conteúdo sugestivo</string>
+    <string name="images_after_suggestive_hint">Por padrão só após o explícito.</string>
+    <string name="images_adaptive_footer" formatted="false">Quanto mais vezes algo explícito é bloqueado no período, mais sobe o nível de alerta: 1 bloqueio, nível 1; 3, nível 2; 6, nível 3. Cada nível captura 20% mais seguido, alonga o resfriamento em 50% e sobe a sensibilidade um passo. Sem incidentes, baixa sozinho. Adaptar mais é livre; adaptar menos pede a aprovação do parceiro, se houver, e não dá com o modo estrito.</string>
+    <string name="images_adaptive_switch">Adaptar-se ao meu comportamento</string>
+    <string name="images_adaptive_switch_hint">Aparece nos contadores como “Modo dinâmico: nível N”.</string>
+    <string name="images_adaptive_window">Quanto tempo um bloqueio conta</string>
+    <string name="images_adaptive_max">Até que nível pode subir</string>
+    <string name="images_level">Nível %1$d</string>
+    <plurals name="images_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+</resources>

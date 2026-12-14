@@ -1,5 +1,7 @@
 package com.focusguard.ui.adult
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
@@ -11,8 +13,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.focusguard.decision.AllowPhrase
+import com.focusguard.R
 import com.focusguard.ui.components.FgActionRow
 import com.focusguard.ui.components.FgCell
 import com.focusguard.ui.components.FgGroup
@@ -24,7 +27,6 @@ import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.components.rememberAppLabels
 import com.focusguard.ui.components.rememberMessageSnackbar
 import com.focusguard.ui.formatLocal
-import com.focusguard.ui.plural
 import com.focusguard.ui.profiles.AppPickerDialog
 import com.focusguard.ui.profiles.GroupStack
 import com.focusguard.ui.profiles.RemovableFgRow
@@ -67,10 +69,10 @@ fun AdultScreen(viewModel: AdultViewModel, onBack: () -> Unit) {
 }
 
 /** Las subpantallas de Contenido adulto. */
-private enum class AdultPage(val title: String) {
-    WORDS("Palabras y webs"),
-    ALLOWED("Dejar pasar"),
-    EXEMPT("Apps cuyo texto no se lee"),
+private enum class AdultPage(@StringRes val title: Int) {
+    WORDS(R.string.adult_page_words),
+    ALLOWED(R.string.adult_page_allowed),
+    EXEMPT(R.string.adult_page_exempt),
 }
 
 @Composable
@@ -87,37 +89,42 @@ internal fun AdultContentBody(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Contenido adulto", modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.adult_title), modifier, onBack = onBack, snackbar = snackbar) {
                 state.offUntilMs?.let { until ->
                     item {
-                        FgGroup(header = "Apagado por un rato") {
-                            FgRow("Se enciende solo", value = formatLocal(Instant.ofEpochMilli(until), withDay = true))
+                        FgGroup(header = stringResource(R.string.adult_off_header)) {
+                            FgRow(stringResource(R.string.adult_turns_on), value = formatLocal(Instant.ofEpochMilli(until), withDay = true))
                         }
                     }
                 }
                 item {
-                    FgGroup(header = "Lo tuyo") {
-                        FgRow("Tus palabras y webs", value = state.userWords.size.toString(), onClick = { page = AdultPage.WORDS })
-                        FgRow("Dejar pasar", value = state.allowed.size.toString(), onClick = { page = AdultPage.ALLOWED })
-                        FgRow("Apps cuyo texto no se lee", value = state.exemptApps.size.toString(), onClick = { page = AdultPage.EXEMPT })
+                    FgGroup(header = stringResource(R.string.adult_yours)) {
+                        FgRow(stringResource(R.string.adult_your_words), value = state.userWords.size.toString(), onClick = { page = AdultPage.WORDS })
+                        FgRow(stringResource(R.string.adult_page_allowed), value = state.allowed.size.toString(), onClick = { page = AdultPage.ALLOWED })
+                        FgRow(stringResource(R.string.adult_page_exempt), value = state.exemptApps.size.toString(), onClick = { page = AdultPage.EXEMPT })
                     }
                 }
                 item {
                     FgGroup(
-                        header = "Listas del servidor",
+                        header = stringResource(R.string.adult_server_lists),
                         footer = if (state.domains == 0 && state.words == 0) {
-                            "Aún no se han descargado. Se bajan solas cuando hay internet; el bloqueo por palabras y por dominios funciona con lo que haya en el teléfono."
+                            stringResource(R.string.adult_lists_empty)
                         } else {
-                            "${plural(state.domains, "dominio", "dominios")} y ${plural(state.words, "palabra", "palabras")} (versión ${state.version}). Funcionan sin conexión."
+                            stringResource(
+                                R.string.adult_lists_summary,
+                                pluralStringResource(R.plurals.adult_domains, state.domains, state.domains),
+                                pluralStringResource(R.plurals.adult_words, state.words, state.words),
+                                state.version,
+                            )
                         },
                     ) {
-                        FgActionRow(if (syncing) "Actualizando…" else "Actualizar ahora", actions.refreshLists, enabled = !syncing)
+                        FgActionRow(if (syncing) stringResource(R.string.adult_updating) else stringResource(R.string.adult_update), actions.refreshLists, enabled = !syncing)
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, modifier, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(current.title), modifier, onBack = { page = null }, snackbar = snackbar) {
                 item {
                     when (current) {
                         AdultPage.WORDS -> WordsGroups(state.userWords, actions)
@@ -134,12 +141,12 @@ internal fun AdultContentBody(
 private fun WordsGroups(words: List<String>, actions: AdultActions) {
     var entry by rememberSaveable { mutableStateOf("") }
     GroupStack {
-        FgGroup(footer = "Se suman a las del servidor. Añadir es libre; quitar una pide aprobación.") {
-            FgCell { OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text("Palabra o web") }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
-            FgActionRow("Añadir", { if (actions.addWord(entry)) entry = "" }, enabled = entry.isNotBlank())
+        FgGroup(footer = stringResource(R.string.adult_words_footer)) {
+            FgCell { OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text(stringResource(R.string.adult_word_or_web)) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
+            FgActionRow(stringResource(R.string.common_add), { if (actions.addWord(entry)) entry = "" }, enabled = entry.isNotBlank())
         }
         if (words.isNotEmpty()) {
-            FgGroup { words.forEach { word -> RemovableFgRow(word, "Quitar $word") { actions.removeWord(word) } } }
+            FgGroup { words.forEach { word -> RemovableFgRow(word, stringResource(R.string.common_remove_item, word)) { actions.removeWord(word) } } }
         }
     }
 }
@@ -149,16 +156,16 @@ private fun AllowedGroups(allowed: List<String>, actions: AdultActions) {
     var entry by rememberSaveable { mutableStateOf("") }
     var phrase by rememberSaveable { mutableStateOf("") }
     GroupStack {
-        FgGroup(footer = "Para algo que se bloquea sin ser contenido adulto. Para confirmarlo, escribe a mano la frase.") {
+        FgGroup(footer = stringResource(R.string.adult_allowed_footer)) {
             FgCell {
-                Text(AllowPhrase.PHRASE)
-                OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text("Web o palabra a permitir") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.adult_allow_phrase))
+                OutlinedTextField(value = entry, onValueChange = { entry = it }, label = { Text(stringResource(R.string.adult_allow_entry)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 HandTypedField(phrase, { phrase = it })
             }
-            FgActionRow("Permitir", { if (actions.allow(entry, phrase)) { phrase = ""; entry = "" } }, enabled = entry.isNotBlank() && phrase.isNotBlank())
+            FgActionRow(stringResource(R.string.adult_allow), { if (actions.allow(entry, phrase)) { phrase = ""; entry = "" } }, enabled = entry.isNotBlank() && phrase.isNotBlank())
         }
         if (allowed.isNotEmpty()) {
-            FgGroup { allowed.forEach { item -> RemovableFgRow(item, "Dejar de permitir $item") { actions.disallow(item) } } }
+            FgGroup { allowed.forEach { item -> RemovableFgRow(item, stringResource(R.string.adult_disallow, item)) { actions.disallow(item) } } }
         }
     }
 }
@@ -169,14 +176,13 @@ private fun ExemptAppsGroups(apps: List<String>, actions: AdultActions) {
         if (apps.isNotEmpty()) {
             val labels = rememberAppLabels(apps)
             FgGroup {
-                apps.forEach { app -> FgCell { RemovableAppRow(app, labels[app] ?: app, "Volver a leer ${labels[app] ?: app}", { actions.readAgain(app) }) } }
+                apps.forEach { app -> FgCell { RemovableAppRow(app, labels[app] ?: app, stringResource(R.string.adult_read_again, labels[app] ?: app), { actions.readAgain(app) }) } }
             }
         }
         FgGroup(
-            footer = "En estas apps el filtro no lee lo que sale en pantalla, así que escribir ahí sobre el problema que tienes no las bloquea. De serie están las de notas, documentos, agenda, " +
-                "tareas, reloj y calculadora (Obsidian, Keep, Notion, Docs…). Los navegadores nunca: sus webs se miran siempre. Añadir una app pide aprobación; volver a leerla, no.",
+            footer = stringResource(R.string.adult_exempt_footer),
         ) {
-            FgActionRow("Elegir apps", actions.chooseExemptApps)
+            FgActionRow(stringResource(R.string.common_choose_apps), actions.chooseExemptApps)
         }
     }
 }

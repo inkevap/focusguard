@@ -29,6 +29,8 @@ class ApprovalApplier(
     private val apply: suspend (ApprovalRequest) -> String?,
     /** Motivo por el que ahora no se puede aplicar esa solicitud (modo estricto); la aprobación no se gasta y sigue valiendo. */
     private val blockedReason: suspend (ApprovalRequest) -> String?,
+    /** El texto para el usuario de un rechazo del servidor. */
+    private val errorText: (ApiError) -> String = { it.message },
     private val describe: (ApprovalRequest) -> String,
 ) {
     private val lock = Mutex()
@@ -47,7 +49,7 @@ class ApprovalApplier(
                     val error = spent.error
                     if (error is ApiError.Http && !error.retryable) {
                         store.remove(request.id)
-                        failed += "$what: ${error.message}"
+                        failed += "$what: ${errorText(error)}"
                     }
                 }
                 is ApiResult.Ok -> {

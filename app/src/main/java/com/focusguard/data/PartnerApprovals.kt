@@ -6,6 +6,7 @@ import com.focusguard.model.ApprovalRequest
 import com.focusguard.model.RemoteStatus
 import com.focusguard.server.AccountStore
 import com.focusguard.server.ApiError
+import com.focusguard.server.LocalError
 import com.focusguard.server.ApiResult
 import com.focusguard.server.map
 import com.focusguard.server.ServerApi
@@ -97,9 +98,10 @@ class PartnerApprovals(
     }
 
     private suspend fun send(request: ApprovalRequest): ApiResult<Unit> {
-        val deviceId = account.deviceId ?: return ApiResult.Failure(ApiError.Http(0, "Este teléfono aún no está registrado en tu cuenta."))
+        val deviceId = account.deviceId ?: return ApiResult.Failure(ApiError.Http(0, LocalError.NOT_REGISTERED.message, local = LocalError.NOT_REGISTERED))
         // El compañero solo ve qué quieres hacer, no el contenido del cambio.
-        return api.createRequest(deviceId, request.actionId, Approvals.describe(request.actionKey))
+        val key = request.actionKey
+        return api.createRequest(deviceId, request.actionId, Approvals.describe(key), Approvals.summaryCode(key), Approvals.summaryMinutes(key))
             .map { remoteId ->
                 if (store.pending.value.any { it.id == request.id }) {
                     store.setRemote(request.id, remoteId, RemoteStatus.WAITING)
@@ -130,7 +132,7 @@ class PartnerApprovals(
 
     /** Gasta la aprobación en el servidor. Hay que hacerlo antes de aplicar el cambio: si no se puede, no se aplica. */
     suspend fun consume(request: ApprovalRequest): ApiResult<Unit> {
-        val remoteId = request.remoteId ?: return ApiResult.Failure(ApiError.Http(0, "Esta solicitud no se envió al compañero."))
+        val remoteId = request.remoteId ?: return ApiResult.Failure(ApiError.Http(0, LocalError.NOT_SENT.message, local = LocalError.NOT_SENT))
         return api.consumeRequest(remoteId)
     }
 

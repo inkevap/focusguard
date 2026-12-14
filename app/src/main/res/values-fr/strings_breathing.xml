@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breathing_title">Respirez avec moi (facultatif)</string>
+    <string name="breathing_intro">Un exercice pour laisser passer l’envie. Choisissez un rythme et arrêtez quand vous voulez ; le dernier utilisé est retenu.</string>
+    <string name="breathing_vibrate">Vibration douce</string>
+    <string name="breathing_vibrate_hint">Une pulsation différente à l’inspiration, la pause et l’expiration : à suivre les yeux fermés.</string>
+    <string name="breathing_sound">Son doux</string>
+    <string name="breathing_sound_hint">Un petit son à chaque changement. Il joue même en mode silencieux.</string>
+    <string name="breathing_stop">Arrêter</string>
+    <string name="breathing_start">Commencer</string>
+    <string name="breathing_description">Exercice de respiration</string>
+</resources>

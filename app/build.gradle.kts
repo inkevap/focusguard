@@ -107,4 +107,5 @@ tasks.withType<Test>().configureEach {
     inputs.file("src/main/java/com/focusguard/ui/theme/Theme.kt")
     inputs.file(rootProject.file("data/seed/plantillas_genericas.json"))
     inputs.file(rootProject.file(".gitignore"))
+    inputs.files(fileTree("src/main/res") { include("values*/strings.xml") })
 }

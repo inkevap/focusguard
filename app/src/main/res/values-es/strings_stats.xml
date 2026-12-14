@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_top_blocked">Lo que más se bloqueó</string>
+    <string name="stats_phone_use">Uso del teléfono</string>
+    <string name="stats_webs_day">Webs de ese día</string>
+    <string name="stats_daily_average">Media por día esta semana</string>
+    <string name="stats_than_last_week">la semana anterior</string>
+    <string name="stats_see_weekly">Ver el informe semanal</string>
+    <string name="stats_last7">Bloqueos de los últimos 7 días</string>
+    <string name="stats_no_blocks">Todavía no hay bloqueos</string>
+    <string name="stats_day">Día</string>
+    <string name="stats_nothing">Nada</string>
+    <string name="stats_no_usage_access">Falta el acceso de uso</string>
+    <string name="stats_grant_usage">Concédelo para ver cuánto tiempo pasas en cada app.</string>
+    <string name="stats_webs">Webs</string>
+    <string name="stats_incognito">Navegación en incógnito</string>
+    <string name="stats_today">Uso de hoy hasta ahora</string>
+    <string name="stats_than_yesterday_now">ayer a esta hora</string>
+    <string name="stats_nothing_days">Nada en estos días.</string>
+    <string name="stats_unlocks">Desbloqueos de pantalla</string>
+    <string name="stats_longest_use">Rato más largo seguido</string>
+    <string name="stats_longest_rest">Descanso más largo</string>
+    <string name="stats_block_sessions">Sesiones de bloqueo</string>
+    <string name="stats_apps">Apps</string>
+    <string name="stats_no_use_day">No hay uso registrado ese día.</string>
+    <string name="stats_no_webs_day">No hay webs guardadas ese día.</string>
+    <string name="stats_today_label">Hoy</string>
+    <plurals name="blocks_count">
+        <item quantity="one">%1$d bloqueo</item>
+        <item quantity="other">%1$d bloqueos</item>
+    </plurals>
+    <plurals name="unlocks_count">
+        <item quantity="one">%1$d desbloqueo</item>
+        <item quantity="other">%1$d desbloqueos</item>
+    </plurals>
+    <plurals name="times_count">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <plurals name="opens_count">
+        <item quantity="one">%1$d apertura</item>
+        <item quantity="other">%1$d aperturas</item>
+    </plurals>
+    <plurals name="visits_count">
+        <item quantity="one">%1$d visita</item>
+        <item quantity="other">%1$d visitas</item>
+    </plurals>
+    <string name="trend_better">Menos que tu media a esta hora</string>
+    <string name="trend_same">Como siempre a esta hora</string>
+    <string name="trend_worse">Más que tu media a esta hora</string>
+    <string name="trend_no_data">Aún sin datos para comparar</string>
+    <string name="change_no_data">Sin datos de %1$s</string>
+    <string name="change_same">Igual que %1$s</string>
+    <string name="change_less">%1$s %% menos que %2$s</string>
+    <string name="change_more">%1$s %% más que %2$s</string>
+    <string name="weekly_grant">Concédelo para ver cuánto usas el teléfono.</string>
+    <string name="weekly_daily">de media por día</string>
+    <string name="weekly_total">Total de la semana: %1$s</string>
+    <string name="weekly_screen">Pantalla y bloqueos</string>
+    <string name="weekly_before">%1$s (antes %2$s)</string>
+    <string name="weekly_blocks">Bloqueos</string>
+    <string name="weekly_days">Tus días</string>
+    <string name="weekly_least">Con menos uso</string>
+    <string name="weekly_most">Con más uso</string>
+    <string name="weekly_streak_urges">Tu racha y tus impulsos</string>
+    <string name="weekly_streak">Racha lograda</string>
+    <string name="weekly_passed">Impulsos dejados pasar</string>
+    <string name="weekly_gave_in">Impulsos en los que cediste</string>
+    <string name="weekly_note">Se calcula en el teléfono con tus eventos de uso. Nada de esto sale a ningún servidor.</string>
+    <plurals name="weekly_of_seven">
+        <item quantity="one">%1$d día de 7</item>
+        <item quantity="other">%1$d días de 7</item>
+    </plurals>
+</resources>

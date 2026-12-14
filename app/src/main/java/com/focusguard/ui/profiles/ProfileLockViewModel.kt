@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import android.content.res.Resources
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.focusguard.data.ApprovalExecutor
@@ -19,6 +21,7 @@ import com.focusguard.model.ProfileLock
 import com.focusguard.model.StrictAction
 import com.focusguard.server.ApiResult
 import com.focusguard.service.DeviceContextProvider
+import com.focusguard.ui.lockInvalidText
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.flow.StateFlow
@@ -33,6 +36,7 @@ class ProfileLockViewModel(
     private val guard: ChangeGuard,
     private val approvals: ApprovalRepository,
     private val partnerApprovals: PartnerApprovals,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val locks: StateFlow<Map<Long, ProfileLock>> = repository.locks
@@ -41,11 +45,11 @@ class ProfileLockViewModel(
 
     /** Pone el candado. Devuelve un mensaje de error, o null si quedó puesto. */
     fun lock(profileId: Long, methods: List<ExitMethod>, newPin: String): String? {
-        if (repository.isLocked(profileId)) return ChangeGuard.PROFILE_LOCKED
-        ProfileLocks.invalidReason(methods)?.let { return it }
-        if (ExitMethod.Partner in methods && !guard.partnerLinked) return "Para que tu compañero lo apruebe, primero vincúlalo en Protección."
+        if (repository.isLocked(profileId)) return guard.profileLockedText
+        ProfileLocks.invalidReason(methods)?.let { return lockInvalidText(resources, it) }
+        if (ExitMethod.Partner in methods && !guard.partnerLinked) return resources.getString(R.string.lock_error_partner)
         if (ExitMethod.Pin in methods && !strict.hasPin) {
-            if (!StrictRepository.isValidPin(newPin)) return "Define un PIN de 4 a 8 dígitos."
+            if (!StrictRepository.isValidPin(newPin)) return resources.getString(R.string.lock_error_pin)
             strict.setPin(newPin)
         }
         repository.lock(profileId, ProfileLock(methods))

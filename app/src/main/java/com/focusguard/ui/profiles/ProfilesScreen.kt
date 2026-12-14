@@ -1,5 +1,9 @@
 package com.focusguard.ui.profiles
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
@@ -47,31 +51,34 @@ internal fun ProfilesContent(
     onTemplates: () -> Unit,
     onUnlockAll: () -> Unit,
 ) {
-    FgScreen("Perfiles", large = true, snackbar = snackbar, actions = { FgTextAction("Nuevo", onNew, enabled = !locked) }) {
+    val res = LocalContext.current.resources
+    val newLabel = stringResource(R.string.profiles_new)
+    FgScreen(stringResource(R.string.profiles_title), large = true, snackbar = snackbar, actions = { FgTextAction(newLabel, onNew, enabled = !locked) }) {
         if (profiles.isEmpty()) {
             item {
                 EmptyState(
-                    title = "Aún no tienes perfiles",
-                    body = "Un perfil dice qué apps y webs bloquear y cuándo. Crea el primero en menos de un minuto.",
-                    actionLabel = "Crear mi primer perfil",
+                    title = stringResource(R.string.profiles_empty_title),
+                    body = stringResource(R.string.profiles_empty_body),
+                    actionLabel = stringResource(R.string.profiles_empty_action),
                     onAction = onNew,
                 )
             }
         } else {
             item {
-                FgGroup(footer = if (locked) "El modo estricto está activo: puedes ver los perfiles, pero no cambiarlos ni apagarlos." else null) {
+                FgGroup(footer = if (locked) stringResource(R.string.profiles_locked_footer) else null) {
                     profiles.forEach { profile ->
                         FgRow(
                             "${profile.emoji} ${profile.title}".trim(),
-                            subtitle = profileLine(profile),
+                            subtitle = profileLine(res, profile),
                             titleColor = if (profile.enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                             onClick = { onOpen(profile.id) },
                             trailing = {
+                                val toggle = stringResource(R.string.profiles_toggle, profile.title)
                                 Switch(
                                     checked = profile.enabled,
                                     onCheckedChange = { onToggle(profile.id, it) },
                                     enabled = !(locked && profile.enabled),
-                                    modifier = Modifier.semantics { contentDescription = "Activar ${profile.title}" },
+                                    modifier = Modifier.semantics { contentDescription = toggle },
                                 )
                             },
                         )
@@ -81,17 +88,17 @@ internal fun ProfilesContent(
         }
         item {
             FgGroup {
-                FgRow("Plantillas", subtitle = "Redes, vídeo, juegos, descanso nocturno…", icon = FgIcons.Apps, iconColor = MaterialTheme.colorScheme.secondary, onClick = onTemplates)
-                FgRow("Quitar bloqueos", subtitle = "Pide apagar todos los perfiles", icon = FgIcons.Lock, iconColor = MaterialTheme.colorScheme.outline, onClick = onUnlockAll)
+                FgRow(stringResource(R.string.profiles_templates), subtitle = stringResource(R.string.profiles_templates_hint), icon = FgIcons.Apps, iconColor = MaterialTheme.colorScheme.secondary, onClick = onTemplates)
+                FgRow(stringResource(R.string.profiles_unlock_all), subtitle = stringResource(R.string.profiles_unlock_all_hint), icon = FgIcons.Lock, iconColor = MaterialTheme.colorScheme.outline, onClick = onUnlockAll)
             }
         }
     }
 }
 
 /** Una línea que dice cuándo actúa el perfil y sobre qué. */
-internal fun profileLine(profile: Profile): String {
-    val conditions = conditionsSummary(profile)
+internal fun profileLine(res: Resources, profile: Profile): String {
+    val conditions = conditionsSummary(res, profile)
     // «Siempre activo» engañaría si el perfil depende de una red, del cargador o de un lugar.
-    val schedule = if (profile.intervals.isNotEmpty() || conditions == null) scheduleSummary(profile.intervals) else null
-    return listOfNotNull(schedule, conditions, limitSummary(profile.limit), contentSummary(profile)).joinToString(" · ")
+    val schedule = if (profile.intervals.isNotEmpty() || conditions == null) scheduleSummary(res, profile.intervals) else null
+    return listOfNotNull(schedule, conditions, limitSummary(res, profile.limit), contentSummary(res, profile)).joinToString(" · ")
 }

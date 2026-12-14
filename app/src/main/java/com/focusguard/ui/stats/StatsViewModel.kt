@@ -18,6 +18,7 @@ import com.focusguard.decision.BlockStats
 import com.focusguard.decision.DayInsight
 import com.focusguard.decision.DayUsageDetail
 import com.focusguard.decision.Insights
+import com.focusguard.ui.targetName
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -96,7 +97,7 @@ class StatsViewModel(
                     topBlocked = BlockStats.topTargets(events, 5).map { (target, count) ->
                         val label = context.appLabel(target)
                         // Solo una app tiene icono: si el nombre no se resolvió, el objetivo es un dominio.
-                        BlockedTarget(label, count, target.takeIf { label != target })
+                        BlockedTarget(targetName(context.resources, target).takeIf { it != target } ?: label, count, target.takeIf { label != target })
                     },
                     days = days,
                     day = shown,

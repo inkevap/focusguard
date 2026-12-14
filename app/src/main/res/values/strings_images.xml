@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="images_title">Image detection</string>
+    <string name="images_prep_done">Turned on</string>
+    <string name="images_prep_already">Already on</string>
+    <string name="images_prep_failed">Do it by hand</string>
+    <string name="images_page_alerts">Suggestive content alerts</string>
+    <string name="images_page_vigilance">Watch after explicit content</string>
+    <string name="images_page_adaptive">Dynamic mode</string>
+    <string name="images_page_counters">Counters</string>
+    <string name="images_needs_android">Needs Android 11 or later.</string>
+    <string name="images_footer">Experimental. When you open an app or website the screen is captured as often as possible for %1$d minutes, then less and less often (up to %2$d seconds) while everything looks safe. Two models on this phone (GantMan and NudeNet) score it. Explicit content is blocked; suggestive content sends a notification offering to block it. No image is saved and nothing leaves the phone.</string>
+    <string name="images_detect">Detect images</string>
+    <string name="images_detect_hint">Off by default. Turning it off asks your partner’s approval if you have one, and isn’t possible in strict mode.</string>
+    <string name="images_private_footer">Private (incognito) tabs protect the screen and captures come out black: detection can’t check them. With this on, a browser in a private tab is blocked. Only acts with detection on and only in browsers. Turning it off asks your partner’s approval if you have one, and isn’t possible in strict mode.</string>
+    <string name="images_block_private">Block private tabs</string>
+    <string name="images_on_by_default">On by default.</string>
+    <string name="images_prepare_footer">Chrome, Brave and Edge can allow captures of private tabs with the “Incognito Screenshot” option. The assistant opens each browser, sets it to Enabled and restarts it; don’t touch the screen while it works. By hand: type chrome://flags in the bar, search “screenshot”, set “Incognito Screenshot” to Enabled and tap Relaunch (first turn off “Block private tabs”, which closes that page). Samsung Internet and Firefox lack the option: their private tabs stay blocked.</string>
+    <string name="images_preparing">Preparing browsers…</string>
+    <string name="images_prepare">Prepare browsers</string>
+    <string name="images_prepare_hint">Uses the accessibility permission to tap for you.</string>
+    <string name="images_no_nudenet">NudeNet isn’t in this version: only GantMan scores, which is less accurate.</string>
+    <string name="images_no_model">The model is missing: it isn’t included in this version.</string>
+    <string name="images_alerts_value">One every %1$d min</string>
+    <string name="images_attempts_value">%1$d attempts</string>
+    <string name="images_sum_rhythm">Now: one capture every %1$s s (%2$s)</string>
+    <string name="images_sum_vigilance">Watch active: %1$d min left</string>
+    <string name="images_sum_adaptive">Dynamic mode: level %1$d (%2$d blocks in the period) · sensitivity applied: %3$s</string>
+    <string name="images_sum_attempts">Attempts: %1$d · scored: %2$d</string>
+    <string name="images_sum_skipped">Skipped: %1$d · unchanged: %2$d · failed: %3$d</string>
+    <string name="images_sum_last_error">(last error %1$s)</string>
+    <string name="images_sum_timing">Capture: %1$d ms average · model: %2$d ms average, %3$d ms max</string>
+    <string name="images_sum_found">Explicit: %1$d · suggestive: %2$d · doubtful: %3$d</string>
+    <string name="images_sum_blocked">Blocks: %1$d · alerts sent: %2$d</string>
+    <string name="images_sum_buckets">Scores by band (0 to 1): %1$s</string>
+    <string name="images_risk_low">browser, less often</string>
+    <string name="images_risk_normal">normal pace</string>
+    <string name="images_risk_high">social or video, more often</string>
+    <string name="images_reset">Reset counters</string>
+    <string name="images_sensitivity_header">Sensitivity: %1$s</string>
+    <string name="images_sensitivity_footer">More sensitivity flags more, but also raises more false alarms. Raising it is free; lowering it asks your partner’s approval if you have one, and isn’t possible in strict mode. Values are provisional.</string>
+    <string name="images_sensitivity_description">Image detection sensitivity</string>
+    <string name="images_alerts_header">At most one every…</string>
+    <string name="images_alerts_footer">If an alert already appeared in that time, no other one does. Explicit content is always blocked, without asking.</string>
+    <string name="images_vigilance_footer">If explicit content is detected, it’s probably a moment of urge: for a while, risky things are captured more often. Watching more is free; watching less asks your partner’s approval if you have one, and isn’t possible in strict mode.</string>
+    <string name="images_vigilance_switch">Watch more after explicit content</string>
+    <string name="images_vigilance_switch_hint">Renews every time something is detected.</string>
+    <string name="images_vigilance_duration">How long it lasts</string>
+    <string name="images_vigilance_intensity">How much more often</string>
+    <string name="images_intensity_soft" formatted="false">Mild (30% more)</string>
+    <string name="images_intensity_medium">Medium (twice)</string>
+    <string name="images_intensity_high">High (three times)</string>
+    <string name="images_scope_header">What is watched more often</string>
+    <string name="images_scope_risky">Risky things: social, video and web</string>
+    <string name="images_scope_all">Everything</string>
+    <string name="images_after_suggestive">Also after suggestive content</string>
+    <string name="images_after_suggestive_hint">By default only after explicit content.</string>
+    <string name="images_adaptive_footer" formatted="false">The more often explicit content is blocked in the period, the higher the alert level: 1 block, level 1; 3, level 2; 6, level 3. Each level captures 20% more often, lengthens the cooldown by 50% and raises sensitivity one step. It drops by itself after time without incidents. Adapting more is free; adapting less asks your partner’s approval if you have one, and isn’t possible in strict mode.</string>
+    <string name="images_adaptive_switch">Adapt to my behavior</string>
+    <string name="images_adaptive_switch_hint">Shown in the counters as “Dynamic mode: level N”.</string>
+    <string name="images_adaptive_window">How long a block counts</string>
+    <string name="images_adaptive_max">Highest level it can reach</string>
+    <string name="images_level">Level %1$d</string>
+    <plurals name="images_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+</resources>

@@ -1,5 +1,6 @@
 package com.focusguard.dns
 
+import com.focusguard.R
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -80,7 +81,7 @@ class DnsVpnService : VpnService(), KoinComponent {
     private suspend fun run() {
         val config = filter.config()
         if (config == null) {
-            filter.setStatus(DnsStatus.Error("No hay resolvedor DNS: entra en tu cuenta para configurarlo."))
+            filter.setStatus(DnsStatus.Error(getString(R.string.dns_error_no_resolver)))
             stopSelf()
             return
         }
@@ -94,7 +95,7 @@ class DnsVpnService : VpnService(), KoinComponent {
             null
         }
         if (established == null) {
-            filter.setStatus(DnsStatus.Error("Falta el permiso de VPN."))
+            filter.setStatus(DnsStatus.Error(getString(R.string.dns_error_no_permission)))
             stopSelf()
             return
         }
@@ -244,7 +245,7 @@ class DnsVpnService : VpnService(), KoinComponent {
         val since = failOpenSinceMs ?: nowMs.also { failOpenSinceMs = it }
         if (!failOpenReported && nowMs - since >= FAIL_OPEN_ALERT_MS) {
             failOpenReported = true
-            partnerEvents.record(PartnerEventType.PROTECTION_OFF, "filtro DNS sin resolvedor")
+            partnerEvents.record(PartnerEventType.PROTECTION_OFF, "dns_no_resolver")
         }
     }
 
@@ -258,7 +259,7 @@ class DnsVpnService : VpnService(), KoinComponent {
     /** El usuario (u otra VPN) quitó esta VPN: sin ella el filtro no funciona, y el compañero lo sabe. */
     override fun onRevoke() {
         stopSession()
-        partnerEvents.record(PartnerEventType.PROTECTION_OFF, "filtro DNS")
+        partnerEvents.record(PartnerEventType.PROTECTION_OFF, "dns")
         stopSelf()
     }
 

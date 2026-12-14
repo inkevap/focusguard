@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perm_accessibility">Accessibilité</string>
+    <string name="perm_accessibility_why">Pour savoir quelle appli ou quel site vous ouvrez et le bloquer. Trouvez FocusGuard dans la liste et activez-le.</string>
+    <string name="perm_activate">Activer</string>
+    <string name="perm_usage">Accès aux données d’usage</string>
+    <string name="perm_usage_why">Pour mesurer l’usage de chaque appli et épauler la détection.</string>
+    <string name="perm_grant">Donner l’accès</string>
+    <string name="perm_overlay">Superposition aux autres applis</string>
+    <string name="perm_overlay_why">Pour afficher l’écran de blocage par-dessus ce qui est bloqué.</string>
+    <string name="perm_allow">Autoriser</string>
+    <string name="perm_battery">Batterie sans restriction</string>
+    <string name="perm_battery_why">Empêche le système d’arrêter FocusGuard en arrière-plan.</string>
+    <string name="perm_battery_action">Retirer la limite</string>
+    <string name="perm_admin">Administrateur de l’appareil</string>
+    <string name="perm_admin_why">Empêche de désinstaller FocusGuard sans le désactiver d’abord.</string>
+    <string name="perm_location">Position</string>
+    <string name="perm_location_why">Pour les profils activés par un réseau Wi-Fi ou un lieu. La position ne quitte pas le téléphone.</string>
+    <string name="perm_bluetooth">Bluetooth</string>
+    <string name="perm_bluetooth_why">Pour les profils activés par des écouteurs, la voiture ou un autre appareil Bluetooth connecté. Seul son nom est lu et il ne quitte pas le téléphone.</string>
+    <string name="perm_notifications">Accès aux notifications</string>
+    <string name="perm_notifications_why">Facultatif. Pour retirer les notifications des applis bloquées et les garder sur le téléphone, et masquer l’avis d’arrière-plan.</string>
+    <string name="perm_background_location">Position en permanence</string>
+    <string name="perm_background_location_why">Pour qu’un profil par lieu fonctionne appli fermée. Dans Autorisations &gt; Position, choisissez « Toujours autoriser ».</string>
+    <string name="perm_open_settings">Ouvrir les réglages</string>
+    <string name="perm_all_ready">Tout est prêt : FocusGuard peut bloquer.</string>
+    <string name="perm_header">Android vous demande de les activer. Chacune ouvre ses réglages et la vérification se fait au retour.</string>
+    <string name="perm_required">Nécessaires</string>
+    <string name="perm_recommended">Recommandées</string>
+    <string name="perm_autostart">Démarrage automatique</string>
+    <string name="perm_autostart_why">Xiaomi, Huawei, Oppo et d’autres l’exigent pour que FocusGuard reprenne après un redémarrage. Android ne peut pas le vérifier : ouvrez et activez-le s’il existe.</string>
+    <string name="perm_open_app_settings">Ouvrir les réglages de l’appli</string>
+    <string name="perm_granted">Accordée</string>
+    <string name="perm_missing">Manquante</string>
+</resources>

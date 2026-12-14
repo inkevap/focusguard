@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals_title">Aprovações</string>
+    <string name="approvals_empty">Nenhuma solicitação pendente. Quando pedir para desligar algo que precisa de aprovação, aparecerá aqui.</string>
+    <string name="approvals_pending">Solicitações pendentes (%1$d)</string>
+    <string name="approvals_mode_header">Como se aprova desligar algo</string>
+    <string name="approvals_mode_footer">Desligar o bloqueio adulto, desligar ou apagar um perfil ou tirar itens de uma lista pede aprovação. Adicionar ou endurecer é livre.</string>
+    <string name="approvals_invite_hint">Para um parceiro aprovar, convide-o em Conta.</string>
+    <string name="approvals_ready">Pronto para aplicar.</string>
+    <string name="approvals_available_in">Disponível em %1$s</string>
+    <string name="approvals_send_in_short">Será enviado ao parceiro em %1$s</string>
+    <string name="approvals_send_in">Primeiro é preciso esperar: o e-mail será enviado ao parceiro em %1$s.</string>
+    <string name="approvals_waiting">Aguardando a resposta do seu parceiro.</string>
+    <string name="approvals_waiting_sent">Ele recebeu um e-mail.</string>
+    <string name="approvals_not_sent">Ainda não foi enviado ao parceiro.</string>
+    <string name="approvals_will_send">Será enviado assim que houver conexão.</string>
+    <string name="approvals_rejected">Seu parceiro recusou.</string>
+    <string name="approvals_expired">Expirou sem resposta. Você pode pedir de novo.</string>
+    <string name="approvals_steps">Passos: %1$d de %2$d</string>
+    <string name="approvals_need_text_short">Falta digitar o texto</string>
+    <string name="approvals_need_text">Digite à mão este texto, igual ao que aparece:</string>
+    <string name="approvals_cancel_title">Cancelar esta solicitação?</string>
+    <string name="approvals_cancel_text">Seu parceiro não poderá mais aprovar (o link do e-mail deixará de valer). Se ainda quiser a mudança, terá que pedir de novo.</string>
+    <string name="approvals_cancel_request">Cancelar solicitação</string>
+    <string name="approvals_keep">Manter</string>
+    <string name="approvals_requested_at">Pedida em %1$s · expira em %2$s</string>
+    <string name="approvals_ask_again">Pedir de novo</string>
+    <string name="approvals_remove">Remover</string>
+    <string name="approvals_apply">Aplicar</string>
+    <string name="approvals_no_step_counter">Este telefone não tem contador de passos. Escolha outro modo.</string>
+    <string name="approvals_allow_steps">Permitir contar passos</string>
+    <string name="approvals_applied">Aplicado.</string>
+    <string name="approvals_applied_list">Aplicado: %1$s.</string>
+    <string name="approvals_cancel_offline">Sem conexão: não foi possível cancelar. Seu parceiro ainda poderia aprovar; tente de novo com conexão.</string>
+    <string name="approvals_cancelled">Solicitação cancelada. Seu parceiro não pode mais aprovar.</string>
+    <string name="approvals_invite_first">Primeiro convide um parceiro e espere ele aceitar (Conta).</string>
+    <string name="approvals_mode_change_requested">Solicitação criada: mudar o modo de aprovação também precisa de aprovação.</string>
+</resources>

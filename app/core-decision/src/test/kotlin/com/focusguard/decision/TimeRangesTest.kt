@@ -34,10 +34,10 @@ class TimeRangesTest {
         assertEquals(24 * 60, TimeRanges.lengthMinutes(8 * 60, 8 * 60))
     }
 
-    @Test fun lasDescripcionesDicenCuantoDuranYSiSiguenAlDiaSiguiente() {
-        assertEquals("De 09:00 a 17:00 · 8 h", TimeRanges.describe(9 * 60, 17 * 60))
-        assertEquals("De 23:00 a 07:00 · 8 h · sigue al día siguiente", TimeRanges.describe(23 * 60, 7 * 60))
-        assertEquals("De 09:00 a 09:45 · 45 min", TimeRanges.describe(9 * 60, 9 * 60 + 45))
-        assertEquals("De 09:00 a 10:30 · 1 h 30 min", TimeRanges.describe(9 * 60, 10 * 60 + 30))
+    @Test fun laDuracionCuentaElCruceDeMedianoche() {
+        assertEquals(8 * 60, TimeRanges.lengthMinutes(9 * 60, 17 * 60))
+        assertEquals(8 * 60, TimeRanges.lengthMinutes(23 * 60, 7 * 60))
+        assertEquals(45, TimeRanges.lengthMinutes(9 * 60, 9 * 60 + 45))
+        assertEquals(90, TimeRanges.lengthMinutes(9 * 60, 10 * 60 + 30))
     }
 }

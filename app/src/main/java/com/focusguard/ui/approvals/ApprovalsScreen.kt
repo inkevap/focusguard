@@ -1,5 +1,7 @@
 package com.focusguard.ui.approvals
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -23,7 +25,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.focusguard.data.PartnerState
-import com.focusguard.decision.Approvals
 import com.focusguard.model.ApprovalMode
 import com.focusguard.model.ApprovalRequest
 import com.focusguard.model.ApprovalStatus
@@ -42,6 +43,7 @@ import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.components.rememberMessageSnackbar
 import com.focusguard.ui.formatLocal
 import com.focusguard.ui.formatRemaining
+import com.focusguard.ui.approvalText
 import com.focusguard.ui.hint
 import com.focusguard.ui.label
 import com.focusguard.ui.profiles.GroupStack
@@ -91,15 +93,15 @@ fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, onHelp: (
         page = open?.id,
         onBack = { openId = null },
         root = {
-            FgScreen("Aprobaciones", onBack = onBack, snackbar = snackbar, actions = { HelpAction(onHelp) }) {
+            FgScreen(stringResource(R.string.approvals_title), onBack = onBack, snackbar = snackbar, actions = { HelpAction(onHelp) }) {
                 item {
                     if (pending.isEmpty()) {
-                        FgNote("No tienes ninguna solicitud pendiente. Cuando pidas apagar algo que necesita aprobación, aparecerá aquí.")
+                        FgNote(stringResource(R.string.approvals_empty))
                     } else {
-                        FgGroup(header = "Solicitudes pendientes (${pending.size})") {
+                        FgGroup(header = stringResource(R.string.approvals_pending, pending.size)) {
                             pending.forEach { request ->
                                 FgRow(
-                                    Approvals.describe(request.actionKey),
+                                    approvalText(LocalContext.current.resources, request.actionKey),
                                     subtitle = statusText(viewModel.status(request, "", now), now, short = true),
                                     onClick = { openId = request.id },
                                 )
@@ -114,9 +116,9 @@ fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, onHelp: (
                         options = choices.map { Triple(it, it.label(), it.hint()) },
                         selected = mode,
                         onSelect = viewModel::changeMode,
-                        header = "Cómo se aprueba apagar algo",
-                        footer = "Apagar el bloqueo adulto, apagar o borrar un perfil o quitar cosas de una lista pide una aprobación. Añadir o endurecer es libre." +
-                            if (partner !is PartnerState.Active) " Para que te apruebe un compañero, invítale desde Cuenta." else "",
+                        header = stringResource(R.string.approvals_mode_header),
+                        footer = stringResource(R.string.approvals_mode_footer) +
+                            if (partner !is PartnerState.Active) " " + stringResource(R.string.approvals_invite_hint) else "",
                     )
                 }
             }
@@ -129,19 +131,22 @@ fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, onHelp: (
 }
 
 /** Lo que se sabe de la solicitud según su estado. [short] es la versión de una línea para la lista. */
+@Composable
 private fun statusText(status: ApprovalStatus, now: Instant, short: Boolean = false): String = when (status) {
-    ApprovalStatus.Ready -> "Listo para aplicar."
-    is ApprovalStatus.WaitingUntil -> "Disponible en ${formatRemaining(Duration.between(now, status.at), alwaysHours = true)}"
+    ApprovalStatus.Ready -> stringResource(R.string.approvals_ready)
+    is ApprovalStatus.WaitingUntil -> stringResource(R.string.approvals_available_in, formatRemaining(Duration.between(now, status.at), alwaysHours = true))
     is ApprovalStatus.HoldingBeforePartner ->
-        if (short) "Se enviará a tu compañero en ${formatRemaining(Duration.between(now, status.at), alwaysHours = true)}"
-        else "Primero toca esperar: a tu compañero se le enviará el correo dentro de ${formatRemaining(Duration.between(now, status.at), alwaysHours = true)}."
+        stringResource(
+            if (short) R.string.approvals_send_in_short else R.string.approvals_send_in,
+            formatRemaining(Duration.between(now, status.at), alwaysHours = true),
+        )
     is ApprovalStatus.WaitingPartner ->
-        if (status.sent) "Esperando la respuesta de tu compañero." + if (short) "" else " Le ha llegado un correo."
-        else "Aún no se ha enviado a tu compañero." + if (short) "" else " Se enviará en cuanto haya conexión."
-    ApprovalStatus.PartnerRejected -> "Tu compañero lo rechazó."
-    ApprovalStatus.PartnerExpired -> "Caducó sin respuesta. Puedes pedirlo otra vez."
-    is ApprovalStatus.Walking -> "Pasos: ${status.done} de ${status.needed}"
-    ApprovalStatus.NeedPhrase -> if (short) "Falta escribir el texto" else "Escribe a mano este texto, igual que aparece:"
+        if (status.sent) stringResource(R.string.approvals_waiting) + if (short) "" else " " + stringResource(R.string.approvals_waiting_sent)
+        else stringResource(R.string.approvals_not_sent) + if (short) "" else " " + stringResource(R.string.approvals_will_send)
+    ApprovalStatus.PartnerRejected -> stringResource(R.string.approvals_rejected)
+    ApprovalStatus.PartnerExpired -> stringResource(R.string.approvals_expired)
+    is ApprovalStatus.Walking -> stringResource(R.string.approvals_steps, status.done, status.needed)
+    ApprovalStatus.NeedPhrase -> stringResource(if (short) R.string.approvals_need_text_short else R.string.approvals_need_text)
 }
 
 @Composable
@@ -160,24 +165,24 @@ private fun RequestPage(
     if (confirmCancel) {
         AlertDialog(
             onDismissRequest = { confirmCancel = false },
-            title = { Text("¿Cancelar esta solicitud?") },
-            text = { Text("Tu compañero ya no podrá aprobarla (el enlace de su correo dejará de valer). Si aún quieres el cambio, tendrás que pedirlo otra vez.") },
-            confirmButton = { TextButton(onClick = { confirmCancel = false; viewModel.cancel(request) }) { Text("Cancelar solicitud") } },
-            dismissButton = { TextButton(onClick = { confirmCancel = false }) { Text("Mantenerla") } },
+            title = { Text(stringResource(R.string.approvals_cancel_title)) },
+            text = { Text(stringResource(R.string.approvals_cancel_text)) },
+            confirmButton = { TextButton(onClick = { confirmCancel = false; viewModel.cancel(request) }) { Text(stringResource(R.string.approvals_cancel_request)) } },
+            dismissButton = { TextButton(onClick = { confirmCancel = false }) { Text(stringResource(R.string.approvals_keep)) } },
         )
     }
 
-    FgScreen(Approvals.describe(request.actionKey), onBack = onBack, snackbar = snackbar) {
+    FgScreen(approvalText(LocalContext.current.resources, request.actionKey), onBack = onBack, snackbar = snackbar) {
         item {
             GroupStack {
                 if (request.mode == ApprovalMode.PARTNER) {
                     // Desde cuándo espera y hasta cuándo vale: una solicitud al compañero caduca a las 48 horas.
-                    FgNote("Pedida el ${formatLocal(request.createdAt, withDay = true)} · caduca el ${formatLocal((request.sendAfter ?: request.createdAt).plus(Duration.ofHours(48)), withDay = true)}")
+                    FgNote(stringResource(R.string.approvals_requested_at, formatLocal(request.createdAt, withDay = true), formatLocal((request.sendAfter ?: request.createdAt).plus(Duration.ofHours(48)), withDay = true)))
                 }
                 FgNote(statusText(status, now))
                 if (status is ApprovalStatus.Walking) StepsPermission(viewModel)
                 if (status == ApprovalStatus.NeedPhrase) {
-                    FgGroup { FgCell { Text(Approvals.phrase(request.phraseIndex), style = MaterialTheme.typography.bodyLarge) } }
+                    FgGroup { FgCell { Text(viewModel.phrase(request), style = MaterialTheme.typography.bodyLarge) } }
                 }
                 if (request.mode == ApprovalMode.LONG_PHRASE) {
                     FgGroup { FgCell { HandTypedField(typed, { typed = it }) } }
@@ -185,14 +190,14 @@ private fun RequestPage(
                 FgGroup {
                     when {
                         // Esperando al compañero no hay nada que aplicar: solo se puede cancelar (con confirmación).
-                        waiting -> FgActionRow("Cancelar solicitud", { confirmCancel = true }, danger = true)
+                        waiting -> FgActionRow(stringResource(R.string.approvals_cancel_request), { confirmCancel = true }, danger = true)
                         status == ApprovalStatus.PartnerExpired || status == ApprovalStatus.PartnerRejected -> {
-                            FgActionRow("Pedir otra vez", { viewModel.askAgain(request) })
-                            FgActionRow("Quitar", { viewModel.cancel(request) }, danger = true)
+                            FgActionRow(stringResource(R.string.approvals_ask_again), { viewModel.askAgain(request) })
+                            FgActionRow(stringResource(R.string.approvals_remove), { viewModel.cancel(request) }, danger = true)
                         }
                         else -> {
-                            FgActionRow("Aplicar", { viewModel.apply(request, typed) }, enabled = status == ApprovalStatus.Ready)
-                            FgActionRow("Cancelar", { viewModel.cancel(request) }, danger = true)
+                            FgActionRow(stringResource(R.string.approvals_apply), { viewModel.apply(request, typed) }, enabled = status == ApprovalStatus.Ready)
+                            FgActionRow(stringResource(R.string.common_cancel), { viewModel.cancel(request) }, danger = true)
                         }
                     }
                 }
@@ -208,8 +213,8 @@ private fun StepsPermission(viewModel: ApprovalsViewModel) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { viewModel.refreshSteps() }
     if (!viewModel.stepsAvailable) {
-        Text("Este teléfono no tiene contador de pasos. Elige otro modo.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.approvals_no_step_counter), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
     } else if (needsPermission) {
-        FgGroup { FgActionRow("Permitir contar pasos", { launcher.launch(Manifest.permission.ACTIVITY_RECOGNITION) }) }
+        FgGroup { FgActionRow(stringResource(R.string.approvals_allow_steps), { launcher.launch(Manifest.permission.ACTIVITY_RECOGNITION) }) }
     }
 }

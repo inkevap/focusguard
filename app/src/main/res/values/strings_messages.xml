@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_locked">Strict mode is on: this can’t be changed now.</string>
+    <string name="guard_panic">The panic block lasts until it ends.</string>
+    <string name="guard_no_early_end">You chose that this block only ends the way you said when you started it.</string>
+    <string name="guard_requested">Request created. Open it in Approvals to complete it.</string>
+    <string name="guard_requested_partner">We’ve asked your partner. You’ll see the answer in Approvals.</string>
+    <string name="guard_requested_partner_wait">First you have to wait the time you chose in Approvals; then we’ll ask your partner by email.</string>
+    <string name="guard_ask_partner_again">Your partner now has to approve this change: cancel this request and ask again.</string>
+    <string name="guard_ignore_with_lock">A profile has a lock: remove it to ignore more apps.</string>
+    <string name="guard_profile_locked">This profile is locked: check its screen to see how or when the lock comes off.</string>
+    <string name="exec_incomplete">Incomplete request.</string>
+    <string name="exec_strict_gone">The request to leave strict mode no longer exists: ask again.</string>
+    <string name="exec_unlock_gone">The request to remove the lock no longer exists: ask again.</string>
+    <string name="exec_server_change_failed">Couldn’t change it: sign out and check the address.</string>
+    <string name="exec_profile_gone">The profile no longer exists.</string>
+    <string name="exec_pause_failed">Couldn’t pause: the profile no longer exists or the duration isn’t valid.</string>
+    <string name="exec_unknown">Unknown action.</string>
+    <string name="exec_cannot_restore">That day can no longer be restored.</string>
+    <string name="error_offline">No connection to the server. Try again.</string>
+    <string name="error_not_configured">The server address is missing.</string>
+    <string name="error_unexpected">The server sent something unexpected. Check the address.</string>
+    <string name="error_session">Your session expired. Sign in again.</string>
+    <string name="error_too_many">Too many attempts. Wait a while.</string>
+    <string name="error_server">The server had a problem. Try later.</string>
+    <string name="error_request">Couldn’t complete the request.</string>
+    <string name="error_not_registered">This phone isn’t registered in your account yet.</string>
+    <string name="error_not_sent">This request wasn’t sent to your partner.</string>
+    <string name="error_backup_too_large">The backup is too large to store on the server.</string>
+    <string name="error_restore_failed">Couldn’t restore the backup. Try again.</string>
+    <string name="error_sync_failed">Couldn’t sync. Try again.</string>
+    <string name="error_sync_busy">Another device is syncing. Try again in a moment.</string>
+    <string name="error_sync_invalid">The sync document isn’t valid.</string>
+    <string name="error_sync_too_big">There’s too much to sync.</string>
+    <string name="error_file_json">The file isn’t valid JSON</string>
+    <string name="error_file_version">Unsupported file version</string>
+    <string name="error_file_no_profiles">The file has no profiles</string>
+    <string name="error_file_profile">Profile %1$d isn’t valid</string>
+    <string name="error_file_write">Couldn’t open the file for writing</string>
+    <string name="error_file_open">Couldn’t open the file</string>
+    <string name="error_restore_strict">A backup can’t be restored while strict mode is on.</string>
+    <string name="dns_error_no_resolver">No DNS resolver: sign in to your account to set it up.</string>
+    <string name="dns_error_no_permission">VPN permission is missing.</string>
+    <string name="screen_date_time">Date and time</string>
+    <string name="pomodoro_focus">Focus %1$s/%2$s</string>
+    <string name="pomodoro_focus_text">Focus for %1$s minutes.</string>
+    <string name="pomodoro_break">Break</string>
+    <string name="pomodoro_break_text">Take %1$s minutes.</string>
+    <string name="pomodoro_done">Pomodoro finished</string>
+    <plurals name="pomodoro_done_text">
+        <item quantity="one">You completed %1$d session.</item>
+        <item quantity="other">You completed %1$d sessions.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="perm_accessibility">Accesibilidad</string>
+    <string name="perm_accessibility_why">Para saber qué app o web abres y poder bloquearla. Busca FocusGuard en la lista y actívalo.</string>
+    <string name="perm_activate">Activar</string>
+    <string name="perm_usage">Acceso de uso</string>
+    <string name="perm_usage_why">Para medir cuánto usas cada app y respaldar la detección.</string>
+    <string name="perm_grant">Dar acceso</string>
+    <string name="perm_overlay">Mostrar sobre otras apps</string>
+    <string name="perm_overlay_why">Para poner la pantalla de bloqueo encima de lo bloqueado.</string>
+    <string name="perm_allow">Permitir</string>
+    <string name="perm_battery">Batería sin restricciones</string>
+    <string name="perm_battery_why">Evita que el sistema detenga FocusGuard en segundo plano.</string>
+    <string name="perm_battery_action">Quitar límite</string>
+    <string name="perm_admin">Administrador del dispositivo</string>
+    <string name="perm_admin_why">Impide desinstalar FocusGuard sin desactivarlo antes.</string>
+    <string name="perm_location">Ubicación</string>
+    <string name="perm_location_why">Para perfiles que se activan con una red Wi-Fi o en un lugar. La posición no sale del teléfono.</string>
+    <string name="perm_bluetooth">Bluetooth</string>
+    <string name="perm_bluetooth_why">Para perfiles que se activan con unos auriculares, el coche u otro dispositivo Bluetooth conectado. Solo se lee el nombre de lo conectado y no sale del teléfono.</string>
+    <string name="perm_notifications">Acceso a las notificaciones</string>
+    <string name="perm_notifications_why">Opcional. Para quitar las notificaciones de las apps bloqueadas y guardarlas en el teléfono, y esconder el aviso de segundo plano.</string>
+    <string name="perm_background_location">Ubicación siempre</string>
+    <string name="perm_background_location_why">Para que un perfil por lugar funcione con la app cerrada. En Permisos &gt; Ubicación, elige \"Permitir todo el tiempo\".</string>
+    <string name="perm_open_settings">Abrir ajustes</string>
+    <string name="perm_all_ready">Todo listo: FocusGuard ya puede bloquear.</string>
+    <string name="perm_header">Android pide que los actives tú. Cada uno abre su pantalla de ajustes y, al volver, se comprueba solo.</string>
+    <string name="perm_required">Necesarios</string>
+    <string name="perm_recommended">Recomendados</string>
+    <string name="perm_autostart">Inicio automático</string>
+    <string name="perm_autostart_why">Xiaomi, Huawei, Oppo y otras marcas lo exigen para que FocusGuard vuelva a funcionar tras reiniciar. Android no deja comprobarlo: ábrelo y actívalo si existe.</string>
+    <string name="perm_open_app_settings">Abrir ajustes de la app</string>
+    <string name="perm_granted">Concedido</string>
+    <string name="perm_missing">Falta</string>
+</resources>

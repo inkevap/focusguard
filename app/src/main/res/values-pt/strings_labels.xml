@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mode_none">Sem aprovação</string>
+    <string name="mode_delay_24">Esperar 24 horas</string>
+    <string name="mode_delay_72">Esperar 72 horas</string>
+    <string name="mode_phrase">Escrever uma frase longa</string>
+    <string name="mode_steps">Andar %1$s passos</string>
+    <string name="mode_partner">Meu parceiro aprova</string>
+    <string name="mode_none_hint">Desligar é imediato.</string>
+    <string name="mode_delay_24_hint">Você pede para desligar e vale depois de um dia.</string>
+    <string name="mode_delay_72_hint">Igual, mas três dias.</string>
+    <string name="mode_phrase_hint">Copie à mão; não dá para colar.</string>
+    <string name="mode_steps_hint">Com o celular com você.</string>
+    <string name="mode_partner_hint">Seu parceiro recebe um e-mail e aprova ou recusa. Expira em 48 horas.</string>
+    <string name="strict_state_inactive">Desativado</string>
+    <string name="strict_state_waiting">Em espera, fora do horário</string>
+    <string name="strict_state_active">Ativo agora</string>
+    <string name="strict_state_paused">Em pausa</string>
+</resources>

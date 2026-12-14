@@ -1,5 +1,9 @@
 package com.focusguard.ui.help
 
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -25,24 +29,26 @@ import com.focusguard.ui.components.SubPageHost
 @Composable
 fun HelpScreen(onBack: () -> Unit, onOpen: (route: String) -> Unit, topicId: String? = null) {
     var query by rememberSaveable { mutableStateOf("") }
-    var openId by rememberSaveable { mutableStateOf(topicId?.takeIf { HelpTopics.byId(it) != null }) }
+    var openId by rememberSaveable { mutableStateOf(topicId?.takeIf { HelpTopics.exists(it) }) }
     // Si se llegó desde otra pantalla a una ficha concreta, volver sale de la ayuda en vez de ir a la lista.
     var direct by rememberSaveable { mutableStateOf(openId != null) }
-    val topics = remember(query) { HelpTopics.search(query) }
+    val res = LocalContext.current.resources
+    val all = remember(res) { HelpTopics.all(res) }
+    val topics = remember(query, all) { HelpTopics.search(query, all) }
     val back = { if (direct) onBack() else openId = null }
 
     SubPageHost(
         page = openId,
         onBack = back,
         root = {
-            FgScreen("Ayuda", onBack = onBack) {
+            FgScreen(stringResource(R.string.help_screen_title), onBack = onBack) {
                 item {
                     FgGroup {
                         FgCell {
                             OutlinedTextField(
                                 value = query,
                                 onValueChange = { query = it },
-                                label = { Text("Buscar en la ayuda") },
+                                label = { Text(stringResource(R.string.help_screen_search)) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -50,10 +56,10 @@ fun HelpScreen(onBack: () -> Unit, onOpen: (route: String) -> Unit, topicId: Str
                     }
                 }
                 if (topics.isEmpty()) {
-                    item { FgNote("No hay nada con esas palabras. Prueba con otras más cortas, por ejemplo «horario» o «compañero».", Modifier.padding(horizontal = 16.dp)) }
+                    item { FgNote(stringResource(R.string.help_screen_empty), Modifier.padding(horizontal = 16.dp)) }
                 } else {
                     item {
-                        FgGroup(footer = if (query.isBlank()) "${HelpTopics.all.size} temas en total." else null) {
+                        FgGroup(footer = if (query.isBlank()) pluralStringResource(R.plurals.help_screen_total, all.size, all.size) else null) {
                             topics.forEach { topic -> FgRow(topic.title, onClick = { direct = false; openId = topic.id }) }
                         }
                     }
@@ -61,7 +67,7 @@ fun HelpScreen(onBack: () -> Unit, onOpen: (route: String) -> Unit, topicId: Str
             }
         },
         sub = { id ->
-            val topic = HelpTopics.byId(id)
+            val topic = all.firstOrNull { it.id == id }
             if (topic != null) TopicPage(topic, onBack = back, onOpen = onOpen)
         },
     )
@@ -71,14 +77,14 @@ fun HelpScreen(onBack: () -> Unit, onOpen: (route: String) -> Unit, topicId: Str
 private fun TopicPage(topic: HelpTopic, onBack: () -> Unit, onOpen: (String) -> Unit) {
     FgScreen(topic.title, onBack = onBack) {
         item { FgGroup { FgCell { Text(topic.summary, style = MaterialTheme.typography.bodyLarge) } } }
-        item { FgGroup(header = "Por ejemplo") { FgCell { Text(topic.example, style = MaterialTheme.typography.bodyMedium) } } }
+        item { FgGroup(header = stringResource(R.string.help_screen_example)) { FgCell { Text(topic.example, style = MaterialTheme.typography.bodyMedium) } } }
         if (topic.notes.isNotEmpty()) {
             item {
-                FgGroup(header = "Ten en cuenta") {
+                FgGroup(header = stringResource(R.string.help_screen_notes)) {
                     topic.notes.forEach { FgCell { Text(it, style = MaterialTheme.typography.bodyMedium) } }
                 }
             }
         }
-        topic.route?.let { route -> item { FgGroup { FgActionRow("Abrir", { onOpen(route) }) } } }
+        topic.route?.let { route -> item { FgGroup { FgActionRow(stringResource(R.string.help_screen_open), { onOpen(route) }) } } }
     }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emergency_title">Desbloqueio de emergência</string>
+    <string name="emergency_back_to_app">Voltar ao meu app</string>
+    <string name="emergency_unavailable">Agora não dá</string>
+    <string name="emergency_strict">O modo estrito está ativo: não admite desbloqueios de emergência.</string>
+    <string name="emergency_panic">O bloqueio de pânico está em andamento. Dura até terminar.</string>
+    <string name="emergency_quota">Você já usou todos desta semana. Poderá pedir outro em %1$s.</string>
+    <string name="emergency_before">Antes de desbloquear</string>
+    <string name="emergency_before_body">Leva um minuto. Responda com calma: ninguém lê e não fica salvo. Restam %1$s de %2$s nesta semana e cada um dura %3$s min.</string>
+    <string name="emergency_why">Por que você bloqueou?</string>
+    <string name="emergency_why_hint">Pense no que levou você a colocar.</string>
+    <string name="emergency_gain">O que você ganha se aguentar?</string>
+    <string name="emergency_gain_hint">Um pouco mais de tempo, calma, algo que importa para você…</string>
+    <string name="emergency_feel">Como você vai se sentir se desbloquear agora?</string>
+    <string name="emergency_feel_hint">Daqui a pouco, você estará feliz com essa decisão?</string>
+    <string name="emergency_commitment_title">Seu compromisso</string>
+    <string name="emergency_commitment_hint">Escreva à mão este texto, igual ao que aparece:</string>
+    <string name="emergency_until_suffix">" (até as %1$s)"</string>
+    <string name="emergency_unlocked">Desbloqueado</string>
+    <string name="emergency_unlocked_body">Você tem %1$s minutos%2$s. Depois disso o bloqueio volta sozinho.</string>
+    <string name="emergency_answer">Sua resposta</string>
+    <string name="emergency_min_chars">Pelo menos %1$s letras</string>
+    <string name="emergency_breathe">Respire</string>
+    <string name="emergency_wait">Faltam %1$s s. Se não precisa mais, é só fechar esta tela.</string>
+    <string name="emergency_moment">Um momento…</string>
+</resources>

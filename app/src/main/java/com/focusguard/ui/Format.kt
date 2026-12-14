@@ -4,6 +4,8 @@ import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
 
 /** "5:03", o "1:05:03" con horas; [alwaysHours] las muestra aunque sean cero. */
 internal fun formatRemaining(duration: Duration, alwaysHours: Boolean = false): String {
@@ -11,8 +13,6 @@ internal fun formatRemaining(duration: Duration, alwaysHours: Boolean = false): 
     return if (alwaysHours || seconds >= 3600) "%d:%02d:%02d".format(seconds / 3600, seconds % 3600 / 60, seconds % 60)
     else "%d:%02d".format(seconds / 60, seconds % 60)
 }
-
-internal fun plural(count: Int, one: String, many: String) = if (count == 1) "1 $one" else "$count $many"
 
 /** Como "09:00", para los campos de hora. */
 internal fun formatMinutes(minutes: Int): String = "%02d:%02d".format(minutes / 60, minutes % 60)
@@ -44,14 +44,22 @@ internal fun formatLocal(instant: Instant, withDay: Boolean = false, zone: ZoneI
     return if (withDay) "${Days.word(local.dayOfWeek)} $time" else time
 }
 
-/** Nombres de los días en español, en tres tamaños: «Lun», «L» y «lunes». */
-internal object Days {
-    private val short = listOf("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom")
-    private val letters = listOf("L", "M", "X", "J", "V", "S", "D")
-    private val words = listOf("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
+/** Los idiomas traducidos; con cualquier otro los textos salen en inglés, y los nombres de los días también. */
+private val translated = setOf("en", "es", "pt", "fr")
 
-    fun short(day: DayOfWeek) = short[day.value - 1]
-    fun short(dayValue: Int) = short[dayValue - 1]
-    fun letter(day: DayOfWeek) = letters[day.value - 1]
-    fun word(day: DayOfWeek) = words[day.value - 1]
+internal fun appLocale(locale: Locale = Locale.getDefault()): Locale = if (locale.language in translated) locale else Locale.ENGLISH
+
+/** Nombres de los días en el idioma del teléfono, en tres tamaños: «Lun», «L» y «lunes». */
+internal object Days {
+    // Las iniciales van a mano: la forma estrecha no es la misma en todas las versiones de Android (en español, el miércoles es «X»).
+    private val letters = mapOf("en" to "MTWTFSS", "es" to "LMXJVSD", "pt" to "STQQSSD", "fr" to "LMMJVSD")
+
+    fun short(day: DayOfWeek): String {
+        val locale = appLocale()
+        return day.getDisplayName(TextStyle.SHORT, locale).removeSuffix(".").replaceFirstChar { it.titlecase(locale) }
+    }
+
+    fun short(dayValue: Int) = short(DayOfWeek.of(dayValue))
+    fun letter(day: DayOfWeek) = letters.getValue(appLocale().language)[day.value - 1].toString()
+    fun word(day: DayOfWeek): String = day.getDisplayName(TextStyle.FULL, appLocale())
 }

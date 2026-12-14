@@ -1,5 +1,6 @@
 package com.focusguard.data
 
+import com.focusguard.server.LocalError
 import com.focusguard.data.StrictRepository.Companion.toJson
 import com.focusguard.decision.BackupSettings
 import com.focusguard.decision.BackupSnapshot
@@ -40,11 +41,11 @@ internal object BackupJson {
 
     /** Lanza `IllegalStateException` con un mensaje claro si el texto no es una copia válida; si no, la copia entera ya leída. */
     fun fromJson(text: String): BackupSnapshot {
-        val json = try { JSONObject(text) } catch (e: Exception) { error("El archivo no es un JSON válido") }
-        if (json.optInt("version") !in 1..VERSION) error("Versión de archivo no compatible")
-        val array = json.optJSONArray("profiles") ?: error("El archivo no contiene perfiles")
+        val json = try { JSONObject(text) } catch (e: Exception) { throw LocalException(LocalError.FILE_JSON) }
+        if (json.optInt("version") !in 1..VERSION) throw LocalException(LocalError.FILE_VERSION)
+        val array = json.optJSONArray("profiles") ?: throw LocalException(LocalError.FILE_NO_PROFILES)
         val profiles = (0 until array.length()).map { index ->
-            runCatching { ProfileJson.fromJson(array.getJSONObject(index)) }.getOrElse { error("Perfil ${index + 1} no válido") }
+            runCatching { ProfileJson.fromJson(array.getJSONObject(index)) }.getOrElse { throw LocalException(LocalError.FILE_PROFILE, index + 1) }
         }.filter(::isPortable)
         return BackupSnapshot(
             settings = json.optJSONObject("settings")?.let(::settings) ?: BackupSettings(),

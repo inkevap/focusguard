@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,21 +29,20 @@ internal fun UnsupportedBrowsersCard(policy: UnsupportedBrowserPolicy, onChange:
 
     GroupStack(modifier) {
         FgGroup(
-            footer = "FocusGuard solo puede bloquear webs en los navegadores cuya barra de direcciones sabe leer. Con esto, cualquier otro " +
-                "navegador se bloquea entero. Apagarlo o añadir excepciones pide aprobación si las tienes activadas.",
+            footer = stringResource(R.string.protection_unsupported_footer),
         ) {
-            FgSwitchRow("Bloquear navegadores no compatibles", policy.enabled, { onChange(policy.copy(enabled = it)) })
+            FgSwitchRow(stringResource(R.string.protection_unsupported_switch), policy.enabled, { onChange(policy.copy(enabled = it)) })
         }
         if (policy.enabled) {
             if (policy.exceptions.isNotEmpty()) {
                 val labels = rememberAppLabels(policy.exceptions)
-                FgGroup(header = "Excepciones") {
+                FgGroup(header = stringResource(R.string.protection_exceptions)) {
                     policy.exceptions.sortedBy { labels[it]?.lowercase() }.forEach { pkg ->
-                        FgCell { RemovableAppRow(pkg, labels[pkg] ?: pkg, "Quitar ${labels[pkg] ?: pkg}", { onChange(policy.copy(exceptions = policy.exceptions - pkg)) }) }
+                        FgCell { RemovableAppRow(pkg, labels[pkg] ?: pkg, stringResource(R.string.common_remove_item, labels[pkg] ?: pkg), { onChange(policy.copy(exceptions = policy.exceptions - pkg)) }) }
                     }
                 }
             }
-            FgGroup { FgActionRow("Elegir excepciones", { picking = true }) }
+            FgGroup { FgActionRow(stringResource(R.string.protection_choose_exceptions), { picking = true }) }
         }
     }
 

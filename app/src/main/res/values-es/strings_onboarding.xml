@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_finish">Terminar</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_step">Paso %1$s de %2$s</string>
+    <string name="onboarding_welcome">Te ayuda a no caer en lo que ya sabes que te quita tiempo. En un par de minutos dejamos listo un primer bloqueo; luego lo puedes cambiar todo.</string>
+    <string name="onboarding_what">Qué hace y qué no</string>
+    <string name="onboarding_does">Bloquea las apps y las webs que tú elijas, a las horas que elijas, y te frena cuando quieres saltarte tus propias reglas.</string>
+    <string name="onboarding_does_not">No bloquea las llamadas ni las emergencias. Lo que ves en pantalla y tu uso del teléfono se quedan en el teléfono: no se envían a ningún sitio.</string>
+    <string name="onboarding_goal_footer">Elige lo más parecido; en los pasos siguientes puedes ajustarlo.</string>
+    <string name="onboarding_categories_footer">Al terminar se añadirán al perfil las apps que tienes instaladas de cada tipo y sus webs; las verás y podrás quitarlas.</string>
+    <string name="onboarding_hours_footer">Podrás elegir otras horas, y varias franjas, al editar el perfil.</string>
+    <string name="onboarding_adult">Ya viene bloqueado. FocusGuard filtra las webs de contenido adulto, también las de manga para adultos, y el filtro DNS lo extiende a todo el teléfono: una app o un navegador que no conoce el bloqueo tampoco las carga.</string>
+    <string name="onboarding_adult_off">Apagarlo después pide aprobación, y se vuelve a encender solo pasado un tiempo. Lo gestionas en Protección.</string>
+    <string name="onboarding_partner">Es una persona de confianza que recibe avisos y aprueba tus cambios desde su correo, con un botón: por ejemplo, si quieres apagar un bloqueo.</string>
+    <string name="onboarding_partner_later">Para invitarle necesitas una cuenta. Puedes hacerlo cuando quieras en Ajustes → Cuenta; no hace falta ahora.</string>
+    <string name="onboarding_strict">El modo estricto impide editar tus perfiles mientras está activo. Para salir hay que cumplir lo que tú elijas: esperar, cargar el teléfono, un PIN o la aprobación de tu compañero.</string>
+    <string name="onboarding_strict_later">Te recomendamos activarlo después de la primera semana, cuando ya sepas qué reglas quieres proteger.</string>
+    <string name="onboarding_emergency">Si de verdad necesitas algo con un bloqueo activo, el desbloqueo de emergencia da un respiro de unos minutos, con un tope por semana.</string>
+    <string name="onboarding_try">Así se verá cuando algo esté bloqueado. Si no te gusta, podrás cambiar el mensaje y el color en Ajustes. Al terminar, abre una de las apps que elegiste: debería aparecer esta pantalla.</string>
+    <string name="onboarding_see_block">Ver el bloqueo</string>
+    <string name="onboarding_title_welcome">Bienvenido a FocusGuard</string>
+    <string name="onboarding_title_goal">¿Qué quieres conseguir?</string>
+    <string name="onboarding_title_care">¿Qué quieres cuidar?</string>
+    <string name="onboarding_title_when">¿Cuándo?</string>
+    <string name="onboarding_title_adult">Contenido adulto</string>
+    <string name="onboarding_title_partner">Un compañero (opcional)</string>
+    <string name="onboarding_title_strict">Modo estricto y emergencia</string>
+    <string name="onboarding_title_permissions">Permisos</string>
+    <string name="onboarding_title_try">Pruébalo</string>
+    <string name="onboarding_permissions_footer">Android pide que actives tú estos permisos. Cada botón abre su pantalla de ajustes y, al volver, se comprueba solo.</string>
+    <string name="common_done">Listo</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_profiles">Perfiles</string>
+    <string name="nav_progress">Progreso</string>
+    <string name="nav_protection">Protección</string>
+    <string name="nav_settings">Ajustes</string>
+</resources>

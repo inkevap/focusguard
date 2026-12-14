@@ -17,16 +17,7 @@ enum class UrgeOutcome {
 }
 
 /** Lo que el usuario cree que lo desencadenó (L7 lo enseñará en el informe). */
-enum class UrgeTrigger(val label: String) {
-    BOREDOM("Aburrimiento"),
-    STRESS("Estrés"),
-    LONELINESS("Soledad"),
-    TIREDNESS("Cansancio"),
-    ANXIETY("Ansiedad"),
-    OTHER("Otra cosa"),
-}
-
-data class Distraction(val title: String, val hint: String)
+enum class UrgeTrigger { BOREDOM, STRESS, LONELINESS, TIREDNESS, ANXIETY, OTHER }
 
 /**
  * Modo impulsos (L3): una cuenta atrás de lo que suele durar un impulso, mensajes que se van turnando y actividades para distraerse.
@@ -45,35 +36,15 @@ object Urges {
 
     fun isStale(startedMs: Long, nowMs: Long): Boolean = nowMs - startedMs > STALE_AFTER_MS
 
-    val MESSAGES = listOf(
-        "Un impulso dura unos 20 minutos y luego baja. No tienes que hacer nada con él, solo dejarlo pasar.",
-        "Sentir el impulso no te obliga a actuar. Puedes notarlo y seguir con otra cosa.",
-        "Respira despacio. El impulso sube, llega a su punto más alto y se va, como una ola.",
-        "Ya has aguantado otras veces. Esta también pasa.",
-        "Cambia de sitio: levántate, abre una ventana, sal un momento de la habitación.",
-        "Piensa en cómo te vas a sentir esta noche si lo dejas pasar.",
-        "No hace falta que sea perfecto. Solo llegar al final de estos minutos.",
-        "Si puedes, habla con alguien. Un mensaje corto ya cuenta.",
-        "Bebe agua y deja el teléfono un minuto. Tu cuerpo también necesita un respiro.",
-        "Lo difícil es el principio. Cada minuto que pasa, el impulso pierde fuerza.",
-    )
+    /** Cuántas actividades para distraerse hay; los textos (y los mensajes) los pone la pantalla. */
+    const val DISTRACTION_COUNT = 8
 
-    fun messageAt(elapsedMs: Long): String =
-        MESSAGES[((elapsedMs.coerceAtLeast(0) / MESSAGE_EVERY_MS) % MESSAGES.size).toInt()]
-
-    val DISTRACTIONS = listOf(
-        Distraction("Beber un vaso de agua", "Despacio, a sorbos, sin el teléfono en la mano."),
-        Distraction("Salir a caminar", "Cinco minutos fuera de casa cambian el ánimo."),
-        Distraction("Ducha o agua fría en la cara", "Un cambio brusco de sensación te saca del bucle."),
-        Distraction("Hacer ejercicio corto", "Diez flexiones, sentadillas o estiramientos."),
-        Distraction("Llamar o escribir a alguien", "A un amigo, a tu compañero o a la familia."),
-        Distraction("Ordenar algo", "Un cajón, la mesa o la mochila: algo con principio y final."),
-        Distraction("Escribir lo que sientes", "Tres frases en el diario de FocusGuard."),
-        Distraction("Preparar algo de comer", "Manos ocupadas y la cabeza en otra cosa."),
-    )
+    /** El mensaje que toca de [messages]: cambia cada [MESSAGE_EVERY_MS] y vuelve a empezar. */
+    fun messageAt(messages: List<String>, elapsedMs: Long): String =
+        messages[((elapsedMs.coerceAtLeast(0) / MESSAGE_EVERY_MS) % messages.size).toInt()]
 }
 
-enum class BreathPhase(val label: String) { INHALE("Inspira"), HOLD("Sostén"), EXHALE("Espira"), REST("Sostén") }
+enum class BreathPhase { INHALE, HOLD, EXHALE, REST }
 
 /** Un instante del ejercicio de respiración. [scale] va de 0,5 (pulmones vacíos) a 1 (llenos) para dibujar el círculo. */
 data class BreathState(val phase: BreathPhase, val scale: Float, val secondsLeft: Int)

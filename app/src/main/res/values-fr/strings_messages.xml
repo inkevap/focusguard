@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_locked">Le mode strict est actif : impossible de changer maintenant.</string>
+    <string name="guard_panic">Le blocage d’urgence dure jusqu’à la fin.</string>
+    <string name="guard_no_early_end">Tu as choisi que ce blocage ne se termine que comme tu l’as dit au départ.</string>
+    <string name="guard_requested">Demande créée. Ouvre-la dans Approbations pour la terminer.</string>
+    <string name="guard_requested_partner">Nous l’avons demandé à ton partenaire. Tu verras sa réponse dans Approbations.</string>
+    <string name="guard_requested_partner_wait">Il faut d’abord attendre le délai choisi dans Approbations ; ensuite nous le demanderons à ton partenaire par e-mail.</string>
+    <string name="guard_ask_partner_again">Ton partenaire doit désormais approuver ce changement : annule cette demande et refais-la.</string>
+    <string name="guard_ignore_with_lock">Un profil est verrouillé : retire le verrou pour ignorer d’autres applis.</string>
+    <string name="guard_profile_locked">Ce profil est verrouillé : regarde sur son écran comment ou quand le verrou s’enlève.</string>
+    <string name="exec_incomplete">Demande incomplète.</string>
+    <string name="exec_strict_gone">La demande de sortie du mode strict n’existe plus : refais-la.</string>
+    <string name="exec_unlock_gone">La demande de retrait du verrou n’existe plus : refais-la.</string>
+    <string name="exec_server_change_failed">Changement impossible : déconnecte-toi et vérifie l’adresse.</string>
+    <string name="exec_profile_gone">Le profil n’existe plus.</string>
+    <string name="exec_pause_failed">Pause impossible : le profil n’existe plus ou la durée n’est pas valide.</string>
+    <string name="exec_unknown">Action inconnue.</string>
+    <string name="exec_cannot_restore">Ce jour ne peut plus être restauré.</string>
+    <string name="error_offline">Pas de connexion au serveur. Réessaie.</string>
+    <string name="error_not_configured">Il manque l’adresse du serveur.</string>
+    <string name="error_unexpected">Le serveur a renvoyé une réponse inattendue. Vérifie l’adresse.</string>
+    <string name="error_session">La session a expiré. Reconnecte-toi.</string>
+    <string name="error_too_many">Trop de tentatives. Attends un moment.</string>
+    <string name="error_server">Le serveur a eu un problème. Réessaie plus tard.</string>
+    <string name="error_request">Impossible de traiter la requête.</string>
+    <string name="error_not_registered">Ce téléphone n’est pas encore enregistré sur ton compte.</string>
+    <string name="error_not_sent">Cette demande n’a pas été envoyée au partenaire.</string>
+    <string name="error_backup_too_large">La sauvegarde est trop volumineuse pour le serveur.</string>
+    <string name="error_restore_failed">Impossible de restaurer la sauvegarde. Réessaie.</string>
+    <string name="error_sync_failed">Synchronisation impossible. Réessaie.</string>
+    <string name="error_sync_busy">Un autre appareil synchronise. Réessaie dans un instant.</string>
+    <string name="error_sync_invalid">Le document de synchronisation n’est pas valide.</string>
+    <string name="error_sync_too_big">Il y a trop de données à synchroniser.</string>
+    <string name="error_file_json">Le fichier n’est pas un JSON valide</string>
+    <string name="error_file_version">Version de fichier non compatible</string>
+    <string name="error_file_no_profiles">Le fichier ne contient aucun profil</string>
+    <string name="error_file_profile">Profil %1$d non valide</string>
+    <string name="error_file_write">Impossible d’ouvrir le fichier en écriture</string>
+    <string name="error_file_open">Impossible d’ouvrir le fichier</string>
+    <string name="error_restore_strict">Impossible de restaurer une sauvegarde quand le mode strict est actif.</string>
+    <string name="dns_error_no_resolver">Aucun résolveur DNS : connecte-toi à ton compte pour le configurer.</string>
+    <string name="dns_error_no_permission">Il manque l’autorisation VPN.</string>
+    <string name="screen_date_time">Date et heure</string>
+    <string name="pomodoro_focus">Concentration %1$s/%2$s</string>
+    <string name="pomodoro_focus_text">Concentrez-vous %1$s minutes.</string>
+    <string name="pomodoro_break">Pause</string>
+    <string name="pomodoro_break_text">Prenez %1$s minutes.</string>
+    <string name="pomodoro_done">Pomodoro terminé</string>
+    <plurals name="pomodoro_done_text">
+        <item quantity="one">%1$d session terminée.</item>
+        <item quantity="other">%1$d sessions terminées.</item>
+    </plurals>
+</resources>

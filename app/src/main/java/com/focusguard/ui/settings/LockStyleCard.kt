@@ -1,5 +1,7 @@
 package com.focusguard.ui.settings
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import com.focusguard.ui.icons.FgIcons
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -53,6 +55,7 @@ import com.focusguard.ui.components.FgScreen
 import com.focusguard.ui.components.FgSwitchRow
 import com.focusguard.ui.components.PrimaryButton
 import com.focusguard.ui.components.RemovableAppRow
+import com.focusguard.ui.paletteTexts
 import com.focusguard.ui.profiles.AppPickerDialog
 import com.focusguard.ui.profiles.BottomAction
 import org.koin.compose.koinInject
@@ -68,36 +71,36 @@ fun LockStylePage(saved: LockStyle, onSave: (LockStyle) -> Unit, snackbar: Snack
     val labels = remember(draft.appMessages.keys) { draft.appMessages.keys.associateWith { context.appLabel(it) } }
 
     FgScreen(
-        "Pantalla de bloqueo", onBack = onBack, snackbar = snackbar,
-        bottomBar = { BottomAction { PrimaryButton("Guardar", { onSave(draft) }, Modifier.fillMaxWidth(), enabled = draft != saved) } },
+        stringResource(R.string.lock_style_title), onBack = onBack, snackbar = snackbar,
+        bottomBar = { BottomAction { PrimaryButton(stringResource(R.string.common_save), { onSave(draft) }, Modifier.fillMaxWidth(), enabled = draft != saved) } },
     ) {
         item {
-            FgGroup(header = "Vista previa", footer = "Así ves el bloqueo cuando algo se cierra. Un mensaje tuyo suele ayudar más que el de siempre.") {
+            FgGroup(header = stringResource(R.string.lock_style_preview), footer = stringResource(R.string.lock_style_preview_footer)) {
                 FgCell { LockPreview(draft) }
             }
         }
         item {
-            FgGroup(header = "Mensaje") {
-                FgCell { MessageField("Mensaje propio (opcional)", draft.message, { draft = draft.copy(message = it) }) }
+            FgGroup(header = stringResource(R.string.lock_style_message_header)) {
+                FgCell { MessageField(stringResource(R.string.lock_style_own_message), draft.message, { draft = draft.copy(message = it) }) }
                 FgCell {
                     OutlinedTextField(
                         value = draft.emoji,
                         onValueChange = { draft = draft.copy(emoji = it.take(LockStyle.MAX_EMOJI)) },
-                        label = { Text("Emoji (opcional)") },
+                        label = { Text(stringResource(R.string.lock_style_emoji)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 FgSwitchRow(
-                    title = "Frases motivadoras",
-                    subtitle = "Una frase distinta cada vez que se bloquea algo.",
+                    title = stringResource(R.string.lock_style_quotes),
+                    subtitle = stringResource(R.string.lock_style_quotes_hint),
                     checked = draft.rotating,
                     onCheckedChange = { draft = draft.copy(rotating = it) },
                 )
             }
         }
         item {
-            FgGroup(header = "Color") {
+            FgGroup(header = stringResource(R.string.lock_style_color)) {
                 FgCell {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         LockPalettes.all.forEach { palette ->
@@ -108,17 +111,17 @@ fun LockStylePage(saved: LockStyle, onSave: (LockStyle) -> Unit, snackbar: Snack
             }
         }
         item {
-            FgGroup(header = "Al intentar apagar o desinstalar", footer = "Se suma al motivo cuando el modo estricto cierra los ajustes de FocusGuard.") {
-                FgCell { MessageField("Mensaje al intentar apagar o desinstalar la app (opcional)", draft.guardMessage, { draft = draft.copy(guardMessage = it) }) }
+            FgGroup(header = stringResource(R.string.lock_style_guard_header), footer = stringResource(R.string.lock_style_guard_footer)) {
+                FgCell { MessageField(stringResource(R.string.lock_style_guard_message), draft.guardMessage, { draft = draft.copy(guardMessage = it) }) }
             }
         }
         item {
-            FgGroup(header = "Mensaje para una app", footer = "Por ejemplo, un recordatorio distinto cuando intentas abrir una app en concreto.") {
+            FgGroup(header = stringResource(R.string.lock_style_app_header), footer = stringResource(R.string.lock_style_app_footer)) {
                 draft.appMessages.forEach { (pkg, message) ->
                     val label = labels[pkg] ?: pkg
-                    FgCell { RemovableAppRow(pkg, "$label: $message", "Quitar el mensaje de $label", { draft = draft.copy(appMessages = draft.appMessages - pkg) }) }
+                    FgCell { RemovableAppRow(pkg, "$label: $message", stringResource(R.string.lock_style_remove_message, label), { draft = draft.copy(appMessages = draft.appMessages - pkg) }) }
                 }
-                FgActionRow("Añadir mensaje para una app", { picking = true })
+                FgActionRow(stringResource(R.string.lock_style_add_app_message), { picking = true })
             }
         }
     }
@@ -128,7 +131,10 @@ fun LockStylePage(saved: LockStyle, onSave: (LockStyle) -> Unit, snackbar: Snack
     }
     pickedApps?.let { apps ->
         AppMessageDialog(
-            title = "Mensaje para ${if (apps.size == 1) labels[apps.first()] ?: context.appLabel(apps.first()) else "${apps.size} apps"}",
+            title = stringResource(
+                R.string.lock_style_message_for,
+                if (apps.size == 1) labels[apps.first()] ?: context.appLabel(apps.first()) else stringResource(R.string.lock_style_apps_count, apps.size),
+            ),
             onAdd = { text -> draft = draft.copy(appMessages = draft.appMessages + apps.associateWith { text }); pickedApps = null },
             onDismiss = { pickedApps = null },
         )
@@ -146,6 +152,7 @@ private fun LockPreview(style: LockStyle) {
             displayName = "Instagram", style = style, now = clock.now(), motivationIndex = 0,
         )
     }
+    val previewDescription = stringResource(R.string.lock_style_preview_description)
     key(content) {
         AndroidView(
             factory = { LockScreenView(it, content) {} },
@@ -153,13 +160,15 @@ private fun LockPreview(style: LockStyle) {
                 .fillMaxWidth()
                 .heightIn(min = 360.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .semantics { contentDescription = "Vista previa de la pantalla de bloqueo" },
+                .semantics { contentDescription = previewDescription },
         )
     }
 }
 
 @Composable
 private fun PaletteSwatch(palette: LockPalette, chosen: Boolean, onClick: () -> Unit) {
+    val name = stringResource(paletteTexts.getValue(palette.id))
+    val description = stringResource(if (chosen) R.string.lock_style_color_chosen else R.string.lock_style_color_item, name)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -168,7 +177,7 @@ private fun PaletteSwatch(palette: LockPalette, chosen: Boolean, onClick: () -> 
             .background(Color(palette.background))
             .border(BorderStroke(if (chosen) 3.dp else 1.dp, if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline), CircleShape)
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "Color ${palette.label}${if (chosen) ", elegido" else ""}" },
+            .semantics { contentDescription = description },
     ) {
         if (chosen) Icon(FgIcons.Check, contentDescription = null, tint = Color(palette.text))
     }
@@ -181,9 +190,9 @@ private fun AppMessageDialog(title: String, onAdd: (String) -> Unit, onDismiss: 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
-        text = { MessageField("Mensaje", text, { text = it }) },
-        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onAdd(text.trim()) }) { Text("Añadir") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        text = { MessageField(stringResource(R.string.lock_style_message_header), text, { text = it }) },
+        confirmButton = { TextButton(enabled = text.isNotBlank(), onClick = { onAdd(text.trim()) }) { Text(stringResource(R.string.common_add)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }
 

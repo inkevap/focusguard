@@ -189,9 +189,8 @@ class AdultGate(private val screenIntervalMs: Long = 3_000, private val staleMs:
 
 /** Añadir a la lista de permitidos del contenido adulto exige teclear a mano esta frase (D7). */
 object AllowPhrase {
-    const val PHRASE = "confirmo que este elemento no es pornográfico"
-
-    fun matches(typed: String): Boolean = AdultContent.normalize(typed).spaced == AdultContent.normalize(PHRASE).spaced
+    /** [phrase] es la del idioma del teléfono, la misma que se enseña. */
+    fun matches(typed: String, phrase: String): Boolean = AdultContent.normalize(typed).spaced == AdultContent.normalize(phrase).spaced
 }
 
 /** Validación de una web que el usuario añade a su lista (`TABLAS_Y_ALGORITMO.md` 6). */

@@ -111,7 +111,7 @@ class NoticesTest {
         val nineOne = LocalDateTime.of(2026, 10, 27, 9, 1)
         val first = due(emptyList(), nineOne, settings = on).single()
         assertEquals(NoticeKind.DAILY_MOTIVATION, first.kind)
-        assertTrue(first.text.isNotBlank())
+        assertTrue(first.phraseIndex > 0)
         assertEquals(first.key, due(emptyList(), LocalDateTime.of(2026, 10, 27, 9, 59), settings = on).single().key)
         assertEquals(emptyList(), due(emptyList(), LocalDateTime.of(2026, 10, 27, 10, 0), settings = on))
         assertEquals(emptyList(), due(emptyList(), LocalDateTime.of(2026, 10, 27, 8, 59), settings = on))

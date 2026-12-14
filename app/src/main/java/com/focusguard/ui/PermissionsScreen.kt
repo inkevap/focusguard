@@ -1,5 +1,7 @@
 package com.focusguard.ui
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import com.focusguard.ui.icons.FgIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -25,51 +27,52 @@ import com.focusguard.ui.components.StatusChip
 
 internal data class PermissionInfo(val title: String, val reason: String, val action: String)
 
+@Composable
 internal fun Permission.info() = when (this) {
     Permission.ACCESSIBILITY -> PermissionInfo(
-        "Accesibilidad",
-        "Para saber qué app o web abres y poder bloquearla. Busca FocusGuard en la lista y actívalo.",
-        "Activar",
+        stringResource(R.string.perm_accessibility),
+        stringResource(R.string.perm_accessibility_why),
+        stringResource(R.string.perm_activate),
     )
     Permission.USAGE_STATS -> PermissionInfo(
-        "Acceso de uso",
-        "Para medir cuánto usas cada app y respaldar la detección.",
-        "Dar acceso",
+        stringResource(R.string.perm_usage),
+        stringResource(R.string.perm_usage_why),
+        stringResource(R.string.perm_grant),
     )
     Permission.OVERLAY -> PermissionInfo(
-        "Mostrar sobre otras apps",
-        "Para poner la pantalla de bloqueo encima de lo bloqueado.",
-        "Permitir",
+        stringResource(R.string.perm_overlay),
+        stringResource(R.string.perm_overlay_why),
+        stringResource(R.string.perm_allow),
     )
     Permission.BATTERY -> PermissionInfo(
-        "Batería sin restricciones",
-        "Evita que el sistema detenga FocusGuard en segundo plano.",
-        "Quitar límite",
+        stringResource(R.string.perm_battery),
+        stringResource(R.string.perm_battery_why),
+        stringResource(R.string.perm_battery_action),
     )
     Permission.ADMIN -> PermissionInfo(
-        "Administrador del dispositivo",
-        "Impide desinstalar FocusGuard sin desactivarlo antes.",
-        "Activar",
+        stringResource(R.string.perm_admin),
+        stringResource(R.string.perm_admin_why),
+        stringResource(R.string.perm_activate),
     )
     Permission.LOCATION -> PermissionInfo(
-        "Ubicación",
-        "Para perfiles que se activan con una red Wi-Fi o en un lugar. La posición no sale del teléfono.",
-        "Permitir",
+        stringResource(R.string.perm_location),
+        stringResource(R.string.perm_location_why),
+        stringResource(R.string.perm_allow),
     )
     Permission.BLUETOOTH -> PermissionInfo(
-        "Bluetooth",
-        "Para perfiles que se activan con unos auriculares, el coche u otro dispositivo Bluetooth conectado. Solo se lee el nombre de lo conectado y no sale del teléfono.",
-        "Permitir",
+        stringResource(R.string.perm_bluetooth),
+        stringResource(R.string.perm_bluetooth_why),
+        stringResource(R.string.perm_allow),
     )
     Permission.NOTIFICATION_ACCESS -> PermissionInfo(
-        "Acceso a las notificaciones",
-        "Opcional. Para quitar las notificaciones de las apps bloqueadas y guardarlas en el teléfono, y esconder el aviso de segundo plano.",
-        "Dar acceso",
+        stringResource(R.string.perm_notifications),
+        stringResource(R.string.perm_notifications_why),
+        stringResource(R.string.perm_grant),
     )
     Permission.BACKGROUND_LOCATION -> PermissionInfo(
-        "Ubicación siempre",
-        "Para que un perfil por lugar funcione con la app cerrada. En Permisos > Ubicación, elige \"Permitir todo el tiempo\".",
-        "Abrir ajustes",
+        stringResource(R.string.perm_background_location),
+        stringResource(R.string.perm_background_location_why),
+        stringResource(R.string.perm_open_settings),
     )
 }
 
@@ -81,21 +84,21 @@ fun PermissionsScreen(
     onBack: () -> Unit,
 ) {
     val allRequiredGranted = Permission.entries.filter { it.required }.all { granted[it] == true }
-    FgScreen("Permisos", onBack = onBack) {
+    FgScreen(stringResource(R.string.onboarding_title_permissions), onBack = onBack) {
         item {
             FgNote(
-                if (allRequiredGranted) "Todo listo: FocusGuard ya puede bloquear."
-                else "Android pide que los actives tú. Cada uno abre su pantalla de ajustes y, al volver, se comprueba solo.",
+                if (allRequiredGranted) stringResource(R.string.perm_all_ready)
+                else stringResource(R.string.perm_header),
             )
         }
-        item { PermissionGroup("Necesarios", Permission.entries.filter { it.required }, granted, onGrant) }
-        item { PermissionGroup("Recomendados", Permission.entries.filterNot { it.required }, granted, onGrant) }
+        item { PermissionGroup(stringResource(R.string.perm_required), Permission.entries.filter { it.required }, granted, onGrant) }
+        item { PermissionGroup(stringResource(R.string.perm_recommended), Permission.entries.filterNot { it.required }, granted, onGrant) }
         item {
             FgGroup(
-                header = "Inicio automático",
-                footer = "Xiaomi, Huawei, Oppo y otras marcas lo exigen para que FocusGuard vuelva a funcionar tras reiniciar. Android no deja comprobarlo: ábrelo y actívalo si existe.",
+                header = stringResource(R.string.perm_autostart),
+                footer = stringResource(R.string.perm_autostart_why),
             ) {
-                FgActionRow("Abrir ajustes de la app", onOpenAppDetails)
+                FgActionRow(stringResource(R.string.perm_open_app_settings), onOpenAppDetails)
             }
         }
     }
@@ -112,7 +115,7 @@ private fun PermissionGroup(header: String, permissions: List<Permission>, grant
                 info.title, subtitle = info.reason,
                 icon = if (ok) FgIcons.CheckCircle else FgIcons.Warning,
                 iconColor = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
-                value = if (ok) "Listo" else null,
+                value = if (ok) stringResource(R.string.common_done) else null,
                 trailing = if (ok) null else {
                     { TextButton(onClick = { onGrant(permission) }) { Text(info.action) } }
                 },
@@ -134,11 +137,11 @@ internal fun LazyListScope.permissionCards(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(
                         imageVector = if (ok) FgIcons.CheckCircle else FgIcons.Warning,
-                        contentDescription = if (ok) "Concedido" else "Falta",
+                        contentDescription = if (ok) stringResource(R.string.perm_granted) else stringResource(R.string.perm_missing),
                         tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
                     )
                     Text(info.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    if (ok) StatusChip("Listo")
+                    if (ok) StatusChip(stringResource(R.string.common_done))
                 }
                 Text(
                     info.reason,

@@ -1,5 +1,7 @@
 package com.focusguard.ui.protection
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.focusguard.decision.NewAppsPolicy
@@ -14,11 +16,11 @@ import com.focusguard.ui.profiles.GroupStack
 @Composable
 internal fun NewAppsCard(policy: NewAppsPolicy, onChange: (NewAppsPolicy) -> Unit, modifier: Modifier = Modifier) {
     GroupStack(modifier) {
-        FgGroup(footer = "Una app nueva queda bloqueada durante un tiempo, así no sirve para saltarte tus reglas.") {
-            FgSwitchRow("Apps recién instaladas", policy.enabled, { onChange(policy.copy(enabled = it)) })
+        FgGroup(footer = stringResource(R.string.protection_new_apps_footer)) {
+            FgSwitchRow(stringResource(R.string.protection_page_new_apps), policy.enabled, { onChange(policy.copy(enabled = it)) })
         }
         if (policy.enabled) {
-            FgGroup(header = "Tiempo bloqueada") {
+            FgGroup(header = stringResource(R.string.protection_new_apps_time)) {
                 FgCell {
                     ChipChoices(
                         options = NewAppsPolicy.HOURS_OPTIONS.map { it to formatAmountOfTime(it * 60L) },

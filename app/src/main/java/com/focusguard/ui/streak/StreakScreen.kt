@@ -1,5 +1,9 @@
 package com.focusguard.ui.streak
 
+import androidx.annotation.StringRes
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import com.focusguard.ui.icons.FgIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -55,9 +59,9 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /** Las subpantallas de la racha. */
-private enum class StreakPage(val title: String) {
-    GOAL("Meta"),
-    CALENDAR("Calendario"),
+private enum class StreakPage(@StringRes val title: Int) {
+    GOAL(R.string.streak_goal_title),
+    CALENDAR(R.string.streak_calendar),
 }
 
 @Composable
@@ -87,6 +91,7 @@ internal fun StreakContent(
     onBack: () -> Unit = {},
     snackbar: SnackbarHostState? = null,
 ) {
+    val res = LocalContext.current.resources
     val state = remember(records, config, today) { Streaks.state(records, today, config) }
     val restorable = remember(records, config, today) { Streaks.restorable(records, today, config) }
     var page by rememberSaveable { mutableStateOf<StreakPage?>(null) }
@@ -95,37 +100,36 @@ internal fun StreakContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Tu racha", modifier, onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.home_streak), modifier, onBack = onBack, snackbar = snackbar) {
                 item { CurrentHero(state) }
                 item {
-                    FgGroup(footer = StreakText.rules()) {
-                        FgRow(StreakPage.GOAL.title, value = if (config.goalDays > 0) "${config.goalDays} días" else "Sin meta", onClick = { page = StreakPage.GOAL })
-                        FgRow(StreakPage.CALENDAR.title, value = StreakText.monthTitle(YearMonth.from(today)), onClick = { page = StreakPage.CALENDAR })
+                    FgGroup(footer = StreakText.rules(res)) {
+                        FgRow(stringResource(StreakPage.GOAL.title), value = if (config.goalDays > 0) stringResource(R.string.streak_goal_days, config.goalDays) else stringResource(R.string.streak_no_goal), onClick = { page = StreakPage.GOAL })
+                        FgRow(stringResource(StreakPage.CALENDAR.title), value = StreakText.monthTitle(YearMonth.from(today)), onClick = { page = StreakPage.CALENDAR })
                     }
                 }
                 state.lastLoss?.let { loss ->
                     item {
                         FgGroup(
-                            header = "Último día perdido",
+                            header = stringResource(R.string.streak_last_lost),
                             footer = restorable?.let {
-                                "Antes llevabas ${StreakText.days(it.runBefore)} seguidos. Puedes restaurarlo una vez cada ${Streaks.RESTORE_EVERY_DAYS} días, " +
-                                    "solo en los ${Streaks.RESTORE_WINDOW_DAYS} días siguientes, y pasa por tus aprobaciones."
+                                stringResource(R.string.streak_restore_footer, StreakText.days(res, it.runBefore), Streaks.RESTORE_EVERY_DAYS, Streaks.RESTORE_WINDOW_DAYS)
                             },
                         ) {
-                            FgRow(StreakText.date(loss.day), subtitle = "${StreakText.lossReason(loss.reason)}.")
-                            restorable?.let { FgActionRow("Restaurar ${StreakText.date(it.day)}", { onRestore(it.day) }) }
+                            FgRow(StreakText.date(res, loss.day), subtitle = "${StreakText.lossReason(res, loss.reason)}.")
+                            restorable?.let { FgActionRow(stringResource(R.string.streak_restore, StreakText.date(res, it.day)), { onRestore(it.day) }) }
                         }
                     }
                 }
                 item {
-                    FgGroup(footer = "Empieza la cuenta de nuevo desde hoy. Tu mejor racha se conserva.") {
-                        FgActionRow("Reiniciar racha", { confirmReset = true }, danger = true)
+                    FgGroup(footer = stringResource(R.string.streak_reset_footer)) {
+                        FgActionRow(stringResource(R.string.streak_reset), { confirmReset = true }, danger = true)
                     }
                 }
             }
         },
         sub = { p ->
-            FgScreen(p.title, modifier, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(p.title), modifier, onBack = { page = null }, snackbar = snackbar) {
                 when (p) {
                     StreakPage.GOAL -> item { GoalGroup(state.current, config.goalDays, onGoal) }
                     StreakPage.CALENDAR -> item { CalendarGroup(records, config, today) }
@@ -136,30 +140,31 @@ internal fun StreakContent(
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("¿Reiniciar la racha?") },
-            text = { Text("Los días anteriores dejan de contar y la racha vuelve a cero. No se puede deshacer.") },
-            confirmButton = { TextButton(onClick = { confirmReset = false; onReset() }) { Text("Reiniciar") } },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.streak_reset_title)) },
+            text = { Text(stringResource(R.string.streak_reset_body)) },
+            confirmButton = { TextButton(onClick = { confirmReset = false; onReset() }) { Text(stringResource(R.string.streak_reset_confirm)) } },
+            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
 
 @Composable
 private fun CurrentHero(state: StreakState) {
+    val res = LocalContext.current.resources
     val scheme = MaterialTheme.colorScheme
     // La racha va en el color de la brasa, como en Inicio.
     FgHero(
-        title = "Días seguidos",
+        title = stringResource(R.string.streak_days_in_row),
         number = state.current.toString(),
-        body = "Mejor racha: ${StreakText.days(state.best)}. ${StreakText.nextMilestone(state.current)}",
+        body = stringResource(R.string.streak_best, StreakText.days(res, state.best), StreakText.nextMilestone(res, state.current)),
         container = scheme.tertiaryContainer,
         content = scheme.onTertiaryContainer,
-        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Racha actual: ${StreakText.days(state.current)}" },
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = res.getString(R.string.streak_current, StreakText.days(res, state.current)) },
         extra = {
             when (val today = state.today) {
-                DayOutcome.Achieved, DayOutcome.Forgiven -> Text("Hoy ya lo lograste.", style = MaterialTheme.typography.bodyMedium)
+                DayOutcome.Achieved, DayOutcome.Forgiven -> Text(stringResource(R.string.streak_today_done), style = MaterialTheme.typography.bodyMedium)
                 DayOutcome.InProgress -> {
-                    Text(StreakText.todayProgress(state.todayProtectedMs), style = MaterialTheme.typography.bodyMedium)
+                    Text(StreakText.todayProgress(res, state.todayProtectedMs), style = MaterialTheme.typography.bodyMedium)
                     FgProgress(
                         progress = { (state.todayProtectedMs.toFloat() / Streaks.MIN_PROTECTED_MS).coerceIn(0f, 1f) },
                         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -167,8 +172,8 @@ private fun CurrentHero(state: StreakState) {
                         trackColor = scheme.onTertiaryContainer.copy(alpha = 0.15f),
                     )
                 }
-                is DayOutcome.Lost -> Text("Hoy se perdió: ${StreakText.lossReason(today.reason)}.", style = MaterialTheme.typography.titleSmall)
-                DayOutcome.NotCounted -> Text("Aún no hay datos. ${StreakText.achieveRule()} Crea un perfil para empezar.", style = MaterialTheme.typography.bodyMedium)
+                is DayOutcome.Lost -> Text(stringResource(R.string.streak_today_lost, StreakText.lossReason(res, today.reason)), style = MaterialTheme.typography.titleSmall)
+                DayOutcome.NotCounted -> Text(stringResource(R.string.streak_no_data, StreakText.achieveRule(res)), style = MaterialTheme.typography.bodyMedium)
             }
         },
     )
@@ -176,12 +181,13 @@ private fun CurrentHero(state: StreakState) {
 
 @Composable
 private fun GoalGroup(current: Int, goal: Int, onGoal: (Int) -> Unit) {
+    val res = LocalContext.current.resources
     FgGroup {
         FgCell {
-            val options = listOf(0 to "Sin meta") + Streaks.GOAL_PRESETS.map { it to "$it días" }
+            val options = listOf(0 to stringResource(R.string.streak_no_goal)) + Streaks.GOAL_PRESETS.map { it to stringResource(R.string.streak_goal_days, it) }
             ChipChoices(options = options, selected = goal, onSelect = onGoal)
             if (goal > 0) {
-                Text(StreakText.goalProgress(current, goal), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+                Text(StreakText.goalProgress(res, current, goal), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
                 FgProgress(progress = { (current.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             }
         }
@@ -190,6 +196,7 @@ private fun GoalGroup(current: Int, goal: Int, onGoal: (Int) -> Unit) {
 
 @Composable
 private fun CalendarGroup(records: Map<LocalDate, DayRecord>, config: StreakConfig, today: LocalDate) {
+    val res = LocalContext.current.resources
     // Meses hacia atrás desde el de hoy: así el mes mostrado sigue a «hoy» sin volver a leer ni guardar fechas.
     var monthsBack by rememberSaveable { mutableIntStateOf(0) }
     val shown = YearMonth.from(today).minusMonths(monthsBack.toLong())
@@ -199,11 +206,11 @@ private fun CalendarGroup(records: Map<LocalDate, DayRecord>, config: StreakConf
         FgCell {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { monthsBack++ }, enabled = shown.isAfter(earliest)) {
-                    Icon(FgIcons.ChevronLeft, contentDescription = "Mes anterior")
+                    Icon(FgIcons.ChevronLeft, contentDescription = stringResource(R.string.streak_prev_month))
                 }
                 Text(StreakText.monthTitle(shown), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                 IconButton(onClick = { monthsBack-- }, enabled = monthsBack > 0) {
-                    Icon(FgIcons.ChevronRight, contentDescription = "Mes siguiente")
+                    Icon(FgIcons.ChevronRight, contentDescription = stringResource(R.string.streak_next_month))
                 }
             }
             Row(Modifier.fillMaxWidth()) {
@@ -223,26 +230,27 @@ private fun CalendarGroup(records: Map<LocalDate, DayRecord>, config: StreakConf
                     }
                 }
             }
-            Hint("Lleno: día logrado. Rojo: día perdido. Con aro: hoy.")
+            Hint(stringResource(R.string.streak_legend))
         }
     }
 }
 
 @Composable
 private fun DayCell(day: LocalDate, outcome: DayOutcome, isToday: Boolean) {
+    val res = LocalContext.current.resources
     val scheme = MaterialTheme.colorScheme
     val (background, content) = when (outcome) {
         DayOutcome.Achieved, DayOutcome.Forgiven -> scheme.primary to scheme.onPrimary
         is DayOutcome.Lost -> scheme.errorContainer to scheme.onErrorContainer
         DayOutcome.InProgress, DayOutcome.NotCounted -> Color.Transparent to scheme.onSurfaceVariant
     }
-    val description = "${StreakText.date(day)}: " + when (outcome) {
+    val description = "${StreakText.date(res, day)}: " + when (outcome) {
         DayOutcome.Achieved -> "logrado"
-        DayOutcome.Forgiven -> "logrado (restaurado)"
-        is DayOutcome.Lost -> "perdido, ${StreakText.lossReason(outcome.reason)}"
-        DayOutcome.InProgress -> "hoy, en curso"
-        DayOutcome.NotCounted -> "sin contar"
-    } + if (isToday && outcome != DayOutcome.InProgress) ", hoy" else ""
+        DayOutcome.Forgiven -> res.getString(R.string.streak_restored)
+        is DayOutcome.Lost -> res.getString(R.string.streak_lost, StreakText.lossReason(res, outcome.reason))
+        DayOutcome.InProgress -> res.getString(R.string.streak_in_progress)
+        DayOutcome.NotCounted -> res.getString(R.string.streak_not_counted)
+    } + if (isToday && outcome != DayOutcome.InProgress) res.getString(R.string.streak_today_suffix) else ""
     val modifier = Modifier.fillMaxSize().background(background, CircleShape).then(if (isToday) Modifier.border(2.dp, scheme.primary, CircleShape) else Modifier)
     Box(modifier.semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
         Text(day.dayOfMonth.toString(), style = MaterialTheme.typography.labelMedium, color = content)

@@ -1,5 +1,7 @@
 package com.focusguard.ui.strict
 
+import android.content.res.Resources
+import com.focusguard.R
 import com.focusguard.service.DeviceContextProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -30,6 +32,7 @@ class StrictViewModel(
     private val guard: ChangeGuard,
     private val approvals: ApprovalRepository,
     private val partnerApprovals: PartnerApprovals,
+    private val resources: Resources,
 ) : ViewModel() {
 
     val config: StateFlow<StrictConfig> = repository.config
@@ -42,27 +45,27 @@ class StrictViewModel(
 
     /** Guarda la configuración (solo si no está activo). Devuelve un mensaje de error o null si se guardó. */
     fun save(newConfig: StrictConfig, newPin: String, currentPin: String): String? {
-        if (!canEditConfig()) return "El modo estricto está activo: pide una pausa o desactivarlo."
+        if (!canEditConfig()) return resources.getString(R.string.strict_error_active)
         // Relajar lo ya activado (fuera del horario o en pausa) también pasa por la solicitud de salida.
         if (StrictMode.isWeakening(config.value, newConfig)) {
-            return "Eso relaja el modo estricto. Pide «Desactivar» y cumple tus métodos de salida; luego podrás cambiarlo."
+            return resources.getString(R.string.strict_error_weakening)
         }
         if (newPin.isNotBlank() && repository.hasPin && !repository.verifyPin(currentPin)) {
-            return "Para cambiar el PIN hace falta el PIN actual."
+            return resources.getString(R.string.strict_error_current_pin)
         }
         if (newConfig.enabled) {
-            if (newConfig.exitMethods.isEmpty()) return "Elige al menos un método de salida."
+            if (newConfig.exitMethods.isEmpty()) return resources.getString(R.string.strict_error_no_method)
             val needsPin = newConfig.exitMethods.any { it is ExitMethod.Pin }
-            if (needsPin && newPin.isBlank() && !repository.hasPin) return "Define un PIN de 4 a 8 dígitos."
+            if (needsPin && newPin.isBlank() && !repository.hasPin) return resources.getString(R.string.strict_error_define_pin)
             if (ExitMethod.FollowSchedule in newConfig.exitMethods && newConfig.intervals.isEmpty()) {
-                return "\"Seguir horarios\" necesita al menos un intervalo de horario."
+                return resources.getString(R.string.strict_error_follow_interval)
             }
             // Sin compañero nadie podría aprobar la salida: el modo estricto se quedaría sin forma de pausarse o desactivarse.
             if (ExitMethod.Partner in newConfig.exitMethods && ExitMethod.Partner !in config.value.exitMethods && !guard.partnerLinked) {
-                return "Para que tu compañero apruebe la salida, primero vincúlalo en Protección."
+                return resources.getString(R.string.strict_error_link_partner)
             }
         }
-        if (newPin.isNotBlank() && !repository.setPin(newPin)) return "El PIN debe tener de 4 a 8 dígitos."
+        if (newPin.isNotBlank() && !repository.setPin(newPin)) return resources.getString(R.string.strict_error_pin_length)
         repository.saveConfig(newConfig)
         return null
     }

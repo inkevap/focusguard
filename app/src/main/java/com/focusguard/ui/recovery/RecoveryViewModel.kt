@@ -1,5 +1,7 @@
 package com.focusguard.ui.recovery
 
+import android.content.res.Resources
+import com.focusguard.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,7 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class RecoveryViewModel(private val store: RecoveryStore) : ViewModel() {
+class RecoveryViewModel(private val store: RecoveryStore, private val res: Resources) : ViewModel() {
     /** Lo hecho hasta ahora; `null` mientras se lee del disco. */
     val progress: StateFlow<Map<Int, StepRecord>?> = store.progress.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -28,7 +30,7 @@ class RecoveryViewModel(private val store: RecoveryStore) : ViewModel() {
 
     fun complete(step: Int, answer: String) {
         viewModelScope.launch {
-            if (!store.complete(step, answer)) message = "Ese paso no se pudo guardar. Mira cuál toca ahora e inténtalo de nuevo."
+            if (!store.complete(step, answer)) message = res.getString(R.string.recovery_save_failed)
         }
     }
 

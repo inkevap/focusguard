@@ -1,5 +1,7 @@
 package com.focusguard.service
 
+import com.focusguard.model.LockMotivation
+import com.focusguard.ui.list
 import com.focusguard.vision.ImageActions
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -148,7 +150,8 @@ class Notifier(private val context: Context) {
             NoticeKind.MOOD_PROMPT -> context.getString(R.string.notice_mood_title) to context.getString(R.string.notice_mood_text)
             NoticeKind.TIME_NUDGE ->
                 context.getString(R.string.notice_nudge_title) to context.resources.getQuantityString(R.plurals.notice_nudge_text, notice.minutes, notice.minutes)
-            NoticeKind.DAILY_MOTIVATION -> context.getString(R.string.notice_daily_title) to notice.text
+            NoticeKind.DAILY_MOTIVATION -> context.getString(R.string.notice_daily_title) to
+                LockMotivation.pick(context.resources.list(R.array.lock_motivations), notice.phraseIndex)
             NoticeKind.WEEKLY_REPORT -> context.getString(R.string.notice_weekly_title) to
                 if (notice.count == 0) context.getString(R.string.notice_weekly_none)
                 else context.resources.getQuantityString(R.plurals.notice_weekly_text, notice.count, notice.count)

@@ -1,19 +1,21 @@
+[English](en/TABLAS_Y_ALGORITMO.md) · [Español](TABLAS_Y_ALGORITMO.md)
+
 # Tablas de datos y algoritmo de coincidencia
 
 Datos de partida para no reconstruirlos a mano. Son datos factuales (nombres de paquetes e identificadores de vistas de otras apps) y una descripción de comportamiento. No hay código de otras apps. El código que los use se escribe desde cero.
 
-Los identificadores cambian cuando las apps se actualizan. Hay que poder reemplazarlos desde el servidor (`GET /selectors`) sin publicar una versión nueva. Para comprobar uno en un teléfono real: `adb shell uiautomator dump` y buscar el `resource-id` del elemento.
+Los identificadores cambian cuando las apps se actualizan. El servidor puede añadir nuevos (`GET /selectors`) sin publicar una versión nueva. Para comprobar uno en un teléfono real: `adb shell uiautomator dump` y buscar el `resource-id` del elemento.
 
 ## 1. Archivos en `data/seed/`
 
 | Archivo | Contenido |
 |---|---|
-| `browser_view_ids.json` | 38 navegadores: `packageName`, `viewId` de la barra de direcciones y, en uno, `clearUrl: false` (no limpiar la URL antes de comparar). Los `viewId` empiezan por `:id/`; al buscar se antepone el paquete, por ejemplo `com.android.chrome:id/url_bar` |
+| `browser_view_ids.json` | 38 filas: `packageName`, `viewId` de la barra de direcciones y, en una, `clearUrl: false` (no limpiar la URL antes de comparar). Un paquete puede repetirse (Chrome, Firefox, Naver): se guardan todos sus identificadores y se prueban en orden. Los `viewId` empiezan por `:id/`; al buscar se antepone el paquete, por ejemplo `com.android.chrome:id/url_bar` |
 | `incognito_view_ids.json` | 5 navegadores con el identificador de la insignia de incógnito (Chrome, Edge, Brave, Ecosia, Puffin) |
 | `subapps.json` | secciones dentro de apps (Shorts, Reels…): `id`, `label`, `packages`, y `viewIds` sin el paquete (se antepone `paquete:id/`; los de `browser_view_ids.json` ya llevan `:id/`) o, si la app no los expone, `activity` más `texts`. Los identificadores cambian con las versiones de cada app: verificarlos en un teléfono real |
-| `apps_webs_categories.csv` | unas 147 filas `paquete,dominio,categoría`. Categorías: browsers, communication, social, shopping, video, tools, music, travel, photo, education, dating, news, games, none. Sirve para bloquear por categoría y para sugerir la web relacionada de una app |
+| `apps_webs_categories.csv` | 179 filas `paquete,dominio,categoría`. Categorías: browsers, communication, social, shopping, video, tools, music, travel, photo, education, dating, news, games, none. Sirve para bloquear por categoría y para sugerir la web relacionada de una app |
 
-La app arranca con estos archivos como valores por defecto (en `assets/`) y los sustituye por los del servidor cuando hay versión más reciente.
+La app arranca con estos archivos como valores por defecto (en `assets/`). Las tablas que descarga del servidor solo añaden: no quitan ni cambian entradas incluidas. Un navegador nuevo requiere actualizar la app.
 
 ## 2. Contenido dentro de apps
 
@@ -81,7 +83,7 @@ Entrada: el texto de un nodo de pantalla o de la barra de direcciones, el paquet
 
 1. **Bloqueos previos de URL.**
    - Si la URL contiene `instagram.com/explore` con el interruptor de búsqueda de Instagram, o `youtube.com/shorts` con el de Shorts, y no está en la lista de permitidos → bloquear.
-   - Parámetros de búsqueda de imágenes y vídeos: Google `tbm=isch`, `udm=7`, `udm=2`, `tbm=vid`; Bing `form=hdrsc2` y `hdrsc3`; Yahoo.
+   - Parámetros de búsqueda de imágenes y vídeos (sin implementar): Google `tbm=isch`, `udm=7`, `udm=2`, `tbm=vid`; Bing `form=hdrsc2` y `hdrsc3`; Yahoo.
 2. **Idioma.** Si cambió el idioma del teléfono desde la última vez, recargar las palabras del servidor para ese idioma. Si alguna lista está vacía, recargarla.
 3. **Decodificar** el texto como URL (UTF-8).
 4. **Dos versiones normalizadas, ambas en minúsculas:**
@@ -99,7 +101,7 @@ La coincidencia es siempre por subcadena sobre texto ya limpiado; no hay separac
 Valoración: es simple y propensa a falsos positivos (por ejemplo "pornography" en un artículo de noticias). Para la versión propia conviene añadir una lista de excepciones por dominio y un umbral: más de una coincidencia, o coincidencia en la barra de direcciones, antes de bloquear por texto de pantalla.
 
 ### Búsqueda segura sin VPN
-Reconocer si la URL ya lleva el parámetro seguro: Google `safe=active`, Bing `adlt=strict`, Yahoo `vm=r`, Yandex `family=yes`, DuckDuckGo en `safe.duckduckgo.com`. Si no lo lleva, reescribir la dirección con el parámetro.
+Reconocer si la URL ya lleva el parámetro seguro: Google `safe=active`, Bing `adlt=strict`, Yahoo `vm=r`, Yandex `family=yes`, DuckDuckGo en `safe.duckduckgo.com`. Si no lo lleva, reescribir la dirección con el parámetro. Requiere Android 11 o superior y viene apagada de serie. Cada búsqueda se reescribe como mucho dos veces seguidas, para no entrar en bucle. YouTube solo se puede forzar por DNS.
 
 ### Validación de una web añadida por el usuario
 Quitar espacios y pasar a minúsculas; colapsar puntos repetidos; exigir al menos un punto; longitud mínima 2 si el idioma del teléfono es coreano, chino o japonés y 3 en cualquier otro; quitar `http://`, `https://` y `www.`; rechazar si contiene una palabra de la lista de contenido adulto (no tiene sentido añadirla, ya está bloqueada).
@@ -133,5 +135,7 @@ Cada solicitud de aprobación lleva el identificador de la protección que se de
 | 30 | Reinicio del teléfono |
 | 31 | Ahorro extremo de batería |
 | 1001 a 1006 | Quitar un elemento (palabra, web o app) de la lista de bloqueo o de permitidos |
+
+La app usa además códigos propios, por ejemplo 2033 (apps cuyo texto no se lee), 2036 (apagar el bloqueo de pestañas privadas) y 2037 a 2039 (navegadores ilegibles, apps nuevas en un perfil y apps ignoradas).
 
 Se puede renumerar; lo importante es que el teléfono y el servidor compartan la tabla.

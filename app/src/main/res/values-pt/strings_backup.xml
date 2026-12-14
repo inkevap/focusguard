@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup</string>
+    <string name="backup_page_save">Salvar ou restaurar</string>
+    <string name="backup_page_sync">Sincronização</string>
+    <string name="backup_last">Último backup: %1$s.</string>
+    <string name="backup_never">Ainda não há backup.</string>
+    <string name="backup_hero">Sua configuração, a salvo</string>
+    <string name="backup_hero_body">Salva perfis, lugares, ajustes, tela de bloqueio e modo estrito no seu servidor, criptografados com uma frase que só você sabe: o servidor não consegue lê-los. Se esquecer a frase, o backup não pode ser recuperado. Não inclui o PIN nem o histórico.</string>
+    <string name="backup_sync_row">Sincronizar com outros dispositivos</string>
+    <string name="backup_sync_on_value">Ativada</string>
+    <string name="backup_delete_footer">Apaga do servidor todos os seus backups. O que está neste telefone não muda.</string>
+    <string name="backup_delete">Apagar meus backups</string>
+    <string name="backup_save_now">Salvar agora</string>
+    <string name="backup_restore_last">Restaurar o último backup</string>
+    <string name="backup_restore_footer">Restaurar adiciona seus perfis e nunca remove nem afrouxa uma proteção que você já tem.</string>
+    <string name="backup_passphrase">Frase do backup</string>
+    <string name="backup_passphrase_repeat">Repita a frase (só ao salvar)</string>
+    <string name="backup_sync_explanation">Mantém entre seus telefones as palavras próprias do filtro e as chaves de conteúdo adulto, apps novos e navegadores embutidos, criptografados com uma frase que só você sabe. Só soma: o que você remove num telefone não sai dos outros, e nada afrouxa uma proteção. Os perfis não são sincronizados: use o backup.</string>
+    <string name="backup_sync_enabled">Sincronização ativada</string>
+    <string name="backup_sync_last">Última vez: %1$s.</string>
+    <string name="backup_sync_never">Ainda não sincronizou.</string>
+    <string name="backup_sync_now">Sincronizar agora</string>
+    <string name="backup_sync_stop">Parar de sincronizar neste telefone</string>
+    <string name="backup_sync_delete">Apagar do servidor o que foi sincronizado</string>
+    <string name="backup_sync_setup">%1$s No primeiro dispositivo escolha uma frase; nos outros, digite a mesma. Ela fica criptografada neste telefone para sincronizar sozinho a cada poucas horas. Na primeira vez é preciso repetir.</string>
+    <string name="backup_sync_passphrase">Frase da sincronização</string>
+    <string name="backup_sync_repeat">Repita a frase (só no primeiro dispositivo)</string>
+    <string name="backup_activate">Ativar</string>
+    <string name="backup_saved">Backup salvo.</string>
+    <string name="backup_enter_passphrase">Digite a frase com que você salvou o backup.</string>
+    <plurals name="backup_restored">
+        <item quantity="one">Backup restaurado: %1$d perfil adicionado. O que você já tinha não foi alterado.</item>
+        <item quantity="other">Backup restaurado: %1$d perfis adicionados. O que você já tinha não foi alterado.</item>
+    </plurals>
+    <string name="backup_strict_needs_pin">O modo estrito do backup pede um PIN que não existe aqui: configure de novo.</string>
+    <string name="backup_strict_needs_partner">O modo estrito do backup pede a aprovação de um parceiro que não existe aqui: vincule um e configure de novo.</string>
+    <string name="backup_none_readable">Não há backup que esta versão do app consiga ler. Se salvou com uma versão mais nova, atualize o FocusGuard.</string>
+    <string name="backup_wrong_passphrase">A frase não é a do backup, ou o backup está danificado.</string>
+    <string name="backup_sync_started">Sincronização ativada.</string>
+    <string name="backup_synced">Sincronizado.</string>
+    <string name="backup_sync_stopped">Este telefone não sincroniza mais. O que está no servidor e nos outros dispositivos não foi alterado.</string>
+    <string name="backup_sync_deleted">Os dados sincronizados foram apagados do servidor e este telefone parou de sincronizar.</string>
+    <string name="backup_sync_not_enabled">A sincronização não está ativada.</string>
+    <string name="backup_sync_wrong">A frase não é a dos outros dispositivos. Precisa ser a mesma em todos.</string>
+    <string name="backup_sync_needs_repeat">É a primeira sincronização: repita a frase para evitar erro de digitação.</string>
+    <string name="backup_deleted">Backups apagados do servidor.</string>
+    <string name="backup_failed">Não foi possível concluir. Tente de novo.</string>
+    <string name="backup_passphrase_short">A frase precisa de pelo menos %1$d caracteres.</string>
+    <string name="backup_passphrase_mismatch">As duas frases não coincidem.</string>
+</resources>

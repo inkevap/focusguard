@@ -1,5 +1,7 @@
 package com.focusguard.ui
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -29,22 +31,21 @@ private const val CODE_DIGITS = 6
 @Composable
 fun PinRecoveryScreen(viewModel: PinRecoveryViewModel, onUnlock: () -> Unit, onBack: () -> Unit) {
     GateColumn {
-        GateTitle("Recuperar la entrada")
+        GateTitle(stringResource(R.string.recover_title))
         val unavailable = viewModel.unavailableReason
         when {
             viewModel.verified && viewModel.canReset -> NewCredential(viewModel, onUnlock)
             viewModel.verified -> {
                 GateText(
-                    "Código correcto. Puedes entrar esta vez, pero tu PIN o patrón no cambia: hay un modo estricto o un candado de perfil " +
-                        "que dependen de la protección actual.",
+                    stringResource(R.string.recover_locked),
                 )
-                PrimaryButton("Entrar", onUnlock, Modifier.fillMaxWidth())
+                PrimaryButton(stringResource(R.string.gate_enter), onUnlock, Modifier.fillMaxWidth())
             }
             unavailable != null -> GateText(unavailable)
             else -> CodeForm(viewModel)
         }
         viewModel.message?.let { GateText(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-        TextButton(onClick = onBack) { Text("Volver") }
+        TextButton(onClick = onBack) { Text(stringResource(R.string.recover_back)) }
     }
 }
 
@@ -52,17 +53,17 @@ fun PinRecoveryScreen(viewModel: PinRecoveryViewModel, onUnlock: () -> Unit, onB
 private fun CodeForm(viewModel: PinRecoveryViewModel) {
     // Sobrevive a salir a leer el correo.
     var code by rememberSaveable { mutableStateOf("") }
-    GateText("Te mandamos un código de 6 dígitos al correo de tu cuenta. Sirve para entrar en la app; no quita el modo estricto ni los candados.")
-    SecondaryButton("Mandar el código", { viewModel.requestCode() }, enabled = !viewModel.busy)
+    GateText(stringResource(R.string.recover_intro))
+    SecondaryButton(stringResource(R.string.recover_send), { viewModel.requestCode() }, enabled = !viewModel.busy)
     OutlinedTextField(
         value = code,
         onValueChange = { text -> code = text.filter(Char::isDigit).take(CODE_DIGITS) },
-        label = { Text("Código") },
+        label = { Text(stringResource(R.string.recover_code)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         modifier = Modifier.fillMaxWidth(),
     )
-    PrimaryButton("Comprobar", { viewModel.verify(code) }, Modifier.fillMaxWidth(), enabled = code.length == CODE_DIGITS && !viewModel.busy)
+    PrimaryButton(stringResource(R.string.recover_check), { viewModel.verify(code) }, Modifier.fillMaxWidth(), enabled = code.length == CODE_DIGITS && !viewModel.busy)
 }
 
 @Composable
@@ -70,17 +71,17 @@ private fun NewCredential(viewModel: PinRecoveryViewModel, onUnlock: () -> Unit)
     var usePattern by remember { mutableStateOf(false) }
     var pin by remember { mutableStateOf("") }
     var dots by remember { mutableStateOf(emptyList<Int>()) }
-    GateText("Código correcto. Pon un PIN o patrón nuevo.")
-    if (usePattern) PatternPad("Nuevo patrón (al menos 4 puntos)", dots, { dots = it })
-    else PinField("Nuevo PIN de 4 a 8 dígitos", pin, { pin = it })
-    TextButton(onClick = { usePattern = !usePattern }) { Text(if (usePattern) "Usar un PIN" else "Usar un patrón") }
+    GateText(stringResource(R.string.recover_new))
+    if (usePattern) PatternPad(stringResource(R.string.recover_new_pattern), dots, { dots = it })
+    else PinField(stringResource(R.string.recover_new_pin), pin, { pin = it })
+    TextButton(onClick = { usePattern = !usePattern }) { Text(if (usePattern) stringResource(R.string.recover_use_pin) else stringResource(R.string.recover_use_pattern)) }
     PrimaryButton(
-        "Guardar y entrar",
+        stringResource(R.string.recover_save),
         { if (if (usePattern) viewModel.newPattern(dots) else viewModel.newPin(pin)) onUnlock() },
         Modifier.fillMaxWidth(),
         enabled = if (usePattern) dots.size >= UnlockPattern.MIN_DOTS else pin.length >= 4,
     )
-    TextButton(onClick = onUnlock) { Text("Entrar sin cambiarlo") }
+    TextButton(onClick = onUnlock) { Text(stringResource(R.string.recover_keep)) }
 }
 
 @Composable

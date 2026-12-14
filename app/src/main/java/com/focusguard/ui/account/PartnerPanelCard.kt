@@ -1,5 +1,8 @@
 package com.focusguard.ui.account
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.runtime.Composable
 import com.focusguard.decision.PartnerArea
 import com.focusguard.decision.PartnerChoices
@@ -15,11 +18,11 @@ import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.profiles.GroupStack
 
 /** Las listas de casillas del panel del compañero: cada una es una subpantalla. */
-internal enum class PanelList(val title: String) {
-    NOTICES("Qué se le avisa"),
-    BLOCKED("De lo bloqueado, de qué"),
-    AREAS("Qué cambios aprueba él"),
-    SCREENS("Qué pantallas se cierran"),
+internal enum class PanelList(@StringRes val title: Int) {
+    NOTICES(R.string.panel_list_notices),
+    BLOCKED(R.string.panel_list_blocked),
+    AREAS(R.string.panel_list_areas),
+    SCREENS(R.string.panel_list_screens),
 }
 
 private fun PartnerPanel.choices(parental: Boolean) = if (parental) this.parental else watch
@@ -35,19 +38,18 @@ internal fun PartnerPanelRoot(panel: PartnerPanel, parentalOn: Boolean, parental
     val blockedOn = PartnerPanel.BLOCK_REASONS.count { it !in shown.blockedReasonsOff }
     GroupStack {
         FgGroup(
-            footer = "Elige qué le llega a tu compañero y qué protecciones valen mientras tengas uno, sin activar el modo estricto. " +
-                "Poner más es libre; quitar algo lo tiene que aprobar él. " +
-                if (parentalTab == parentalOn) "Es el modo que está en uso ahora." else "No es el modo en uso: se aplicará cuando lo uses.",
+            footer = stringResource(R.string.panel_footer) + " " +
+                stringResource(if (parentalTab == parentalOn) R.string.panel_in_use else R.string.panel_not_in_use),
         ) {
             FgCell {
-                ChipChoices(options = listOf(false to "Avisarle lo que pasa", true to "Modo parental"), selected = parentalTab, onSelect = onTab)
+                ChipChoices(options = listOf(false to stringResource(R.string.panel_tab_watch), true to stringResource(R.string.account_parental)), selected = parentalTab, onSelect = onTab)
             }
         }
         FgGroup {
-            FgRow(PanelList.NOTICES.title, value = "${PartnerPanel.NOTICE_TYPES.count { it !in shown.noticesOff }} de ${PartnerPanel.NOTICE_TYPES.size}", onClick = { onOpen(PanelList.NOTICES) })
-            FgRow(PanelList.BLOCKED.title, value = "$blockedOn de ${PartnerPanel.BLOCK_REASONS.size}", onClick = { onOpen(PanelList.BLOCKED) })
-            FgRow(PanelList.AREAS.title, value = "${shown.areas.size} de ${PartnerArea.entries.size}", onClick = { onOpen(PanelList.AREAS) })
-            FgRow(PanelList.SCREENS.title, value = "${shown.protections.size} de ${PartnerPanel.PROTECTIONS.size}", onClick = { onOpen(PanelList.SCREENS) })
+            FgRow(stringResource(PanelList.NOTICES.title), value = stringResource(R.string.common_x_of_y, PartnerPanel.NOTICE_TYPES.count { it !in shown.noticesOff }, PartnerPanel.NOTICE_TYPES.size), onClick = { onOpen(PanelList.NOTICES) })
+            FgRow(stringResource(PanelList.BLOCKED.title), value = stringResource(R.string.common_x_of_y, blockedOn, PartnerPanel.BLOCK_REASONS.size), onClick = { onOpen(PanelList.BLOCKED) })
+            FgRow(stringResource(PanelList.AREAS.title), value = stringResource(R.string.common_x_of_y, shown.areas.size, PartnerArea.entries.size), onClick = { onOpen(PanelList.AREAS) })
+            FgRow(stringResource(PanelList.SCREENS.title), value = stringResource(R.string.common_x_of_y, shown.protections.size, PartnerPanel.PROTECTIONS.size), onClick = { onOpen(PanelList.SCREENS) })
         }
     }
 }
@@ -66,20 +68,20 @@ internal fun PartnerPanelList(list: PanelList, panel: PartnerPanel, parentalTab:
                 }
             }
             PanelList.BLOCKED -> {
-                FgGroup(footer = "Solo cuenta si está encendido «Cada vez que intento abrir algo bloqueado». Elige por clase de cosa y por perfil.") {
+                FgGroup(footer = stringResource(R.string.panel_blocked_footer)) {
                     PartnerPanel.BLOCK_REASONS.forEach { reason ->
                         FgCheckRow(reasonLabel(reason), reason !in shown.blockedReasonsOff, { on -> update(shown.copy(blockedReasonsOff = if (on) shown.blockedReasonsOff - reason else shown.blockedReasonsOff + reason)) })
                     }
                 }
                 if (profiles.isNotEmpty()) {
-                    FgGroup(header = "Por perfil") {
+                    FgGroup(header = stringResource(R.string.panel_by_profile)) {
                         profiles.forEach { (id, name) ->
                             FgCheckRow(name, id !in shown.blockedProfilesOff, { on -> update(shown.copy(blockedProfilesOff = if (on) shown.blockedProfilesOff - id else shown.blockedProfilesOff + id)) })
                         }
                     }
                 }
             }
-            PanelList.AREAS -> FgGroup(footer = "Cambiar o aflojar cada una de estas funciones pasa siempre por tu compañero, aunque no esté el modo estricto.") {
+            PanelList.AREAS -> FgGroup(footer = stringResource(R.string.panel_areas_footer)) {
                 PartnerArea.entries.forEach { area ->
                     val (title, hint) = areaText(area)
                     FgCheckRow(title, area in shown.areas, { on -> update(shown.copy(areas = if (on) shown.areas + area else shown.areas - area)) }, subtitle = hint)
@@ -95,60 +97,64 @@ internal fun PartnerPanelList(list: PanelList, panel: PartnerPanel, parentalTab:
     }
 }
 
+@Composable
 private fun reasonLabel(reason: BlockReason) = when (reason) {
-    BlockReason.PROFILE_APP -> "Apps bloqueadas por un perfil"
-    BlockReason.PROFILE_WEB -> "Webs bloqueadas por un perfil"
-    BlockReason.NOT_ALLOWED -> "Lo que no está permitido (perfiles «permitir solo»)"
-    BlockReason.LIMIT_REACHED -> "Límites de uso agotados"
-    BlockReason.SUB_APP -> "Secciones dentro de apps (Shorts, Reels…)"
-    BlockReason.NEW_APP -> "Apps recién instaladas"
-    BlockReason.EMBEDDED_BROWSER -> "Navegadores dentro de apps"
-    BlockReason.UNSUPPORTED_BROWSER -> "Navegadores no compatibles"
-    BlockReason.ADULT_CONTENT -> "Contenido adulto (webs y palabras)"
-    BlockReason.IMAGE_CONTENT -> "Imágenes explícitas detectadas"
-    BlockReason.PRIVATE_BROWSING -> "Pestañas privadas bloqueadas"
-    BlockReason.BROWSER_FLAGS -> "Páginas flags del navegador"
+    BlockReason.PROFILE_APP -> stringResource(R.string.panel_reason_app)
+    BlockReason.PROFILE_WEB -> stringResource(R.string.panel_reason_web)
+    BlockReason.NOT_ALLOWED -> stringResource(R.string.panel_reason_not_allowed)
+    BlockReason.LIMIT_REACHED -> stringResource(R.string.panel_reason_limit)
+    BlockReason.SUB_APP -> stringResource(R.string.panel_reason_subapp)
+    BlockReason.NEW_APP -> stringResource(R.string.panel_reason_new_app)
+    BlockReason.EMBEDDED_BROWSER -> stringResource(R.string.panel_reason_embedded)
+    BlockReason.UNSUPPORTED_BROWSER -> stringResource(R.string.panel_reason_unsupported)
+    BlockReason.ADULT_CONTENT -> stringResource(R.string.panel_reason_adult)
+    BlockReason.IMAGE_CONTENT -> stringResource(R.string.panel_reason_image)
+    BlockReason.PRIVATE_BROWSING -> stringResource(R.string.panel_reason_private)
+    BlockReason.BROWSER_FLAGS -> stringResource(R.string.panel_reason_flags)
     else -> reason.name
 }
 
+@Composable
 private fun areaText(area: PartnerArea): Pair<String, String?> = when (area) {
-    PartnerArea.PROFILES_EDIT -> "Editar, apagar o borrar perfiles" to "Incluye los límites, los horarios y las apps ignoradas."
-    PartnerArea.PROFILES_PAUSE -> "Pausar perfiles y terminar bloqueos antes de tiempo" to null
-    PartnerArea.ADULT_FILTER -> "Filtro de contenido adulto" to "Apagarlo, quitar palabras o webs, dejar pasar algo, dejar de leer el texto de una app o apagar la búsqueda segura."
-    PartnerArea.DNS_FILTER -> "Filtro DNS" to "Apagarlo o dejar una app fuera."
-    PartnerArea.IMAGES -> "Detección de imágenes" to "Apagarla, bajar la sensibilidad, vigilar menos o reducir el modo dinámico."
-    PartnerArea.NEW_APPS -> "Bloqueo de apps recién instaladas" to null
-    PartnerArea.EMBEDDED_BROWSERS -> "Bloqueo de navegadores dentro de apps y no compatibles" to "Apagarlos, quitar apps o añadir excepciones."
-    PartnerArea.FLOATING_WINDOWS -> "Cerrar ventanas flotantes" to null
-    PartnerArea.APPROVAL_MODE -> "Cómo se aprueban los cambios (Aprobaciones)" to null
-    PartnerArea.DAY_START -> "Hora de inicio del día" to "Mover el reloj acorta esperas y reinicia límites."
-    PartnerArea.SERVER -> "Servidor y sesión de la cuenta" to "Cambiar de servidor o cerrar la sesión."
-    PartnerArea.PARTNER_SETTINGS -> "Ajustes del compañero" to "Apagar avisos, el modo parental, compartir impulsos o este mismo panel."
-    PartnerArea.LAUNCHER_ICON -> "Icono y nombre de la app" to "Disimularla en la pantalla de inicio."
-    PartnerArea.STREAK -> "Restaurar días de la racha" to null
+    PartnerArea.PROFILES_EDIT -> stringResource(R.string.panel_area_edit) to stringResource(R.string.panel_area_edit_hint)
+    PartnerArea.PROFILES_PAUSE -> stringResource(R.string.panel_area_pause) to null
+    PartnerArea.ADULT_FILTER -> stringResource(R.string.panel_area_adult) to stringResource(R.string.panel_area_adult_hint)
+    PartnerArea.DNS_FILTER -> stringResource(R.string.panel_area_dns) to stringResource(R.string.panel_area_dns_hint)
+    PartnerArea.IMAGES -> stringResource(R.string.panel_area_images) to stringResource(R.string.panel_area_images_hint)
+    PartnerArea.NEW_APPS -> stringResource(R.string.panel_area_new_apps) to null
+    PartnerArea.EMBEDDED_BROWSERS -> stringResource(R.string.panel_area_embedded) to stringResource(R.string.panel_area_embedded_hint)
+    PartnerArea.FLOATING_WINDOWS -> stringResource(R.string.panel_area_floating) to null
+    PartnerArea.APPROVAL_MODE -> stringResource(R.string.panel_area_approval) to null
+    PartnerArea.DAY_START -> stringResource(R.string.panel_area_day_start) to stringResource(R.string.panel_area_day_start_hint)
+    PartnerArea.SERVER -> stringResource(R.string.panel_area_server) to stringResource(R.string.panel_area_server_hint)
+    PartnerArea.PARTNER_SETTINGS -> stringResource(R.string.panel_area_partner) to stringResource(R.string.panel_area_partner_hint)
+    PartnerArea.LAUNCHER_ICON -> stringResource(R.string.panel_area_icon) to stringResource(R.string.panel_area_icon_hint)
+    PartnerArea.STREAK -> stringResource(R.string.panel_area_streak) to null
 }
 
+@Composable
 private fun noticeLabel(type: PartnerEventType) = when (type) {
-    PartnerEventType.BLOCKED -> "Cada vez que intento abrir algo bloqueado (resumen)"
-    PartnerEventType.SETTINGS_ATTEMPT -> "Intento entrar en los ajustes que desactivan la protección"
-    PartnerEventType.PIN_RECOVERY -> "Olvido el PIN o el patrón y pido un código"
-    PartnerEventType.UNINSTALL_ATTEMPT -> "Intento desinstalar la app"
-    PartnerEventType.PROTECTION_OFF -> "Se apaga una protección (accesibilidad, administrador…)"
-    PartnerEventType.PANIC -> "Uso el botón de pánico"
-    PartnerEventType.EMERGENCY_UNLOCK -> "Uso un desbloqueo de emergencia"
-    PartnerEventType.ICON_CHANGED -> "Cambio el icono de la app"
-    PartnerEventType.DNS_COUNTS -> "Total diario de consultas DNS (sin dominios)"
-    PartnerEventType.URGE_REPORT -> "Resumen semanal de impulsos"
+    PartnerEventType.BLOCKED -> stringResource(R.string.panel_notice_blocked)
+    PartnerEventType.SETTINGS_ATTEMPT -> stringResource(R.string.panel_notice_settings)
+    PartnerEventType.PIN_RECOVERY -> stringResource(R.string.panel_notice_pin)
+    PartnerEventType.UNINSTALL_ATTEMPT -> stringResource(R.string.panel_notice_uninstall)
+    PartnerEventType.PROTECTION_OFF -> stringResource(R.string.panel_notice_protection_off)
+    PartnerEventType.PANIC -> stringResource(R.string.panel_notice_panic)
+    PartnerEventType.EMERGENCY_UNLOCK -> stringResource(R.string.panel_notice_emergency)
+    PartnerEventType.ICON_CHANGED -> stringResource(R.string.panel_notice_icon)
+    PartnerEventType.DNS_COUNTS -> stringResource(R.string.panel_notice_dns)
+    PartnerEventType.URGE_REPORT -> stringResource(R.string.panel_notice_urges)
 }
 
+@Composable
 private fun protectionText(protection: StrictProtection): Pair<String, String?> = when (protection) {
-    StrictProtection.EDIT_LOCK -> "Los cambios de perfiles los aprueba él" to "Editar, apagar o borrar perfiles y aflojar listas pasa por su aprobación."
-    StrictProtection.SETTINGS_GUARD -> "Cerrar los ajustes que desactivan la app" to "Accesibilidad, administrador, información de la app y desinstalar."
-    StrictProtection.RECENTS -> "Bloquear apps recientes" to null
-    StrictProtection.SPLIT_SCREEN -> "Impedir la pantalla dividida" to null
-    StrictProtection.POWER_MENU -> "Cerrar el menú de apagado" to null
-    StrictProtection.NOTIFICATION_SHADE -> "Bloquear el panel de notificaciones" to "Cierra también los ajustes rápidos."
-    StrictProtection.PURCHASE_DIALOGS -> "Cerrar los diálogos de compra" to null
-    StrictProtection.TASK_MANAGER -> "Cerrar el administrador de tareas y el cambio de usuario" to null
-    StrictProtection.BATTERY_SAVER -> "Cerrar el ahorro extremo de batería" to null
+    StrictProtection.EDIT_LOCK -> stringResource(R.string.panel_p_edit) to stringResource(R.string.panel_p_edit_hint)
+    StrictProtection.SETTINGS_GUARD -> stringResource(R.string.strict_p_settings) to stringResource(R.string.strict_p_settings_hint)
+    StrictProtection.RECENTS -> stringResource(R.string.strict_p_recents) to null
+    StrictProtection.SPLIT_SCREEN -> stringResource(R.string.strict_p_split) to null
+    StrictProtection.POWER_MENU -> stringResource(R.string.strict_p_power) to null
+    StrictProtection.NOTIFICATION_SHADE -> stringResource(R.string.strict_p_shade) to stringResource(R.string.panel_p_shade_hint)
+    StrictProtection.PURCHASE_DIALOGS -> stringResource(R.string.strict_p_purchases) to null
+    StrictProtection.TASK_MANAGER -> stringResource(R.string.strict_p_tasks) to null
+    StrictProtection.BATTERY_SAVER -> stringResource(R.string.strict_p_battery) to null
 }

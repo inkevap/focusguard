@@ -1,5 +1,7 @@
 package com.focusguard.ui.profiles
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -28,21 +30,22 @@ fun UnlockAllScreen(viewModel: ProfilesViewModel, onBack: () -> Unit) {
     var confirm by remember { mutableStateOf(false) }
     val on = remember(profiles) { profiles.filter { it.enabled } }
 
+    val askAll = stringResource(R.string.unlock_all_action)
     FgScreen(
-        "Quitar bloqueos",
+        stringResource(R.string.profiles_unlock_all),
         onBack = onBack,
         snackbar = rememberMessageSnackbar(message, viewModel::clearMessage),
         bottomBar = {
-            BottomAction { PrimaryButton("Pedir apagarlos todos", { confirm = true }, Modifier.fillMaxWidth(), enabled = on.isNotEmpty()) }
+            BottomAction { PrimaryButton(askAll, { confirm = true }, Modifier.fillMaxWidth(), enabled = on.isNotEmpty()) }
         },
     ) {
         item {
             if (on.isEmpty()) {
-                FgNote("No hay ninguno: no hay nada que quitar.", Modifier.padding(horizontal = 16.dp))
+                FgNote(stringResource(R.string.unlock_all_empty), Modifier.padding(horizontal = 16.dp))
             } else {
                 FgGroup(
-                    header = "Perfiles encendidos",
-                    footer = "Apagar un perfil pasa por las mismas aprobaciones que hacerlo desde Inicio. Con el modo estricto activo no se puede.",
+                    header = stringResource(R.string.unlock_all_header),
+                    footer = stringResource(R.string.unlock_all_footer),
                 ) {
                     on.forEach { FgRow("${it.emoji} ${it.title}".trim()) }
                 }
@@ -53,10 +56,10 @@ fun UnlockAllScreen(viewModel: ProfilesViewModel, onBack: () -> Unit) {
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("¿Quitar todos los bloqueos?") },
-            text = { Text("Se apagarán los perfiles encendidos o se pedirá aprobación para cada uno.") },
-            confirmButton = { TextButton(onClick = { confirm = false; viewModel.disableAll() }) { Text("Pedir") } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.unlock_all_confirm_title)) },
+            text = { Text(stringResource(R.string.unlock_all_confirm_text)) },
+            confirmButton = { TextButton(onClick = { confirm = false; viewModel.disableAll() }) { Text(stringResource(R.string.unlock_all_confirm_action)) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.profile_cancel)) } },
         )
     }
 }

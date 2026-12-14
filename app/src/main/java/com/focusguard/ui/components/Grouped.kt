@@ -1,5 +1,7 @@
 package com.focusguard.ui.components
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -86,7 +88,7 @@ fun FgScreen(
     snackbar: SnackbarHostState? = null,
     actions: @Composable RowScope.() -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
-    backDescription: String = "Volver",
+    backDescription: String = stringResource(R.string.common_back),
     content: LazyListScope.() -> Unit,
 ) {
     Scaffold(

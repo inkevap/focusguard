@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvals_title">Approbations</string>
+    <string name="approvals_empty">Aucune demande en attente. Quand tu demanderas à désactiver un élément soumis à approbation, il apparaîtra ici.</string>
+    <string name="approvals_pending">Demandes en attente (%1$d)</string>
+    <string name="approvals_mode_header">Comment approuver une désactivation</string>
+    <string name="approvals_mode_footer">Désactiver le blocage adulte, désactiver ou supprimer un profil, ou retirer des éléments d’une liste demande une approbation. Ajouter ou durcir est libre.</string>
+    <string name="approvals_invite_hint">Pour qu’un partenaire approuve, invite-le depuis Compte.</string>
+    <string name="approvals_ready">Prêt à appliquer.</string>
+    <string name="approvals_available_in">Disponible dans %1$s</string>
+    <string name="approvals_send_in_short">Envoi à ton partenaire dans %1$s</string>
+    <string name="approvals_send_in">Il faut d’abord attendre : l’e-mail partira à ton partenaire dans %1$s.</string>
+    <string name="approvals_waiting">En attente de la réponse de ton partenaire.</string>
+    <string name="approvals_waiting_sent">Il a reçu un e-mail.</string>
+    <string name="approvals_not_sent">Pas encore envoyé à ton partenaire.</string>
+    <string name="approvals_will_send">Ce sera envoyé dès qu’il y aura une connexion.</string>
+    <string name="approvals_rejected">Ton partenaire a refusé.</string>
+    <string name="approvals_expired">Expirée sans réponse. Tu peux redemander.</string>
+    <string name="approvals_steps">Pas : %1$d sur %2$d</string>
+    <string name="approvals_need_text_short">Texte à saisir</string>
+    <string name="approvals_need_text">Tape ce texte à la main, exactement tel qu’affiché :</string>
+    <string name="approvals_cancel_title">Annuler cette demande ?</string>
+    <string name="approvals_cancel_text">Ton partenaire ne pourra plus l’approuver (le lien de son e-mail ne marchera plus). Si tu veux toujours ce changement, il faudra le redemander.</string>
+    <string name="approvals_cancel_request">Annuler la demande</string>
+    <string name="approvals_keep">La garder</string>
+    <string name="approvals_requested_at">Demandée : %1$s · expire : %2$s</string>
+    <string name="approvals_ask_again">Redemander</string>
+    <string name="approvals_remove">Retirer</string>
+    <string name="approvals_apply">Appliquer</string>
+    <string name="approvals_no_step_counter">Ce téléphone n’a pas de podomètre. Choisis un autre mode.</string>
+    <string name="approvals_allow_steps">Autoriser le comptage des pas</string>
+    <string name="approvals_applied">Appliqué.</string>
+    <string name="approvals_applied_list">Appliqué : %1$s.</string>
+    <string name="approvals_cancel_offline">Hors ligne : annulation impossible. Ton partenaire pourrait encore l’approuver ; réessaie une fois connecté.</string>
+    <string name="approvals_cancelled">Demande annulée. Ton partenaire ne peut plus l’approuver.</string>
+    <string name="approvals_invite_first">Invite d’abord un partenaire et attends qu’il accepte (Compte).</string>
+    <string name="approvals_mode_change_requested">Demande créée : changer le mode d’approbation demande aussi une approbation.</string>
+</resources>

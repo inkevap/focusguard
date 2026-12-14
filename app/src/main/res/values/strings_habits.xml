@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_nudge">Time notice</string>
+    <string name="habits_nudge_footer">When you use the apps you pick for 15 minutes within an hour, one notice. Then it waits an hour before repeating.</string>
+    <string name="habits_nudge_switch">Warn me without blocking</string>
+    <string name="habits_none">None</string>
+    <string name="habits_reminders">Reminders</string>
+    <string name="habits_reminders_footer">A notice at the same time every day: drink water, go for a walk, call someone…</string>
+    <string name="habits_off">Off</string>
+    <string name="habits_delete_item">Delete %1$s</string>
+    <string name="habits_add">Add reminder</string>
+    <string name="habits_max">You already have %1$s, the maximum. Delete one to add another.</string>
+    <string name="habits_mood">Mood question</string>
+    <string name="habits_mood_footer">A notice at the time you choose, if you haven’t noted how you feel that day. It goes into the Journal.</string>
+    <string name="habits_mood_switch">Ask me how I am</string>
+    <string name="habits_time">Time</string>
+    <string name="habits_note">These are notices: they block nothing. They appear with protection on and the app open or in the background, and what you write here doesn’t leave the phone.</string>
+    <string name="habits_reminder">Reminder</string>
+    <string name="habits_active">Reminder on</string>
+    <string name="habits_delete_reminder">Delete the reminder</string>
+    <string name="habits_delete_title">Delete “%1$s”?</string>
+    <string name="habits_delete_body">It will stop notifying you at %1$s.</string>
+    <string name="habits_new">New reminder</string>
+    <string name="habits_add_action">Add</string>
+    <string name="habits_what">What</string>
+    <string name="habits_question_time">Question time</string>
+    <string name="habits_added">Reminder added.</string>
+    <string name="habits_add_failed">Couldn’t add it: up to %1$s reminders, with time and text.</string>
+</resources>

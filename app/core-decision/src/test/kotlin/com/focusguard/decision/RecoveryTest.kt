@@ -11,7 +11,6 @@ class RecoveryTest {
 
     @Test fun haySietePasosEnOrdenYConIdentificadoresSeguidos() {
         assertEquals((1..7).toList(), Recovery.STEPS.map { it.id })
-        assertTrue(Recovery.STEPS.all { it.title.isNotBlank() && it.intro.isNotBlank() })
     }
 
     @Test fun alEmpezarSoloEstaAbiertoElPrimero() {

@@ -1,5 +1,10 @@
 package com.focusguard.ui.settings
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
+import android.content.res.Resources
 import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -37,6 +42,7 @@ import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.components.rememberMessageSnackbar
 import com.focusguard.ui.profiles.ErrorNote
 import com.focusguard.ui.profiles.GroupStack
+import com.focusguard.ui.sensitivityLabel
 import com.focusguard.vision.ImageProbeSnapshot
 import kotlin.math.roundToInt
 
@@ -59,9 +65,9 @@ fun ImageProbeScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
     val prepRows = prepResults.map { (pkg, result) ->
         val label = runCatching { context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
         label to when (result) {
-            BrowserPrep.Result.DONE -> "Activada"
-            BrowserPrep.Result.ALREADY -> "Ya estaba"
-            BrowserPrep.Result.FAILED -> "Hazlo a mano"
+            BrowserPrep.Result.DONE -> stringResource(R.string.images_prep_done)
+            BrowserPrep.Result.ALREADY -> stringResource(R.string.images_prep_already)
+            BrowserPrep.Result.FAILED -> stringResource(R.string.images_prep_failed)
         }
     }
     val snackbar = rememberMessageSnackbar(viewModel.message, viewModel::clearMessage)
@@ -77,11 +83,11 @@ fun ImageProbeScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
     )
 }
 
-private enum class ImagePage(val title: String) {
-    ALERTS("Avisos de lo sugerente"),
-    VIGILANCE("Vigilancia tras lo explícito"),
-    ADAPTIVE("Modo dinámico"),
-    COUNTERS("Contadores"),
+private enum class ImagePage(@StringRes val title: Int) {
+    ALERTS(R.string.images_page_alerts),
+    VIGILANCE(R.string.images_page_vigilance),
+    ADAPTIVE(R.string.images_page_adaptive),
+    COUNTERS(R.string.images_page_counters),
 }
 
 @Composable
@@ -111,61 +117,56 @@ internal fun ImageProbeContent(
         page = page,
         onBack = { page = null },
         root = {
-            FgScreen("Detección de imágenes", onBack = onBack, snackbar = snackbar) {
+            FgScreen(stringResource(R.string.images_title), onBack = onBack, snackbar = snackbar) {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-                    item { ErrorNote("Necesita Android 11 o más.") }
+                    item { ErrorNote(stringResource(R.string.images_needs_android)) }
                     return@FgScreen
                 }
                 item {
                     FgGroup(
-                        footer = "Experimental. Al entrar en una app o web se captura la pantalla lo más seguido que se puede durante ${CaptureTiming().holdMs / 60_000} minutos, " +
-                            "y después cada vez más espaciado (hasta ${CaptureTiming().maxMs / 1000} segundos) mientras todo salga seguro. Dos modelos en este teléfono (GantMan y NudeNet) la puntúan. " +
-                            "Lo explícito se bloquea; lo sugerente te avisa con una notificación que ofrece bloquearlo. No se guarda ninguna imagen y nada sale del teléfono.",
+                        footer = stringResource(R.string.images_footer, (CaptureTiming().holdMs / 60_000).toInt(), (CaptureTiming().maxMs / 1000).toInt()),
                     ) {
                         FgSwitchRow(
-                            "Detectar imágenes", enabled, onChange,
-                            subtitle = "Apagada de serie. Apagarla pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto.",
+                            stringResource(R.string.images_detect), enabled, onChange,
+                            subtitle = stringResource(R.string.images_detect_hint),
                         )
                     }
                 }
                 item {
                     FgGroup(
-                        footer = "Las pestañas privadas (incógnito) protegen la pantalla y la captura sale negra: la detección no puede revisarlas. Con esto encendido, un navegador en una pestaña privada se bloquea. " +
-                            "Solo actúa con la detección encendida y solo en navegadores. Apagarlo pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto.",
+                        footer = stringResource(R.string.images_private_footer),
                     ) {
-                        FgSwitchRow("Bloquear pestañas privadas", blockPrivateTabs, onBlockPrivateTabs, subtitle = "Encendido de serie.")
+                        FgSwitchRow(stringResource(R.string.images_block_private), blockPrivateTabs, onBlockPrivateTabs, subtitle = stringResource(R.string.images_on_by_default))
                     }
                 }
                 item {
                     FgGroup(
-                        footer = "Chrome, Brave y Edge pueden dejar capturar sus pestañas privadas con la opción «Incognito Screenshot». El asistente abre cada navegador, la pone en Enabled " +
-                            "y lo reinicia; no toques la pantalla mientras trabaja. A mano: escribe chrome://flags en la barra, busca «screenshot», pon «Incognito Screenshot» en Enabled y toca Reiniciar " +
-                            "(antes apaga «Bloquear pestañas privadas», que cierra esa página). Samsung Internet y Firefox no tienen la opción: sus pestañas privadas siguen bloqueadas.",
+                        footer = stringResource(R.string.images_prepare_footer),
                     ) {
                         FgActionRow(
-                            if (prepRunning) "Preparando navegadores…" else "Preparar navegadores", onPrepare, enabled = !prepRunning,
-                            subtitle = "Usa el permiso de accesibilidad para tocar por ti.",
+                            if (prepRunning) stringResource(R.string.images_preparing) else stringResource(R.string.images_prepare), onPrepare, enabled = !prepRunning,
+                            subtitle = stringResource(R.string.images_prepare_hint),
                         )
                         prepRows.forEach { (name, state) -> FgRow(name, value = state) }
                     }
                 }
                 if (enabled) {
-                    if (stats.nudenetMissing) item { ErrorNote("NudeNet no está en esta versión: puntúa solo GantMan, que es menos preciso.") }
-                    if (stats.modelMissing) item { ErrorNote("Falta el modelo: no está incluido en esta versión.") }
+                    if (stats.nudenetMissing) item { ErrorNote(stringResource(R.string.images_no_nudenet)) }
+                    if (stats.modelMissing) item { ErrorNote(stringResource(R.string.images_no_model)) }
                 }
                 item { SensitivityGroup(sensitivity, onSensitivity) }
                 item {
                     FgGroup {
-                        FgRow("Avisos de lo sugerente", value = "Uno cada $notifyMinutes min", onClick = { page = ImagePage.ALERTS })
-                        FgRow("Vigilancia tras lo explícito", value = if (vigilance.enabled) "Sí" else "No", onClick = { page = ImagePage.VIGILANCE })
-                        FgRow("Modo dinámico", value = if (adaptive.enabled) "Sí" else "No", onClick = { page = ImagePage.ADAPTIVE })
-                        if (enabled) FgRow("Contadores", value = "${stats.attempts} intentos", onClick = { page = ImagePage.COUNTERS })
+                        FgRow(stringResource(R.string.images_page_alerts), value = stringResource(R.string.images_alerts_value, notifyMinutes), onClick = { page = ImagePage.ALERTS })
+                        FgRow(stringResource(R.string.images_page_vigilance), value = if (vigilance.enabled) stringResource(R.string.common_yes) else stringResource(R.string.common_no), onClick = { page = ImagePage.VIGILANCE })
+                        FgRow(stringResource(R.string.images_page_adaptive), value = if (adaptive.enabled) stringResource(R.string.common_yes) else stringResource(R.string.common_no), onClick = { page = ImagePage.ADAPTIVE })
+                        if (enabled) FgRow(stringResource(R.string.images_page_counters), value = stringResource(R.string.images_attempts_value, stats.attempts), onClick = { page = ImagePage.COUNTERS })
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(current.title), onBack = { page = null }, snackbar = snackbar) {
                 item {
                     when (current) {
                         ImagePage.ALERTS -> AlertsGroup(notifyMinutes, onNotifyMinutes)
@@ -179,32 +180,35 @@ internal fun ImageProbeContent(
     )
 }
 
-internal fun summary(stats: ImageProbeSnapshot): String = buildString {
-    stats.rhythmRisk?.let { append("Ahora: una captura cada ${"%.1f".format(stats.rhythmMs / 1000.0)} s (${riskLabel(it)})\n") }
-    if (stats.vigilanceLeftMs > 0) append("Vigilancia activa: quedan ${stats.vigilanceLeftMs / 60_000} min\n")
-    if (stats.adaptiveLevel > 0) append("Modo dinámico: nivel ${stats.adaptiveLevel} (${stats.adaptiveIncidents} bloqueos en el periodo) · sensibilidad aplicada: ${ImageSensitivity.label(stats.effectiveSensitivity)}\n")
-    append("Intentos: ${stats.attempts} · puntuadas: ${stats.scored}")
-    append("\nSaltadas: ${stats.skipped} · sin cambios: ${stats.unchanged} · fallidas: ${stats.failed}")
-    stats.lastError?.let { append(" (último error $it)") }
+internal fun summary(res: Resources, stats: ImageProbeSnapshot): String {
+    val lines = mutableListOf<String>()
+    stats.rhythmRisk?.let { lines += res.getString(R.string.images_sum_rhythm, "%.1f".format(stats.rhythmMs / 1000.0), res.getString(riskLabel(it))) }
+    if (stats.vigilanceLeftMs > 0) lines += res.getString(R.string.images_sum_vigilance, stats.vigilanceLeftMs / 60_000)
+    if (stats.adaptiveLevel > 0) lines += res.getString(R.string.images_sum_adaptive, stats.adaptiveLevel, stats.adaptiveIncidents, sensitivityLabel(res, stats.effectiveSensitivity))
+    lines += res.getString(R.string.images_sum_attempts, stats.attempts, stats.scored)
+    val lastError = stats.lastError?.let { " " + res.getString(R.string.images_sum_last_error, it.toString()) }.orEmpty()
+    lines += res.getString(R.string.images_sum_skipped, stats.skipped, stats.unchanged, stats.failed) + lastError
     if (stats.scored > 0) {
-        append("\nCaptura: ${stats.averageCaptureMs} ms de media · modelo: ${stats.averageScoreMs} ms de media, ${stats.maxScoreMs} ms el máximo")
-        append("\nExplícitas: ${stats.flagged} · sugerentes: ${stats.suggestive} · dudosas: ${stats.doubtful}")
-        append("\nBloqueos: ${stats.blocked} · avisos enviados: ${stats.offered}")
-        append("\nPuntuaciones por tramo (0 a 1): ${stats.buckets.joinToString(" ")}")
+        lines += res.getString(R.string.images_sum_timing, stats.averageCaptureMs, stats.averageScoreMs, stats.maxScoreMs)
+        lines += res.getString(R.string.images_sum_found, stats.flagged, stats.suggestive, stats.doubtful)
+        lines += res.getString(R.string.images_sum_blocked, stats.blocked, stats.offered)
+        lines += res.getString(R.string.images_sum_buckets, stats.buckets.joinToString(" "))
     }
+    return lines.joinToString("\n")
 }
 
+@StringRes
 private fun riskLabel(risk: CaptureRisk) = when (risk) {
-    CaptureRisk.LOW -> "navegador, más espaciado"
-    CaptureRisk.NORMAL -> "ritmo normal"
-    CaptureRisk.HIGH -> "redes o vídeo, más seguido"
+    CaptureRisk.LOW -> R.string.images_risk_low
+    CaptureRisk.NORMAL -> R.string.images_risk_normal
+    CaptureRisk.HIGH -> R.string.images_risk_high
 }
 
 @Composable
 private fun CountersGroups(stats: ImageProbeSnapshot, onReset: () -> Unit) {
     GroupStack {
-        FgGroup { FgCell { Text(summary(stats), style = MaterialTheme.typography.bodyMedium) } }
-        FgGroup { FgActionRow("Poner los contadores a cero", onReset, danger = true) }
+        FgGroup { FgCell { Text(summary(LocalContext.current.resources, stats), style = MaterialTheme.typography.bodyMedium) } }
+        FgGroup { FgActionRow(stringResource(R.string.images_reset), onReset, danger = true) }
     }
 }
 
@@ -216,9 +220,10 @@ private fun CountersGroups(stats: ImageProbeSnapshot, onReset: () -> Unit) {
 private fun SensitivityGroup(sensitivity: Int, onSensitivity: (Int) -> Unit) {
     var dragging by remember { mutableStateOf<Float?>(null) }
     val shown = dragging ?: sensitivity.toFloat()
+    val description = stringResource(R.string.images_sensitivity_description)
     FgGroup(
-        header = "Sensibilidad: ${ImageSensitivity.label(shown.roundToInt())}",
-        footer = "Más sensibilidad marca más, pero también avisa de más. Subirla es libre; bajarla pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto. Los valores son provisionales.",
+        header = stringResource(R.string.images_sensitivity_header, sensitivityLabel(LocalContext.current.resources, shown.roundToInt())),
+        footer = stringResource(R.string.images_sensitivity_footer),
     ) {
         FgCell {
             Slider(
@@ -230,7 +235,7 @@ private fun SensitivityGroup(sensitivity: Int, onSensitivity: (Int) -> Unit) {
                 },
                 valueRange = ImageSensitivity.MIN.toFloat()..ImageSensitivity.MAX.toFloat(),
                 steps = ImageSensitivity.MAX - ImageSensitivity.MIN - 1,
-                modifier = Modifier.semantics { contentDescription = "Sensibilidad de la detección de imágenes" },
+                modifier = Modifier.semantics { contentDescription = description },
             )
         }
     }
@@ -240,8 +245,8 @@ private fun SensitivityGroup(sensitivity: Int, onSensitivity: (Int) -> Unit) {
 @Composable
 private fun AlertsGroup(minutes: Int, onChange: (Int) -> Unit) {
     FgGroup(
-        header = "Como mucho uno cada…",
-        footer = "Si ya salió un aviso en ese plazo, no sale otro. Lo explícito se bloquea siempre, sin avisar.",
+        header = stringResource(R.string.images_alerts_header),
+        footer = stringResource(R.string.images_alerts_footer),
     ) {
         FgCell { ChipChoices(options = ImageAlerts.OPTIONS.map { it to "$it min" }, selected = minutes, onSelect = onChange) }
     }
@@ -255,35 +260,34 @@ private fun AlertsGroup(minutes: Int, onChange: (Int) -> Unit) {
 private fun VigilanceGroups(settings: VigilanceSettings, onChange: (VigilanceSettings) -> Unit) {
     GroupStack {
         FgGroup(
-            footer = "Si se detecta contenido explícito, es probable que sea un momento de impulso: durante un tiempo se captura más seguido lo que puede ser un riesgo. " +
-                "Vigilar más es libre; vigilar menos pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto.",
+            footer = stringResource(R.string.images_vigilance_footer),
         ) {
-            FgSwitchRow("Vigilar más tras lo explícito", settings.enabled, { onChange(settings.copy(enabled = it)) }, subtitle = "Se renueva cada vez que se detecta algo.")
+            FgSwitchRow(stringResource(R.string.images_vigilance_switch), settings.enabled, { onChange(settings.copy(enabled = it)) }, subtitle = stringResource(R.string.images_vigilance_switch_hint))
         }
         if (settings.enabled) {
-            FgGroup(header = "Cuánto dura") {
+            FgGroup(header = stringResource(R.string.images_vigilance_duration)) {
                 FgCell { ChipChoices(options = VigilanceSettings.OPTIONS_MINUTES.map { it to "$it min" }, selected = settings.minutes, onSelect = { onChange(settings.copy(minutes = it)) }) }
             }
-            FgGroup(header = "Cuánto más seguido") {
+            FgGroup(header = stringResource(R.string.images_vigilance_intensity)) {
                 FgCell {
                     ChipChoices(
-                        options = listOf(1 to "Suave (30 % más)", 2 to "Media (el doble)", 3 to "Alta (el triple)"),
+                        options = listOf(1 to stringResource(R.string.images_intensity_soft), 2 to stringResource(R.string.images_intensity_medium), 3 to stringResource(R.string.images_intensity_high)),
                         selected = settings.intensity,
                         onSelect = { onChange(settings.copy(intensity = it)) },
                     )
                 }
             }
-            FgGroup(header = "Qué se vigila más seguido") {
+            FgGroup(header = stringResource(R.string.images_scope_header)) {
                 FgCell {
                     ChipChoices(
-                        options = listOf(VigilanceScope.RISKY to "Lo de riesgo: redes, vídeo y webs", VigilanceScope.ALL to "Todo"),
+                        options = listOf(VigilanceScope.RISKY to stringResource(R.string.images_scope_risky), VigilanceScope.ALL to stringResource(R.string.images_scope_all)),
                         selected = settings.scope,
                         onSelect = { onChange(settings.copy(scope = it)) },
                     )
                 }
             }
             FgGroup {
-                FgSwitchRow("También tras lo sugerente", settings.afterSuggestive, { onChange(settings.copy(afterSuggestive = it)) }, subtitle = "Por defecto solo tras lo explícito.")
+                FgSwitchRow(stringResource(R.string.images_after_suggestive), settings.afterSuggestive, { onChange(settings.copy(afterSuggestive = it)) }, subtitle = stringResource(R.string.images_after_suggestive_hint))
             }
         }
     }
@@ -298,26 +302,24 @@ private fun VigilanceGroups(settings: VigilanceSettings, onChange: (VigilanceSet
 private fun AdaptiveGroups(settings: AdaptiveSettings, onChange: (AdaptiveSettings) -> Unit) {
     GroupStack {
         FgGroup(
-            footer = "Cuantas más veces se bloquea algo explícito en el periodo, más sube el nivel de alerta: 1 bloqueo, nivel 1; 3, nivel 2; 6, nivel 3. " +
-                "Cada nivel captura un 20 % más seguido, alarga el enfriamiento un 50 % y sube la sensibilidad un paso. Cuando pasa el tiempo sin incidentes, baja solo. " +
-                "Adaptar más es libre; adaptar menos pide aprobación de tu compañero si lo tienes, y no se puede con el modo estricto.",
+            footer = stringResource(R.string.images_adaptive_footer),
         ) {
-            FgSwitchRow("Adaptarse a mi comportamiento", settings.enabled, { onChange(settings.copy(enabled = it)) }, subtitle = "Se ve en los contadores como «Modo dinámico: nivel N».")
+            FgSwitchRow(stringResource(R.string.images_adaptive_switch), settings.enabled, { onChange(settings.copy(enabled = it)) }, subtitle = stringResource(R.string.images_adaptive_switch_hint))
         }
         if (settings.enabled) {
-            FgGroup(header = "Cuánto tiempo cuenta un bloqueo") {
+            FgGroup(header = stringResource(R.string.images_adaptive_window)) {
                 FgCell {
                     ChipChoices(
-                        options = AdaptiveSettings.OPTIONS_HOURS.map { it to if (it < 24) "$it h" else "${it / 24} ${if (it == 24) "día" else "días"}" },
+                        options = AdaptiveSettings.OPTIONS_HOURS.map { it to if (it < 24) "$it h" else pluralStringResource(R.plurals.images_days, it / 24, it / 24) },
                         selected = settings.windowHours,
                         onSelect = { onChange(settings.copy(windowHours = it)) },
                     )
                 }
             }
-            FgGroup(header = "Hasta qué nivel puede subir") {
+            FgGroup(header = stringResource(R.string.images_adaptive_max)) {
                 FgCell {
                     ChipChoices(
-                        options = (1..AdaptiveSettings.MAX_LEVEL).map { it to "Nivel $it" },
+                        options = (1..AdaptiveSettings.MAX_LEVEL).map { it to stringResource(R.string.images_level, it) },
                         selected = settings.maxLevel,
                         onSelect = { onChange(settings.copy(maxLevel = it)) },
                     )

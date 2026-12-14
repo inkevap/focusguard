@@ -1,12 +1,17 @@
 package com.focusguard.ui
 
+import com.focusguard.SpanishLocale
 import java.time.DayOfWeek
 import java.time.Duration
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import org.junit.Rule
 
 class FormatTest {
+
+    @get:Rule
+    val spanish = SpanishLocale()
 
     @Test
     fun laCuentaAtrasMuestraHorasSoloSiHaceFalta() {
@@ -40,13 +45,6 @@ class FormatTest {
         assertEquals("1 h", formatAmountOfTime(60))
         assertEquals("1 h 14 min", formatAmountOfTime(74))
         assertEquals("2 h", formatAmountOfTime(120))
-    }
-
-    @Test
-    fun elPluralSeAjustaAlNumero() {
-        assertEquals("1 bloqueo", plural(1, "bloqueo", "bloqueos"))
-        assertEquals("0 bloqueos", plural(0, "bloqueo", "bloqueos"))
-        assertEquals("7 bloqueos", plural(7, "bloqueo", "bloqueos"))
     }
 
     @Test

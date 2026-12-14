@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streak_goal_title">Meta</string>
+    <string name="streak_calendar">Calendário</string>
+    <string name="streak_goal_days">%1$s dias</string>
+    <string name="streak_no_goal">Sem meta</string>
+    <string name="streak_last_lost">Último dia perdido</string>
+    <string name="streak_restore_footer">Você tinha %1$s seguidos. Pode restaurar uma vez a cada %2$s dias, só nos %3$s dias seguintes, e passa pelas suas aprovações.</string>
+    <string name="streak_restore">Restaurar %1$s</string>
+    <string name="streak_reset_footer">A contagem recomeça a partir de hoje. Sua melhor sequência fica.</string>
+    <string name="streak_reset">Reiniciar sequência</string>
+    <string name="streak_reset_title">Reiniciar a sequência?</string>
+    <string name="streak_reset_body">Os dias anteriores deixam de contar e a sequência volta a zero. Não dá para desfazer.</string>
+    <string name="streak_reset_confirm">Reiniciar</string>
+    <string name="streak_days_in_row">Dias seguidos</string>
+    <string name="streak_best">Melhor sequência: %1$s. %2$s</string>
+    <string name="streak_current">Sequência atual: %1$s</string>
+    <string name="streak_today_done">Hoje você já conseguiu.</string>
+    <string name="streak_today_lost">Hoje foi perdido: %1$s.</string>
+    <string name="streak_no_data">Ainda não há dados. %1$s Crie um perfil para começar.</string>
+    <string name="streak_prev_month">Mês anterior</string>
+    <string name="streak_next_month">Próximo mês</string>
+    <string name="streak_legend">Cheio: dia conquistado. Vermelho: dia perdido. Com aro: hoje.</string>
+    <string name="streak_restored">conquistado (restaurado)</string>
+    <string name="streak_lost">perdido, %1$s</string>
+    <string name="streak_in_progress">hoje, em andamento</string>
+    <string name="streak_not_counted">sem contar</string>
+    <string name="streak_today_suffix">, hoje</string>
+    <string name="streak_restarted">Sequência reiniciada. Sua melhor sequência fica.</string>
+    <string name="streak_day_restored">Dia restaurado.</string>
+    <string name="streak_cannot_restore">Esse dia já não pode ser restaurado.</string>
+</resources>

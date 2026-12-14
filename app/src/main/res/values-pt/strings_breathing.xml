@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breathing_title">Respire comigo (opcional)</string>
+    <string name="breathing_intro">Um exercício para deixar o impulso passar. Escolha um ritmo e pare quando quiser; o último usado fica salvo.</string>
+    <string name="breathing_vibrate">Vibração suave</string>
+    <string name="breathing_vibrate_hint">Uma pulsação diferente ao inspirar, segurar e expirar: dá para seguir de olhos fechados.</string>
+    <string name="breathing_sound">Som suave</string>
+    <string name="breathing_sound_hint">Um toque bem baixo a cada mudança. Toca mesmo com o celular no silencioso.</string>
+    <string name="breathing_stop">Parar</string>
+    <string name="breathing_start">Começar</string>
+    <string name="breathing_description">Exercício de respiração</string>
+</resources>

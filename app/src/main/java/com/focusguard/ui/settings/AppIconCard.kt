@@ -1,5 +1,7 @@
 package com.focusguard.ui.settings
 
+import androidx.compose.ui.res.stringResource
+import com.focusguard.R
 import androidx.compose.runtime.Composable
 import com.focusguard.data.LauncherIcon
 import com.focusguard.ui.components.FgRadioGroup
@@ -10,12 +12,31 @@ import com.focusguard.ui.profiles.GroupStack
 internal fun AppIconContent(selected: LauncherIcon, onSelect: (LauncherIcon) -> Unit) {
     GroupStack {
         FgRadioGroup(
-            options = LauncherIcon.entries.map { Triple(it, it.label, it.hint) },
+            options = LauncherIcon.entries.map { Triple(it, it.title(), it.hint()) },
             selected = selected,
             onSelect = onSelect,
-            footer = "Cambia el icono y el nombre con que se ve FocusGuard en tu pantalla de inicio. El bloqueo sigue igual, pero en Ajustes del teléfono, " +
-                "en las notificaciones y en el modo estricto seguirá apareciendo FocusGuard. Si tienes compañero, se lo contamos. " +
-                "Algunos lanzadores tardan unos segundos en mostrarlo.",
+            footer = stringResource(R.string.settings_icon_footer),
         )
     }
 }
+
+/** El nombre con el que se ve la app en el lanzador con ese icono: el mismo recurso que usa el manifiesto. */
+@Composable
+internal fun LauncherIcon.title(): String = stringResource(
+    when (this) {
+        LauncherIcon.DEFAULT -> R.string.app_name
+        LauncherIcon.CALCULATOR -> R.string.icon_label_calculator
+        LauncherIcon.NOTES -> R.string.icon_label_notes
+        LauncherIcon.CLOCK -> R.string.icon_label_clock
+    },
+)
+
+@Composable
+private fun LauncherIcon.hint(): String = stringResource(
+    when (this) {
+        LauncherIcon.DEFAULT -> R.string.settings_icon_default_hint
+        LauncherIcon.CALCULATOR -> R.string.settings_icon_calculator_hint
+        LauncherIcon.NOTES -> R.string.settings_icon_notes_hint
+        LauncherIcon.CLOCK -> R.string.settings_icon_clock_hint
+    },
+)

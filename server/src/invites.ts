@@ -1,5 +1,6 @@
 import type { Db } from "./db.js";
 import { DAY, type Deps } from "./http.js";
+import type { Lang } from "./i18n/index.js";
 import { enqueueMail } from "./mailqueue.js";
 import { partnerInviteMail } from "./mails.js";
 import { issueToken } from "./tokens.js";
@@ -29,10 +30,10 @@ export function inviteProblem(live: LivePartner[], email: string): "full" | "dup
 }
 
 /** Crea la invitación, su enlace y el correo, y devuelve el id. Antes hay que pasar `inviteProblem` con la cuenta bloqueada. */
-export async function sendInvite(deps: Pick<Deps, "config">, tx: Db, userId: string, inviter: string, email: string, now: Date): Promise<string> {
+export async function sendInvite(deps: Pick<Deps, "config">, tx: Db, userId: string, inviter: string, email: string, now: Date, lang: Lang): Promise<string> {
   const [row] = await tx.query<{ id: string }>("INSERT INTO partners (user_id, email, status, created_at) VALUES ($1,$2,'pendiente',$3) RETURNING id", [userId, email, now]);
   const id = row!.id;
   const token = await issueToken(tx, "partner_confirm", userId, INVITE_TTL_MS, now, id);
-  await enqueueMail(tx, partnerInviteMail(deps.config, email, inviter, token), now);
+  await enqueueMail(tx, partnerInviteMail(deps.config, email, inviter, token, lang), now);
   return id;
 }

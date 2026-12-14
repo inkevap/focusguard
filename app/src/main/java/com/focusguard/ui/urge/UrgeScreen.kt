@@ -1,5 +1,8 @@
 package com.focusguard.ui.urge
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
 import com.focusguard.ui.icons.FgIcons
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -17,16 +20,17 @@ import com.focusguard.ui.components.FgScreen
 import com.focusguard.ui.components.PrimaryButton
 import com.focusguard.ui.components.SecondaryButton
 import com.focusguard.ui.formatRemaining
+import com.focusguard.ui.list
 import com.focusguard.ui.profiles.BottomAction
 import com.focusguard.ui.rememberTrustedNowMs
+import com.focusguard.ui.triggerLabel
 import java.time.Duration
 
-private const val TITLE = "Tengo un impulso"
 
 @Composable
 fun UrgeScreen(viewModel: UrgeViewModel, onBack: () -> Unit, onJournal: () -> Unit, onReport: () -> Unit) {
     when (val stage = viewModel.stage) {
-        UrgeStage.Loading -> FgScreen(TITLE, onBack = onBack) {}
+        UrgeStage.Loading -> FgScreen(stringResource(R.string.home_urge), onBack = onBack) {}
         UrgeStage.Intro -> UrgeIntro(viewModel::start, onReport, onBack = onBack)
         is UrgeStage.Running -> {
             val nowMs = rememberTrustedNowMs(1_000L)
@@ -46,18 +50,18 @@ fun UrgeScreen(viewModel: UrgeViewModel, onBack: () -> Unit, onJournal: () -> Un
 @Composable
 internal fun UrgeIntro(onStart: () -> Unit, onReport: () -> Unit, modifier: Modifier = Modifier, onBack: () -> Unit = {}) {
     FgScreen(
-        TITLE, modifier, onBack = onBack,
-        bottomBar = { BottomAction { PrimaryButton("Empezar la cuenta atrás", onStart, Modifier.fillMaxWidth()) } },
+        stringResource(R.string.home_urge), modifier, onBack = onBack,
+        bottomBar = { BottomAction { PrimaryButton(stringResource(R.string.urge_start), onStart, Modifier.fillMaxWidth()) } },
     ) {
         item {
             FgHero(
-                "Un impulso dura unos 20 minutos",
-                body = "Sube, llega a su punto más alto y baja. No tienes que hacer nada con él: solo dejarlo pasar. Aquí tienes una cuenta atrás, un ejercicio de respiración y cosas que hacer mientras tanto.",
+                stringResource(R.string.urge_lasts),
+                body = stringResource(R.string.urge_intro),
             )
         }
         item {
-            FgGroup(footer = "Solo se guarda en este teléfono cuándo empieza y cómo acaba, para que veas cuándo suelen llegar.") {
-                FgRow("Ver mi informe de impulsos", icon = FgIcons.Chart, onClick = onReport)
+            FgGroup(footer = stringResource(R.string.urge_privacy)) {
+                FgRow(stringResource(R.string.urge_see_report), icon = FgIcons.Chart, onClick = onReport)
             }
         }
     }
@@ -75,26 +79,29 @@ internal fun UrgeRunning(
     onBack: () -> Unit = {},
 ) {
     val over = remainingMs <= 0
+    val res = LocalContext.current.resources
+    val messages = res.list(R.array.urge_messages)
+    val distractions = res.list(R.array.urge_distraction_titles).zip(res.list(R.array.urge_distraction_hints))
     FgScreen(
-        "Aguanta", modifier, onBack = onBack,
+        stringResource(R.string.urge_hold_on), modifier, onBack = onBack,
         bottomBar = {
             BottomAction {
-                FgNote("Si cedes, no pasa nada: se apunta sin juicio y mañana es otro día.")
-                PrimaryButton("Se me pasó", onPassed, Modifier.fillMaxWidth())
-                SecondaryButton("Cedí al impulso", onGaveIn, Modifier.fillMaxWidth())
+                FgNote(stringResource(R.string.urge_no_judgement))
+                PrimaryButton(stringResource(R.string.urge_passed), onPassed, Modifier.fillMaxWidth())
+                SecondaryButton(stringResource(R.string.urge_gave_in), onGaveIn, Modifier.fillMaxWidth())
             }
         },
     ) {
         item {
             FgHero(
-                title = if (over) "El impulso ya debería haber bajado. ¿Cómo vas?" else Urges.messageAt(elapsedMs),
-                number = if (over) "Ya pasaron los 20 minutos" else formatRemaining(Duration.ofMillis(remainingMs)),
+                title = if (over) stringResource(R.string.urge_over) else Urges.messageAt(messages, elapsedMs),
+                number = if (over) stringResource(R.string.urge_time_up) else formatRemaining(Duration.ofMillis(remainingMs)),
             )
         }
         item { breathing() }
         item {
-            FgGroup(header = "Mientras tanto") {
-                Urges.DISTRACTIONS.forEach { activity -> FgRow(activity.title, subtitle = activity.hint) }
+            FgGroup(header = stringResource(R.string.urge_meanwhile)) {
+                distractions.forEach { (title, hint) -> FgRow(title, subtitle = hint) }
             }
         }
     }
@@ -110,24 +117,25 @@ internal fun UrgeFinished(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {},
 ) {
+    val res = LocalContext.current.resources
     FgScreen(
-        "¿Qué lo desencadenó?", modifier, onBack = onBack,
-        bottomBar = { BottomAction { PrimaryButton("Listo", onDone, Modifier.fillMaxWidth()) } },
+        stringResource(R.string.urge_trigger), modifier, onBack = onBack,
+        bottomBar = { BottomAction { PrimaryButton(stringResource(R.string.common_done), onDone, Modifier.fillMaxWidth()) } },
     ) {
         item {
             FgHero(
-                title = if (outcome == UrgeOutcome.PASSED) "Lo has dejado pasar" else "Se ha apuntado",
-                body = if (outcome == UrgeOutcome.PASSED) "Cada impulso que pasa te hace más fuerte. Bien hecho." else "Pasa. Lo importante es seguir: el próximo impulso es otra oportunidad.",
+                title = if (outcome == UrgeOutcome.PASSED) stringResource(R.string.urge_let_pass) else stringResource(R.string.urge_noted),
+                body = if (outcome == UrgeOutcome.PASSED) stringResource(R.string.urge_well_done) else stringResource(R.string.urge_keep_going),
             )
         }
         item {
             FgRadioGroup(
-                options = UrgeTrigger.entries.map { Triple<UrgeTrigger?, String, String?>(it, it.label, null) },
+                options = UrgeTrigger.entries.map { Triple<UrgeTrigger?, String, String?>(it, triggerLabel(res, it), null) },
                 selected = trigger,
                 onSelect = { it?.let(onTrigger) },
-                header = "¿Qué lo desencadenó? (opcional)",
+                header = stringResource(R.string.urge_trigger_optional),
             )
         }
-        item { FgGroup { FgRow("Escribir en el diario", onClick = onJournal) } }
+        item { FgGroup { FgRow(stringResource(R.string.urge_write_journal), onClick = onJournal) } }
     }
 }

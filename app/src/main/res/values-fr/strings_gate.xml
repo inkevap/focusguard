@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gate_pattern_word">schéma</string>
+    <string name="gate_draw">Dessinez votre schéma</string>
+    <string name="gate_type_pin">Saisissez votre PIN</string>
+    <string name="gate_dots">Touchez les points dans l’ordre</string>
+    <string name="gate_wrong_pattern">Schéma incorrect. Réessayez.</string>
+    <string name="gate_wrong_pin">PIN incorrect. Réessayez.</string>
+    <string name="gate_enter">Entrer</string>
+    <string name="gate_forgot">J’ai oublié mon %1$s</string>
+    <string name="recover_title">Récupérer l’accès</string>
+    <string name="recover_locked">Code correct. Vous pouvez entrer cette fois, mais votre PIN ou schéma ne change pas : un mode strict ou un verrou de profil dépend de la protection actuelle.</string>
+    <string name="recover_back">Retour</string>
+    <string name="recover_intro">Nous envoyons un code à 6 chiffres à l’e-mail de votre compte. Il sert à entrer ; il ne retire ni le mode strict ni les verrous.</string>
+    <string name="recover_send">Envoyer le code</string>
+    <string name="recover_code">Code</string>
+    <string name="recover_check">Vérifier</string>
+    <string name="recover_new">Code correct. Choisissez un nouveau PIN ou schéma.</string>
+    <string name="recover_new_pattern">Nouveau schéma (au moins 4 points)</string>
+    <string name="recover_new_pin">Nouveau PIN de 4 à 8 chiffres</string>
+    <string name="recover_use_pin">Utiliser un PIN</string>
+    <string name="recover_use_pattern">Utiliser un schéma</string>
+    <string name="recover_save">Enregistrer et entrer</string>
+    <string name="recover_keep">Entrer sans le changer</string>
+    <string name="recover_no_server">Aucun serveur n’est configuré : impossible d’envoyer le code.</string>
+    <string name="recover_no_session">Aucun compte n’est connecté sur ce téléphone : impossible d’envoyer le code.</string>
+    <string name="recover_sent">Un code a été envoyé à l’e-mail de votre compte. Valable 15 minutes.</string>
+    <string name="recover_bad_pin">Le PIN doit avoir 4 à 8 chiffres.</string>
+    <string name="recover_bad_pattern">Le schéma doit relier au moins 4 points.</string>
+</resources>

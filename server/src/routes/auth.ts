@@ -1,11 +1,13 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { ACCESS_TTL_S, DAY, escapeHtml, HOUR, HttpError, limit, parse, schemas, sendPage, signAccess, type Deps } from "../http.js";
+import { ACCESS_TTL_S, DAY, escapeHtml, HOUR, HttpError, invalidLink, limit, parse, schemas, sendPage, signAccess, type Deps } from "../http.js";
 import type { Db } from "../db.js";
+import { texts, toLang, type Lang } from "../i18n/index.js";
 import { enqueueMail } from "../mailqueue.js";
 import { resetMail, verifyEmailMail } from "../mails.js";
 import { hashPassword, seal, unseal, verifyPassword } from "../security.js";
 import { consumeToken, issueToken, peekToken, recentSuccessor, recordSuccessor, revokeTokens, spentOwner } from "../tokens.js";
+import { userLang } from "../users.js";
 
 const REFRESH_TTL_MS = 60 * 24 * HOUR;
 const RESET_TTL_MS = HOUR;
@@ -15,9 +17,11 @@ const VERIFY_TTL_MS = 7 * DAY;
 const { email, token } = schemas;
 const password = z.string().min(8).max(128);
 
-const registerBody = z.object({ email, password });
+// El idioma de la app. Las antiguas no lo mandan y cualquier valor que no sea uno de los cuatro cuenta como español (`toLang`).
+const lang = z.unknown().optional();
+const registerBody = z.object({ email, password, lang });
 // Al iniciar sesión no se exige la longitud mínima: solo se compara.
-const loginBody = z.object({ email, password: z.string().max(128) });
+const loginBody = z.object({ email, password: z.string().max(128), lang });
 const refreshBody = z.object({ refreshToken: token });
 const resetBody = z.object({ email });
 const confirmBody = z.object({ token, password });
@@ -31,11 +35,11 @@ export function authRoutes(app: FastifyInstance, deps: Deps) {
     return { accessToken: signAccess(deps, userId), refreshToken, expiresIn: ACCESS_TTL_S };
   }
 
-  async function sendVerification(userId: string, address: string) {
+  async function sendVerification(userId: string, address: string, language: Lang) {
     const now = deps.now();
     await db.tx(async (tx) => {
       const verifyToken = await issueToken(tx, "email_verify", userId, VERIFY_TTL_MS, now);
-      await enqueueMail(tx, verifyEmailMail(deps.config, address, verifyToken), now);
+      await enqueueMail(tx, verifyEmailMail(deps.config, address, verifyToken, language), now);
     });
   }
 
@@ -43,12 +47,13 @@ export function authRoutes(app: FastifyInstance, deps: Deps) {
     limit(deps, `register:${req.ip}`, 10, HOUR);
     const body = parse(registerBody, req.body);
     const hash = await hashPassword(body.password);
+    const language = toLang(body.lang);
     const rows = await db.query<{ id: string }>(
-      "INSERT INTO users (email, password_hash, created_at) VALUES ($1,$2,$3) ON CONFLICT (email) DO NOTHING RETURNING id",
-      [body.email, hash, deps.now()],
+      "INSERT INTO users (email, password_hash, created_at, lang) VALUES ($1,$2,$3,$4) ON CONFLICT (email) DO NOTHING RETURNING id",
+      [body.email, hash, deps.now(), language],
     );
     if (!rows[0]) throw new HttpError(409, "Ese correo ya tiene cuenta");
-    await sendVerification(rows[0].id, body.email);
+    await sendVerification(rows[0].id, body.email, language);
     return reply.code(201).send(await issueSession(rows[0].id));
   });
 
@@ -61,6 +66,8 @@ export function authRoutes(app: FastifyInstance, deps: Deps) {
     limit(deps, `login-email:${body.email}`, 100, HOUR);
     const [user] = await db.query<{ id: string; password_hash: string }>("SELECT id, password_hash FROM users WHERE email = $1", [body.email]);
     if (!(await verifyPassword(user?.password_hash ?? null, body.password)) || !user) throw new HttpError(401, "Correo o contraseña incorrectos");
+    // Una app antigua no manda idioma: no se toca el que haya.
+    if (body.lang !== undefined) await db.query("UPDATE users SET lang = $2 WHERE id = $1", [user.id, toLang(body.lang)]);
     return issueSession(user.id);
   });
 
@@ -101,27 +108,27 @@ export function authRoutes(app: FastifyInstance, deps: Deps) {
       const now = deps.now();
       await db.tx(async (tx) => {
         const resetToken = await issueToken(tx, "password_reset", user.id, RESET_TTL_MS, now);
-        await enqueueMail(tx, resetMail(deps.config, body.email, resetToken), now);
+        await enqueueMail(tx, resetMail(deps.config, body.email, resetToken, await userLang(tx, user.id)), now);
       });
     }
     // Misma respuesta exista o no la cuenta, para no revelar quién está registrado.
     return reply.code(202).send({ ok: true });
   });
 
-  /** Límite, validación y cambio de contraseña; las dos rutas de confirmación solo difieren en cómo responden. */
-  async function confirmReset(req: FastifyRequest): Promise<boolean> {
+  /** Límite, validación y cambio de contraseña; las dos rutas de confirmación solo difieren en cómo responden. Devuelve de quién, o `null`. */
+  async function confirmReset(req: FastifyRequest): Promise<string | null> {
     limit(deps, `reset-confirm:${req.ip}`, 20, HOUR);
     const body = parse(confirmBody, req.body);
     const now = deps.now();
     // Descarta tokens falsos antes de calcular el hash de la contraseña, que es lo caro.
-    if (!(await peekToken(db, "password_reset", body.token, now))) return false;
+    if (!(await peekToken(db, "password_reset", body.token, now))) return null;
     const hash = await hashPassword(body.password);
     return db.tx(async (tx) => {
       const owner = await consumeToken(tx, "password_reset", body.token, now);
-      if (!owner) return false;
+      if (!owner) return null;
       await tx.query("UPDATE users SET password_hash = $2 WHERE id = $1", [owner.userId, hash]);
       await revokeTokens(tx, "refresh", owner.userId);
-      return true;
+      return owner.userId;
     });
   }
 
@@ -133,20 +140,25 @@ export function authRoutes(app: FastifyInstance, deps: Deps) {
   // Página a la que lleva el enlace del correo. El formulario envía por POST, no por GET, para que el token no quede en el historial al enviar.
   app.get("/reset", { config: { html: true } }, async (req, reply) => {
     const { token: t } = parse(tokenQuery, req.query);
+    const owner = await peekToken(db, "password_reset", t, deps.now());
+    const language = owner ? await userLang(db, owner.userId) : "es";
+    const page = texts[language].page;
     return sendPage(
       reply,
       200,
-      "Nueva contraseña",
+      page.resetTitle,
       `<form method="post" action="/reset"><input type="hidden" name="token" value="${escapeHtml(t)}">` +
-        `<label>Contraseña nueva (8 caracteres o más)<input type="password" name="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>` +
-        `<button type="submit">Guardar</button></form>`,
+        `<label>${escapeHtml(page.resetLabel)}<input type="password" name="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>` +
+        `<button type="submit">${escapeHtml(page.save)}</button></form>`,
+      language,
     );
   });
 
   app.post("/reset", { config: { html: true } }, async (req, reply) => {
-    const ok = await confirmReset(req);
-    return ok
-      ? sendPage(reply, 200, "Contraseña cambiada", "<p>Ya puedes iniciar sesión en la app con la contraseña nueva.</p>")
-      : sendPage(reply, 400, "Enlace no válido", "<p>El enlace no vale o caducó. Pide otro desde la app.</p>");
+    const userId = await confirmReset(req);
+    if (!userId) return invalidLink(reply, texts.es.page.expiredLink);
+    const language = await userLang(db, userId);
+    const page = texts[language].page;
+    return sendPage(reply, 200, page.resetDoneTitle, `<p>${page.resetDone}</p>`, language);
   });
 }

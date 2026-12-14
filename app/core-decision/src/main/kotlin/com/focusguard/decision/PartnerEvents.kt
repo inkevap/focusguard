@@ -38,6 +38,18 @@ object PartnerEvents {
         else -> PartnerEventType.BLOCKED
     }
 
+    /**
+     * La etiqueta que viaja al servidor. Las pantallas protegidas van como código y él pone el texto en el idioma de la cuenta;
+     * lo demás (un paquete o un dominio) va tal cual.
+     */
+    fun label(type: PartnerEventType, target: String): String = if (type == PartnerEventType.BLOCKED) target else when (target) {
+        StrictProtection.SETTINGS_GUARD.screenName -> "guard_settings"
+        GuardTargets.UNINSTALL -> "guard_uninstall"
+        GuardTargets.ADMIN -> "guard_admin"
+        GuardTargets.ACCESSIBILITY -> "guard_accessibility"
+        else -> target
+    }
+
     /** Los sucesos graves se envían enseguida; los bloqueos y los resúmenes (DNS diario, impulsos semanales) esperan al siguiente envío periódico. */
     fun urgent(type: PartnerEventType) = type !in NOT_URGENT
 

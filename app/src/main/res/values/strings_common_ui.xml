@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_save">Save</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_confirm">Confirm</string>
+    <string name="common_add">Add</string>
+    <string name="common_remove_item">Remove %1$s</string>
+    <string name="common_choose_apps">Choose apps</string>
+    <string name="common_no">No</string>
+    <string name="common_yes">Yes</string>
+    <string name="common_none">None</string>
+    <string name="common_x_of_y">%1$d of %2$d</string>
+    <string name="common_partner_invited">Invited</string>
+    <string name="common_partner_active">Active</string>
+    <string name="common_saved">Saved.</string>
+    <string name="common_pending_change">There’s a pending change request for this. Complete or cancel it in Approvals before changing it.</string>
+    <string name="common_one_app_at_a_time">%1$s Only one app can be requested at a time: choose the others once it’s approved.</string>
+</resources>

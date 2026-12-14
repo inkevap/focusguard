@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emergency_title">Emergency unlock</string>
+    <string name="emergency_back_to_app">Back to my app</string>
+    <string name="emergency_unavailable">Not possible right now</string>
+    <string name="emergency_strict">Strict mode is on: it doesn’t allow emergency unlocks.</string>
+    <string name="emergency_panic">Panic block is running. It lasts until it ends.</string>
+    <string name="emergency_quota">You’ve used all of this week’s. You can ask for another on %1$s.</string>
+    <string name="emergency_before">Before unlocking</string>
+    <string name="emergency_before_body">It takes a minute. Answer calmly: no one reads it and it isn’t saved. You have %1$s of %2$s left this week and each lasts %3$s min.</string>
+    <string name="emergency_why">Why did you block it?</string>
+    <string name="emergency_why_hint">Think about what led you to set it.</string>
+    <string name="emergency_gain">What do you gain if you hold on?</string>
+    <string name="emergency_gain_hint">A bit more time, calm, something you care about…</string>
+    <string name="emergency_feel">How will you feel if you unlock it now?</string>
+    <string name="emergency_feel_hint">In a while, will you be happy with that decision?</string>
+    <string name="emergency_commitment_title">Your commitment</string>
+    <string name="emergency_commitment_hint">Type this text by hand, exactly as shown:</string>
+    <string name="emergency_until_suffix">" (until %1$s)"</string>
+    <string name="emergency_unlocked">Unlocked</string>
+    <string name="emergency_unlocked_body">You have %1$s minutes%2$s. After that the block comes back by itself.</string>
+    <string name="emergency_answer">Your answer</string>
+    <string name="emergency_min_chars">At least %1$s letters</string>
+    <string name="emergency_breathe">Breathe</string>
+    <string name="emergency_wait">%1$s s left. If you no longer need it, just close this screen.</string>
+    <string name="emergency_moment">One moment…</string>
+</resources>

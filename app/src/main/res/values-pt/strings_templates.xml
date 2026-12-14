@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="templates_title">Modelos de perfil</string>
+    <string name="templates_intro">Escolha um e um perfil é criado com seus apps, sites, horário e limite. Depois mude como quiser: nada é bloqueado até você criar.</string>
+    <string name="templates_loading">Vendo quais apps você tem instalados…</string>
+    <string name="templates_for_you">Para você</string>
+    <string name="templates_generic">Modelos</string>
+    <string name="templates_per_day">%1$s por dia</string>
+    <plurals name="templates_only_apps">
+        <item quantity="one">Só permite %1$d app</item>
+        <item quantity="other">Só permite %1$d apps</item>
+    </plurals>
+    <plurals name="templates_installed_apps">
+        <item quantity="one">%1$d app instalado</item>
+        <item quantity="other">%1$d apps instalados</item>
+    </plurals>
+    <plurals name="templates_webs">
+        <item quantity="one">%1$d site</item>
+        <item quantity="other">%1$d sites</item>
+    </plurals>
+    <string name="generic_redes">Redes sociais</string>
+    <string name="generic_redes_desc">Instagram, Facebook, X, TikTok, Snapchat, Threads, Reddit, Pinterest e LinkedIn: os que você tiver instalados e seus sites, com 45 minutos por dia no total.</string>
+    <string name="generic_video">Vídeo e streaming</string>
+    <string name="generic_video_desc">YouTube, Twitch, Netflix, Disney+ e Prime Video, com uma hora por dia. Para cortar Shorts e Reels, ative “Por categoria” ou as seções dentro dos apps ao editar o perfil.</string>
+    <string name="generic_juegos">Jogos</string>
+    <string name="generic_juegos_desc">Steam, Epic, Roblox, Clash, Candy Crush, Free Fire, PUBG e companhia, com meia hora por dia.</string>
+    <string name="generic_apuestas">Apostas e cassinos</string>
+    <string name="generic_apuestas_desc">As casas de apostas e cassinos mais conhecidos, sempre bloqueados. O filtro DNS os cobre também fora dos navegadores.</string>
+    <string name="generic_citas">Namoro</string>
+    <string name="generic_citas_desc">Tinder, Bumble, Badoo, Hinge e Boo, sempre bloqueados.</string>
+    <string name="generic_noticias">Notícias</string>
+    <string name="generic_noticias_desc">Portais e agregadores de notícias, com meia hora por dia para não ficar lendo manchetes.</string>
+    <string name="generic_compras">Compras</string>
+    <string name="generic_compras_desc">Amazon, Temu, AliExpress, Shein, Mercado Libre e lojas parecidas. Com aprovações com espera de 24 h, comprar por impulso fica difícil.</string>
+    <string name="generic_musica">Música e podcasts (opcional)</string>
+    <string name="generic_musica_desc">Spotify, Amazon Music e similares, com uma hora e meia por dia. Tire se a música não distrai você.</string>
+    <string name="generic_mensajeria">Mensagens com horário (opcional)</string>
+    <string name="generic_mensajeria_desc">WhatsApp, Messenger, Telegram e similares, só das 22:00 às 07:00. Chamadas e emergências nunca são bloqueadas.</string>
+    <string name="generic_estudio">Concentração para estudar</string>
+    <string name="generic_estudio_desc">De segunda a sexta das 16:00 às 20:00 tudo é bloqueado menos o que você permitir. Vem com alguns apps de estudo comuns (relógio, calculadora, notas, documentos); adicione os seus ao editar o perfil.</string>
+    <string name="generic_descanso_nocturno">Descanso noturno</string>
+    <string name="generic_descanso_nocturno_desc">Todos os dias das 22:00 às 07:00 só são permitidos o relógio e o alarme, além de chamadas e emergências, que nunca são bloqueadas.</string>
+</resources>

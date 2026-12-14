@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_restart_title">Começar de novo?</string>
+    <string name="recovery_restart_body">Suas respostas dos sete passos são apagadas deste celular. Não dá para desfazer.</string>
+    <string name="recovery_restart">Começar de novo</string>
+    <string name="recovery_completed">Programa concluído</string>
+    <string name="recovery_seven">Sete passos, um por dia</string>
+    <string name="recovery_intro">Para entender o que leva você a abrir o celular e ter um plano para esses momentos. O que você responde fica neste celular.</string>
+    <string name="recovery_progress">%1$s de %2$s passos</string>
+    <string name="recovery_done">Feito</string>
+    <string name="recovery_now">Agora</string>
+    <string name="recovery_locked_previous">Abre quando você terminar o passo anterior.</string>
+    <string name="recovery_locked_tomorrow">Abre amanhã: assim cada passo se assenta.</string>
+    <string name="recovery_locked_on">Abre em %1$s.</string>
+    <string name="recovery_step">Passo %1$s</string>
+    <string name="recovery_read">Já li</string>
+    <string name="recovery_triggers">Seus gatilhos</string>
+    <string name="recovery_moments_header">Seus momentos</string>
+    <string name="recovery_to_journal">Anotar no diário</string>
+    <string name="recovery_see_partner">Ver meu parceiro</string>
+    <string name="recovery_done_on">Feito em %1$s.</string>
+    <string name="recovery_save_failed">Não deu para salvar esse passo. Veja qual é o de agora e tente de novo.</string>
+</resources>

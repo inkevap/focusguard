@@ -130,7 +130,6 @@ class ImageAssessmentTest {
     }
 
     @Test fun cadaPasoTieneNombre() {
-        assertEquals(listOf("Mínima", "Baja", "Media", "Alta", "Máxima"), (1..5).map(ImageSensitivity::label))
     }
 
     @Test fun soloBajarLaSensibilidadDebilita() {

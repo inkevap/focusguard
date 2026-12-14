@@ -1,3 +1,5 @@
+[English](en/DECISIONES.md) · [Español](DECISIONES.md)
+
 # Decisiones
 
 Registro de decisiones del proyecto. Añade una entrada por cada una: fecha, decisión, motivo.
@@ -320,3 +322,21 @@ Registro de decisiones del proyecto. Añade una entrada por cada una: fecha, dec
 - **Código al correo (H9, H11)**: abre la entrada; PIN o patrón nuevo solo sin modo estricto ni candado; vale igual con el modo parental (decisión del usuario, 2026-11-30; riesgo aceptado: quien lea el correo de la cuenta puede entrar, y los cambios que debilitan siguen pidiendo al compañero); PIN y patrón sin límite de intentos (decisión del usuario, 2026-11-30); el código caduca al salir de la app; el compañero recibe el aviso `pin_recovery` (desplegar el servidor antes que la app).
 - **Identificador del dispositivo**: se conserva al cerrar sesión para la misma cuenta, así no quedan dispositivos fantasma que avisen para siempre.
 - **No se construyen**: el bloqueo de la búsqueda de Telegram (faltan identificadores verificados en un teléfono) y el temporizador de la pantalla de bloqueo (lo sustituyó Dormir). La ayuda ya no los promete.
+
+## Versiones 0.9.1 y 0.9.2 (2026-12-01 y 2026-12-08)
+
+- **Ajustes con solicitud pendiente** (0.9.1): políticas, vigilancia, sensibilidad y panel del compañero no se cambian hasta completar o cancelar la solicitud. Por qué: al aprobarse pisaría lo guardado después.
+- **Apps ignoradas** (0.9.1): se comprueba el bloqueo antes de gastar la aprobación.
+- **Perfil siempre activo** (0.9.1): la primera condición pide aprobación también con «basta con una», porque lo limita.
+- **Selector de inicio** (0.9.1): «Permitir solo esto» no lo bloquea; sin lanzador por defecto, la pantalla de bloqueo quedaría sin salida.
+- **Servidor** (0.9.1): a los 60 días sin señal un móvil se da por abandonado y no se avisa más; las invitaciones caducadas dejan libre su plaza.
+- **Compañero sin sesión** (0.9.2): sin sesión iniciada, el guardado no cuenta como activo, porque es de una cuenta que ya no está.
+- **Umbrales de imagen** (0.9.2): pasos 3 a 5 con GantMan y NudeNet más altos (explícito 0,26, 0,24 y 0,22; sugerente 0,46, 0,40 y 0,34). Por qué: manos, vídeos y tonos piel o rosas saltaban. Los pasos 1 y 2 no cambian.
+
+## Idiomas en el servidor (2026-12-14)
+
+- **Idioma de la cuenta** (`users.lang`, `es` por defecto): lo manda la app al registrarse, al entrar y al cambiar (`PUT /me/lang`). Con dos móviles en idiomas distintos vale el último. Los correos y páginas para compañeros salen en el idioma de quien invita.
+- **Códigos en vez de textos**: etiquetas de sucesos y resúmenes de solicitudes viajan como código. El resumen en español sigue yendo para servidores antiguos, que mostrarán los códigos de las etiquetas tal cual: desplegar antes el servidor.
+- **Sin dueño conocido** (enlace caducado o no válido): la página sale en español.
+- **Palabras en portugués y francés**: listas cortas escritas a mano y conservadoras, porque se comparan como subcadena junto a las de los demás idiomas.
+- 2026-12-14: Se intercambian los nombres de los repositorios: el público pasa a `inkevap/focusguard` y el privado a `inkevap/focusguard-app`. Los modelos de imagen (GantMan y NudeNet) se incluyen en los dos, con sus licencias en NOTICE.

@@ -5,7 +5,7 @@ import { DAY, type Deps } from "./http.js";
 import { claimNotice } from "./notices.js";
 
 /** Listas con versión propia. Las palabras van por idioma porque la app recarga la del idioma del teléfono. */
-export const LIST_NAMES = ["domains", "exceptions", "words_es", "words_en"] as const;
+export const LIST_NAMES = ["domains", "exceptions", "words_es", "words_en", "words_pt", "words_fr"] as const;
 export type ListName = (typeof LIST_NAMES)[number];
 
 const DOMAIN = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/;
@@ -179,6 +179,8 @@ const ownDomains = async (dir: string) => parseDomains(await readRequired(dir, "
 const LOCAL_FILES: Array<[ListName, string, (text: string, onDrop: (line: string) => void) => Set<string>]> = [
   ["words_es", "words_es.txt", parseWords],
   ["words_en", "words_en.txt", parseWords],
+  ["words_pt", "words_pt.txt", parseWords],
+  ["words_fr", "words_fr.txt", parseWords],
   ["exceptions", "exceptions.txt", (text) => parseDomains(text)],
 ];
 

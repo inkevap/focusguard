@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Sauvegarde</string>
+    <string name="backup_page_save">Enregistrer ou restaurer</string>
+    <string name="backup_page_sync">Synchronisation</string>
+    <string name="backup_last">Dernière sauvegarde : %1$s.</string>
+    <string name="backup_never">Pas encore de sauvegarde.</string>
+    <string name="backup_hero">Ta configuration, à l’abri</string>
+    <string name="backup_hero_body">Enregistre tes profils, lieux, réglages, écran de blocage et mode strict sur ton serveur, chiffrés avec une phrase que toi seul connais : le serveur ne peut pas les lire. Si tu l’oublies, la sauvegarde est perdue. N’inclut ni le code PIN ni l’historique.</string>
+    <string name="backup_sync_row">Synchroniser avec d’autres appareils</string>
+    <string name="backup_sync_on_value">Activée</string>
+    <string name="backup_delete_footer">Supprime toutes tes sauvegardes du serveur. Ce qui est sur ce téléphone ne change pas.</string>
+    <string name="backup_delete">Supprimer mes sauvegardes</string>
+    <string name="backup_save_now">Enregistrer maintenant</string>
+    <string name="backup_restore_last">Restaurer la dernière sauvegarde</string>
+    <string name="backup_restore_footer">La restauration ajoute tes profils sans jamais retirer ni assouplir une protection existante.</string>
+    <string name="backup_passphrase">Phrase de la sauvegarde</string>
+    <string name="backup_passphrase_repeat">Répète la phrase (seulement pour enregistrer)</string>
+    <string name="backup_sync_explanation">Garde identiques sur tes téléphones tes mots de filtre et les interrupteurs de contenu adulte, nouvelles applis et navigateurs intégrés, chiffrés avec une phrase que toi seul connais. Elle ne fait qu’ajouter : ce que tu retires sur un téléphone reste sur les autres, et rien n’assouplit une protection. Les profils ne sont pas synchronisés : utilise la sauvegarde.</string>
+    <string name="backup_sync_enabled">Synchronisation activée</string>
+    <string name="backup_sync_last">Dernière fois : %1$s.</string>
+    <string name="backup_sync_never">Pas encore synchronisé.</string>
+    <string name="backup_sync_now">Synchroniser maintenant</string>
+    <string name="backup_sync_stop">Ne plus synchroniser ce téléphone</string>
+    <string name="backup_sync_delete">Supprimer les données synchronisées du serveur</string>
+    <string name="backup_sync_setup">%1$s Sur le premier appareil, choisis une phrase ; sur les autres, tape la même. Elle est conservée chiffrée sur ce téléphone pour synchroniser seule toutes les quelques heures. La première fois, il faut la répéter.</string>
+    <string name="backup_sync_passphrase">Phrase de synchronisation</string>
+    <string name="backup_sync_repeat">Répète la phrase (premier appareil seulement)</string>
+    <string name="backup_activate">Activer</string>
+    <string name="backup_saved">Sauvegarde enregistrée.</string>
+    <string name="backup_enter_passphrase">Saisis la phrase utilisée pour la sauvegarde.</string>
+    <plurals name="backup_restored">
+        <item quantity="one">Sauvegarde restaurée : %1$d profil ajouté. Ce que tu avais n’a pas été touché.</item>
+        <item quantity="other">Sauvegarde restaurée : %1$d profils ajoutés. Ce que tu avais n’a pas été touché.</item>
+    </plurals>
+    <string name="backup_strict_needs_pin">Le mode strict de la sauvegarde demande un code PIN absent ici : reconfigure-le.</string>
+    <string name="backup_strict_needs_partner">Le mode strict de la sauvegarde demande l’accord d’un partenaire absent ici : associes-en un et reconfigure-le.</string>
+    <string name="backup_none_readable">Aucune sauvegarde lisible par cette version. Si tu l’as faite avec une version plus récente, mets FocusGuard à jour.</string>
+    <string name="backup_wrong_passphrase">La phrase ne correspond pas, ou la sauvegarde est endommagée.</string>
+    <string name="backup_sync_started">Synchronisation activée.</string>
+    <string name="backup_synced">Synchronisé.</string>
+    <string name="backup_sync_stopped">Ce téléphone ne se synchronise plus. Le serveur et tes autres appareils n’ont pas été touchés.</string>
+    <string name="backup_sync_deleted">Les données synchronisées ont été supprimées du serveur et ce téléphone ne synchronise plus.</string>
+    <string name="backup_sync_not_enabled">La synchronisation n’est pas activée.</string>
+    <string name="backup_sync_wrong">Ce n’est pas la phrase de tes autres appareils. Elle doit être identique partout.</string>
+    <string name="backup_sync_needs_repeat">Première synchronisation : répète la phrase pour éviter une faute.</string>
+    <string name="backup_deleted">Sauvegardes supprimées du serveur.</string>
+    <string name="backup_failed">Impossible de terminer. Réessaie.</string>
+    <string name="backup_passphrase_short">La phrase doit avoir au moins %1$d caractères.</string>
+    <string name="backup_passphrase_mismatch">Les deux phrases ne correspondent pas.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breathing_title">Breathe with me (optional)</string>
+    <string name="breathing_intro">An exercise to let the urge pass. Pick a rhythm and stop whenever you like; the last one you used is remembered.</string>
+    <string name="breathing_vibrate">Gentle vibration</string>
+    <string name="breathing_vibrate_hint">A different pulse for inhale, hold and exhale: you can follow it with your eyes closed.</string>
+    <string name="breathing_sound">Soft sound</string>
+    <string name="breathing_sound_hint">A very quiet tap at each change. It plays even if the phone is on silent.</string>
+    <string name="breathing_stop">Stop</string>
+    <string name="breathing_start">Start</string>
+    <string name="breathing_description">Breathing exercise</string>
+</resources>

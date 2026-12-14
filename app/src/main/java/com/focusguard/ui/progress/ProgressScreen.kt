@@ -1,9 +1,13 @@
 package com.focusguard.ui.progress
 
+import com.focusguard.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.focusguard.decision.Streaks
 import com.focusguard.ui.components.FgGroup
@@ -46,29 +50,30 @@ internal fun ProgressContent(
     onAssessment: () -> Unit,
     onHabits: () -> Unit,
 ) {
+    val res = LocalContext.current.resources
     val scheme = MaterialTheme.colorScheme
-    FgScreen("Progreso", large = true) {
+    FgScreen(stringResource(R.string.nav_progress), large = true) {
         item {
             FgHero(
-                if (streak == 1) "día seguido" else "días seguidos",
+                pluralStringResource(R.plurals.progress_streak, streak),
                 number = streak.toString(),
-                body = if (streak == 0) StreakText.achieveRule() else StreakText.nextMilestone(streak),
+                body = if (streak == 0) StreakText.achieveRule(res) else StreakText.nextMilestone(res, streak),
                 onClick = onStreak,
             )
         }
         item {
-            FgGroup(header = "Cómo vas") {
-                FgRow("Estadísticas", icon = FgIcons.Chart, onClick = onStats)
-                FgRow("Informe semanal", icon = FgIcons.Timer, iconColor = scheme.secondary, onClick = onWeekly)
-                FgRow("Informe de impulsos", icon = FgIcons.Wind, iconColor = scheme.tertiary, onClick = onUrgeReport)
+            FgGroup(header = stringResource(R.string.progress_how)) {
+                FgRow(stringResource(R.string.progress_stats), icon = FgIcons.Chart, onClick = onStats)
+                FgRow(stringResource(R.string.progress_weekly), icon = FgIcons.Timer, iconColor = scheme.secondary, onClick = onWeekly)
+                FgRow(stringResource(R.string.progress_urges), icon = FgIcons.Wind, iconColor = scheme.tertiary, onClick = onUrgeReport)
             }
         }
         item {
-            FgGroup(header = "Herramientas") {
-                FgRow("Diario", icon = FgIcons.Book, onClick = onJournal)
-                FgRow("Programa de recuperación", icon = FgIcons.Leaf, onClick = onRecovery)
-                FgRow("Test de adicción", icon = FgIcons.Check, iconColor = scheme.secondary, onClick = onAssessment)
-                FgRow("Hábitos y recordatorios", icon = FgIcons.Bell, iconColor = scheme.tertiary, onClick = onHabits)
+            FgGroup(header = stringResource(R.string.progress_tools)) {
+                FgRow(stringResource(R.string.progress_journal), icon = FgIcons.Book, onClick = onJournal)
+                FgRow(stringResource(R.string.progress_recovery), icon = FgIcons.Leaf, onClick = onRecovery)
+                FgRow(stringResource(R.string.progress_test), icon = FgIcons.Check, iconColor = scheme.secondary, onClick = onAssessment)
+                FgRow(stringResource(R.string.progress_habits), icon = FgIcons.Bell, iconColor = scheme.tertiary, onClick = onHabits)
             }
         }
     }

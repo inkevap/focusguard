@@ -1,5 +1,10 @@
 package com.focusguard.ui.profiles
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -26,17 +31,16 @@ import com.focusguard.ui.components.PrimaryButton
 import com.focusguard.ui.components.StepperField
 import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.formatAmountOfTime
-import com.focusguard.ui.plural
 
 private val presetMinutes = listOf(15, 30, 60, 120)
 
 /** Las subpantallas de Bloquear ya y de Enfoque. */
-private enum class SessionPage(val title: String) {
-    DURATION("Duración"),
-    MODE("Qué hace"),
-    APPS("Apps"),
-    WEBS("Webs"),
-    END("Cómo terminar"),
+private enum class SessionPage(@StringRes val title: Int) {
+    DURATION(R.string.session_duration),
+    MODE(R.string.session_mode),
+    APPS(R.string.profile_apps),
+    WEBS(R.string.profile_webs),
+    END(R.string.session_end),
 }
 
 @Composable
@@ -54,7 +58,8 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
     val restValue = rest.toIntOrNull() ?: -1
     val sessionsValue = sessions.toIntOrNull() ?: 0
     val pomodoroValid = focusValue > 0 && restValue >= 0 && sessionsValue > 0
-    val title = if (pomodoro) "Enfoque" else "Bloquear ya"
+    val title = if (pomodoro) stringResource(R.string.session_focus) else stringResource(R.string.session_block_now)
+    val res = LocalContext.current.resources
 
     SubPageHost(
         page = page,
@@ -67,7 +72,7 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
                     BottomAction {
                         viewModel.message?.let { ErrorNote(it, Modifier.padding(bottom = 4.dp)) }
                         PrimaryButton(
-                            text = if (pomodoro) "Empezar enfoque" else "Bloquear ahora",
+                            text = if (pomodoro) stringResource(R.string.session_start_focus) else stringResource(R.string.session_start_block),
                             onClick = {
                                 viewModel.clearMessage()
                                 if (pomodoro) viewModel.startPomodoro(focus.toInt(), rest.toInt(), sessions.toInt(), onDone)
@@ -83,7 +88,7 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
             ) {
                 if (pomodoro) {
                     item {
-                        FgGroup(header = "Cómo funciona", footer = "Alternas tiempo de foco, donde se bloquea lo que elijas, con descansos, donde no.") {
+                        FgGroup(header = stringResource(R.string.preview_how), footer = stringResource(R.string.session_focus_footer)) {
                             FgCell {
                                 ChipChoices(
                                     options = Pomodoro.PRESETS.map { (f, r) -> "$f/$r" to "$f/$r" },
@@ -91,20 +96,20 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
                                     onSelect = { choice -> choice.split('/').let { focus = it[0]; rest = it[1] } },
                                 )
                             }
-                            FgCell { StepperField("Minutos de foco", focus, { focus = it }, step = 5, minimum = 1, maximum = 240) }
-                            FgCell { StepperField("Minutos de descanso", rest, { rest = it }, step = 5, minimum = 0, maximum = 120) }
-                            FgCell { StepperField("Sesiones de foco", sessions, { sessions = it }, step = 1, minimum = 1, maximum = 20) }
+                            FgCell { StepperField(stringResource(R.string.session_focus_minutes), focus, { focus = it }, step = 5, minimum = 1, maximum = 240) }
+                            FgCell { StepperField(stringResource(R.string.session_break_minutes), rest, { rest = it }, step = 5, minimum = 0, maximum = 120) }
+                            FgCell { StepperField(stringResource(R.string.session_count), sessions, { sessions = it }, step = 1, minimum = 1, maximum = 20) }
                         }
                     }
                     if (pomodoroValid) {
                         item {
                             val total = Pomodoro.totalMinutes(focusValue, restValue, sessionsValue)
-                            FgNote("${plural(sessionsValue, "bloque", "bloques")} · ${formatAmountOfTime(total.toLong())} en total", Modifier.padding(horizontal = 16.dp))
+                            FgNote(stringResource(R.string.session_total, pluralStringResource(R.plurals.count_blocks, sessionsValue, sessionsValue), formatAmountOfTime(total.toLong())), Modifier.padding(horizontal = 16.dp))
                         }
                     }
                 } else {
                     item {
-                        FgGroup(header = "Cuánto tiempo") {
+                        FgGroup(header = stringResource(R.string.profile_how_long)) {
                             FgCell {
                                 ChipChoices(
                                     options = presetMinutes.map { it.toString() to formatAmountOfTime(it.toLong()) },
@@ -113,35 +118,35 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
                                 )
                             }
                             FgRow(
-                                "Otra duración",
-                                value = minutesValue?.let { formatAmountOfTime(it.toLong()) } ?: "Sin elegir",
+                                stringResource(R.string.session_other_duration),
+                                value = minutesValue?.let { formatAmountOfTime(it.toLong()) } ?: stringResource(R.string.session_not_chosen),
                                 onClick = { page = SessionPage.DURATION },
                             )
                         }
                     }
                 }
                 item {
-                    FgGroup(header = "Qué") {
-                        FgRow("Qué hace", value = if (viewModel.mode == BlockMode.BLOCK) "Bloquear" else "Permitir solo", onClick = { page = SessionPage.MODE })
-                        FgRow("Apps", value = if (viewModel.apps.isEmpty()) "Ninguna" else viewModel.apps.size.toString(), onClick = { page = SessionPage.APPS })
-                        FgRow("Webs", value = if (viewModel.webs.isEmpty()) "Ninguna" else viewModel.webs.size.toString(), onClick = { page = SessionPage.WEBS })
+                    FgGroup(header = stringResource(R.string.session_what)) {
+                        FgRow(stringResource(R.string.session_mode), value = if (viewModel.mode == BlockMode.BLOCK) stringResource(R.string.profile_block) else stringResource(R.string.profile_allow_only), onClick = { page = SessionPage.MODE })
+                        FgRow(stringResource(R.string.profile_apps), value = if (viewModel.apps.isEmpty()) stringResource(R.string.profile_none_f) else viewModel.apps.size.toString(), onClick = { page = SessionPage.APPS })
+                        FgRow(stringResource(R.string.profile_webs), value = if (viewModel.webs.isEmpty()) stringResource(R.string.profile_none_f) else viewModel.webs.size.toString(), onClick = { page = SessionPage.WEBS })
                     }
                 }
                 if (!pomodoro) {
                     item {
                         FgGroup {
-                            FgRow("Cómo se puede terminar", value = endPolicyLabel(viewModel.endPolicy), onClick = { page = SessionPage.END })
+                            FgRow(stringResource(R.string.session_how_end), value = stringResource(endPolicyLabel(viewModel.endPolicy)), onClick = { page = SessionPage.END })
                         }
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, onBack = { page = null }) {
+            FgScreen(stringResource(current.title), onBack = { page = null }) {
                 item {
                     when (current) {
                         SessionPage.DURATION -> GroupStack {
-                            FgGroup(footer = "Elige un atajo, desliza o afina de 5 en 5.") {
+                            FgGroup(footer = stringResource(R.string.session_duration_footer)) {
                                 FgCell { DurationChoice(minutes, { minutes = it }, presetMinutes) }
                             }
                         }
@@ -159,17 +164,17 @@ fun SessionScreen(viewModel: SessionViewModel, pomodoro: Boolean, onDone: () -> 
         val onlyTime = viewModel.endPolicy == EndPolicy.TIME_ONLY
         AlertDialog(
             onDismissRequest = { confirmFirm = false },
-            title = { Text("¿Bloquear ${minutesValue?.let { formatAmountOfTime(it.toLong()) } ?: ""}?") },
+            title = { Text(stringResource(R.string.session_confirm_title, minutesValue?.let { formatAmountOfTime(it.toLong()) } ?: "")) },
             text = {
                 Text(
-                    if (onlyTime) "No podrás terminarlo antes, ni con una aprobación."
-                    else "Solo terminará antes si se cumple una de las condiciones que elegiste. No se puede cambiar después.",
+                    if (onlyTime) stringResource(R.string.session_confirm_time)
+                    else stringResource(R.string.session_confirm_conditions),
                 )
             },
             confirmButton = {
-                TextButton(onClick = { confirmFirm = false; viewModel.startQuickBlock(minutesValue ?: return@TextButton, onDone) }) { Text("Bloquear") }
+                TextButton(onClick = { confirmFirm = false; viewModel.startQuickBlock(minutesValue ?: return@TextButton, onDone) }) { Text(stringResource(R.string.profile_block)) }
             },
-            dismissButton = { TextButton(onClick = { confirmFirm = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmFirm = false }) { Text(stringResource(R.string.profile_cancel)) } },
         )
     }
 

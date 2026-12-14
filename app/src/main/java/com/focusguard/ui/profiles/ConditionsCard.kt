@@ -1,5 +1,8 @@
 package com.focusguard.ui.profiles
 
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -53,33 +56,34 @@ internal fun ConditionsCard(
 ) {
     var notice by remember { mutableStateOf<String?>(null) }
     val fence = profile.geofence
+    val res = LocalContext.current.resources
 
     GroupStack(modifier) {
         FgNote(
-            "Además del horario, puedes activar el perfil solo con una red Wi-Fi, con un dispositivo Bluetooth conectado, mientras carga o en un lugar.",
+            stringResource(R.string.conditions_intro),
             Modifier.padding(horizontal = 16.dp),
         )
-        if (!hasLocationPermission) ErrorNote("Wi-Fi y lugar necesitan el permiso de Ubicación. Se pide en Protección > Permisos.")
+        if (!hasLocationPermission) ErrorNote(stringResource(R.string.conditions_location_missing))
         if (Conditions.count(profile) >= 2) {
             FgRadioGroup(
                 options = listOf(
-                    Triple(ConditionMode.ALL, "Se cumplen todas", null),
-                    Triple(ConditionMode.ANY, "Se cumple alguna", null),
+                    Triple(ConditionMode.ALL, stringResource(R.string.conditions_all), null),
+                    Triple(ConditionMode.ANY, stringResource(R.string.conditions_any), null),
                 ),
                 selected = profile.conditionMode,
                 onSelect = onMode,
-                header = "Se activa cuando",
+                header = stringResource(R.string.conditions_when),
             )
         }
 
-        FgGroup(header = "Red Wi-Fi") {
-            remember(profile.wifiNames) { profile.wifiNames.sorted() }.forEach { name -> RemovableFgRow(name, "Quitar la red $name") { onRemoveWifi(name) } }
-            FgCell { AddNameRow("Nombre de la red", onAddWifi) }
+        FgGroup(header = stringResource(R.string.conditions_wifi_header)) {
+            remember(profile.wifiNames) { profile.wifiNames.sorted() }.forEach { name -> RemovableFgRow(name, stringResource(R.string.conditions_remove_network, name)) { onRemoveWifi(name) } }
+            FgCell { AddNameRow(stringResource(R.string.conditions_network_name), onAddWifi) }
             FgActionRow(
-                "Usar la red actual",
+                stringResource(R.string.conditions_use_network),
                 onClick = {
                     val current = readCurrentWifi()
-                    if (current == null) notice = "No se pudo leer la red. Conéctate a una y comprueba el permiso de Ubicación."
+                    if (current == null) notice = res.getString(R.string.conditions_network_unread)
                     else { onAddWifi(current); notice = null }
                 },
             )
@@ -87,31 +91,31 @@ internal fun ConditionsCard(
 
         BluetoothSection(profile.bluetoothNames, hasBluetoothPermission, pairedBluetooth, onAddBluetooth, onRemoveBluetooth)
 
-        FgGroup(footer = "Útil para la noche: se activa al enchufar el teléfono.") {
-            FgSwitchRow("Solo mientras carga", profile.requireCharging, onCharging)
+        FgGroup(footer = stringResource(R.string.conditions_charging_footer)) {
+            FgSwitchRow(stringResource(R.string.conditions_charging), profile.requireCharging, onCharging)
         }
 
         FgGroup(
-            header = "Lugar",
-            footer = if (fence == null) "Elige dónde estás ahora y el perfil se activará dentro (o fuera) de ese círculo."
-            else "Lugar guardado. Si cambias de sitio, vuelve a pulsar «Usar mi ubicación actual».",
+            header = stringResource(R.string.conditions_place),
+            footer = if (fence == null) stringResource(R.string.conditions_place_empty)
+            else stringResource(R.string.conditions_place_saved),
         ) {
             if (fence != null) {
                 FgCell {
-                    Text("Radio", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.conditions_radius), style = MaterialTheme.typography.bodyLarge)
                     ChipChoices(options = RADIUS_OPTIONS, selected = fence.radiusMeters, onSelect = onRadius)
                 }
-                FgSwitchRow("Activar fuera del lugar", fence.inverted, onInverted, subtitle = "En vez de dentro del círculo, se activa al salir de él.")
+                FgSwitchRow(stringResource(R.string.conditions_outside), fence.inverted, onInverted, subtitle = stringResource(R.string.conditions_outside_hint))
             }
             FgActionRow(
-                "Usar mi ubicación actual",
+                stringResource(R.string.conditions_use_location),
                 onClick = {
-                    notice = if (!hasLocationPermission) "Falta el permiso de Ubicación (Protección > Permisos)."
-                    else if (!useCurrentLocation()) "Aún no hay posición. Abre un mapa un momento y vuelve a intentarlo."
+                    notice = if (!hasLocationPermission) res.getString(R.string.conditions_location_needed)
+                    else if (!useCurrentLocation()) res.getString(R.string.conditions_no_position)
                     else null
                 },
             )
-            if (fence != null) FgActionRow("Quitar el lugar", onClearGeofence, danger = true)
+            if (fence != null) FgActionRow(stringResource(R.string.conditions_remove_place), onClearGeofence, danger = true)
         }
         notice?.let { ErrorNote(it) }
     }
@@ -123,7 +127,7 @@ internal fun AddNameRow(label: String, onAdd: (String) -> Unit) {
     var text by remember { mutableStateOf("") }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text(label) }, singleLine = true, modifier = Modifier.weight(1f))
-        SecondaryButton("Añadir", { onAdd(text); text = "" }, enabled = text.isNotBlank())
+        SecondaryButton(stringResource(R.string.profile_add), { onAdd(text); text = "" }, enabled = text.isNotBlank())
     }
 }
 
@@ -139,10 +143,10 @@ private fun BluetoothSection(
     // Consultar los emparejados habla con el sistema: una vez y fuera del hilo principal, no cada vez que cambia la lista.
     val allPaired by produceState(emptyList<String>(), hasPermission) { value = withContext(Dispatchers.IO) { pairedBluetooth() } }
     val paired = allPaired.filter { it !in names }
-    FgGroup(header = "Bluetooth", footer = if (paired.isNotEmpty()) "Emparejados: toca uno para añadirlo." else null) {
-        names.sorted().forEach { name -> RemovableFgRow(name, "Quitar el dispositivo $name") { onRemove(name) } }
+    FgGroup(header = "Bluetooth", footer = if (paired.isNotEmpty()) stringResource(R.string.conditions_paired) else null) {
+        names.sorted().forEach { name -> RemovableFgRow(name, stringResource(R.string.conditions_remove_device, name)) { onRemove(name) } }
         if (paired.isNotEmpty()) FgCell { ChipChoices<String?>(options = paired.map { it to it }, selected = null, onSelect = { it?.let(onAdd) }) }
-        FgCell { AddNameRow("Nombre del dispositivo", onAdd) }
+        FgCell { AddNameRow(stringResource(R.string.conditions_device_name), onAdd) }
     }
-    if (!hasPermission) ErrorNote("Bluetooth necesita su permiso. Se pide en Protección > Permisos; sin él, esta condición se da por cumplida.")
+    if (!hasPermission) ErrorNote(stringResource(R.string.conditions_bluetooth_missing))
 }

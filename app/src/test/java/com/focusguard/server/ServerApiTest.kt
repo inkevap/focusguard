@@ -217,4 +217,38 @@ class ServerApiTest {
         assertNull(store.accessToken)
         assertNull(store.deviceId)
     }
+
+    @Test fun elIdiomaVaAlEntrarYDespuesSoloSiCambia() = runBlocking {
+        var lang = "pt"
+        val transport = FakeTransport { r -> if (r.url.endsWith("/me/lang")) json(204, "") else json(200, session) }
+        val api = ServerApi(transport, { "https://fg.test" }, store, lang = { lang })
+        api.login("a@b.co", "x")
+        assertEquals("pt", JSONObject(transport.requests.single().bodyText()).getString("lang"))
+        api.syncLang()
+        assertEquals(1, transport.requests.size)
+        lang = "fr"
+        api.syncLang()
+        api.syncLang()
+        assertEquals(listOf("/auth/login", "/me/lang"), transport.paths())
+        assertEquals("fr", JSONObject(transport.requests.last().bodyText()).getString("lang"))
+    }
+
+    @Test fun unServidorAntiguoSinLaRutaDelIdiomaNoEsUnFallo() = runBlocking {
+        store.saveSession("a@b.co", "acc", "ref")
+        val transport = FakeTransport { json(404, """{"message":"Route not found","error":"Not Found"}""") }
+        val api = api(transport)
+        assertIs<ApiResult.Ok<Unit>>(api.syncLang())
+        assertIs<ApiResult.Ok<Unit>>(api.syncLang())
+        assertEquals(1, transport.requests.size)
+    }
+
+    @Test fun laSolicitudLlevaElResumenYSuCodigo() = runBlocking {
+        store.saveSession("a@b.co", "acc", "ref")
+        val transport = FakeTransport { json(201, """{"requestId":"r"}""") }
+        api(transport).createRequest("d", 2027, "Pausar", "strict_pause", 15)
+        val sent = JSONObject(transport.requests.single().bodyText())
+        assertEquals("Pausar", sent.getString("summary"))
+        assertEquals("strict_pause", sent.getString("summaryCode"))
+        assertEquals(15, sent.getInt("summaryMinutes"))
+    }
 }

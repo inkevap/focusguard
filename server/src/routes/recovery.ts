@@ -23,7 +23,7 @@ export function recoveryRoutes(app: FastifyInstance, deps: Deps) {
     const now = deps.now();
     await db.tx(async (tx) => {
       await issueCode(tx, "pin_recovery", req.userId, code, PIN_CODE_MINUTES * MINUTE, now);
-      await enqueueMail(tx, pinRecoveryMail(user.email, code, PIN_CODE_MINUTES), now);
+      await enqueueMail(tx, pinRecoveryMail(user.email, code, PIN_CODE_MINUTES, user.lang), now);
     });
     return reply.code(202).send({ ok: true });
   });

@@ -1,10 +1,12 @@
 package com.focusguard.ui.emergency
 
+import android.content.res.Resources
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.focusguard.R
 import com.focusguard.data.EmergencyRepository
 import com.focusguard.data.PartnerEventOutbox
 import com.focusguard.model.PartnerEventType
@@ -25,6 +27,7 @@ class EmergencyViewModel(
     private val clock: TrustedClock,
     private val partnerEvents: PartnerEventOutbox,
     private val streaks: StreakStore,
+    private val resources: Resources,
 ) : ViewModel() {
 
     var step by mutableStateOf(EmergencyStep.INTRO)
@@ -49,7 +52,7 @@ class EmergencyViewModel(
 
     fun type(value: String) { text = value }
 
-    val canAdvance: Boolean get() = EmergencyUnlock.canAdvance(step, text)
+    val canAdvance: Boolean get() = EmergencyUnlock.canAdvance(step, text, resources.getString(R.string.emergency_commitment))
 
     fun advance() {
         if (!canAdvance) return

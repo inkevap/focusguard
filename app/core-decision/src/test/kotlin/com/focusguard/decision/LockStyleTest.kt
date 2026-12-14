@@ -106,8 +106,8 @@ class LockStyleTest {
 
     @Test
     fun lasFrasesRotanYDanLaVueltaSinFallar() {
-        assertTrue(LockMotivation.phrases.size >= 12)
-        assertEquals(LockMotivation.pick(0), LockMotivation.pick(LockMotivation.phrases.size))
-        assertEquals(LockMotivation.pick(LockMotivation.phrases.size - 1), LockMotivation.pick(-1))
+        val phrases = listOf("a", "b", "c")
+        assertEquals(LockMotivation.pick(phrases, 0), LockMotivation.pick(phrases, phrases.size))
+        assertEquals(LockMotivation.pick(phrases, phrases.size - 1), LockMotivation.pick(phrases, -1))
     }
 }

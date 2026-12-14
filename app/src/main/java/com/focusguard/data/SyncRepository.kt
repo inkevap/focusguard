@@ -3,7 +3,9 @@ package com.focusguard.data
 import com.focusguard.decision.BackupSettings
 import com.focusguard.decision.BackupSnapshot
 import com.focusguard.decision.SyncMerge
+import com.focusguard.server.ApiError
 import com.focusguard.server.ApiResult
+import com.focusguard.server.LocalError
 import com.focusguard.server.RemoteSync
 import com.focusguard.server.ServerApi
 import kotlinx.coroutines.CancellationException
@@ -49,7 +51,7 @@ sealed interface SyncResult {
     /** Aún no hay documento y la frase no se repitió: se crearía con una frase que quizá lleve una errata. */
     data object NeedsRepeat : SyncResult
 
-    data class Failed(val message: String) : SyncResult
+    data class Failed(val error: ApiError) : SyncResult
 }
 
 /**
@@ -124,16 +126,16 @@ class SyncRepository(
             throw e
         } catch (e: Exception) {
             // Un documento raro o un fallo del disco: se cuenta, no tumba el trabajo de segundo plano ni la app.
-            return SyncResult.Failed("No se pudo sincronizar. Inténtalo de nuevo.")
+            return SyncResult.Failed(ApiError.Local(LocalError.SYNC_FAILED))
         }
-        return SyncResult.Failed("Otro dispositivo está sincronizando. Inténtalo de nuevo en un momento.")
+        return SyncResult.Failed(ApiError.Local(LocalError.SYNC_BUSY))
     }
 
     /** Un intento: leer, mezclar, aplicar y subir. Devuelve null si hubo un conflicto de versión (se repite). */
     private suspend fun attempt(passphrase: CharArray, confirmed: Boolean): SyncResult? {
         val remote: RemoteSync? = when (val result = api.getSync()) {
             is ApiResult.Ok -> result.value
-            is ApiResult.Failure -> if (result.error.isNotFound) null else return SyncResult.Failed(result.error.message)
+            is ApiResult.Failure -> if (result.error.isNotFound) null else return SyncResult.Failed(result.error)
         }
         if (remote == null && !confirmed) return SyncResult.NeedsRepeat
         // Sin documento aún, lo remoto es «nada».
@@ -143,7 +145,7 @@ class SyncRepository(
             try {
                 BackupJson.fromJson(String(plain)).settings
             } catch (e: IllegalStateException) {
-                return SyncResult.Failed("El documento de sincronización no es válido.")
+                return SyncResult.Failed(ApiError.Local(LocalError.SYNC_INVALID))
             }
         }
         val merged = SyncMerge.merge(local.syncSettings(), remoteSettings)
@@ -154,10 +156,10 @@ class SyncRepository(
         val blob = withContext(Dispatchers.Default) {
             BackupCrypto.encrypt(BackupJson.toJson(BackupSnapshot(settings = merged), includePlaces = false, exportedAtMs = 0).toString().toByteArray(), passphrase)
         }
-        if (blob.size > MAX_BLOB) return SyncResult.Failed("Lo que hay que sincronizar es demasiado grande.")
+        if (blob.size > MAX_BLOB) return SyncResult.Failed(ApiError.Local(LocalError.SYNC_TOO_BIG))
         return when (val result = api.putSync(remote?.version ?: 0, BackupCrypto.FORMAT, blob)) {
             is ApiResult.Ok -> SyncResult.Done
-            is ApiResult.Failure -> if (result.error.isSyncConflict) null else SyncResult.Failed(result.error.message)
+            is ApiResult.Failure -> if (result.error.isSyncConflict) null else SyncResult.Failed(result.error)
         }
     }
 

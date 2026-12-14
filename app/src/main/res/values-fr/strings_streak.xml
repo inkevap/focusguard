@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="streak_goal_title">Objectif</string>
+    <string name="streak_calendar">Calendrier</string>
+    <string name="streak_goal_days">%1$s jours</string>
+    <string name="streak_no_goal">Sans objectif</string>
+    <string name="streak_last_lost">Dernier jour perdu</string>
+    <string name="streak_restore_footer">Vous en étiez à %1$s d’affilée. Restauration possible une fois tous les %2$s jours, dans les %3$s jours suivants, avec vos approbations.</string>
+    <string name="streak_restore">Restaurer le %1$s</string>
+    <string name="streak_reset_footer">Le compte repart d’aujourd’hui. Votre meilleure série est conservée.</string>
+    <string name="streak_reset">Réinitialiser la série</string>
+    <string name="streak_reset_title">Réinitialiser la série ?</string>
+    <string name="streak_reset_body">Les jours précédents ne comptent plus et la série repart à zéro. Irréversible.</string>
+    <string name="streak_reset_confirm">Réinitialiser</string>
+    <string name="streak_days_in_row">Jours d’affilée</string>
+    <string name="streak_best">Meilleure série : %1$s. %2$s</string>
+    <string name="streak_current">Série actuelle : %1$s</string>
+    <string name="streak_today_done">C’est réussi pour aujourd’hui.</string>
+    <string name="streak_today_lost">Journée perdue : %1$s.</string>
+    <string name="streak_no_data">Pas encore de données. %1$s Créez un profil pour commencer.</string>
+    <string name="streak_prev_month">Mois précédent</string>
+    <string name="streak_next_month">Mois suivant</string>
+    <string name="streak_legend">Plein : jour réussi. Rouge : jour perdu. Cerclé : aujourd’hui.</string>
+    <string name="streak_restored">réussi (restauré)</string>
+    <string name="streak_lost">perdu, %1$s</string>
+    <string name="streak_in_progress">aujourd’hui, en cours</string>
+    <string name="streak_not_counted">non compté</string>
+    <string name="streak_today_suffix">, aujourd’hui</string>
+    <string name="streak_restarted">Série réinitialisée. Votre meilleure série est conservée.</string>
+    <string name="streak_day_restored">Jour restauré.</string>
+    <string name="streak_cannot_restore">Ce jour ne peut plus être restauré.</string>
+</resources>

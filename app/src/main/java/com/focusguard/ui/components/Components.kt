@@ -1,5 +1,7 @@
 package com.focusguard.ui.components
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import com.focusguard.ui.icons.FgIcons
 import android.app.Activity
 import android.view.WindowManager
@@ -176,7 +178,7 @@ fun SwitchCard(title: String, subtitle: String, checked: Boolean, onCheckedChang
 /** La barra de arriba de las pantallas interiores: con [onBack] lleva la flecha de volver; sin ella no hay forma de salir desde aquí. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FgTopBar(title: String, onBack: (() -> Unit)? = null, backDescription: String = "Volver", actions: @Composable RowScope.() -> Unit = {}) {
+fun FgTopBar(title: String, onBack: (() -> Unit)? = null, backDescription: String = stringResource(R.string.common_back), actions: @Composable RowScope.() -> Unit = {}) {
     CenterAlignedTopAppBar(
         title = { Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
         navigationIcon = {
@@ -190,7 +192,7 @@ fun FgTopBar(title: String, onBack: (() -> Unit)? = null, backDescription: Strin
 /** El «?» de la barra de arriba: abre la ficha de Ayuda de la pantalla. */
 @Composable
 fun HelpAction(onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(FgIcons.Info, contentDescription = "Ayuda de esta pantalla") }
+    IconButton(onClick = onClick) { Icon(FgIcons.Info, contentDescription = stringResource(R.string.components_help)) }
 }
 
 /** El encabezado de las pantallas principales; con [icon] lleva la insignia de la sección delante. */
@@ -310,12 +312,12 @@ fun BadgeRow(
 @Composable
 fun MissingPermissionsCard(count: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     StatusCard(
-        title = if (count == 1) "Falta 1 permiso" else "Faltan $count permisos",
-        body = "Sin ellos FocusGuard no puede bloquear nada.",
+        title = if (count == 1) stringResource(R.string.home_one_permission) else stringResource(R.string.home_permissions_missing, count),
+        body = stringResource(R.string.home_permissions_body),
         icon = FgIcons.Warning,
         kind = StatusKind.Warning,
         modifier = modifier,
-        actionLabel = "Dar permisos",
+        actionLabel = stringResource(R.string.home_grant),
         onAction = onOpen,
     )
 }
@@ -446,7 +448,7 @@ fun NumberField(label: String, value: String, onChange: (String) -> Unit, modifi
         label = { Text(label) },
         singleLine = true,
         isError = invalid,
-        supportingText = { if (invalid) Text(if (minimum >= 1) "Escribe un número mayor que cero" else "Escribe un número") },
+        supportingText = { if (invalid) Text(if (minimum >= 1) stringResource(R.string.components_positive) else stringResource(R.string.components_number)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         modifier = modifier.fillMaxWidth(),
     )
@@ -501,7 +503,7 @@ fun HandTypedField(value: String, onChange: (String) -> Unit, modifier: Modifier
     OutlinedTextField(
         value = value,
         onValueChange = { if (Approvals.isTypedChange(value, it)) onChange(it) },
-        label = { Text("Texto") },
+        label = { Text(stringResource(R.string.components_text)) },
         keyboardOptions = KeyboardOptions(autoCorrect = false, keyboardType = KeyboardType.Text),
         modifier = modifier.fillMaxWidth(),
     )
@@ -536,10 +538,11 @@ fun PasswordField(label: String, value: String, onChange: (String) -> Unit, modi
  */
 @Composable
 fun MiniBars(values: List<Int>, labels: Map<Int, String>, description: String, modifier: Modifier = Modifier, barHeight: Dp = 56.dp) {
+    val res = LocalContext.current.resources
     val max = values.maxOrNull()?.coerceAtLeast(1) ?: 1
     val color = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceVariant
-    Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$description: ${values.sum()} en total" }) {
+    Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = res.getString(R.string.components_total, description, values.sum()) }) {
         Row(Modifier.fillMaxWidth().height(barHeight), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
             values.forEach { value ->
                 Box(

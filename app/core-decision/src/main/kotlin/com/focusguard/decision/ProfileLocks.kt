@@ -20,10 +20,12 @@ object ProfileLocks {
     fun targetOf(actionKey: String): Long? =
         PROFILE_ACTIONS.firstOrNull { actionKey.startsWith(it) }?.let { actionKey.substringAfter(':').toLongOrNull() }
 
+    enum class Invalid { NO_METHOD, FOLLOW_SCHEDULE }
+
     /** Motivo por el que [methods] no sirven como salida de un candado, o null si valen. */
-    fun invalidReason(methods: List<ExitMethod>): String? = when {
-        methods.isEmpty() -> "Elige al menos un método para poder quitar el candado."
-        ExitMethod.FollowSchedule in methods -> "«Seguir horarios» solo vale en el modo estricto."
+    fun invalidReason(methods: List<ExitMethod>): Invalid? = when {
+        methods.isEmpty() -> Invalid.NO_METHOD
+        ExitMethod.FollowSchedule in methods -> Invalid.FOLLOW_SCHEDULE
         else -> null
     }
 

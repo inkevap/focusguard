@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { z } from "zod";
 import type { Config } from "./config.js";
 import type { Db } from "./db.js";
+import { texts, type Lang } from "./i18n/index.js";
 import type { Mailer } from "./mailer.js";
 import type { Push } from "./push.js";
 import { pageHtml } from "./theme.js";
@@ -87,7 +88,7 @@ export function escapeHtml(text: string): string {
 }
 
 /** Páginas con tokens: sin caché, sin enviar la dirección como referencia y sin scripts. */
-export function sendPage(reply: FastifyReply, status: number, title: string, body: string) {
+export function sendPage(reply: FastifyReply, status: number, title: string, body: string, lang: Lang = "es") {
   return reply
     .code(status)
     .type("text/html; charset=utf-8")
@@ -96,7 +97,7 @@ export function sendPage(reply: FastifyReply, status: number, title: string, bod
       "referrer-policy": "no-referrer",
       "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'",
     })
-    .send(page(title, body));
+    .send(page(title, body, lang));
 }
 
 const page = pageHtml;
@@ -112,4 +113,6 @@ export const throttleView = (deps: Deps, ip: string) => limit(deps, `link-view-i
 export const throttleData = (deps: Deps, ip: string) => limit(deps, `data-ip:${ip}`, 600, HOUR);
 export const throttleAct = (deps: Deps, ip: string) => limit(deps, `link-act-ip:${ip}`, 60, HOUR);
 
-export const invalidLink = (reply: FastifyReply, message = "El enlace no vale, caducó o ya se usó.") => sendPage(reply, 400, "Enlace no válido", `<p>${escapeHtml(message)}</p>`);
+/** Sin un enlace que valga no se sabe de quién es la página: sale en `lang` (español si no se conoce). */
+export const invalidLink = (reply: FastifyReply, message?: string, lang: Lang = "es") =>
+  sendPage(reply, 400, texts[lang].page.invalidTitle, `<p>${escapeHtml(message ?? texts[lang].page.invalidLink)}</p>`, lang);

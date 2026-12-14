@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assessment_see_result">See my result</string>
+    <string name="assessment_intro">Ten questions about the last month</string>
+    <string name="assessment_intro_body">Answer honestly: no one else sees your answers. %1$s</string>
+    <string name="assessment_answered">%1$s of %2$s answered</string>
+    <string name="assessment_history">Previous results</string>
+    <string name="assessment_delete_title">Delete the results?</string>
+    <string name="assessment_delete_body">Those on this phone are deleted and, if you’re signed in, those in your account too. It can’t be undone.</string>
+    <string name="common_delete">Delete</string>
+    <string name="assessment_result">Your result</string>
+    <string name="assessment_level">%1$s level</string>
+    <string name="assessment_score">%1$s of %2$s</string>
+    <string name="assessment_now_what">What now?</string>
+    <string name="assessment_urge_now">I have an urge now</string>
+    <string name="assessment_account">In your account</string>
+    <string name="assessment_saved">Saved in your account</string>
+    <string name="assessment_upload_footer">If you like, save the score to your account. Only the score and date: your answers don’t leave this phone and your partner doesn’t see it.</string>
+    <string name="assessment_upload">Save to my account</string>
+    <string name="assessment_no_account">With an account you could save the score on your server. It’s optional: it’s already kept here.</string>
+    <string name="assessment_again">Do it again</string>
+    <string name="assessment_delete_mine">Delete my results</string>
+    <string name="assessment_uploaded">Saved in your account. Only the score; the answers don’t leave the phone.</string>
+    <string name="assessment_cleared_local">Results deleted from this phone. If you saved any to your account, sign in to delete it too.</string>
+    <string name="assessment_cleared_all">Results deleted from this phone and your account.</string>
+    <string name="assessment_cleared_partly">Deleted from this phone. It couldn’t be done in your account: %1$s</string>
+</resources>

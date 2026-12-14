@@ -1,3 +1,5 @@
+[English](en/DESPLIEGUE.md) · [Español](DESPLIEGUE.md)
+
 # Despliegue y APK de prueba
 
 Guía para poner FocusGuard en marcha: el servidor en tu VPS y el APK en tu teléfono. Todo es de uso personal; no se publica en Google Play.
@@ -14,11 +16,11 @@ Necesitas un VPS con Docker y Docker Compose, un dominio y los puertos 80 y 443 
    - `JWT_SECRET`: `openssl rand -base64 48`.
    - `SMTP_*` y `MAIL_FROM`: sin SMTP el servidor no arranca. Sirve cualquier proveedor de correo (usa una cuenta solo para esto).
    - `FCM_SERVICE_ACCOUNT_FILE`: opcional; sin él no hay push y la app tira de sondeo. Con push (ver «Push con Firebase» más abajo) es `/run/secrets/fcm.json`.
-4. **Arranque:** `docker compose up -d --build`. La primera vez migra la base (migraciones 1 a 12) y publica las listas; tarda hasta un minuto.
+4. **Arranque:** `docker compose up -d --build`. La primera vez migra la base (migraciones 1 a 14) y publica las listas; tarda hasta un minuto.
 5. **Comprobar:** `curl https://focusguard.midominio.com/health` debe responder `ok`, y `docker compose ps` debe dejar todo en `healthy`/`running`.
 6. **Panel de AdGuard Home:** solo desde el VPS: `ssh -L 3001:localhost:3001 usuario@vps` y abre `http://localhost:3001` (ver `dns/README.md`).
 7. **Copias:** la base está en el volumen `db-data`. Copia diaria: `set -o pipefail; f=copia-$(date +%F).sql.gz; docker compose exec -T db pg_dump -U focusguard focusguard | gzip > "$f" || { rm -f "$f"; echo "Falló la copia" >&2; false; }`, y guárdala fuera del VPS. Usa `bash`: con `pipefail`, si `pg_dump` falla se borra el fichero a medias en vez de dejar una copia que parece buena.
-8. **Actualizar:** `git pull && docker compose up -d --build`.
+8. **Actualizar:** `git pull && docker compose up -d --build`. Haz antes una copia. Actualiza el servidor, a ser posible antes que la app: una app anterior a la 0.9.0 con el servidor nuevo falla al invitar a un segundo compañero.
 
 ### Sin dominio propio (solo la IP del VPS)
 

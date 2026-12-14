@@ -1,3 +1,5 @@
+[English](en/PENDIENTES.md) · [Español](PENDIENTES.md)
+
 # Pendientes
 
 Cosas conocidas que no se resolvieron en su paso, con el motivo. Se quitan de aquí al resolverlas.
@@ -38,7 +40,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## F3 paso 4b: desbloqueo de emergencia
 
 - Cupo y duración configurables (hoy 3 por semana y 5 minutos fijos) y poder apagar la función: cambiarlos debilita, así que debe pasar por el guardián de cambios y las aprobaciones.
-- Aviso al compañero en cada uso: necesita el servidor (F4).
+- **Hecho:** aviso al compañero en cada uso (evento `emergency_unlock`).
 - La pantalla de los pasos no tiene captura Paparazzi (depende de un ViewModel); probar en un teléfono real el flujo desde la pantalla de bloqueo, la espera y volver a la app.
 
 ## F3 paso 5: pantalla de bloqueo
@@ -54,11 +56,11 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 ## F3 paso 7: categorías
 
-- La tabla de categorías tiene unas 140 apps y webs; con la descarga del servidor (F4) crecerá. Hasta entonces, las apps que no estén en la tabla no se bloquean por categoría.
+- **Hecho:** la app descarga categorías del servidor (0.9.0; solo añaden). La tabla incluida tiene 179 filas; las apps que no estén en ninguna no se bloquean por categoría.
 
 ## F3 paso 8: avisos
 
-- Faltan los avisos de racha y de estadísticas del día (J3): las rachas son de la fase 5.
+- **Hecho** los avisos de racha. Falta el de estadísticas del día (J3).
 
 ## F3 paso 9: apps recién instaladas
 
@@ -72,7 +74,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 ## F3 paso 11: estadísticas
 
-- El sistema guarda eventos de uso unos 7 días; para ver más atrás haría falta guardar el resumen de cada día en el teléfono.
+- **Hecho:** el resumen de cada día se guarda en el teléfono (tabla `day_usage`), porque el sistema solo guarda los eventos de uso unos 7 días.
 - Incógnito solo en los cinco navegadores de la tabla; comprobar en un teléfono real que las insignias siguen con esos identificadores.
 - Las estadísticas de webs no incluyen las vistas web dentro de otras apps (B8).
 - Pantalla de Estadísticas sin comprobar con TalkBack ni letra grande: los siete chips de día ocupan dos filas.
@@ -93,7 +95,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## F3 paso 14: bienvenida
 
 - La prueba muestra la pantalla de bloqueo pero no prueba la detección real: para eso haría falta que el servicio de accesibilidad estuviera activo y una app de la lista abierta. Si faltan permisos, el paso de permisos lo avisa pero deja continuar.
-- Las preguntas no cubren el contenido adulto ni el compañero de responsabilidad (F4).
+- **Hecho:** el asistente tiene pasos de contenido adulto y de compañero.
 
 ## F3 paso 15: más avisos
 
@@ -104,7 +106,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 - B8 y A7 no se han comprobado en un teléfono real: la clase de la vista web puede no aparecer en apps con motores propios (Flutter, Unity, Chrome Custom Tabs, que corren dentro del navegador), y el botón de cerrar de la imagen en imagen cambia por fabricante.
 - Chrome Custom Tabs (la página se abre dentro de Chrome sobre la app): la decisión mira el paquete en primer plano, que es Chrome; las webs se bloquean por los perfiles si la barra de direcciones se puede leer.
-- B9, búsqueda segura forzada en Google, Bing y YouTube: se hará con el resolvedor DNS propio (F4).
+- **Hecho:** B9, búsqueda segura (por el filtro DNS y, sin VPN, reescribiendo la dirección desde la 0.9.0; YouTube solo por DNS).
 - Popups y burbujas que no son imagen en imagen (A7) no se cierran.
 
 ## F4 paso 1: servidor base
@@ -112,22 +114,22 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 - Los límites de intentos se llaman a mano en cada ruta y viven en memoria (un solo proceso). Pasarlos a una declaración por ruta con un gancho único cuando haya más rutas.
 - El registro devuelve 409 si el correo ya tiene cuenta (revela que existe); aceptado por ahora.
 - Sin prueba automática de que un token falso no llega a calcular el hash de contraseña (`isLive`).
-- Sin probar el despliegue con Docker Compose: no hay demonio de Docker en esta sesión. Probar en el VPS: arranque, migraciones, HTTPS de Caddy y envío por SMTP real (SPF, DKIM, DMARC).
+- El despliegue con Docker Compose ya funciona en un VPS con nginx (ver `INSTALACION.md`). Sin comprobar: HTTPS de Caddy y SPF, DKIM y DMARC del correo.
 
 ## F4 paso 2: compañero y aprobaciones (servidor)
 
 - Push (FCM): hecho en la rama `claude/push-fcm` (token registrado, servicio de avisos, `PushHandler`). Sin probar en un teléfono real: hay que comprobar que llega con la app cerrada y con ahorro de batería de cada fabricante (Xiaomi, Huawei, Samsung…), y que el servidor lo envía con la clave montada en el VPS.
 - Push, de la revisión de seguridad: (a) restringir en la consola de Google Cloud la clave de API de `google-services.json` al paquete `com.focusguard` y a la huella del APK de release (la clave va dentro del APK, no es secreta, pero sin restringir otros la podrían usar); (b) `PUT /devices/register` quita el token a otros dispositivos con una consulta aparte, sin índice único: dos registros simultáneos del mismo token podrían dejar los dos, y un índice único parcial sobre `fcm_token` lo cerraría con una migración; (c) al iniciar sesión la app registra el dispositivo dos veces (`refresh` y luego `ensureDevice`): es inofensivo, pero quitarlo exige cambiar la semántica de `ensureDevice`, que hoy las pruebas fijan como «confirmar con el servidor»; (d) el token se pide en cada `refresh` hasta 5 s tras `/me`: se podría pedir en paralelo o guardar el último enviado en `AccountStore` para no repetirlo tras reiniciar; (e) cerrar sesión espera hasta 5 s al servidor: si molesta, bajar el tope o mandar la baja del token sin esperar.
-- La cola de correos no agrupa («intento bloqueado» cada 10 min) ni lleva enlace de baja por tipo de aviso: llegan con los eventos (paso 3).
-- El compañero no puede pedir que se le dé de baja de los avisos todavía (I4); llega con las preferencias de avisos.
-- Un solo compañero por cuenta; más de uno (por ejemplo el padre y la madre) exigiría quitar el índice único `partners_one_live` y decidir si basta con uno o hacen falta todos.
+- **Hecho:** los intentos bloqueados se agrupan cada 10 min y los avisos llevan enlace para elegirlos.
+- **Hecho:** el compañero apaga avisos desde su página de preferencias (I4).
+- **Hecho:** hasta 3 compañeros por cuenta; basta con que uno apruebe.
 - Retención de 90 días para solicitudes resueltas y compañeros dados de baja: revisar con la privacidad en la fase de copias.
 - El push de aviso es de mejor esfuerzo: no hay cola con reintentos como la del correo. Decidir con el paso de eventos si hace falta generalizar la cola de salida con un canal.
-- El índice parcial `mail_outbox_next` fija `attempts < 8` y `MAX_ATTEMPTS` está en `mailqueue.ts`: si cambia uno hay que cambiar el otro (con una migración nueva).
+- El índice parcial `mail_outbox_next` fija `attempts < 30` (migración 14) y `MAX_ATTEMPTS` está en `mailqueue.ts`: si cambia uno hay que cambiar el otro (con una migración nueva).
 
 ## F4 paso 3: eventos y avisos (servidor)
 
-- La hora del informe es UTC: en América llega de madrugada y en España a las 9 o 10. Hace falta una zona horaria por compañero.
+- El compañero ya elige la hora del informe, pero en UTC. Falta una zona horaria por compañero.
 - El intervalo del resumen (10 min) y la limitación de avisos graves son fijos.
 - El informe diario no incluye tiempo de uso ni racha (F5); solo cuenta eventos.
 - Los bloqueos guardan una fila por intento durante 30 días y no hay tope por usuario (solo el de 120 lotes por hora). Agregar por ventana si pesa.
@@ -135,15 +137,15 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 - El informe diario recorre a todos los compañeros cada hora y, si coinciden en la hora, salen en ráfaga por la misma cola que los avisos graves: poner prioridad en la cola cuando haya muchos.
 - La purga de eventos es un `DELETE` por fecha sin índice propio (bastaría un índice BRIN o borrar por lotes con mucho volumen).
 - `users` no tiene nombre para mostrar: los correos llaman «usuario» a su dirección. Hará falta con el modo familiar.
-- Falta el cliente Android de todo esto (cuenta, eventos, latido, PIN por correo): paso siguiente.
+- **Hecho:** cliente Android (cuenta, eventos, latido, código por correo).
 
 ## F4 paso 4: listas, selectores, categorías y copias (servidor)
 
 - La lista inicial de palabras es corta (unas 13 por idioma): hay que ampliarla y probarla con contenido real antes de fiarse de ella, y añadir más idiomas.
 - La lista de excepciones por dominio empieza vacía.
 - Las listas no van firmadas (ver `DECISIONES.md`). Un servidor comprometido podría mandar una lista que bloquee o deje de bloquear lo que quiera.
-- Las categorías llevan unas 147 apps y webs; la tabla de categorías del servidor es la misma que la del repositorio, sin ampliar desde fuentes públicas.
-- El cifrado de las copias es cosa de la app: falta decidir la clave (derivada de la contraseña de la cuenta, o una propia que el usuario guarda) y qué pasa si la olvida. Restaurar una copia con ajustes más débiles que los actuales debe pasar por una aprobación (H8).
+- Las categorías llevan 179 filas; la tabla de categorías del servidor es la misma que la del repositorio, sin ampliar desde fuentes públicas.
+- **Hecho:** la copia del servidor se cifra en el teléfono con una frase del usuario (sin ella no se recupera) y restaurar solo añade.
 - Sin descarga en segundo plano probada contra la fuente real desde el VPS (sí se probó el analizador con la lista de hoy: 76 795 de 76 801 líneas).
 - `applyList` carga en memoria la lista actual y calcula la diferencia en Node (unos 100-200 ms con 77 000 dominios, una vez al día): si el DNS pasa a listas de cientos de miles de dominios, hacerlo en SQL.
 - Sin `ETag`/`304` en las listas: la caché evita el cálculo pero la respuesta completa (2 MB) se sigue mandando; Caddy la comprime.
@@ -152,18 +154,18 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## F4 paso 5: DNS propio
 
 - La configuración de AdGuard Home y su servicio en Compose no se han probado contra una imagen real (no hay Docker en esta sesión): la versión de la imagen, el número de `schema_version`, si acepta como filtro una dirección de la red interna y si identifica al cliente por la ruta `/dns-query/<id>` hay que comprobarlos al primer arranque.
-- Falta leer las estadísticas por cliente de AdGuard Home para el informe diario (D8, `GET /dns/stats`).
+- **Hecho** de otra forma (D8): el teléfono cuenta las consultas y manda los totales del día; no existe `GET /dns/stats`.
 - Las apps con su propio DNS cifrado hacia otros servidores no pasan por este resolvedor; la VPN de la app solo captura el DNS normal. Una lista de dominios de DoH conocidos se puede sumar a las reglas.
-- B9 solo funciona con la VPN de la app activa (cliente Android, siguiente paso).
+- **Hecho:** B9 también sin VPN (0.9.0, Android 11 o superior); YouTube sigue necesitando la VPN.
 - El panel de AdGuard Home no lleva contraseña (solo se alcanza por túnel SSH).
-- D8 necesita el registro de consultas de AdGuard Home en memoria (o un contador propio): decidir con el usuario, porque contiene los dominios de cada dispositivo.
+- **Hecho:** D8 usa un historial en el teléfono; el resolvedor no guarda consultas.
 - Restringir el resolvedor a los identificadores registrados (sincronizar `allowed_clients` de AdGuard Home desde el servidor cuando se crea un dispositivo).
 - Cambios en `dns/AdGuardHome.yaml` no llegan a un despliegue existente (la plantilla se copia solo la primera vez): borrar el volumen `dns-conf` o editar en el panel.
 - Segundo filtro con dominios de DoH conocidos (`/blocklists/dns-doh.txt`): el `Map` de derivados ya lo admite.
 
 ## F4 paso 6 (Android): cuenta y cliente del servidor
 
-- Cerrar sesión o cambiar de servidor no pide aprobación todavía: con un compañero activo, cerrar sesión silenciaría sus avisos. Se protege en el paso del compañero (siguiente).
+- **Hecho:** con un compañero activo, cerrar sesión pide su aprobación.
 - Registro del token de push: hecho (ver F4 push en `DECISIONES.md`). Un teléfono sin Google Play o sin `google-services.json` en la compilación sigue funcionando sin push: se entera al abrir la app.
 - El cliente se probó con un transporte falso y contra un servidor local, no contra el servidor real ni en un teléfono; el almacenamiento con el almacén de claves solo se prueba en dispositivo.
 - La cuenta no tiene «cambiar contraseña» ni «borrar cuenta»; el servidor tampoco tiene esos endpoints.
@@ -185,13 +187,13 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 - La política «cerrar sesión pide al compañero» vive en el `AccountViewModel`; `AccountRepository.signOut()` sigue siendo público. Hoy solo llaman la pantalla y el ejecutor; si hay más llamadores, moverla al repositorio.
 - `sync()` consulta las solicitudes en espera una por una; con unas pocas basta, y un endpoint que devuelva todas las del dispositivo lo dejaría en una petición.
 - `POST /requests` no es idempotente: si la respuesta se pierde antes de guardar el id, el siguiente intento crea otra solicitud y manda otro correo. Haría falta una clave de idempotencia generada en el teléfono (`clientId`) y guardada en el servidor.
-- Si la aprobación del compañero se gasta y la acción ya no es aplicable (el perfil se borró entretanto), se pierde y hay que pedirla otra vez; solo el modo estricto se comprueba antes de gastarla.
+- Si la aprobación del compañero se gasta y la acción ya no es aplicable (el perfil se borró entretanto), se pierde y hay que pedirla otra vez. Desde la 0.9.1, en apps ignoradas se comprueba el bloqueo antes de gastarla.
 - Con el modo «compañero» y la sesión cerrada, los cambios que debilitan esperan a volver a entrar.
 
 ## F4 paso 8 (Android): avisos al compañero y latido
 
 - Falta probar en un teléfono real: que el correo llegue en cada caso, que WorkManager mande el aviso grave en segundos con red, que el ahorro de batería de las marcas no retrase el latido más de 48 h (el solucionador ya avisa de ello) y que un reinicio por actualización no cuente como «protección apagada».
-- Los intentos de desinstalar no se distinguen de los de ajustes. Haría falta reconocer el diálogo de desinstalar por sus vistas (tabla en `data/seed`) y mandar `uninstall_attempt`.
+- **Hecho:** los intentos de desinstalar se mandan como `uninstall_attempt`.
 - «Protección apagada» no cubre otras formas de dejarla sin efecto (quitar permisos de uso o de superposición, forzar parada): el servidor lo notaría por la falta de latidos tras 48 h.
 - El informe diario (`daily_report`) y el resumen de bloqueos del servidor no usan todavía datos del teléfono más allá de los eventos; el informe del día con estadísticas llegaría con los endpoints de `docs/BACKEND.md` §8.
 - El push solo avisa de solicitudes resueltas y de compañero confirmado; el servidor sigue sin despertar el teléfono por inactividad: el latido es solo del teléfono hacia el servidor.
@@ -203,12 +205,12 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 - Falta probar en un teléfono con las listas reales: el tiempo de armar un filtro de unas 100 000 entradas (se hace en segundo plano; mientras tanto vale el anterior) y la memoria que ocupa. Si pesa demasiado, pasar a un conjunto de dominios guardado ya normalizado (el servidor ya los valida).
 - La respuesta JSON de una lista entera tiene el tope de 8 MB del cliente; si la lista de dominios lo supera hay que bajarla como texto (`GET /blocklists/domains.txt`, que ya existe) y por partes.
-- No se usa todavía el parámetro de búsqueda segura en buscadores ni los bloqueos previos por URL del algoritmo (paso 1 de `TABLAS_Y_ALGORITMO.md` 6: `tbm=isch`, `udm=…`); la reescritura de la dirección con el parámetro seguro también falta.
+- **Hecho** la reescritura con el parámetro de búsqueda segura (0.9.0). Faltan los bloqueos previos por URL del algoritmo (paso 1 de `TABLAS_Y_ALGORITMO.md` 6: `tbm=isch`, `udm=…`).
 - El texto de pantalla solo se evalúa en la ventana activa y no en cada vista de un navegador integrado en otra app; se mide en un teléfono si es suficiente.
 - La reactivación automática (D6) es fija de 24 h; que el usuario la configure (y que alargarla o quitarla pida aprobación) queda para después.
-- Las palabras y excepciones del usuario no entran todavía en la copia de seguridad (`BackupRepository`).
+- **Hecho:** las palabras del usuario entran en la copia del servidor (no en el archivo exportado).
 - Los dominios principales se calculan quitando etiquetas hasta quedar dos: `co.uk` y similares se tratan como un dominio principal (no hay lista de sufijos públicos).
-- El filtro DNS (D5), VPN solo DNS, es el paso siguiente.
+- **Hecho:** filtro DNS (D5) con VPN solo DNS.
 - La lectura de pantalla (`readScreen`, detección de WebView) merece un colaborador propio en vez de crecer dentro del servicio de accesibilidad; `PartnerSyncWorker` mezcla compañero y listas públicas (las listas no necesitan cuenta): separar en dos trabajos si crece más.
 - Una lista base de dominios y palabras dentro del APK (que el servidor no pueda quitar) haría el filtro independiente de lo que publique un servidor; hoy una lista que pierde más de la mitad se rechaza, pero un servidor que la vacía poco a poco no se detecta.
 - La frase D7 no está atada a la entrada: escribirla una vez sirve para el siguiente intento. Con aprobaciones activadas cada «permitir» pide su aprobación; sin ellas es solo fricción.
@@ -218,7 +220,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 - **No se ha probado en un teléfono real ni contra AdGuard Home real**: el montaje de la VPN (dirección, ruta, `addDisallowedApplication`), la lectura del túnel y la respuesta por el mismo túnel solo se prueban en dispositivo. La parte pura (paquetes IPv4/UDP, mensajes DNS) y el cliente DoH tienen pruebas unitarias.
 - Android «DNS privado» (DoT) en modo estricto salta la VPN para el DNS: hay que avisar al usuario de que lo ponga en automático o apagado. Tampoco se cubren apps con su propio DNS cifrado a otro servidor (lo tapa la lista de DoH conocidos, pendiente en el servidor).
 - Sin TCP en el túnel: una respuesta DoH nunca lleva el bit TC, así que no se necesita; pero una app que fuerce DNS por TCP a la dirección de la VPN no recibe respuesta.
-- No hay reactivación automática del filtro DNS apagado con aprobación (D6 solo en contenido adulto) ni arranque tras reiniciar el teléfono (paso 11, H5).
+- No hay reactivación automática del filtro DNS apagado con aprobación (D6 solo en contenido adulto). El arranque tras reiniciar (H5) está **hecho**.
 - El permiso de VPN lo pide la pantalla del filtro; si el usuario lo retira desde el sistema, solo se entera el compañero (evento) y el estado vuelve a «apagado».
 - Fallar abierto no distingue una consulta bloqueada por el resolvedor de una que no contestó: si el resolvedor devuelve NXDOMAIN o una IP nula para un dominio de las listas, se respeta.
 - El identificador de cliente de la URL no autentica (ver `dns/README.md`): cualquiera que conozca la URL de otro dispositivo gasta su cuota de consultas.
@@ -261,7 +263,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 - No hay «borrar todos mis datos»: el diario y los impulsos se quedan en el teléfono hasta desinstalar la app (carencia general, no solo de esta etapa).
 - La base de datos no está cifrada; el diario es legible con acceso root o ADB.
 - Las actividades para distraerse, los mensajes y el ritmo de respiración (4-4-6) son fijos y no se pueden cambiar ni añadir propias.
-- El informe de impulsos (cuándo, a qué hora, qué desencadenó) queda para F6 (L7); hoy solo se guardan los datos.
+- **Hecho:** informe de impulsos (L7, F6 etapa 3).
 - Las pruebas de capturas no ven la animación: el círculo de respiración se ha de mirar en un teléfono (fluidez y consumo de batería con la pantalla encendida 20 minutos).
 - Los casos de abrir la app a mitad de una cuenta atrás (proceso muerto) y de pasar de medianoche con el diario abierto no tienen prueba automática.
 
@@ -291,7 +293,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 ## F5 etapa 5 (Android): modo parental
 
-- No hay vínculo familiar propio: un padre con varios hijos es compañero de cada uno por separado, y la lista «personas a las que ayudas» (I3) sigue sin existir.
+- No hay vínculo familiar propio: un padre con varios hijos es compañero de cada uno por separado. La lista «personas a las que ayudas» (I3) está **hecha**.
 - El aviso «el hijo desinstaló la app» de I7 no existe: desinstalar sin permiso de administrador no se puede detectar desde el teléfono (solo el servidor podría notarlo por la falta de señales).
 - La decisión del modo parental vive en `ChangeGuard` (depende de preferencias de Android) y no tiene prueba unitaria; se prueba en dispositivo. La regla pura (`ChangeRule`) sí está probada.
 - No se ha probado con un compañero real: la aprobación por correo de cada cambio es incómoda si los cambios son muy frecuentes.
@@ -373,8 +375,8 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## Aplicar lo aprobado (2026-10-28)
 
 - Probar en el teléfono: crear una solicitud, aprobarla desde el correo con la app en segundo plano y comprobar, sin abrir la app, que el cambio se aplica y llega «Tu compañero aprobó»; repetirlo con la app cerrada y con dos aprobaciones seguidas.
-- Punto 10 de `CORRECCIONES.md` (desactivar el modo estricto con el compañero): sin hacer. Exige un método de salida nuevo en `ExitMethod` (`core-model`), `StrictMode.evaluateExit`, la serialización de `StrictConfig` (copia de seguridad, sincronización y `RestorePolicy`), la pantalla `StrictScreen` y una acción nueva en `ApprovalExecutor`; además, con el modo estricto activo `ChangeGuard` bloquea cualquier aplicación, así que esa acción tiene que ser la excepción.
-- Punto 5 (ver y cancelar las pendientes con claridad, tarjeta visible en Protección/Inicio): sin hacer; hoy la lista sigue dentro de «Configurar».
+- Punto 10 de `CORRECCIONES.md` (desactivar el modo estricto con el compañero): **hecho** (ver «Modo estricto con el compañero»). Se anotó que exigía un método de salida nuevo en `ExitMethod` (`core-model`), `StrictMode.evaluateExit`, la serialización de `StrictConfig` (copia de seguridad, sincronización y `RestorePolicy`), la pantalla `StrictScreen` y una acción nueva en `ApprovalExecutor`; además, con el modo estricto activo `ChangeGuard` bloquea cualquier aplicación, así que esa acción tiene que ser la excepción.
+- Punto 5 (ver y cancelar las pendientes): **hecho** (ver «Solicitudes pendientes visibles»).
 - Seguridad: es el punto que decide si un cambio de protección ocurre sin que el usuario lo vea. Pasar `/security-review` antes de fusionar.
 
 ## Correos y páginas con el estilo de la app (2026-10-28)
@@ -388,7 +390,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## Anti-desinstalación (punto 18 de `CORRECCIONES.md`), lo que falta (2026-10-28)
 
 - Hecho: el administrador del dispositivo es imprescindible (permiso obligatorio y problema `REQUIRED`).
-- Sin hacer: cerrar con el servicio de accesibilidad la pantalla de **desactivar el administrador** y las de desinstalar fuera de Ajustes (Play Store, instalador de paquetes, arrastrar el icono) aunque el modo estricto esté apagado, con salida por aprobación del compañero o espera (puntos 4 y 10); aviso al compañero al desactivar el administrador o apagar la VPN; reinstalar recuperando la protección desde la copia del servidor.
+- La pantalla de **desactivar el administrador** ya se cierra (**hecho**, ver «Anti-desinstalación, segunda parte»). Sin hacer: las de desinstalar fuera de Ajustes (Play Store, instalador de paquetes, arrastrar el icono) aunque el modo estricto esté apagado, con salida por aprobación del compañero o espera (puntos 4 y 10); aviso al compañero al desactivar el administrador o apagar la VPN; reinstalar recuperando la protección desde la copia del servidor.
 - Probar en el teléfono: que `adb shell pm uninstall com.focusguard` falla con `DELETE_FAILED_DEVICE_POLICY_MANAGER` una vez activo el administrador, y que la app pide el permiso al abrirla en una instalación que no lo tenía.
 - Límites que hay que decir en la Ayuda: modo seguro, restablecimiento de fábrica y propietario del dispositivo (device owner).
 
@@ -409,7 +411,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## Categorías que rellenan el perfil (2026-10-28)
 
 - Probar en el teléfono: nuevo perfil → marcar «Redes sociales» y ver que salen las apps instaladas en «Apps» y las webs en «Webs» con el aviso; marcar y desmarcar rápido no deja entradas a medias.
-- No hecho: que las apps instaladas **después** también aparezcan en la lista (hoy las bloquea la categoría pero no se ven como entrada) y que las listas que lleguen del servidor se sumen «sin pisar lo que el usuario quitó a mano». Ambas piden guardar exclusiones por perfil (columna nueva + migración + pasar por `Weakening`).
+- No hecho: que las apps de una categoría instaladas **después** aparezcan en la lista (hoy las bloquea la categoría pero no se ven como entrada; la 0.9.0 solo permite añadir a un perfil todas las apps que instales) y que las listas que lleguen del servidor se sumen «sin pisar lo que el usuario quitó a mano». Ambas piden guardar exclusiones por perfil (columna nueva + migración + pasar por `Weakening`).
 - La tabla de categorías sigue en unas 140 entradas; se ampliará con las plantillas del punto 15.
 - `Weakening` sigue contando como «debilitar» desmarcar una categoría aunque sus entradas queden en la lista (conservador a propósito).
 
@@ -422,7 +424,7 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 ## Ayuda y asistente (2026-10-28)
 
 - Probar en el teléfono: abrir Ajustes → Ayuda, buscar, usar «Abrir» desde cada ficha, el «?» de Modo estricto y Aprobaciones, y «Repetir el asistente de bienvenida» (debe volver al paso 1 sin cerrar la app).
-- Ayuda: los textos están escritos a mano y no se generan del catálogo de funciones (`docs/`): la prueba solo comprueba una lista fija de fichas obligatorias. Faltan fichas para Block Me, el icono disimulado, los widgets, el modo parental, Hábitos y Diario, Recuperación y el test de adicción. El «?» solo está en dos pantallas; faltan horarios, perfil y contenido adulto.
+- Ayuda: los textos están escritos a mano y no se generan del catálogo de funciones (`docs/`): la prueba solo comprueba una lista fija de fichas obligatorias. Hay 39 fichas: las del icono disimulado, widgets, modo parental, Diario, Recuperación y test están **hechas**; ninguna nombra Block Me ni Hábitos. El «?» solo está en dos pantallas; faltan horarios, perfil y contenido adulto.
 - Asistente, no hecho: los pasos de compañero y de modo estricto **solo informan** (no abren la cuenta ni activan nada; se hace después), los permisos no tienen una pantalla cada uno ni explican «qué NO hace», y la prueba de bloqueo enseña la pantalla de ejemplo pero no abre de verdad una app elegida.
 - El asistente repetido crea otro «Mi primer perfil» (no sustituye al anterior).
 - Capturas Paparazzi nuevas: `ayuda`, `ayudaBuscando`, `bienvenidaObjetivo`, `bienvenidaAdulto`, `bienvenidaCompanero`, `bienvenidaEstricto`, `bienvenidaPrueba`; regrabadas `bienvenida`, `bienvenidaQueCuidar`, `bienvenidaCuando`, `bienvenidaPermisos`.
@@ -452,9 +454,11 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 ## Temporizador con apps permitidas (2026-10-29)
 
+**Obsoleto:** el temporizador lo sustituyó Dormir (ver `DECISIONES.md`).
+
 - Probar en el teléfono: Temporizador → «Elegir apps permitidas» → empezar → que la app elegida se puede abrir y el resto sale bloqueada, y que no se puede quitar antes de tiempo.
 - Pendiente de decidir: un Temporizador con **horas** de bloqueo repetidas, o recordar las últimas apps permitidas para la próxima vez. Hoy se eligen cada vez.
-- La maqueta y el manual (`docs/MANUAL.md`, rama `claude/manual`) siguen diciendo que el Temporizador te deja «dentro de una pantalla»: hay que actualizarlos.
+- **Hecho:** `docs/MANUAL.md` está al día con la 0.9.2.
 
 ## Respiración en Ayúdame (2026-10-29)
 
@@ -472,19 +476,19 @@ Auditoría completa en `docs/ui/AUDITORIA.md`.
 
 - Probar en el teléfono: abrir Dormir, elegir 7:00 y mirar «dentro de X», elegir «Otra hora» con el selector de Material, y **que el reloj de Motorola aparece como permitido** (si no se encuentra por «ver alarmas», hay que añadir su paquete). Con un Dormir corto de prueba (por ejemplo, a una hora dentro de 2 minutos) comprobar que la alarma suena aunque todo esté bloqueado.
 - Sin hacer: **empezar más tarde** («en 30 o 60 minutos», como «pantallas fuera una hora antes de dormir»): exige un inicio diferido en el perfil de pánico, que hoy no existe; y **repetir cada noche** a la misma hora (hoy es un bloqueo suelto; la repetición ya la cubre un perfil «Descanso nocturno»).
-- La maqueta ya tiene «Dormir» y «Dormir en curso»; el manual (`docs/MANUAL.md`, rama `claude/manual`) hay que actualizarlo.
+- La maqueta ya tiene «Dormir» y «Dormir en curso»; el manual está **hecho**.
 
 ## Arreglos del widget y condiciones de fin (2026-10-29)
 
 - Probar en el teléfono: Bloquear ya con «Antes, si se cumple algo» → **cargador** (enchufarlo y ver que el bloqueo se levanta en unos segundos con su aviso), **Wi-Fi** (conectarse a la red elegida), **lugar** (llegar al círculo; con la ubicación activada) y **Bluetooth** (conectar el dispositivo). Probar también «Solo cuando acabe el tiempo» (que no sale «Terminar» y que un intento de borrarlo desde aprobaciones dice que no) y la **espera** (que «Terminar» sale al pasar el rato). Y que con el cargador ya puesto no deja empezar.
 - Probar en el teléfono: con Ayúdame o Dormir activos, que el aviso de bloqueo dice «Ayúdame» o «Dormir» y no «Botón de pánico»; y que el widget enseña «25 min» y, al acabar, vuelve a «Nada bloqueado» sin números negativos.
 - Sin hacer: un «ya se cumple» más amable que un error (por ejemplo, «el cargador ya está puesto: ¿empezar cuando lo desenchufes?»); decidir si un bloqueo levantado por una condición debe avisar al compañero (hoy no se le avisa); y mostrar en Inicio el lugar elegido con su nombre en vez de «un lugar».
-- La maqueta (`Propuesta: cómo se puede terminar`) sigue siendo la de antes de programarlo y el manual (`claude/manual`) no lo menciona: hay que actualizarlos.
+- La maqueta (`Propuesta: cómo se puede terminar`) sigue siendo la de antes de programarlo. El manual ya lo explica (**hecho**).
 
 ## Detección de imágenes en pantalla (2026-10-29)
 
-- Hecho: la lógica pura (cascada, voto ponderado, pesos por fiabilidad, umbral por tasa de falsos avisos, compuertas, ventana de confirmación y frecuencia adaptable), con pruebas. No se ejecuta en la app.
-- Sin hacer, por orden: (1) **modelos**: descargar y convertir a TensorFlow Lite GantMan (MobileNetV2, nivel 1) y NudeNet `320n` (nivel 2), con `open_nsfw` como tercer candidato si mejora los resultados; **comprobar sus licencias** antes de incluirlos y no meter archivos de terceros sin que el usuario los autorice; (2) **prototipo que solo registra**: captura con `AccessibilityService.takeScreenshot` (Android 11 o más; la app admite desde Android 8, así que hay que protegerlo), reduce a 224 px y puntúa, midiendo milisegundos por captura, batería y qué fracción de capturas llega al nivel 2; las apps con ventana segura devuelven la captura vacía; (3) **evaluación**: el usuario aporta imágenes de prueba con respuesta conocida y con ellas se fijan pesos y umbrales (los valores de serie son provisionales); (4) solo entonces **actuar**: tapar con la pantalla de bloqueo, con la opción de empezar solo avisando; (5) decidir si se avisa al compañero y con qué.
+- Hecho: la lógica pura (cascada, voto ponderado, pesos por fiabilidad, umbral por tasa de falsos avisos, compuertas, ventana de confirmación y frecuencia adaptable), con pruebas. **Ya se ejecuta en la app** (GantMan y NudeNet).
+- Plan original (modelos, prototipo, actuar y avisar: **hecho**; la evaluación con más imágenes sigue pendiente): (1) **modelos**: descargar y convertir a TensorFlow Lite GantMan (MobileNetV2, nivel 1) y NudeNet `320n` (nivel 2), con `open_nsfw` como tercer candidato si mejora los resultados; **comprobar sus licencias** antes de incluirlos y no meter archivos de terceros sin que el usuario los autorice; (2) **prototipo que solo registra**: captura con `AccessibilityService.takeScreenshot` (Android 11 o más; la app admite desde Android 8, así que hay que protegerlo), reduce a 224 px y puntúa, midiendo milisegundos por captura, batería y qué fracción de capturas llega al nivel 2; las apps con ventana segura devuelven la captura vacía; (3) **evaluación**: el usuario aporta imágenes de prueba con respuesta conocida y con ellas se fijan pesos y umbrales (los valores de serie son provisionales); (4) solo entonces **actuar**: tapar con la pantalla de bloqueo, con la opción de empezar solo avisando; (5) decidir si se avisa al compañero y con qué.
 - Cuidados: el permiso de captura es muy invasivo, así que nada saldría del teléfono y no se guardarían imágenes; los pesos que el usuario pudiera cambiar a mano no deben poder debilitar el filtro con el modo estricto activo.
 - Medidas hasta ahora: **ninguna**. Los tamaños y el consumo que se dieron al usuario son estimaciones.
 
@@ -499,7 +503,7 @@ Descargados **fuera del repositorio** (carpeta de trabajo de la sesión, nunca e
 
 ## Antes de publicar el código (2026-10-29)
 
-- Elegir la licencia del proyecto (ver la decisión del 2026-10-29 en `docs/DECISIONES.md`): AGPL-3.0 si se quiere usar NudeNet y que las copias modificadas también queden abiertas; MIT o Apache-2.0 si se prefiere la máxima adopción, y entonces solo modelos con licencia permisiva. Añadir el `LICENSE` y los avisos de terceros que pidan las licencias de las dependencias y los modelos.
+- **Hecho** (AGPL-3.0, con `LICENSE` y `NOTICE`). Elegir la licencia del proyecto (ver la decisión del 2026-10-29 en `docs/DECISIONES.md`): AGPL-3.0 si se quiere usar NudeNet y que las copias modificadas también queden abiertas; MIT o Apache-2.0 si se prefiere la máxima adopción, y entonces solo modelos con licencia permisiva. Añadir el `LICENSE` y los avisos de terceros que pidan las licencias de las dependencias y los modelos.
 - Limpiar el historial de git de todo lo personal (el commit con `app/personal/plantillas.json` en `claude/correcciones`) y repasar que no quede ninguna clave, correo ni dirección propia. Hoy `gitleaks` no encontró secretos, pero eso no cubre datos personales.
 - Revisar el nombre, el icono y los textos por si coinciden con marcas de terceros, y escribir un `README` pensado para quien llega de fuera.
 
@@ -577,11 +581,13 @@ Decisión del usuario: **`open_nsfw` queda fuera**; se sigue con GantMan + NudeN
 - Hecho y probado con pruebas unitarias (`ImageResponderTest`, `ImageAssessmentTest`): lo explícito bloquea (al momento si es claro; si es dudoso, con 2 de 3 capturas), lo sugerente ofrece bloquear con una notificación como mucho una cada N minutos (1, 2, 5, 10, 15 o 30; de serie 5), y apagar la detección o bajar su sensibilidad pasa por `ChangeGuard`.
 - Probado en el teléfono: la tarjeta nueva (interruptor «Detectar imágenes», minutos de los avisos, sensibilidad); apagar y encender sin compañero ni modo estricto funciona. **No probado**: que lo explícito bloquee de verdad, que la notificación salga con su botón «Bloquear ahora» y que el botón cierre la app (hace falta contenido que el modelo marque; lo prueba el usuario), apagar con un compañero vinculado y con el modo estricto, y que el compañero reciba la solicitud.
 - **NudeNet convertido a TensorFlow Lite**: en WSL (Ubuntu 24.04, entorno aislado `~/conv`) con Ultralytics 8.4 (formato `litert`) se obtuvo `320n_w8a32.tflite`, **3,25 MB** (pesos de 8 bits, entrada `[1,3,320,320]` en coma flotante, salida `[1,22,2100]`). La variante de 32 bits falló por un error de las herramientas (`duplicate registrations for aten.miopen_batch_norm.default`). **Comparado con la versión ONNX sobre las 83 imágenes: correlación 0,999 en las partes expuestas y en las cubiertas, diferencia media 0,006 y máxima 0,058**; con el umbral justo por encima de la segura más alta detecta lo mismo (13 a 15 de 22 explícitas; la diferencia es ruido). Sirve como sustituto del ONNX. Los archivos están solo en la carpeta de trabajo, no en el repositorio (NudeNet es AGPL-3.0).
-- Sigue sin hacer, en este orden: (1) poner `320n_w8a32.tflite` en `app/modelos/models/` (ignorado por git) e integrarlo como segundo nivel de la cascada (preparar la imagen como NudeNet: cuadrado con relleno negro abajo y a la derecha, 320 px, 0 a 1, canales primero; tomar la mayor puntuación de las cinco partes expuestas para lo explícito y de las cuatro cubiertas para lo sugerente); (2) recalcular los umbrales de la sensibilidad para el voto de los dos modelos (con las 83 imágenes: explícito 0,20 sin falsos avisos y sugerente 0,34, como punto de partida) y los pesos (GantMan 0,70 y 0,59 NudeNet para explícito; «sexy» 0,30 y cubiertas 0,70 para sugerente); (3) repetir la evaluación con más imágenes y un umbral elegido en una parte y comprobado en otra; (4) borrar el entorno `~/conv` de WSL cuando ya no haga falta.
+- Los puntos 1 y 2 de esta lista están **hechos**. Lista original: (1) poner `320n_w8a32.tflite` en `app/modelos/models/` (ignorado por git) e integrarlo como segundo nivel de la cascada (preparar la imagen como NudeNet: cuadrado con relleno negro abajo y a la derecha, 320 px, 0 a 1, canales primero; tomar la mayor puntuación de las cinco partes expuestas para lo explícito y de las cuatro cubiertas para lo sugerente); (2) recalcular los umbrales de la sensibilidad para el voto de los dos modelos (con las 83 imágenes: explícito 0,20 sin falsos avisos y sugerente 0,34, como punto de partida) y los pesos (GantMan 0,70 y 0,59 NudeNet para explícito; «sexy» 0,30 y cubiertas 0,70 para sugerente); (3) repetir la evaluación con más imágenes y un umbral elegido en una parte y comprobado en otra; (4) borrar el entorno `~/conv` de WSL cuando ya no haga falta.
 
 ## Pendientes de la próxima semana (decididos el 2026-10-29; no se hacen ahora)
 
 Recordatorio puesto en el calendario del usuario para el **martes 3 de noviembre de 2026 a las 8:00** (cuando se reinicia su sesión semanal). Por orden:
+
+Estado a 0.9.2: **hechos** 1 (Ayuda), 3 (instalación), 4 (licencia) y 6 (`COMPARATIVA.md`).
 
 1. **Ayuda al 100 %**: añadir a la sección de Ayuda (`HelpTopics`) todas las funciones nuevas (detección de imágenes con sus dos niveles, la sensibilidad y su protección, los avisos y el botón «Bloquear ahora», cómo se apaga y qué lo protege, las condiciones para terminar un Bloquear ya, Dormir, Ayúdame con respiración, los widgets, las plantillas, el anti-desinstalación, el ritmo de captura según app y web…). Objetivo: que quede explicado **el 100 % de las funciones de la aplicación**; `HelpTopicsTest` ya falla si falta la ficha de una función obligatoria: ampliar su lista.
 2. **Subir todo al repositorio y hacer `push` a `main`**: hoy hay una pila de ramas (`claude/…`) con PR abiertos sin fusionar; fusionarlas en orden, resolver conflictos y dejar `main` al día. **Solo cuando el usuario lo confirme ese día**, y revisando antes que no entre ningún modelo de terceros ni archivo personal (`app/modelos/`, `app/personal/`).
@@ -630,7 +636,7 @@ Recordatorio puesto en el calendario del usuario para el **martes 3 de noviembre
 
 - Hecho y probado en el teléfono (Motorola edge 40 neo): límite «Cada app aparte» con su notificación de lo que queda, candado de perfil con espera, desinstalación aprobada por el compañero (rechazo y aprobación por correo) y los nuevos valores de la detección de imágenes. Pruebas unitarias de la app y del servidor pasan (1016+ y 166).
 - Sin probar en el teléfono: los demás métodos de salida del candado (cargador, PIN, «pedirlo y esperar», compañero); la espera previa de 24 h o 72 h antes de mandar el correo de desinstalación.
-- Sin hacer, a propósito: el candado no entra en las copias de seguridad ni en la sincronización; «apagar todos los perfiles» se detiene en el primero con candado; si el alcance de un límite cambia con el contador a medias, el contador compartido queda sin usar.
+- Sin hacer, a propósito: el candado no entra en las copias de seguridad ni en la sincronización; «apagar todos los perfiles» ya no se detiene en el primero con candado (**hecho** en 0.9.1); si el alcance de un límite cambia con el contador a medias, el contador compartido queda sin usar.
 - **Correos con diseño**: el HTML no llegaba por la cola de envío; corregido (migración 13). Falta ver cómo se pintan en Gmail, Outlook y Apple Mail reales y, sobre todo, en modo oscuro.
 - **Detección de imágenes**: los umbrales de los pasos 4 y 5 y los valores de serie salen de 13 capturas de Instagram (falsos avisos) puntuadas en el PC; la carpeta de 83 imágenes etiquetadas ya no existe, así que no se midió cuántas detecciones reales se pierden. Hay un círculo vicioso por decidir: cada falso bloqueo cuenta como incidente, sube el nivel del modo dinámico y con él la sensibilidad. Opciones: que solo cuenten los bloqueos muy claros, o que el modo dinámico no suba la sensibilidad.
 - El servidor del VPS y la rama `claude/deteccion-de-imagenes` no se habían fusionado con `main` hasta este release.
@@ -639,3 +645,8 @@ Recordatorio puesto en el calendario del usuario para el **martes 3 de noviembre
 
 - Hecho con pruebas unitarias: varios bloques el mismo día, panel del compañero (avisos y protecciones, por modo). **Sin probar en el teléfono**: no estaba conectado al terminar.
 - Sin hacer: que el panel decida también los avisos que genera el servidor; que la aprobación de un cambio del panel se aplique por partes (hoy se aplica el panel entero); avisar al compañero de que cambió el panel.
+
+### Versiones 0.9.1 y 0.9.2
+
+- Probar en el teléfono: selector de inicio en «permitir solo esto» (también con Ayúdame y Dormir), PIN al girar, aprobaciones por correo, segundo compañero y recuperación del PIN.
+- Umbrales de imagen de la 0.9.2: ver en uso si aún saltan manos o tonos rosas (registro `FGimg`). Sustituyen a los de los pasos 3 a 5 anotados más arriba.

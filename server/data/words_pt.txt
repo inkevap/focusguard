@@ -1,0 +1,7 @@
+# Palabras en portugués que bloquean el contenido adulto (una por línea). Lista inicial y conservadora: se amplía a mano.
+# Se comparan como subcadena sobre el texto ya normalizado (sin espacios ni acentos) y junto a las de los demás idiomas: nada corto ni ambiguo.
+# Lo que ya cubren las listas en español e inglés (porno, porn, hentai, onlyfans…) no se repite.
+videosdesexo
+sexoaovivo
+mulherespeladas
+fotosdemulheresnuas

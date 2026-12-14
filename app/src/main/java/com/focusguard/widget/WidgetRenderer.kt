@@ -8,6 +8,7 @@ import android.widget.RemoteViews
 import com.focusguard.MainActivity
 import com.focusguard.R
 import com.focusguard.decision.WidgetStatus
+import com.focusguard.ui.Days
 import com.focusguard.ui.Routes
 import java.time.DayOfWeek
 import java.time.Instant
@@ -46,8 +47,8 @@ internal object WidgetRenderer {
             views.setOnClickPendingIntent(R.id.widget_panic, open(context, Routes.PANIC, REQUEST_PANIC))
         } else {
             views.setTextViewText(R.id.widget_lock_title, lock.title)
-            views.setTextViewText(R.id.widget_lock_until, WidgetText.lockUntil(lock, zone))
-            views.setTextViewText(R.id.widget_lock_countdown, WidgetText.lockRemaining(lock, now))
+            views.setTextViewText(R.id.widget_lock_until, WidgetText.lockUntil(context.resources, lock, zone))
+            views.setTextViewText(R.id.widget_lock_countdown, WidgetText.lockRemaining(context.resources, lock, now))
         }
         views.setOnClickPendingIntent(R.id.widget_root, open(context, null, REQUEST_APP))
         return views
@@ -55,11 +56,11 @@ internal object WidgetRenderer {
 
     fun status(context: Context, status: WidgetStatus, now: Instant, zone: ZoneId): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_status)
-        views.setTextViewText(R.id.widget_status_title, WidgetText.title(status))
-        views.setTextViewText(R.id.widget_status_detail, WidgetText.detail(status, now, zone))
+        views.setTextViewText(R.id.widget_status_title, WidgetText.title(context.resources, status))
+        views.setTextViewText(R.id.widget_status_detail, WidgetText.detail(context.resources, status, now, zone))
         val lock = status.lock
         views.setViewVisibility(R.id.widget_status_countdown, if (lock == null) View.GONE else View.VISIBLE)
-        if (lock != null) views.setTextViewText(R.id.widget_status_countdown, WidgetText.lockRemaining(lock, now))
+        if (lock != null) views.setTextViewText(R.id.widget_status_countdown, WidgetText.lockRemaining(context.resources, lock, now))
 
         val today = now.atZone(zone).dayOfWeek
         DayOfWeek.values().forEach { day ->
@@ -68,7 +69,8 @@ internal object WidgetRenderer {
             // El fondo de cada día se elige mostrando una de tres vistas: así se pinta igual en el lanzador y en las pruebas de capturas.
             views.setViewVisibility(dayOn[day.value - 1], if (active) View.VISIBLE else View.GONE)
             views.setViewVisibility(dayToday[day.value - 1], if (!active && day == today) View.VISIBLE else View.GONE)
-            views.setContentDescription(id, WidgetText.dayDescription(day, active, day == today))
+            views.setTextViewText(id, Days.letter(day))
+            views.setContentDescription(id, WidgetText.dayDescription(context.resources, day, active, day == today))
             views.setTextColor(id, context.getColor(if (active) R.color.widget_on_accent else R.color.widget_text_dim))
         }
         views.setOnClickPendingIntent(R.id.widget_root, open(context, null, REQUEST_APP))

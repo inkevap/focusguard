@@ -1,5 +1,7 @@
 package com.focusguard.ui.components
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -39,7 +41,9 @@ import com.focusguard.decision.BreathHaptics
 import com.focusguard.decision.BreathPhase
 import com.focusguard.decision.BreathingPattern
 import com.focusguard.decision.BreathingPatterns
+import com.focusguard.ui.breathingTexts
 import com.focusguard.ui.icons.FgIcons
+import com.focusguard.ui.phaseLabel
 import org.koin.compose.koinInject
 
 /**
@@ -97,23 +101,24 @@ fun BreathingPanelContent(
     elapsedMs: () -> Long,
     modifier: Modifier = Modifier,
 ) {
+    val res = LocalContext.current.resources
     AppCard(modifier) {
-        SectionTitle("Respirar conmigo (opcional)", FgIcons.Wind)
-        Hint("Un ejercicio para dejar pasar el impulso. Elige un ritmo y para cuando quieras; se recuerda el último que usaste.")
+        SectionTitle(stringResource(R.string.breathing_title), FgIcons.Wind)
+        Hint(stringResource(R.string.breathing_intro))
         ChipChoices(
-            options = BreathingPatterns.ALL.map { it.id to it.name },
+            options = BreathingPatterns.ALL.map { it.id to res.getString(breathingTexts.getValue(it.id).first) },
             selected = pattern.id,
             onSelect = onPattern,
             modifier = Modifier.padding(top = 8.dp),
         )
-        Hint(pattern.description)
-        SwitchRow("Vibración suave", "Una pulsación distinta al inspirar, sostener y espirar: se puede seguir con los ojos cerrados.", vibrate, onVibrate)
-        SwitchRow("Sonido suave", "Un toque muy bajo en cada cambio. Suena aunque el teléfono esté en silencio.", sound, onSound)
+        Hint(res.getString(breathingTexts.getValue(pattern.id).second))
+        SwitchRow(stringResource(R.string.breathing_vibrate), stringResource(R.string.breathing_vibrate_hint), vibrate, onVibrate)
+        SwitchRow(stringResource(R.string.breathing_sound), stringResource(R.string.breathing_sound_hint), sound, onSound)
         if (running) BreathCircle(pattern, elapsedMs)
         if (running) {
-            SecondaryButton("Parar", { onRunning(false) }, Modifier.fillMaxWidth().padding(top = 8.dp))
+            SecondaryButton(stringResource(R.string.breathing_stop), { onRunning(false) }, Modifier.fillMaxWidth().padding(top = 8.dp))
         } else {
-            PrimaryButton("Empezar", { onRunning(true) }, Modifier.fillMaxWidth().padding(top = 8.dp))
+            PrimaryButton(stringResource(R.string.breathing_start), { onRunning(true) }, Modifier.fillMaxWidth().padding(top = 8.dp))
         }
     }
 }
@@ -121,10 +126,12 @@ fun BreathingPanelContent(
 @Composable
 private fun BreathCircle(pattern: BreathingPattern, elapsedMs: () -> Long) {
     // La fase y los segundos cambian una vez por segundo; la escala, en cada fotograma, y solo se lee al dibujar.
-    val label by remember(pattern, elapsedMs) { derivedStateOf { pattern.at(elapsedMs()).let { "${it.phase.label}\n${it.secondsLeft}" } } }
+    val res = LocalContext.current.resources
+    val label by remember(pattern, elapsedMs, res) { derivedStateOf { pattern.at(elapsedMs()).let { "${phaseLabel(res, it.phase)}\n${it.secondsLeft}" } } }
     val color = MaterialTheme.colorScheme.primaryContainer
+    val description = stringResource(R.string.breathing_description)
     Box(
-        Modifier.fillMaxWidth().height(200.dp).padding(top = 8.dp).semantics { contentDescription = "Ejercicio de respiración" },
+        Modifier.fillMaxWidth().height(200.dp).padding(top = 8.dp).semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emergency_title">Déblocage d’urgence</string>
+    <string name="emergency_back_to_app">Revenir à mon appli</string>
+    <string name="emergency_unavailable">Impossible pour l’instant</string>
+    <string name="emergency_strict">Le mode strict est actif : aucun déblocage d’urgence.</string>
+    <string name="emergency_panic">Le blocage d’urgence est en cours. Il dure jusqu’à la fin.</string>
+    <string name="emergency_quota">Vous avez utilisé tous ceux de la semaine. Prochain possible : %1$s.</string>
+    <string name="emergency_before">Avant de débloquer</string>
+    <string name="emergency_before_body">Cela prend une minute. Répondez calmement : personne ne lit et rien n’est gardé. Il vous en reste %1$s sur %2$s cette semaine, de %3$s min chacun.</string>
+    <string name="emergency_why">Pourquoi l’avoir bloqué ?</string>
+    <string name="emergency_why_hint">Pensez à ce qui vous y a poussé.</string>
+    <string name="emergency_gain">Qu’y gagnez-vous à tenir ?</string>
+    <string name="emergency_gain_hint">Un peu plus de temps, du calme, quelque chose qui compte…</string>
+    <string name="emergency_feel">Comment vous sentirez-vous si vous débloquez ?</string>
+    <string name="emergency_feel_hint">Dans un moment, serez-vous content de ce choix ?</string>
+    <string name="emergency_commitment_title">Votre engagement</string>
+    <string name="emergency_commitment_hint">Recopiez ce texte à la main, à l’identique :</string>
+    <string name="emergency_until_suffix">" (jusqu’à %1$s)"</string>
+    <string name="emergency_unlocked">Débloqué</string>
+    <string name="emergency_unlocked_body">Vous avez %1$s minutes%2$s. Ensuite le blocage revient seul.</string>
+    <string name="emergency_answer">Votre réponse</string>
+    <string name="emergency_min_chars">Au moins %1$s lettres</string>
+    <string name="emergency_breathe">Respirez</string>
+    <string name="emergency_wait">Encore %1$s s. Si vous n’en avez plus besoin, fermez simplement cet écran.</string>
+    <string name="emergency_moment">Un instant…</string>
+</resources>

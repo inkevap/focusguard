@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_wake_at">Despertar a las %1$s</string>
+    <string name="sleep_running">Todo está bloqueado menos las llamadas, FocusGuard, la alarma y las apps que permitiste. Se desbloquea solo al despertar.</string>
+    <string name="sleep_until">Dormir hasta las %1$s</string>
+    <string name="sleep_morning">Buenos días</string>
+    <string name="sleep_morning_body">Ya puedes usar el teléfono con normalidad.</string>
+    <string name="sleep_in">Dentro de %1$s</string>
+    <string name="sleep_question">¿A qué hora despiertas?</string>
+    <string name="sleep_other_time">Otra hora:</string>
+    <string name="sleep_allowed">Qué sigue permitido</string>
+    <string name="sleep_allowed_footer">El reloj y la alarma, para que suene al despertar; las llamadas y las emergencias, que nunca se bloquean; y lo que elijas aquí, por ejemplo tu diario. No se puede quitar antes de la hora, ni con una aprobación.</string>
+    <string name="sleep_choose_apps">Elegir otras apps</string>
+    <string name="sleep_other_apps">Otras apps permitidas</string>
+    <string name="sleep_confirm">¿Dormir hasta las %1$s?</string>
+    <string name="sleep_confirm_body">El teléfono quedará bloqueado %1$s, menos la alarma y lo que permitiste. No podrás deshacerlo hasta entonces.</string>
+</resources>

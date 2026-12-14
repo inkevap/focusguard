@@ -1,5 +1,8 @@
 package com.focusguard.ui.profiles
 
+import androidx.annotation.StringRes
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,21 +76,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** Las subpantallas de la ficha de un perfil. */
-private enum class EditPage(val title: String) {
-    NAME("Nombre y emoji"),
-    MODE("Qué hace"),
-    APPS("Apps"),
-    WEBS("Webs"),
-    CATEGORIES("Categorías"),
-    SUBAPPS("Dentro de apps"),
-    SCHEDULE("Horario"),
-    CONDITIONS("Condiciones"),
-    LIMIT("Límite de uso"),
-    PAUSE("Pausa"),
-    LOCK("Candado"),
+private enum class EditPage(@StringRes val title: Int) {
+    NAME(R.string.edit_name_emoji),
+    MODE(R.string.session_mode),
+    APPS(R.string.profile_apps),
+    WEBS(R.string.profile_webs),
+    CATEGORIES(R.string.edit_categories),
+    SUBAPPS(R.string.edit_subapps),
+    SCHEDULE(R.string.preview_schedule),
+    CONDITIONS(R.string.preview_conditions),
+    LIMIT(R.string.preview_limit),
+    PAUSE(R.string.pause_title),
+    LOCK(R.string.edit_lock),
 }
 
-private fun countValue(count: Int) = if (count == 0) "Ninguna" else count.toString()
+@Composable
+private fun countValue(count: Int) = if (count == 0) stringResource(R.string.profile_none_f) else count.toString()
 
 @Composable
 fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: () -> Unit, onPreview: (Long) -> Unit) {
@@ -110,6 +114,7 @@ fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: 
     }
     var showPaste by remember { mutableStateOf(false) }
     val context = LocalContext.current.applicationContext
+    val res = LocalContext.current.resources
     // Aquí arriba y no en la subpantalla: el resultado tiene que encontrar quien lo recoja al volver del selector.
     val pickList = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.importFile { readAtMost(context, uri, ListImport.MAX_BYTES + 1) }
@@ -122,68 +127,68 @@ fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: 
         onBack = { page = null },
         root = {
             FgScreen(
-                title = profile.title.ifBlank { if (profileId == 0L) "Nuevo perfil" else "Perfil" },
+                title = profile.title.ifBlank { res.getString(if (profileId == 0L) R.string.edit_new_profile else R.string.edit_profile) },
                 onBack = onDone,
-                backDescription = "Volver sin guardar",
+                backDescription = stringResource(R.string.edit_back),
                 snackbar = snackbar,
                 actions = {
-                    FgTextAction("Guardar", { viewModel.save(onDone) }, enabled = profile.title.isNotBlank() && !limitInvalid)
+                    FgTextAction(res.getString(R.string.edit_save), { viewModel.save(onDone) }, enabled = profile.title.isNotBlank() && !limitInvalid)
                 },
             ) {
                 if (profileId == 0L) {
                     item {
-                        FgGroup(header = "Empezar desde") {
-                            FgRow("Plantillas", onClick = { showTemplates = true })
-                            FgRow("Block Me", subtitle = "Días y horas en un paso", onClick = { showBlockMe = true })
+                        FgGroup(header = stringResource(R.string.edit_start_from)) {
+                            FgRow(stringResource(R.string.profiles_templates), onClick = { showTemplates = true })
+                            FgRow(stringResource(R.string.template_block_me), subtitle = stringResource(R.string.edit_blockme_hint), onClick = { showBlockMe = true })
                         }
                     }
                 }
                 item {
                     FgGroup {
-                        FgRow("Nombre y emoji", value = "${profile.emoji} ${profile.title}".trim().ifBlank { "Sin nombre" }, onClick = { page = EditPage.NAME })
-                        FgRow("Qué hace", value = if (profile.mode == BlockMode.BLOCK) "Bloquear" else "Permitir solo", onClick = { page = EditPage.MODE })
+                        FgRow(stringResource(R.string.edit_name_emoji), value = "${profile.emoji} ${profile.title}".trim().ifBlank { res.getString(R.string.edit_no_name) }, onClick = { page = EditPage.NAME })
+                        FgRow(stringResource(R.string.session_mode), value = if (profile.mode == BlockMode.BLOCK) stringResource(R.string.profile_block) else stringResource(R.string.profile_allow_only), onClick = { page = EditPage.MODE })
                     }
                 }
                 item {
-                    FgGroup(header = if (profile.mode == BlockMode.BLOCK) "Qué bloquea" else "Qué permite") {
-                        FgRow("Apps", value = countValue(profile.apps.size), onClick = { page = EditPage.APPS })
-                        FgRow("Webs", value = countValue(profile.webs.size), onClick = { page = EditPage.WEBS })
-                        if (profile.mode == BlockMode.BLOCK) FgRow("Categorías", value = countValue(profile.categories.size), onClick = { page = EditPage.CATEGORIES })
-                        FgRow("Dentro de apps", value = countValue(profile.subApps.size), onClick = { page = EditPage.SUBAPPS })
+                    FgGroup(header = if (profile.mode == BlockMode.BLOCK) stringResource(R.string.profile_what_blocks) else stringResource(R.string.profile_what_allows)) {
+                        FgRow(stringResource(R.string.profile_apps), value = countValue(profile.apps.size), onClick = { page = EditPage.APPS })
+                        FgRow(stringResource(R.string.profile_webs), value = countValue(profile.webs.size), onClick = { page = EditPage.WEBS })
+                        if (profile.mode == BlockMode.BLOCK) FgRow(stringResource(R.string.edit_categories), value = countValue(profile.categories.size), onClick = { page = EditPage.CATEGORIES })
+                        FgRow(stringResource(R.string.edit_subapps), value = countValue(profile.subApps.size), onClick = { page = EditPage.SUBAPPS })
                     }
                 }
                 item {
-                    FgGroup(header = "Cuándo") {
-                        FgRow("Horario", value = scheduleSummary(profile.intervals), onClick = { page = EditPage.SCHEDULE })
-                        FgRow("Condiciones", value = conditionsSummary(profile) ?: "Ninguna", onClick = { page = EditPage.CONDITIONS })
-                        FgRow("Límite de uso", value = limitSummary(profile.limit)?.removePrefix("Límite: ") ?: "No", onClick = { page = EditPage.LIMIT })
+                    FgGroup(header = stringResource(R.string.edit_when)) {
+                        FgRow(stringResource(R.string.preview_schedule), value = scheduleSummary(res, profile.intervals), onClick = { page = EditPage.SCHEDULE })
+                        FgRow(stringResource(R.string.preview_conditions), value = conditionsSummary(res, profile) ?: stringResource(R.string.profile_none_f), onClick = { page = EditPage.CONDITIONS })
+                        FgRow(stringResource(R.string.preview_limit), value = profile.limit?.let { limitValue(res, it) } ?: stringResource(R.string.profile_no), onClick = { page = EditPage.LIMIT })
                     }
                 }
                 if (conflicts.isNotEmpty()) item { ConflictsCard(conflicts) }
                 if (hasLock && lockViewModel != null) {
                     item {
-                        FgGroup(header = "Más") {
+                        FgGroup(header = stringResource(R.string.edit_more)) {
                             val paused = pauseState?.status as? ProfileStatus.Paused
-                            FgRow("Pausa", value = paused?.let { "Hasta ${formatLocal(it.until)}" } ?: "No", onClick = { page = EditPage.PAUSE })
-                            FgRow("Candado", value = profileLockValue(profileId, lockViewModel), onClick = { page = EditPage.LOCK })
+                            FgRow(stringResource(R.string.pause_title), value = paused?.let { stringResource(R.string.profile_until_date, formatLocal(it.until)) } ?: stringResource(R.string.profile_no), onClick = { page = EditPage.PAUSE })
+                            FgRow(stringResource(R.string.edit_lock), value = profileLockValue(profileId, lockViewModel), onClick = { page = EditPage.LOCK })
                         }
                     }
                 }
                 if (profileId != 0L) {
                     item {
                         FgGroup {
-                            FgRow("Vista previa", onClick = { onPreview(profileId) })
+                            FgRow(stringResource(R.string.preview_title), onClick = { onPreview(profileId) })
                             if (profile.kind == ProfileKind.NORMAL) {
-                                FgRow("Duplicar", subtitle = "La copia nace apagada, con lo que esté guardado", onClick = { viewModel.duplicate(onDone) })
+                                FgRow(stringResource(R.string.edit_duplicate), subtitle = stringResource(R.string.edit_duplicate_hint), onClick = { viewModel.duplicate(onDone) })
                             }
-                            FgActionRow("Eliminar perfil", { confirmDelete = true }, danger = true)
+                            FgActionRow(stringResource(R.string.edit_delete), { confirmDelete = true }, danger = true)
                         }
                     }
                 }
             }
         },
         sub = { current ->
-            FgScreen(current.title, onBack = { page = null }, snackbar = snackbar) {
+            FgScreen(stringResource(current.title), onBack = { page = null }, snackbar = snackbar) {
                 item {
                     when (current) {
                         EditPage.NAME -> NameGroup(profile.emoji, profile.title, viewModel::setEmoji, viewModel::setTitle)
@@ -191,8 +196,8 @@ fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: 
                         EditPage.APPS -> GroupStack {
                             SelectedAppsGroups(profile.apps, viewModel::setApps, { showAppPicker = true })
                             if (profile.mode == BlockMode.BLOCK) {
-                                FgGroup(footer = "Entran las apps que instales a partir de ahora, sin aparecer en la lista de arriba. Quitar esta opción pide aprobación si las tienes activadas.") {
-                                    FgSwitchRow("Añadir las apps nuevas", profile.addNewAppsSince != null, viewModel::setAddNewApps)
+                                FgGroup(footer = stringResource(R.string.edit_new_apps_footer)) {
+                                    FgSwitchRow(stringResource(R.string.edit_new_apps), profile.addNewAppsSince != null, viewModel::setAddNewApps)
                                 }
                             }
                         }
@@ -262,10 +267,10 @@ fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: 
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("¿Eliminar «${profile.title}»?") },
-            text = { Text("Se borran sus apps, webs, horarios y límites. No se puede deshacer.") },
-            confirmButton = { TextButton(onClick = { confirmDelete = false; viewModel.delete(onDone) }) { Text("Eliminar", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.edit_delete_title, profile.title)) },
+            text = { Text(stringResource(R.string.edit_delete_text)) },
+            confirmButton = { TextButton(onClick = { confirmDelete = false; viewModel.delete(onDone) }) { Text(stringResource(R.string.edit_delete_action), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.profile_cancel)) } },
         )
     }
 }
@@ -273,20 +278,20 @@ fun ProfileEditScreen(viewModel: ProfileEditViewModel, profileId: Long, onDone: 
 @Composable
 private fun NameGroup(emoji: String, title: String, onEmoji: (String) -> Unit, onTitle: (String) -> Unit) {
     GroupStack {
-        FgGroup(footer = "Algo que te recuerde para qué sirve, por ejemplo «Estudio» o «Noche tranquila».") {
+        FgGroup(footer = stringResource(R.string.edit_name_footer)) {
             FgCell {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedTextField(
                         value = emoji,
                         onValueChange = onEmoji,
-                        label = { Text("Emoji") },
+                        label = { Text(stringResource(R.string.edit_emoji)) },
                         singleLine = true,
                         modifier = Modifier.width(96.dp),
                     )
                     OutlinedTextField(
                         value = title,
                         onValueChange = onTitle,
-                        label = { Text("Nombre") },
+                        label = { Text(stringResource(R.string.edit_name)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
@@ -316,12 +321,11 @@ private fun readAtMost(context: Context, uri: Uri, limit: Int): ByteArray? = run
 @Composable
 private fun ImportGroup(onPaste: () -> Unit, onFile: () -> Unit) {
     FgGroup(
-        header = "Importar una lista",
-        footer = "Una web o palabra por línea; en un CSV vale la primera columna. Con punto es una web y sin punto, una palabra. " +
-            "Caben ${ListImport.MAX_ENTRIES} por vez.",
+        header = stringResource(R.string.import_header),
+        footer = stringResource(R.string.import_footer, ListImport.MAX_ENTRIES),
     ) {
-        FgActionRow("Pegar un texto", onPaste)
-        FgActionRow("Elegir un archivo", onFile)
+        FgActionRow(stringResource(R.string.import_paste), onPaste)
+        FgActionRow(stringResource(R.string.import_file), onFile)
     }
 }
 
@@ -330,19 +334,19 @@ private fun PasteListDialog(onImport: (String) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Pegar una lista") },
+        title = { Text(stringResource(R.string.import_paste_title)) },
         text = {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                label = { Text("Una por línea") },
+                label = { Text(stringResource(R.string.import_paste_label)) },
                 minLines = 4,
                 maxLines = 10,
                 modifier = Modifier.fillMaxWidth(),
             )
         },
-        confirmButton = { TextButton(onClick = { onImport(text) }, enabled = text.isNotBlank()) { Text("Importar") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        confirmButton = { TextButton(onClick = { onImport(text) }, enabled = text.isNotBlank()) { Text(stringResource(R.string.import_action)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.profile_cancel)) } },
     )
 }
 
@@ -351,8 +355,8 @@ private fun PasteListDialog(onImport: (String) -> Unit, onDismiss: () -> Unit) {
 internal fun ModePicker(mode: BlockMode, onChange: (BlockMode) -> Unit) {
     FgRadioGroup(
         options = listOf(
-            Triple(BlockMode.BLOCK, "Bloquear lo que elija", "El resto del teléfono funciona normal."),
-            Triple(BlockMode.ALLOW_ONLY, "Permitir solo lo que elija", "Todo lo demás se bloquea, salvo teléfono y emergencias."),
+            Triple(BlockMode.BLOCK, stringResource(R.string.mode_block), stringResource(R.string.mode_block_hint)),
+            Triple(BlockMode.ALLOW_ONLY, stringResource(R.string.mode_allow), stringResource(R.string.mode_allow_hint)),
         ),
         selected = mode,
         onSelect = onChange,
@@ -366,31 +370,31 @@ internal fun WebRulesEditor(webs: List<WebRule>, onAdd: (String, WebMatchType) -
     var type by remember { mutableStateOf(WebMatchType.EXACT) }
     GroupStack(modifier) {
         FgGroup(
-            header = "Añadir una web",
-            footer = if (type == WebMatchType.EXACT) "Dominio: bloquea la web y todas sus páginas, por ejemplo reddit.com."
-            else "Contiene: bloquea cualquier dirección que incluya esa palabra.",
+            header = stringResource(R.string.web_header),
+            footer = if (type == WebMatchType.EXACT) stringResource(R.string.web_exact_hint)
+            else stringResource(R.string.web_contains_hint),
         ) {
-            FgCell { ChipChoices(listOf(WebMatchType.EXACT to "Dominio", WebMatchType.CONTAINS to "Contiene"), type, { type = it }) }
+            FgCell { ChipChoices(listOf(WebMatchType.EXACT to stringResource(R.string.web_exact), WebMatchType.CONTAINS to stringResource(R.string.web_contains)), type, { type = it }) }
             FgCell {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = text,
                         onValueChange = { text = it },
-                        label = { Text(if (type == WebMatchType.EXACT) "Por ejemplo reddit.com" else "Por ejemplo apuestas") },
+                        label = { Text(if (type == WebMatchType.EXACT) stringResource(R.string.web_exact_example) else stringResource(R.string.web_contains_example)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                         modifier = Modifier.weight(1f),
                     )
-                    SecondaryButton("Añadir", { onAdd(text, type); text = "" }, enabled = text.isNotBlank())
+                    SecondaryButton(stringResource(R.string.profile_add), { onAdd(text, type); text = "" }, enabled = text.isNotBlank())
                 }
             }
         }
         if (webs.isNotEmpty()) {
-            FgGroup(header = "Añadidas") {
+            FgGroup(header = stringResource(R.string.web_added)) {
                 webs.forEach { rule ->
                     RemovableFgRow(
-                        title = "${rule.value} · ${if (rule.matchType == WebMatchType.EXACT) "dominio" else "contiene"}",
-                        removeDescription = "Quitar ${rule.value}",
+                        title = stringResource(if (rule.matchType == WebMatchType.EXACT) R.string.web_exact_tag else R.string.web_contains_tag, rule.value),
+                        removeDescription = stringResource(R.string.profile_remove_app, rule.value),
                         onRemove = { onRemove(rule) },
                     )
                 }
@@ -413,29 +417,28 @@ private fun ScheduleGroups(
     val endMinute = remember(end) { parseMinutes(end) }
     GroupStack {
         if (intervals.isEmpty()) {
-            FgNote("Siempre activo. Añade un horario si solo quieres bloquear a ciertas horas.", Modifier.padding(horizontal = 16.dp))
+            FgNote(stringResource(R.string.schedule_always_note), Modifier.padding(horizontal = 16.dp))
         } else {
-            FgGroup(header = "Horarios", footer = "Solo se activa en estos horarios.") {
+            FgGroup(header = stringResource(R.string.schedule_header), footer = stringResource(R.string.schedule_footer)) {
                 intervals.sortedWith(compareBy({ it.day.value }, { it.startMinute })).forEach { interval ->
                     RemovableFgRow(
-                        title = "${Days.word(interval.day).replaceFirstChar { it.uppercase() }} · ${formatMinutes(interval.startMinute)}–${formatMinutes(interval.endMinute)}",
-                        removeDescription = "Quitar horario del ${Days.word(interval.day)}",
+                        title = stringResource(R.string.schedule_item, Days.word(interval.day).replaceFirstChar { it.uppercase() }, formatMinutes(interval.startMinute), formatMinutes(interval.endMinute)),
+                        removeDescription = stringResource(R.string.schedule_remove, Days.word(interval.day)),
                         onRemove = { onRemove(interval) },
                     )
                 }
             }
         }
         FgGroup(
-            header = "Añadir un horario",
-            footer = "Puedes añadir varios bloques el mismo día, por ejemplo de 9:00 a 12:00 y de 14:00 a 17:00: el perfil solo bloquea dentro de cada uno. " +
-                "Toca «Desde» y «Hasta» para elegir la hora. Si «hasta» es menor que «desde», el horario sigue al día siguiente (por ejemplo de 23:00 a 07:00).",
+            header = stringResource(R.string.schedule_add_header),
+            footer = stringResource(R.string.schedule_blocks_hint) + " " + stringResource(R.string.schedule_time_hint),
         ) {
             FgCell {
                 DayChips(days) { days = it }
                 TimeRangeFields(start, end, { start = it }, { end = it }, startMinute != null, endMinute != null)
             }
             FgActionRow(
-                "Añadir horario",
+                stringResource(R.string.schedule_add),
                 onClick = { onAdd(days, startMinute!!, endMinute!!) },
                 enabled = days.isNotEmpty() && startMinute != null && endMinute != null,
             )
@@ -458,19 +461,19 @@ internal fun IntervalsEditor(
 
     intervals.sortedWith(compareBy({ it.day.value }, { it.startMinute })).forEach { interval ->
         com.focusguard.ui.components.RemovableRow(
-            text = "${Days.word(interval.day).replaceFirstChar { it.uppercase() }} · ${formatMinutes(interval.startMinute)}–${formatMinutes(interval.endMinute)}",
-            removeDescription = "Quitar horario del ${Days.word(interval.day)}",
+            text = stringResource(R.string.schedule_item, Days.word(interval.day).replaceFirstChar { it.uppercase() }, formatMinutes(interval.startMinute), formatMinutes(interval.endMinute)),
+            removeDescription = stringResource(R.string.schedule_remove, Days.word(interval.day)),
             onRemove = { onRemove(interval) },
         )
     }
 
-    Text("Añadir un horario", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
-    com.focusguard.ui.components.Hint("Puedes añadir varios bloques el mismo día, por ejemplo de 9:00 a 12:00 y de 14:00 a 17:00: el perfil solo bloquea dentro de cada uno.")
+    Text(stringResource(R.string.schedule_add_header), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+    com.focusguard.ui.components.Hint(stringResource(R.string.schedule_blocks_hint))
     DayChips(days) { days = it }
     TimeRangeFields(start, end, { start = it }, { end = it }, startMinute != null, endMinute != null)
-    com.focusguard.ui.components.Hint("Toca «Desde» y «Hasta» para elegir la hora. Si «hasta» es menor que «desde», el horario sigue al día siguiente (por ejemplo de 23:00 a 07:00).")
+    com.focusguard.ui.components.Hint(stringResource(R.string.schedule_time_hint))
     SecondaryButton(
-        text = "Añadir horario",
+        text = stringResource(R.string.schedule_add),
         onClick = { onAdd(days, startMinute!!, endMinute!!) },
         enabled = days.isNotEmpty() && startMinute != null && endMinute != null,
     )
@@ -489,8 +492,8 @@ internal fun TimeRangeFields(start: String, end: String, onStart: (String) -> Un
     val startMinute = parseMinutes(start)?.takeIf { it < 24 * 60 }.takeIf { startValid }
     val endMinute = parseMinutes(end).takeIf { endValid }
     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        TimeButton("Desde", startMinute, fallbackMinute = 9 * 60, onPick = { onStart(formatMinutes(it)) }, modifier = Modifier.weight(1f))
-        TimeButton("Hasta", endMinute, fallbackMinute = 17 * 60, onPick = { onEnd(formatMinutes(it)) }, modifier = Modifier.weight(1f))
+        TimeButton(stringResource(R.string.profile_from), startMinute, fallbackMinute = 9 * 60, onPick = { onStart(formatMinutes(it)) }, modifier = Modifier.weight(1f))
+        TimeButton(stringResource(R.string.profile_to), endMinute, fallbackMinute = 17 * 60, onPick = { onEnd(formatMinutes(it)) }, modifier = Modifier.weight(1f))
     }
     DayRangeBar(startMinute, endMinute, Modifier.padding(top = 8.dp))
 }
@@ -500,9 +503,9 @@ private fun LimitCard(limit: UsageLimit?, onChange: (UsageLimit?) -> Unit, onInv
     // Sin límite no hay campo que validar.
     LaunchedEffect(limit == null) { if (limit == null) onInvalid(false) }
     GroupStack {
-        FgGroup(footer = "Con límite, el perfil solo bloquea cuando lo agotas. Puedes repartirlo entre todas sus apps y webs o dárselo a cada una.") {
+        FgGroup(footer = stringResource(R.string.limit_footer)) {
             FgSwitchRow(
-                title = "Límite de uso",
+                title = stringResource(R.string.preview_limit),
                 checked = limit != null,
                 onCheckedChange = { on -> onChange(if (on) UsageLimit(LimitKind.TIME, 30) else null) },
             )
@@ -518,30 +521,30 @@ private fun LimitFields(limit: UsageLimit, onChange: (UsageLimit) -> Unit, onInv
     GroupStack {
         FgRadioGroup(
             options = listOf(
-                Triple(LimitKind.TIME, "Tiempo", null),
-                Triple(LimitKind.OPENS, "Aperturas", null),
-                Triple(LimitKind.CONTINUOUS, "Seguidos", null),
+                Triple(LimitKind.TIME, stringResource(R.string.limit_time), null),
+                Triple(LimitKind.OPENS, stringResource(R.string.limit_opens), null),
+                Triple(LimitKind.CONTINUOUS, stringResource(R.string.limit_continuous), null),
             ),
             selected = limit.kind,
             onSelect = { onChange(limit.copy(kind = it)) },
-            header = "Qué se cuenta",
+            header = stringResource(R.string.limit_counted),
         )
         FgRadioGroup(
             options = listOf(
-                Triple(LimitScope.SHARED, "Entre todas", null),
-                Triple(LimitScope.PER_TARGET, "Cada app aparte", null),
+                Triple(LimitScope.SHARED, stringResource(R.string.limit_shared), null),
+                Triple(LimitScope.PER_TARGET, stringResource(R.string.limit_per_target), null),
             ),
             selected = limit.scope,
             onSelect = { onChange(limit.copy(scope = it)) },
-            header = "Cómo se reparte",
-            footer = if (limit.scope == LimitScope.SHARED) "Un solo contador: lo que gastes en cualquiera cuenta para todas."
-            else "Cada app o web tiene su propio contador: agotar una no bloquea las demás.",
+            header = stringResource(R.string.limit_split),
+            footer = if (limit.scope == LimitScope.SHARED) stringResource(R.string.limit_shared_hint)
+            else stringResource(R.string.limit_per_target_hint),
         )
         var amount by remember(limit.kind) { mutableStateOf(limit.amount.toString()) }
-        FgGroup(header = "Cuánto") {
+        FgGroup(header = stringResource(R.string.limit_amount)) {
             FgCell {
                 NumberField(
-                    label = if (limit.kind == LimitKind.OPENS) "Aperturas permitidas" else "Minutos",
+                    label = if (limit.kind == LimitKind.OPENS) stringResource(R.string.limit_opens_allowed) else stringResource(R.string.duration_minutes),
                     value = amount,
                     onChange = { text ->
                         amount = text
@@ -556,13 +559,13 @@ private fun LimitFields(limit: UsageLimit, onChange: (UsageLimit) -> Unit, onInv
         if (limit.kind != LimitKind.CONTINUOUS) {
             FgRadioGroup(
                 options = listOf(
-                    Triple(LimitPeriod.HOURLY, "Por hora", null),
-                    Triple(LimitPeriod.DAILY, "Al día", null),
-                    Triple(LimitPeriod.WEEKLY, "A la semana", null),
+                    Triple(LimitPeriod.HOURLY, stringResource(R.string.limit_per_hour), null),
+                    Triple(LimitPeriod.DAILY, stringResource(R.string.limit_per_day), null),
+                    Triple(LimitPeriod.WEEKLY, stringResource(R.string.limit_per_week), null),
                 ),
                 selected = limit.period,
                 onSelect = { onChange(limit.copy(period = it)) },
-                header = "Cada",
+                header = stringResource(R.string.limit_every),
             )
         }
     }
@@ -586,19 +589,19 @@ internal fun AppPickerDialog(
     val shown = remember(query, apps) { apps?.filter { it.label.contains(query.trim(), ignoreCase = true) }.orEmpty() }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Elegir apps") },
+        title = { Text(stringResource(R.string.profile_choose_apps)) },
         text = {
             Column {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Buscar") },
+                    label = { Text(stringResource(R.string.picker_search)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 when {
                     apps == null -> CircularProgressIndicator(Modifier.padding(top = 16.dp))
-                    shown.isEmpty() -> Text("Ninguna app coincide.", modifier = Modifier.padding(top = 12.dp))
+                    shown.isEmpty() -> Text(stringResource(R.string.picker_no_match), modifier = Modifier.padding(top = 12.dp))
                 }
                 LazyColumn(Modifier.padding(top = 8.dp)) {
                     items(shown, key = { it.packageName }) { app ->
@@ -612,7 +615,7 @@ internal fun AppPickerDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirm(chosen) }) { Text("Aceptar (${chosen.size})") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+        confirmButton = { TextButton(onClick = { onConfirm(chosen) }) { Text(stringResource(R.string.picker_accept, chosen.size)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.profile_cancel)) } },
     )
 }

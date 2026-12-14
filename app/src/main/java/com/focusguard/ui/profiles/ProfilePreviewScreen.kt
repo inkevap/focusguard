@@ -1,5 +1,9 @@
 package com.focusguard.ui.profiles
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalContext
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHostState
@@ -57,8 +61,8 @@ fun ProfilePreviewScreen(viewModel: ProfilePreviewViewModel, profileId: Long, on
     }
     if (state == null) {
         // Mientras carga no hay nada que decir; solo si el perfil no existe se avisa.
-        FgScreen("Vista previa", onBack = onBack, snackbar = snackbar) {
-            if (profile == null && usage != null) item { FgNote("Este perfil ya no existe.", Modifier.padding(horizontal = 16.dp)) }
+        FgScreen(stringResource(R.string.preview_title), onBack = onBack, snackbar = snackbar) {
+            if (profile == null && usage != null) item { FgNote(stringResource(R.string.preview_gone), Modifier.padding(horizontal = 16.dp)) }
         }
     } else {
         ProfilePreviewContent(state, onEdit, { viewModel.pause(profileId, it) }, { viewModel.resume(profileId) }, onBack = onBack, snackbar = snackbar)
@@ -76,35 +80,36 @@ internal fun ProfilePreviewContent(
     snackbar: SnackbarHostState? = null,
 ) {
     val profile = state.profile
-    FgScreen("Vista previa", modifier, onBack = onBack, snackbar = snackbar) {
+    val res = LocalContext.current.resources
+    FgScreen(stringResource(R.string.preview_title), modifier, onBack = onBack, snackbar = snackbar) {
         item {
             FgHero(
                 title = "${profile.emoji} ${profile.title}".trim(),
-                body = statusDetail(state.status),
-                pill = statusLabel(state.status),
+                body = statusDetail(res, state.status),
+                pill = statusLabel(res, state.status),
             )
         }
         item {
-            FgGroup(header = "Cómo funciona") {
-                FgRow("Horario", subtitle = scheduleSummary(profile.intervals))
-                conditionsSummary(profile)?.let { FgRow("Condiciones", subtitle = it) }
-                limitSummary(profile.limit)?.let { FgRow("Límite de uso", subtitle = it.removePrefix("Límite: ")) }
+            FgGroup(header = stringResource(R.string.preview_how)) {
+                FgRow(stringResource(R.string.preview_schedule), subtitle = scheduleSummary(res, profile.intervals))
+                conditionsSummary(res, profile)?.let { FgRow(stringResource(R.string.preview_conditions), subtitle = it) }
+                profile.limit?.let { FgRow(stringResource(R.string.preview_limit), subtitle = limitValue(res, it)) }
             }
         }
         item {
-            FgGroup(header = if (profile.mode == BlockMode.BLOCK) "Qué bloquea" else "Qué permite") {
-                FgRow(contentSummary(profile))
+            FgGroup(header = if (profile.mode == BlockMode.BLOCK) stringResource(R.string.profile_what_blocks) else stringResource(R.string.profile_what_allows)) {
+                FgRow(contentSummary(res, profile))
                 val appLabels = rememberAppLabels(profile.apps.take(MAX_NAMES))
                 appLabels.forEach { (pkg, label) -> FgCell { AppRow(pkg, label) } }
-                if (profile.apps.size > MAX_NAMES) FgRow("y ${profile.apps.size - MAX_NAMES} más")
-                if (profile.webs.isNotEmpty()) FgRow(profile.webs.take(MAX_NAMES).joinToString(", ") { it.value }, subtitle = "Webs")
+                if (profile.apps.size > MAX_NAMES) FgRow(stringResource(R.string.preview_more, profile.apps.size - MAX_NAMES))
+                if (profile.webs.isNotEmpty()) FgRow(profile.webs.take(MAX_NAMES).joinToString(", ") { it.value }, subtitle = stringResource(R.string.profile_webs))
             }
         }
         state.limit?.let { limit -> item { LimitCard(limit) } }
         item { PauseCard(state.status, state.pauses, onPause, onResume, enabled = !state.editLocked) }
         item {
-            FgGroup(footer = if (state.editLocked) "El modo estricto está activo: no se puede editar ahora." else null) {
-                FgActionRow("Editar perfil", onEdit, enabled = !state.editLocked)
+            FgGroup(footer = if (state.editLocked) stringResource(R.string.preview_strict) else null) {
+                FgActionRow(stringResource(R.string.preview_edit), onEdit, enabled = !state.editLocked)
             }
         }
     }
@@ -112,10 +117,15 @@ internal fun ProfilePreviewContent(
 
 @Composable
 private fun LimitCard(limit: LimitProgress) {
-    val unit = if (limit.kind == LimitKind.OPENS) "aperturas" else "min"
+    val opens = limit.kind == LimitKind.OPENS
+    val footer = if (limit.exhausted) {
+        if (opens) R.string.preview_exhausted_opens else R.string.preview_exhausted_min
+    } else {
+        if (opens) R.string.preview_used_opens else R.string.preview_used_min
+    }
     FgGroup(
-        header = "Límite de uso",
-        footer = if (limit.exhausted) "Agotado: ${limit.used} de ${limit.allowed} $unit." else "Llevas ${limit.used} de ${limit.allowed} $unit.",
+        header = stringResource(R.string.preview_limit),
+        footer = stringResource(footer, limit.used, limit.allowed),
     ) {
         FgCell {
             FgProgress(
@@ -126,24 +136,26 @@ private fun LimitCard(limit: LimitProgress) {
     }
 }
 
-private fun statusLabel(status: ProfileStatus) = when (status) {
-    ProfileStatus.Off -> "Apagado"
-    is ProfileStatus.Paused -> "En pausa"
-    ProfileStatus.Always -> "Activo siempre"
-    is ProfileStatus.ActiveNow -> "Activo ahora"
-    is ProfileStatus.StartsIn -> "Empieza pronto"
-    ProfileStatus.WaitingConditions -> "Esperando condiciones"
-    ProfileStatus.ActiveByConditions -> "Activo ahora"
-}
+private fun statusLabel(res: Resources, status: ProfileStatus) = res.getString(
+    when (status) {
+        ProfileStatus.Off -> R.string.status_off
+        is ProfileStatus.Paused -> R.string.status_paused
+        ProfileStatus.Always -> R.string.status_always
+        is ProfileStatus.ActiveNow -> R.string.status_active
+        is ProfileStatus.StartsIn -> R.string.status_soon
+        ProfileStatus.WaitingConditions -> R.string.status_waiting
+        ProfileStatus.ActiveByConditions -> R.string.status_active
+    },
+)
 
-private fun statusDetail(status: ProfileStatus) = when (status) {
-    ProfileStatus.Off -> "No bloquea nada hasta que lo enciendas."
-    is ProfileStatus.Paused -> "Vuelve a bloquear a las ${formatLocal(status.until)}."
-    ProfileStatus.Always -> "Sin horario: bloquea siempre que se cumplan sus condiciones."
-    is ProfileStatus.ActiveNow -> "Termina en ${formatAmountOfTime(status.minutesLeft.toLong())}."
-    is ProfileStatus.StartsIn -> "Empieza en ${formatAmountOfTime(status.minutes.toLong())}."
-    ProfileStatus.WaitingConditions -> "Está en su horario, pero aún no se cumple la red, el cargador o el lugar que pide."
-    ProfileStatus.ActiveByConditions -> "Fuera de su horario, pero se cumple otra de sus condiciones."
+private fun statusDetail(res: Resources, status: ProfileStatus) = when (status) {
+    ProfileStatus.Off -> res.getString(R.string.status_off_detail)
+    is ProfileStatus.Paused -> res.getString(R.string.status_paused_detail, formatLocal(status.until))
+    ProfileStatus.Always -> res.getString(R.string.status_always_detail)
+    is ProfileStatus.ActiveNow -> res.getString(R.string.status_ends_in, formatAmountOfTime(status.minutesLeft.toLong()))
+    is ProfileStatus.StartsIn -> res.getString(R.string.status_starts_in, formatAmountOfTime(status.minutes.toLong()))
+    ProfileStatus.WaitingConditions -> res.getString(R.string.status_waiting_detail)
+    ProfileStatus.ActiveByConditions -> res.getString(R.string.status_by_conditions_detail)
 }
 
 private const val MAX_NAMES = 8

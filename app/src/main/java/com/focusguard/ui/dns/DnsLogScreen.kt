@@ -1,5 +1,7 @@
 package com.focusguard.ui.dns
 
+import androidx.compose.ui.res.pluralStringResource
+import android.content.res.Resources
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -10,9 +12,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.focusguard.R
 import com.focusguard.data.DnsDay
 import com.focusguard.data.DnsQueryEntity
+import com.focusguard.dns.DnsTally
 import com.focusguard.ui.components.ChipChoices
 import com.focusguard.ui.components.FgActionRow
 import com.focusguard.ui.components.FgCell
@@ -20,7 +26,6 @@ import com.focusguard.ui.components.FgGroup
 import com.focusguard.ui.components.FgNote
 import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.components.FgScreen
-import com.focusguard.ui.plural
 import com.focusguard.ui.streak.StreakText
 import java.time.LocalDate
 
@@ -51,32 +56,30 @@ internal fun DnsLogContent(
     onBack: (() -> Unit)? = null,
     snackbar: SnackbarHostState? = null,
 ) {
+    val res = LocalContext.current.resources
     var confirmClear by remember { mutableStateOf(false) }
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("¿Borrar el historial?") },
-            text = { Text("Se borran las consultas de los últimos 30 días de este teléfono. No se puede deshacer.") },
-            confirmButton = { TextButton(onClick = { confirmClear = false; actions.clear() }) { Text("Borrar") } },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Cancelar") } },
+            title = { Text(stringResource(R.string.dns_log_clear_title)) },
+            text = { Text(stringResource(R.string.dns_log_clear_text)) },
+            confirmButton = { TextButton(onClick = { confirmClear = false; actions.clear() }) { Text(stringResource(R.string.dns_log_clear)) } },
+            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
-    FgScreen("Consultas DNS", modifier, onBack = onBack, snackbar = snackbar) {
+    FgScreen(stringResource(R.string.dns_log_title), modifier, onBack = onBack, snackbar = snackbar) {
         item {
-            FgNote(
-                "Solo para ti. Aquí ves qué dominios pidió el teléfono, bloqueados y permitidos, durante los últimos 30 días. Se guarda solo en este teléfono. " +
-                    "Tu compañero únicamente recibe, en su informe diario, cuántas consultas se bloquearon y cuántas se permitieron: nunca los dominios.",
-            )
+            FgNote(stringResource(R.string.dns_log_note))
         }
         if (days.isEmpty()) {
-            item { FgNote("Todavía no hay consultas. Aparecen cuando el filtro DNS está encendido y el teléfono las hace.") }
+            item { FgNote(stringResource(R.string.dns_log_empty)) }
             return@FgScreen
         }
         item {
-            FgGroup(header = "Día") {
+            FgGroup(header = stringResource(R.string.dns_log_day)) {
                 FgCell {
                     ChipChoices(
-                        options = days.map { it.day to dayLabel(it.day, today) },
+                        options = days.map { it.day to dayLabel(res, it.day, today) },
                         selected = selected ?: days.first().day,
                         onSelect = actions.selectDay,
                     )
@@ -86,15 +89,15 @@ internal fun DnsLogContent(
         val day = days.firstOrNull { it.day == selected } ?: days.first()
         item {
             FgGroup {
-                FgRow("Bloqueadas", value = plural(day.blocked, "consulta", "consultas"))
-                FgRow("Permitidas", value = plural(day.allowed, "consulta", "consultas"))
+                FgRow(stringResource(R.string.dns_log_blocked), value = pluralStringResource(R.plurals.dns_log_queries, day.blocked, day.blocked))
+                FgRow(stringResource(R.string.dns_log_allowed), value = pluralStringResource(R.plurals.dns_log_queries, day.allowed, day.allowed))
             }
         }
         item {
-            FgGroup(header = "Ver") {
+            FgGroup(header = stringResource(R.string.dns_log_view)) {
                 FgCell {
                     ChipChoices(
-                        options = listOf(true to "Bloqueadas", false to "Permitidas"),
+                        options = listOf(true to stringResource(R.string.dns_log_blocked), false to stringResource(R.string.dns_log_allowed)),
                         selected = showBlocked,
                         onSelect = actions.showBlocked,
                     )
@@ -102,18 +105,19 @@ internal fun DnsLogContent(
             }
         }
         if (hosts.isEmpty()) {
-            item { FgNote(if (showBlocked) "No se bloqueó nada ese día." else "No hubo consultas permitidas ese día.") }
+            item { FgNote(if (showBlocked) stringResource(R.string.dns_log_none_blocked) else stringResource(R.string.dns_log_none_allowed)) }
         } else {
             item {
-                FgGroup { hosts.forEach { FgRow(it.host, value = plural(it.count, "vez", "veces")) } }
+                val others = stringResource(R.string.dns_other_domains)
+                    FgGroup { hosts.forEach { FgRow(if (it.host == DnsTally.OTHERS) others else it.host, value = pluralStringResource(R.plurals.dns_log_times, it.count, it.count)) } }
             }
         }
-        item { FgGroup { FgActionRow("Borrar el historial de este teléfono", { confirmClear = true }, danger = true) } }
+        item { FgGroup { FgActionRow(stringResource(R.string.dns_log_clear_row), { confirmClear = true }, danger = true) } }
     }
 }
 
-private fun dayLabel(day: Long, today: Long) = when (day) {
-    today -> "Hoy"
-    today - 1 -> "Ayer"
-    else -> StreakText.date(LocalDate.ofEpochDay(day))
+private fun dayLabel(res: Resources, day: Long, today: Long) = when (day) {
+    today -> res.getString(R.string.dns_log_today)
+    today - 1 -> res.getString(R.string.dns_log_yesterday)
+    else -> StreakText.date(res, LocalDate.ofEpochDay(day))
 }

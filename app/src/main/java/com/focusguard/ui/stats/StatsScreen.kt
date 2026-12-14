@@ -1,5 +1,11 @@
 package com.focusguard.ui.stats
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.annotation.StringRes
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -30,14 +36,13 @@ import com.focusguard.ui.components.FgRow
 import com.focusguard.ui.components.FgScreen
 import com.focusguard.ui.components.SubPageHost
 import com.focusguard.ui.formatAmountOfTime
-import com.focusguard.ui.plural
 import java.time.LocalDate
 
 /** Las subpantallas de las estadísticas. */
-private enum class StatsPage(val title: String) {
-    BLOCKED("Lo que más se bloqueó"),
-    USAGE("Uso del teléfono"),
-    WEBS("Webs de ese día"),
+private enum class StatsPage(@StringRes val title: Int) {
+    BLOCKED(R.string.stats_top_blocked),
+    USAGE(R.string.stats_phone_use),
+    WEBS(R.string.stats_webs_day),
 }
 
 @Composable
@@ -54,17 +59,18 @@ internal fun StatsContent(
     onWeekly: () -> Unit = {},
     onBack: () -> Unit = {},
 ) {
+    val res = LocalContext.current.resources
     var page by rememberSaveable { mutableStateOf<StatsPage?>(null) }
     SubPageHost(
         page = page,
         onBack = { page = null },
         root = { StatsRoot(state, onOpenPermissions, onDay, onWeekly, onBack, onOpen = { page = it }) },
         sub = { p ->
-            FgScreen(p.title, onBack = { page = null }) {
+            FgScreen(stringResource(p.title), onBack = { page = null }) {
                 when (p) {
-                    StatsPage.BLOCKED -> blockedItems(state)
-                    StatsPage.USAGE -> usageItems(state, onDay)
-                    StatsPage.WEBS -> websItems(state)
+                    StatsPage.BLOCKED -> blockedItems(res, state)
+                    StatsPage.USAGE -> usageItems(res, state, onDay)
+                    StatsPage.WEBS -> websItems(res, state)
                 }
             }
         },
@@ -80,22 +86,23 @@ private fun StatsRoot(
     onBack: () -> Unit,
     onOpen: (StatsPage) -> Unit,
 ) {
+    val res = LocalContext.current.resources
     val total = state.perDay.sumOf { it.second }
-    FgScreen("Estadísticas", onBack = onBack) {
+    FgScreen(stringResource(R.string.progress_stats), onBack = onBack) {
         state.overview?.let { overview ->
             item { OverviewHero(overview) }
             item {
                 FgGroup {
-                    FgRow("Media por día esta semana", value = InsightsText.minutes(overview.report.thisWeek.averageUsageMs), subtitle = InsightsText.change(overview.report.usageChange, "la semana anterior"))
-                    FgRow("Ver el informe semanal", onClick = onWeekly)
+                    FgRow(stringResource(R.string.stats_daily_average), value = InsightsText.minutes(overview.report.thisWeek.averageUsageMs), subtitle = InsightsText.change(res, overview.report.usageChange, stringResource(R.string.stats_than_last_week)))
+                    FgRow(stringResource(R.string.stats_see_weekly), onClick = onWeekly)
                 }
             }
         }
 
         item {
-            FgGroup(header = "Bloqueos de los últimos 7 días") {
+            FgGroup(header = stringResource(R.string.stats_last7)) {
                 FgCell {
-                    Text(if (total == 0) "Todavía no hay bloqueos" else plural(total, "bloqueo", "bloqueos"), style = MaterialTheme.typography.titleMedium)
+                    Text(if (total == 0) stringResource(R.string.stats_no_blocks) else pluralStringResource(R.plurals.blocks_count, total, total), style = MaterialTheme.typography.titleMedium)
                     val max = (state.perDay.maxOfOrNull { it.second } ?: 0).coerceAtLeast(1)
                     state.perDay.forEach { (day, count) -> DayBar(day, count, max) }
                 }
@@ -104,23 +111,23 @@ private fun StatsRoot(
 
         if (state.day != null) {
             item {
-                FgGroup(header = "Día") {
-                    FgCell { ChipChoices(options = state.days.map { it to dayLabel(it, state.days.last()) }, selected = state.day, onSelect = onDay) }
+                FgGroup(header = stringResource(R.string.stats_day)) {
+                    FgCell { ChipChoices(options = state.days.map { it to dayLabel(res, it, state.days.last()) }, selected = state.day, onSelect = onDay) }
                 }
             }
         }
 
         item {
             FgGroup {
-                FgRow("Lo que más se bloqueó", value = state.topBlocked.firstOrNull()?.label ?: "Nada", onClick = { onOpen(StatsPage.BLOCKED) })
+                FgRow(stringResource(R.string.stats_top_blocked), value = state.topBlocked.firstOrNull()?.label ?: stringResource(R.string.stats_nothing), onClick = { onOpen(StatsPage.BLOCKED) })
                 if (state.usage.usageAvailable) {
-                    FgRow("Uso del teléfono", value = state.usage.unlocks?.let { plural(it, "desbloqueo", "desbloqueos") }, onClick = { onOpen(StatsPage.USAGE) })
+                    FgRow(stringResource(R.string.stats_phone_use), value = state.usage.unlocks?.let { pluralStringResource(R.plurals.unlocks_count, it, it) }, onClick = { onOpen(StatsPage.USAGE) })
                 } else {
-                    FgRow("Falta el acceso de uso", subtitle = "Concédelo para ver cuánto tiempo pasas en cada app.")
-                    FgActionRow("Dar acceso", onOpenPermissions)
+                    FgRow(stringResource(R.string.stats_no_usage_access), subtitle = stringResource(R.string.stats_grant_usage))
+                    FgActionRow(stringResource(R.string.perm_grant), onOpenPermissions)
                 }
-                state.usage.webs?.let { webs -> FgRow("Webs", value = webs.size.toString(), onClick = { onOpen(StatsPage.WEBS) }) }
-                state.usage.incognitoMinutes?.let { FgRow("Navegación en incógnito", value = formatAmountOfTime(it)) }
+                state.usage.webs?.let { webs -> FgRow(stringResource(R.string.stats_webs), value = webs.size.toString(), onClick = { onOpen(StatsPage.WEBS) }) }
+                state.usage.incognitoMinutes?.let { FgRow(stringResource(R.string.stats_incognito), value = formatAmountOfTime(it)) }
             }
         }
     }
@@ -128,65 +135,67 @@ private fun StatsRoot(
 
 @Composable
 private fun OverviewHero(overview: UsageOverview) {
+    val res = LocalContext.current.resources
     FgHero(
-        title = "Uso de hoy hasta ahora",
+        title = stringResource(R.string.stats_today),
         number = InsightsText.minutes(overview.todayMs),
-        body = InsightsText.change(overview.dayChange, "ayer a esta hora"),
-        pill = InsightsText.trend(overview.trend),
+        body = InsightsText.change(res, overview.dayChange, stringResource(R.string.stats_than_yesterday_now)),
+        pill = InsightsText.trend(res, overview.trend),
         modifier = Modifier.semantics(mergeDescendants = true) {},
     )
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.blockedItems(state: StatsState) {
+private fun androidx.compose.foundation.lazy.LazyListScope.blockedItems(res: Resources, state: StatsState) {
     item {
         FgGroup {
-            if (state.topBlocked.isEmpty()) FgRow("Nada en estos días.")
-            state.topBlocked.forEach { FgRow(it.label, value = plural(it.count, "vez", "veces")) }
+            if (state.topBlocked.isEmpty()) FgRow(stringResource(R.string.stats_nothing_days))
+            state.topBlocked.forEach { FgRow(it.label, value = res.getQuantityString(R.plurals.times_count, it.count, it.count)) }
         }
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.usageItems(state: StatsState, onDay: (LocalDate) -> Unit) {
+private fun androidx.compose.foundation.lazy.LazyListScope.usageItems(res: Resources, state: StatsState, onDay: (LocalDate) -> Unit) {
     if (state.day != null) {
-        item { FgGroup { FgCell { ChipChoices(options = state.days.map { it to dayLabel(it, state.days.last()) }, selected = state.day, onSelect = onDay) } } }
+        item { FgGroup { FgCell { ChipChoices(options = state.days.map { it to dayLabel(res, it, state.days.last()) }, selected = state.day, onSelect = onDay) } } }
     }
     item {
         FgGroup {
-            state.usage.unlocks?.let { FgRow("Desbloqueos de pantalla", value = it.toString()) }
+            state.usage.unlocks?.let { FgRow(stringResource(R.string.stats_unlocks), value = it.toString()) }
             state.usage.insight?.let { insight ->
-                FgRow("Rato más largo seguido", value = InsightsText.minutes(insight.longestUseMs))
-                FgRow("Descanso más largo", value = InsightsText.minutes(insight.longestRestMs))
-                FgRow("Sesiones de bloqueo", value = insight.blockSessions.toString())
+                FgRow(stringResource(R.string.stats_longest_use), value = InsightsText.minutes(insight.longestUseMs))
+                FgRow(stringResource(R.string.stats_longest_rest), value = InsightsText.minutes(insight.longestRestMs))
+                FgRow(stringResource(R.string.stats_block_sessions), value = insight.blockSessions.toString())
             }
         }
     }
     item {
-        FgGroup(header = "Apps") {
-            if (state.usage.topApps.isEmpty()) FgRow("No hay uso registrado ese día.")
-            state.usage.topApps.forEach { FgRow(it.label, value = "${formatAmountOfTime(it.minutes)} · ${plural(it.opens, "apertura", "aperturas")}") }
+        FgGroup(header = stringResource(R.string.stats_apps)) {
+            if (state.usage.topApps.isEmpty()) FgRow(stringResource(R.string.stats_no_use_day))
+            state.usage.topApps.forEach { FgRow(it.label, value = "${formatAmountOfTime(it.minutes)} · ${res.getQuantityString(R.plurals.opens_count, it.opens, it.opens)}") }
         }
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.websItems(state: StatsState) {
+private fun androidx.compose.foundation.lazy.LazyListScope.websItems(res: Resources, state: StatsState) {
     val webs = state.usage.webs.orEmpty()
     item {
         FgGroup {
-            if (webs.isEmpty()) FgRow("No hay webs guardadas ese día.")
-            webs.forEach { FgRow(it.host, value = "${formatAmountOfTime(it.minutes)} · ${plural(it.visits, "visita", "visitas")}") }
+            if (webs.isEmpty()) FgRow(stringResource(R.string.stats_no_webs_day))
+            webs.forEach { FgRow(it.host, value = "${formatAmountOfTime(it.minutes)} · ${res.getQuantityString(R.plurals.visits_count, it.visits, it.visits)}") }
         }
     }
 }
 
-private fun dayLabel(day: LocalDate, today: LocalDate) = if (day == today) "Hoy" else Days.short(day.dayOfWeek)
+private fun dayLabel(res: Resources, day: LocalDate, today: LocalDate) = if (day == today) res.getString(R.string.stats_today_label) else Days.short(day.dayOfWeek)
 
 @Composable
 private fun DayBar(day: LocalDate, count: Int, max: Int) {
+    val res = LocalContext.current.resources
     val name = Days.short(day.dayOfWeek)
     // La barra es visual; el lector de pantalla lee solo el resumen.
     Row(
         modifier = Modifier.padding(top = 4.dp).semantics(mergeDescendants = true) {
-            contentDescription = "$name: ${plural(count, "bloqueo", "bloqueos")}"
+            contentDescription = "$name: ${res.getQuantityString(R.plurals.blocks_count, count, count)}"
         },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

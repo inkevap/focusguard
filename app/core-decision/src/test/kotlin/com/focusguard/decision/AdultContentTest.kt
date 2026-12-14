@@ -126,9 +126,9 @@ class AdultContentTest {
     }
 
     @Test fun laFraseDeConfirmacionSeCompruebaSinAcentosNiMayusculas() {
-        assertTrue(AllowPhrase.matches("Confirmo que este elemento no es pornografico"))
-        assertTrue(AllowPhrase.matches("  confirmo   que este elemento no es pornográfico "))
-        assertFalse(AllowPhrase.matches("confirmo que este elemento no es porno"))
+        assertTrue(AllowPhrase.matches("Confirmo que este elemento no es pornografico", "confirmo que este elemento no es pornográfico"))
+        assertTrue(AllowPhrase.matches("  confirmo   que este elemento no es pornográfico ", "confirmo que este elemento no es pornográfico"))
+        assertFalse(AllowPhrase.matches("confirmo que este elemento no es porno", "confirmo que este elemento no es pornográfico"))
     }
 
     @Test fun validarUnaWebDelUsuario() {

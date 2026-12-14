@@ -31,7 +31,6 @@ object EmergencyUnlock {
 
     const val WAIT_SECONDS = 60
     const val MIN_ANSWER_CHARS = 15
-    const val COMMITMENT = "Me comprometo a volver a mis objetivos cuando acabe este tiempo."
 
     /** Solo se ofrece cuando el bloqueo viene de un perfil; las pantallas protegidas no se desbloquean. */
     val ELIGIBLE_REASONS = BlockReason.entries.filterTo(mutableSetOf()) { it.fromProfile }
@@ -59,9 +58,9 @@ object EmergencyUnlock {
     fun activeUntil(grantedAt: Instant, config: EmergencyConfig): Instant = grantedAt.plusSeconds(config.minutes * 60L)
 
     /** ¿Se puede pasar al siguiente paso con lo escrito en este? La espera la mide quien llama. */
-    fun canAdvance(step: EmergencyStep, text: String): Boolean = when (step) {
+    fun canAdvance(step: EmergencyStep, text: String, commitment: String): Boolean = when (step) {
         EmergencyStep.WHY, EmergencyStep.GAIN, EmergencyStep.FEEL -> text.trim().length >= MIN_ANSWER_CHARS
-        EmergencyStep.PLEDGE -> Approvals.matches(text, COMMITMENT)
+        EmergencyStep.PLEDGE -> Approvals.matches(text, commitment)
         else -> true
     }
 

@@ -1,5 +1,7 @@
 package com.focusguard.ui
 
+import com.focusguard.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,7 +43,7 @@ fun PinGateScreen(
     var pin by remember { mutableStateOf("") }
     var dots by remember { mutableStateOf(emptyList<Int>()) }
     var wrong by remember { mutableStateOf(false) }
-    val name = if (usesPattern) "patrón" else "PIN"
+    val name = if (usesPattern) stringResource(R.string.gate_pattern_word) else "PIN"
     val tryEnter = {
         if (if (usesPattern) verifyPattern(dots) else verifyPin(pin)) {
             onUnlock()
@@ -54,20 +56,20 @@ fun PinGateScreen(
 
     GateColumn {
         IconBadge(FgIcons.Lock, size = 64.dp)
-        GateTitle(if (usesPattern) "Marca tu patrón" else "Escribe tu PIN")
+        GateTitle(if (usesPattern) stringResource(R.string.gate_draw) else stringResource(R.string.gate_type_pin))
         if (usesPattern) {
             PatternPad(
-                "Toca los puntos en orden", dots, { dots = it; wrong = false },
-                error = if (wrong) "Patrón incorrecto. Prueba otra vez." else null,
+                stringResource(R.string.gate_dots), dots, { dots = it; wrong = false },
+                error = if (wrong) stringResource(R.string.gate_wrong_pattern) else null,
             )
         } else {
-            PinField("PIN", pin, { pin = it; wrong = false }, error = if (wrong) "PIN incorrecto. Prueba otra vez." else null)
+            PinField("PIN", pin, { pin = it; wrong = false }, error = if (wrong) stringResource(R.string.gate_wrong_pin) else null)
         }
         PrimaryButton(
-            "Entrar", tryEnter, Modifier.fillMaxWidth(),
+            stringResource(R.string.gate_enter), tryEnter, Modifier.fillMaxWidth(),
             enabled = if (usesPattern) dots.size >= UnlockPattern.MIN_DOTS else pin.length >= 4,
         )
-        TextButton(onClick = onForgot) { Text("He olvidado mi $name") }
+        TextButton(onClick = onForgot) { Text(stringResource(R.string.gate_forgot, name)) }
     }
 }
 

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_nudge">Aviso de tempo</string>
+    <string name="habits_nudge_footer">Quando você usar por 15 minutos os apps escolhidos dentro de uma hora, um aviso. Depois espera uma hora para repetir.</string>
+    <string name="habits_nudge_switch">Avisar sem bloquear</string>
+    <string name="habits_none">Nenhum</string>
+    <string name="habits_reminders">Lembretes</string>
+    <string name="habits_reminders_footer">Um aviso no mesmo horário todos os dias: beber água, sair para caminhar, ligar para alguém…</string>
+    <string name="habits_off">Desligado</string>
+    <string name="habits_delete_item">Apagar %1$s</string>
+    <string name="habits_add">Adicionar lembrete</string>
+    <string name="habits_max">Você já tem %1$s, o máximo. Apague um para adicionar outro.</string>
+    <string name="habits_mood">Pergunta de humor</string>
+    <string name="habits_mood_footer">Um aviso no horário que você escolher, se nesse dia ainda não anotou como se sente. Fica no Diário.</string>
+    <string name="habits_mood_switch">Perguntar como estou</string>
+    <string name="habits_time">Hora</string>
+    <string name="habits_note">São avisos: não bloqueiam nada. Aparecem com a proteção ligada e o app aberto ou em segundo plano, e o que você escreve aqui não sai do celular.</string>
+    <string name="habits_reminder">Lembrete</string>
+    <string name="habits_active">Lembrete ativo</string>
+    <string name="habits_delete_reminder">Apagar o lembrete</string>
+    <string name="habits_delete_title">Apagar “%1$s”?</string>
+    <string name="habits_delete_body">Vai parar de avisar às %1$s.</string>
+    <string name="habits_new">Novo lembrete</string>
+    <string name="habits_add_action">Adicionar</string>
+    <string name="habits_what">O quê</string>
+    <string name="habits_question_time">Hora da pergunta</string>
+    <string name="habits_added">Lembrete adicionado.</string>
+    <string name="habits_add_failed">Não deu: no máximo %1$s lembretes, com hora e texto.</string>
+</resources>

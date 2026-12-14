@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="images_title">Détection d’images</string>
+    <string name="images_prep_done">Activée</string>
+    <string name="images_prep_already">Déjà activée</string>
+    <string name="images_prep_failed">À faire à la main</string>
+    <string name="images_page_alerts">Alertes de contenu suggestif</string>
+    <string name="images_page_vigilance">Surveillance après contenu explicite</string>
+    <string name="images_page_adaptive">Mode dynamique</string>
+    <string name="images_page_counters">Compteurs</string>
+    <string name="images_needs_android">Nécessite Android 11 ou plus.</string>
+    <string name="images_footer">Expérimental. À l’ouverture d’une appli ou d’un site, l’écran est capturé le plus souvent possible pendant %1$d minutes, puis de moins en moins (jusqu’à %2$d secondes) tant que tout paraît sûr. Deux modèles sur ce téléphone (GantMan et NudeNet) l’évaluent. L’explicite est bloqué ; le suggestif déclenche une notification proposant de le bloquer. Aucune image n’est conservée et rien ne quitte le téléphone.</string>
+    <string name="images_detect">Détecter les images</string>
+    <string name="images_detect_hint">Désactivée par défaut. La désactiver demande l’accord de ton partenaire si tu en as un, et c’est impossible en mode strict.</string>
+    <string name="images_private_footer">Les onglets privés protègent l’écran et la capture sort noire : la détection ne peut pas les vérifier. Avec cette option, un navigateur en onglet privé est bloqué. Actif seulement avec la détection et dans les navigateurs. La désactiver demande l’accord de ton partenaire si tu en as un, et c’est impossible en mode strict.</string>
+    <string name="images_block_private">Bloquer les onglets privés</string>
+    <string name="images_on_by_default">Activé par défaut.</string>
+    <string name="images_prepare_footer">Chrome, Brave et Edge peuvent autoriser la capture des onglets privés avec l’option « Incognito Screenshot ». L’assistant ouvre chaque navigateur, la met sur Enabled et le redémarre ; ne touche pas l’écran pendant ce temps. À la main : tape chrome://flags dans la barre, cherche « screenshot », mets « Incognito Screenshot » sur Enabled et touche Relancer (désactive d’abord « Bloquer les onglets privés », qui ferme cette page). Samsung Internet et Firefox n’ont pas l’option : leurs onglets privés restent bloqués.</string>
+    <string name="images_preparing">Préparation des navigateurs…</string>
+    <string name="images_prepare">Préparer les navigateurs</string>
+    <string name="images_prepare_hint">Utilise l’autorisation d’accessibilité pour toucher à ta place.</string>
+    <string name="images_no_nudenet">NudeNet n’est pas dans cette version : seul GantMan évalue, avec moins de précision.</string>
+    <string name="images_no_model">Le modèle manque : il n’est pas inclus dans cette version.</string>
+    <string name="images_alerts_value">Une toutes les %1$d min</string>
+    <string name="images_attempts_value">%1$d essais</string>
+    <string name="images_sum_rhythm">Actuellement : une capture toutes les %1$s s (%2$s)</string>
+    <string name="images_sum_vigilance">Surveillance active : %1$d min restantes</string>
+    <string name="images_sum_adaptive">Mode dynamique : niveau %1$d (%2$d blocages sur la période) · sensibilité appliquée : %3$s</string>
+    <string name="images_sum_attempts">Essais : %1$d · évaluées : %2$d</string>
+    <string name="images_sum_skipped">Ignorées : %1$d · inchangées : %2$d · échouées : %3$d</string>
+    <string name="images_sum_last_error">(dernière erreur %1$s)</string>
+    <string name="images_sum_timing">Capture : %1$d ms en moyenne · modèle : %2$d ms en moyenne, %3$d ms au maximum</string>
+    <string name="images_sum_found">Explicites : %1$d · suggestives : %2$d · douteuses : %3$d</string>
+    <string name="images_sum_blocked">Blocages : %1$d · alertes envoyées : %2$d</string>
+    <string name="images_sum_buckets">Scores par tranche (0 à 1) : %1$s</string>
+    <string name="images_risk_low">navigateur, moins souvent</string>
+    <string name="images_risk_normal">rythme normal</string>
+    <string name="images_risk_high">réseaux ou vidéo, plus souvent</string>
+    <string name="images_reset">Remettre les compteurs à zéro</string>
+    <string name="images_sensitivity_header">Sensibilité : %1$s</string>
+    <string name="images_sensitivity_footer">Plus de sensibilité détecte davantage, mais avec plus de fausses alertes. L’augmenter est libre ; la baisser demande l’accord de ton partenaire si tu en as un, et c’est impossible en mode strict. Valeurs provisoires.</string>
+    <string name="images_sensitivity_description">Sensibilité de la détection d’images</string>
+    <string name="images_alerts_header">Au plus une toutes les…</string>
+    <string name="images_alerts_footer">Si une alerte est déjà apparue dans ce délai, il n’y en a pas d’autre. L’explicite est toujours bloqué, sans avertir.</string>
+    <string name="images_vigilance_footer">Si un contenu explicite est détecté, c’est sans doute un moment d’envie : pendant un temps, ce qui est à risque est capturé plus souvent. Surveiller plus est libre ; surveiller moins demande l’accord de ton partenaire si tu en as un, et c’est impossible en mode strict.</string>
+    <string name="images_vigilance_switch">Surveiller plus après un contenu explicite</string>
+    <string name="images_vigilance_switch_hint">Se renouvelle à chaque détection.</string>
+    <string name="images_vigilance_duration">Durée</string>
+    <string name="images_vigilance_intensity">Combien plus souvent</string>
+    <string name="images_intensity_soft" formatted="false">Douce (30 % de plus)</string>
+    <string name="images_intensity_medium">Moyenne (le double)</string>
+    <string name="images_intensity_high">Forte (le triple)</string>
+    <string name="images_scope_header">Ce qui est surveillé plus souvent</string>
+    <string name="images_scope_risky">Le risqué : réseaux, vidéo et web</string>
+    <string name="images_scope_all">Tout</string>
+    <string name="images_after_suggestive">Aussi après un contenu suggestif</string>
+    <string name="images_after_suggestive_hint">Par défaut, seulement après l’explicite.</string>
+    <string name="images_adaptive_footer" formatted="false">Plus un contenu explicite est bloqué sur la période, plus le niveau d’alerte monte : 1 blocage, niveau 1 ; 3, niveau 2 ; 6, niveau 3. Chaque niveau capture 20 % plus souvent, allonge le refroidissement de 50 % et monte la sensibilité d’un cran. Sans incident, il redescend seul. Adapter plus est libre ; adapter moins demande l’accord de ton partenaire si tu en as un, et c’est impossible en mode strict.</string>
+    <string name="images_adaptive_switch">S’adapter à mon comportement</string>
+    <string name="images_adaptive_switch_hint">Visible dans les compteurs : « Mode dynamique : niveau N ».</string>
+    <string name="images_adaptive_window">Durée de prise en compte d’un blocage</string>
+    <string name="images_adaptive_max">Niveau maximal</string>
+    <string name="images_level">Niveau %1$d</string>
+    <plurals name="images_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+</resources>

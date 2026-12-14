@@ -1,5 +1,7 @@
 package com.focusguard.data
 
+import android.content.res.Resources
+import com.focusguard.R
 import com.focusguard.decision.AutoReactivation
 import com.focusguard.dns.DnsFilter
 import com.focusguard.decision.EmbeddedBrowserPolicy
@@ -35,7 +37,10 @@ class ApprovalExecutor(
     private val icons: LauncherIconManager,
     private val strict: StrictRepository,
     private val profileLocks: ProfileLockRepository,
+    private val resources: Resources,
 ) {
+
+    private val incomplete: String get() = resources.getString(R.string.exec_incomplete)
 
     /**
      * Motivo por el que ahora no se puede aplicar [request] (modo estricto, candado, o se pidió con un método que ya no basta), para saberlo
@@ -44,10 +49,10 @@ class ApprovalExecutor(
      */
     suspend fun blockedReason(request: ApprovalRequest): String? =
         when {
-            !isStrictExit(request.actionKey) && guard.isLocked() -> ChangeGuard.LOCKED
-            ProfileLocks.targetOf(request.actionKey)?.let(guard::isProfileLocked) == true -> ChangeGuard.PROFILE_LOCKED
+            !isStrictExit(request.actionKey) && guard.isLocked() -> guard.lockedText
+            ProfileLocks.targetOf(request.actionKey)?.let(guard::isProfileLocked) == true -> guard.profileLockedText
             // Pedida antes de que le tocara al compañero: la espera, la frase o los pasos ya no bastan.
-            request.mode != ApprovalMode.PARTNER && guard.goesToPartner(request.actionKey) -> ChangeGuard.ASK_PARTNER_AGAIN
+            request.mode != ApprovalMode.PARTNER && guard.goesToPartner(request.actionKey) -> guard.askPartnerAgainText
             // Antes de gastar la aprobación: gastada y rechazada después, el compañero aprobaría para nada.
             request.actionKey == KEY_IGNORED_APPS || request.actionKey == KEY_IGNORED_IN_PANIC ->
                 guard.ignoreAppsBlockedReason(profiles.profiles.first(), clock.now())
@@ -60,29 +65,29 @@ class ApprovalExecutor(
         val key = request.actionKey
         when {
             // El compañero aprueba la salida: se anota en la solicitud de salida y el usuario la confirma cuando cumpla el resto de métodos.
-            isStrictExit(key) -> if (!strict.markPartnerApproved(strictActionOf(key) ?: return "Solicitud incompleta.")) {
+            isStrictExit(key) -> if (!strict.markPartnerApproved(strictActionOf(key) ?: return incomplete)) {
                 approvals.remove(request.id)
-                return "La solicitud de salida del modo estricto ya no existe: pídela de nuevo."
+                return resources.getString(R.string.exec_strict_gone)
             }
             // El compañero aprueba quitar el candado de un perfil: el usuario lo confirma cuando cumpla el resto de métodos.
-            key.startsWith(PREFIX_PROFILE_UNLOCK) -> if (!profileLocks.markPartnerApproved(key.substringAfter(':').toLongOrNull() ?: return "Solicitud incompleta.")) {
+            key.startsWith(PREFIX_PROFILE_UNLOCK) -> if (!profileLocks.markPartnerApproved(key.substringAfter(':').toLongOrNull() ?: return incomplete)) {
                 approvals.remove(request.id)
-                return "La solicitud de quitar el candado ya no existe: pídela de nuevo."
+                return resources.getString(R.string.exec_unlock_gone)
             }
             // Apagado con una aprobación: se enciende solo pasado un tiempo (D6).
             key == KEY_ADULT_OFF -> settings.turnAdultOffUntil(AutoReactivation.reactivateAt(clock.nowMs()))
             key == KEY_DNS_OFF -> dns.setEnabled(false)
             key == KEY_DNS_EXCLUDE -> {
-                settings.addDnsExcludedApp(request.payload ?: return "Solicitud incompleta.")
+                settings.addDnsExcludedApp(request.payload ?: return incomplete)
                 dns.restart()
             }
-            key == KEY_ADULT_TEXT_EXEMPT -> settings.addAdultTextExemptApp(request.payload ?: return "Solicitud incompleta.")
-            key == KEY_ADULT_ALLOW -> settings.addAdultAllowed(request.payload ?: return "Solicitud incompleta.")
-            key == KEY_IGNORED_APPS -> settings.addIgnoredApps(request.payload?.let(IgnoredApps::decode) ?: return "Solicitud incompleta.")
+            key == KEY_ADULT_TEXT_EXEMPT -> settings.addAdultTextExemptApp(request.payload ?: return incomplete)
+            key == KEY_ADULT_ALLOW -> settings.addAdultAllowed(request.payload ?: return incomplete)
+            key == KEY_IGNORED_APPS -> settings.addIgnoredApps(request.payload?.let(IgnoredApps::decode) ?: return incomplete)
             key == KEY_IGNORED_IN_PANIC -> settings.setIgnoredInPanic(true)
-            key == KEY_SERVER_CHANGE -> if (!account.changeServer(request.payload ?: return "Solicitud incompleta.")) return "No se pudo cambiar: cierra la sesión y comprueba la dirección."
-            key == KEY_ADULT_WORD_REMOVE -> settings.removeAdultWord(request.payload ?: return "Solicitud incompleta.")
-            key == KEY_APPROVAL_MODE -> approvals.setMode(ApprovalMode.entries.firstOrNull { it.name == request.payload } ?: return "Solicitud incompleta.")
+            key == KEY_SERVER_CHANGE -> if (!account.changeServer(request.payload ?: return incomplete)) return resources.getString(R.string.exec_server_change_failed)
+            key == KEY_ADULT_WORD_REMOVE -> settings.removeAdultWord(request.payload ?: return incomplete)
+            key == KEY_APPROVAL_MODE -> approvals.setMode(ApprovalMode.entries.firstOrNull { it.name == request.payload } ?: return incomplete)
             key == KEY_EMBEDDED -> applyDecoded(request, EmbeddedBrowserPolicy::decode, settings::setEmbeddedBrowsers)?.let { return it }
             key == KEY_UNSUPPORTED_BROWSERS -> applyDecoded(request, UnsupportedBrowserPolicy::decode, settings::setUnsupportedBrowsers)?.let { return it }
             key == KEY_IMAGE_ADAPTIVE -> applyDecoded(request, AdaptiveSettings::decode, settings::setImageAdaptive)?.let { return it }
@@ -98,28 +103,28 @@ class ApprovalExecutor(
             key == KEY_PARTNER_NOTICES_OFF -> settings.setPartnerNotices(false)
             key == KEY_PARTNER_PANEL -> applyDecoded(request, PartnerPanel::decode, settings::setPartnerPanel)?.let { return it }
             key == KEY_NEW_APPS -> applyDecoded(request, NewAppsPolicy::decode, settings::setNewApps)?.let { return it }
-            key == KEY_DAY_START -> settings.setDayStartMinute(request.payload?.toIntOrNull() ?: return "Solicitud incompleta.")
+            key == KEY_DAY_START -> settings.setDayStartMinute(request.payload?.toIntOrNull() ?: return incomplete)
             key == KEY_PARENTAL_OFF -> settings.setParentalMode(false)
             key == KEY_URGE_SHARING_OFF -> settings.setShareUrgeReport(false)
-            key == KEY_LAUNCHER_ICON -> icons.set(LauncherIcon.entries.firstOrNull { it.name == request.payload } ?: return "Solicitud incompleta.")
+            key == KEY_LAUNCHER_ICON -> icons.set(LauncherIcon.entries.firstOrNull { it.name == request.payload } ?: return incomplete)
             key.startsWith(PREFIX_STREAK_RESTORE) -> {
                 val day = key.substringAfter(':').toLongOrNull()?.let(LocalDate::ofEpochDay)
                 if (day == null || !streaks.restore(day)) {
                     approvals.remove(request.id)
-                    return StreakStore.CANNOT_RESTORE
+                    return resources.getString(R.string.exec_cannot_restore)
                 }
             }
             key.startsWith("profile_edit:") -> {
                 // Un texto que no se entiende (guardado por una versión distinta de la app) no debe tumbar la app: se descarta la solicitud.
-                val edited = runCatching { ProfileJson.fromJson(JSONObject(request.payload ?: return "Solicitud incompleta.")) }.getOrNull()
+                val edited = runCatching { ProfileJson.fromJson(JSONObject(request.payload ?: return incomplete)) }.getOrNull()
                 if (edited == null) {
                     approvals.remove(request.id)
-                    return "Solicitud incompleta."
+                    return incomplete
                 }
                 val current = profiles.get(edited.id)
                 if (current == null) {
                     approvals.remove(request.id)
-                    return "El perfil ya no existe."
+                    return resources.getString(R.string.exec_profile_gone)
                 }
                 profiles.save(current.withEditableFieldsFrom(edited))
             }
@@ -127,18 +132,18 @@ class ApprovalExecutor(
                 val id = key.substringAfter(':').toLongOrNull()
                 if (id == null || request.payload?.toIntOrNull()?.let { pauses.pause(id, it) } != true) {
                     approvals.remove(request.id)
-                    return "No se pudo pausar: el perfil ya no existe o la duración no es válida."
+                    return resources.getString(R.string.exec_pause_failed)
                 }
             }
             key.startsWith("profile_off:") || key.startsWith("profile_delete:") || key.startsWith("session_end:") -> {
-                val id = key.substringAfter(':').toLongOrNull() ?: return "Solicitud incompleta."
+                val id = key.substringAfter(':').toLongOrNull() ?: return incomplete
                 val target = profiles.get(id)
                 if (target == null || !target.canEndEarly) {
                     approvals.remove(request.id)
                     return when {
-                        target == null -> "El perfil ya no existe."
-                        target.kind == ProfileKind.PANIC -> ChangeGuard.PANIC
-                        else -> ChangeGuard.NO_EARLY_END
+                        target == null -> resources.getString(R.string.exec_profile_gone)
+                        target.kind == ProfileKind.PANIC -> guard.panicText
+                        else -> guard.noEarlyEndText
                     }
                 }
                 if (key.startsWith("profile_off:")) {
@@ -149,7 +154,7 @@ class ApprovalExecutor(
                     usage.delete(id)
                 }
             }
-            else -> return "Acción desconocida."
+            else -> return resources.getString(R.string.exec_unknown)
         }
         approvals.remove(request.id)
         return null
@@ -160,7 +165,7 @@ class ApprovalExecutor(
         val value = request.payload?.let(decode)
         if (value == null) {
             approvals.remove(request.id)
-            return "Solicitud incompleta."
+            return incomplete
         }
         apply(value)
         return null

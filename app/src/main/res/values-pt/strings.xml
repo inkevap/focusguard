@@ -1,0 +1,457 @@
+<resources>
+    <string name="accessibility_service_description">Detecta o app ou a página que você abre para aplicar seus bloqueios. Não guarda nem envia o que aparece na tela.</string>
+    <string name="lock_title">Bloqueado</string>
+    <string name="lock_reason_app">%1$s está bloqueado agora por um dos seus perfis.</string>
+    <string name="lock_reason_web">%1$s está bloqueado agora por um dos seus perfis.</string>
+    <string name="lock_reason_app_by">%1$s está bloqueado agora por: %2$s.</string>
+    <string name="lock_reason_web_by">%1$s está bloqueado agora por: %2$s.</string>
+    <string name="lock_reason_not_allowed_by">%1$s não está na sua lista de permitidos enquanto isto está ativo: %2$s.</string>
+    <string name="lock_reason_limit_by">Você esgotou o limite de uso de %1$s (%2$s).</string>
+    <string name="lock_blocker_quick">Bloqueio rápido</string>
+    <string name="lock_blocker_pomodoro">Pomodoro</string>
+    <string name="lock_blocker_panic">Me ajude</string>
+    <string name="lock_blockers_more">%1$s e mais %2$d</string>
+    <string name="lock_reason_not_allowed">%1$s não está na sua lista de permitidos enquanto este perfil está ativo.</string>
+    <string name="lock_reason_limit">Você esgotou o limite de uso de %1$s.</string>
+    <string name="lock_reason_strict">O modo estrito protege esta tela (%1$s).</string>
+    <string name="panic_tile_label">Me ajude</string>
+    <string name="onboarding_sample_app">Instagram</string>
+    <string name="shortcut_panic">Me ajude</string>
+    <string name="shortcut_quick_block">Bloquear já</string>
+    <string name="icon_label_calculator">Calculadora</string>
+    <string name="icon_label_notes">Notas</string>
+    <string name="icon_label_clock">Relógio</string>
+    <string name="shortcut_urge">Estou com um impulso</string>
+    <string name="shortcut_unlock_all">Tirar bloqueios</string>
+    <string name="lock_reason_subapp">%1$s está bloqueado agora por um dos seus perfis.</string>
+    <string name="lock_report">Não deveria estar bloqueado</string>
+    <string name="lock_report_thanks">Obrigado, vamos analisar. Enquanto isso, continua bloqueado.</string>
+    <string name="lock_report_needs_account">Para reportar você precisa de uma conta (Ajustes, Conta).</string>
+    <string name="lock_report_failed">Não foi possível enviar o reporte. Tente mais tarde.</string>
+    <string name="boot_shield_title">Um momento</string>
+    <string name="boot_shield_body">O FocusGuard está iniciando e sua proteção está sendo ativada. Isto some sozinho assim que ela estiver pronta. Em uma emergência, use o botão de chamada de emergência do telefone.</string>
+    <string name="lock_reason_flags">As páginas de experimentos do navegador ficam fechadas enquanto as guias anônimas são bloqueadas: por elas é possível cegar a detecção de imagens.</string>
+    <string name="lock_reason_private">Não dá para analisar guias anônimas com a detecção de imagens ligada. Use uma guia normal.</string>
+    <string name="lock_reason_image">%1$s tinha conteúdo explícito na tela e a detecção de imagens está ativa.</string>
+    <string name="image_offer_title">Conteúdo sugestivo na tela</string>
+    <string name="image_offer_text">Quer bloquear? O que você está vendo será fechado.</string>
+    <string name="image_offer_action">Bloquear agora</string>
+    <string name="lock_adult_detail">\n\nCorrespondeu a: %1$s.</string>
+    <string name="lock_reason_adult">%1$s tem conteúdo adulto e o bloqueio de conteúdo adulto está ativo.</string>
+    <string name="lock_reason_embedded_browser">%1$s está mostrando um site dentro do app, e os navegadores dentro de apps estão bloqueados.</string>
+    <string name="lock_reason_unsupported_browser">%1$s é um navegador que o FocusGuard não consegue ler, e esses estão bloqueados.</string>
+    <string name="lock_reason_new_app">%1$s foi instalado há pouco e continua bloqueado para você não usar por impulso.</string>
+    <string name="lock_reason_admin">Desativar o administrador ou a acessibilidade do FocusGuard permitiria desinstalá-lo, então peça permissão antes. Procure em Proteção → Contra a desinstalação.</string>
+    <string name="lock_reason_clock">A data e a hora ficam protegidas enquanto houver aprovações ativadas ou o modo estrito.</string>
+    <string name="channel_notices">Avisos</string>
+    <string name="channel_limit_status">Quanto resta de um limite</string>
+    <string name="channel_approvals">Respostas do seu parceiro</string>
+    <string name="partner_confirmed_title">Seu parceiro aceitou</string>
+    <string name="partner_confirmed_text">Agora ele recebe seus avisos e pode aprovar suas mudanças.</string>
+    <string name="approval_applied_title">Seu parceiro aprovou</string>
+    <string name="approval_applied_text">Já foi aplicado: %1$s</string>
+    <string name="approval_failed_title">Aprovada, mas não aplicada</string>
+    <string name="approval_resolved_title">Seu parceiro respondeu</string>
+    <string name="approval_resolved_text">Abra o FocusGuard para ver sua solicitação.</string>
+    <string name="notice_start_title">“%1$s” começa em breve</string>
+    <string name="notice_start_text">Começa em %1$d min.</string>
+    <string name="notice_limit_title">Quase sem tempo em “%1$s”</string>
+    <string name="notice_ended_title">“%1$s” terminou</string>
+    <string name="notice_ended_text">Você já pode usar seus apps até o próximo horário.</string>
+    <string name="notice_pause_ending_title">A pausa de “%1$s” está acabando</string>
+    <string name="notice_pause_ending_text">Restam %1$d min.</string>
+    <string name="notice_pause_ended_title">“%1$s” voltou a bloquear</string>
+    <string name="notice_pause_ended_text">A pausa terminou.</string>
+    <string name="notice_quick_ended_title">Bloqueio rápido encerrado</string>
+    <string name="notice_daily_title">Bom dia</string>
+    <string name="notice_weekly_title">Sua semana com o FocusGuard</string>
+    <plurals name="notice_weekly_text">
+        <item quantity="one">Na semana passada o FocusGuard te segurou %1$d vez.</item>
+        <item quantity="other">Na semana passada o FocusGuard te segurou %1$d vezes.</item>
+    </plurals>
+    <string name="notice_weekly_none">Na semana passada não foi preciso te segurar nem uma vez.</string>
+    <plurals name="notice_streak_risk_title">
+        <item quantity="one">Sua sequência de %1$d dia está em risco</item>
+        <item quantity="other">Sua sequência de %1$d dias está em risco</item>
+    </plurals>
+    <plurals name="notice_streak_risk_text">
+        <item quantity="one">Falta %1$d minuto de bloqueio ativo para o dia de hoje contar.</item>
+        <item quantity="other">Faltam %1$d minutos de bloqueio ativo para o dia de hoje contar.</item>
+    </plurals>
+    <plurals name="notice_streak_milestone_title">
+        <item quantity="one">%1$d dia seguido!</item>
+        <item quantity="other">%1$d dias seguidos!</item>
+    </plurals>
+    <string name="notice_streak_milestone_text">Sua sequência continua. Bom trabalho.</string>
+    <string name="notice_reminder_title">Lembrete</string>
+    <string name="notice_mood_title">Como você está?</string>
+    <string name="notice_mood_text">Anote como se sente hoje. São dois toques.</string>
+    <string name="notice_nudge_title">Você está há um tempo no telefone</string>
+    <plurals name="notice_nudge_text">
+        <item quantity="one">Na última hora você usou os apps escolhidos por %1$d minuto. Talvez seja hora de uma pausa.</item>
+        <item quantity="other">Na última hora você usou os apps escolhidos por %1$d minutos. Talvez seja hora de uma pausa.</item>
+    </plurals>
+    <string name="notice_limit_text">Restam %1$d min do seu limite.</string>
+    <string name="lock_unlock_rest">Desbloqueia depois de um descanso.</string>
+    <string name="lock_unlock_today">Desbloqueia às %1$s.</string>
+    <string name="lock_unlock_later">Desbloqueia: %1$s.</string>
+    <string name="lock_emergency">Desbloqueio de emergência</string>
+    <string name="lock_back">Voltar</string>
+    <string name="channel_sessions">Sessões de Pomodoro e Quick Block</string>
+    <string name="widget_timer">Dormir</string>
+    <string name="widget_actions_label">FocusGuard: ações</string>
+    <string name="widget_actions_description">Bloquear já, temporizador e me ajude. Cada botão abre sua tela: nada é ativado sem confirmação.</string>
+    <string name="widget_status_label">FocusGuard: estado</string>
+    <string name="widget_status_description">Perfis ativos, o próximo horário e os dias da semana com horário.</string>
+    <string name="streak_date_pattern">d \'de\' MMMM</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <string name="streak_loss_too_little">não chegou a %1$s de bloqueio ativo</string>
+    <string name="streak_loss_long_pause">houve uma pausa de mais de %1$d minutos</string>
+    <string name="streak_loss_many_pauses">houve mais de %1$d pausas</string>
+    <string name="streak_achieve_rule">Um dia conta com pelo menos %1$s de bloqueio ativo.</string>
+    <string name="streak_rules">%1$s Ele é perdido com uma pausa de mais de %2$d minutos ou com mais de %3$d pausas.</string>
+    <string name="streak_today_progress">Hoje você tem %1$s de %2$s de bloqueio ativo.</string>
+    <string name="streak_all_milestones">Você superou todos os marcos. Parabéns!</string>
+    <plurals name="streak_next_milestone">
+        <item quantity="one">Próximo marco: %1$s (falta %2$d).</item>
+        <item quantity="other">Próximo marco: %1$s (faltam %2$d).</item>
+    </plurals>
+    <string name="streak_goal">%1$d de %2$s.</string>
+    <string name="streak_goal_done">Meta cumprida: %1$d de %2$s.</string>
+    <string name="fault_time_pattern">d MMM HH:mm:ss</string>
+    <plurals name="fault_times">
+        <item quantity="one">%1$d vez · de %2$s a %3$s</item>
+        <item quantity="other">%1$d vezes · de %2$s a %3$s</item>
+    </plurals>
+    <string name="widget_nothing_blocked">Nada bloqueado agora</string>
+    <plurals name="widget_active_profiles">
+        <item quantity="one">%1$d perfil ativo</item>
+        <item quantity="other">%1$d perfis ativos</item>
+    </plurals>
+    <string name="widget_until">Até %1$s</string>
+    <string name="widget_ending">Terminando</string>
+    <string name="widget_all_blocked">Tudo bloqueado, menos ligações e FocusGuard</string>
+    <string name="widget_active_titles">Ativos: %1$s</string>
+    <string name="widget_next">Próximo: %1$s, %2$s</string>
+    <string name="widget_no_schedule">Sem horários próximos</string>
+    <plurals name="widget_more_titles">
+        <item quantity="one">%1$s e mais %2$d</item>
+        <item quantity="other">%1$s e mais %2$d</item>
+    </plurals>
+    <string name="widget_today">hoje %1$s</string>
+    <string name="widget_tomorrow">amanhã %1$s</string>
+    <string name="widget_day_is_today">%1$s, hoje</string>
+    <string name="widget_day_scheduled">%1$s, com horário</string>
+    <string name="widget_day_unscheduled">%1$s, sem horário</string>
+    <!-- Textos de lo que deciden los módulos puros (ui/CoreTexts.kt) -->
+    <string name="subject_adult_off">Desligar o bloqueio de conteúdo adulto</string>
+    <string name="subject_approval_mode">Mudar o modo de aprovação</string>
+    <string name="subject_day_start">Mudar o início do dia</string>
+    <string name="subject_new_apps">Remover ou afrouxar o bloqueio de apps recém-instalados</string>
+    <string name="subject_embedded_browsers">Remover ou afrouxar o bloqueio de navegadores dentro de apps</string>
+    <string name="subject_ignored_apps">Deixar apps fora dos bloqueios de perfis e das estatísticas</string>
+    <string name="subject_ignored_in_panic">Deixar os apps ignorados livres também durante Me ajude e Dormir</string>
+    <string name="subject_unsupported_browsers">Remover ou afrouxar o bloqueio de navegadores não compatíveis</string>
+    <string name="subject_fold_floating">Parar de fechar as janelas flutuantes</string>
+    <string name="subject_safe_search_off">Parar de forçar a pesquisa segura nos buscadores</string>
+    <string name="subject_dns_off">Desligar o filtro DNS (deixa de valer para o telefone inteiro)</string>
+    <string name="subject_dns_exclude">Deixar um app fora do filtro DNS</string>
+    <string name="subject_adult_allow">Liberar algo do filtro de conteúdo adulto</string>
+    <string name="subject_urge_sharing_off">Parar de mostrar a você o resumo semanal dos impulsos dessa pessoa</string>
+    <string name="subject_parental_off">Remover o modo parental (as mudanças deixariam de passar por você)</string>
+    <string name="subject_launcher_icon">Mudar o ícone e o nome do app no telefone (serve para disfarçar)</string>
+    <string name="subject_streak_restore">Restaurar um dia perdido da sua sequência</string>
+    <string name="subject_server_change">Mudar o servidor do FocusGuard (é dele que vêm as listas de bloqueio)</string>
+    <string name="subject_adult_word_remove">Remover uma palavra ou site da sua lista de conteúdo adulto</string>
+    <string name="subject_partner_panel">Enviar menos avisos ao parceiro ou remover proteções que valiam com parceiro (o que mudar deixaria de ser acompanhado)</string>
+    <string name="subject_partner_notices_off">Parar de enviar a você avisos do que acontece no telefone</string>
+    <string name="subject_profile_unlock">Remover o cadeado de um perfil (ele deixaria de estar protegido)</string>
+    <string name="subject_admin_off">Poder desativar o administrador do dispositivo ou a acessibilidade (com eles desativados daria para desinstalar o FocusGuard)</string>
+    <string name="subject_adult_text_exempt">Parar de ler o texto de um app no filtro de conteúdo adulto (o que aparecer ali não será verificado)</string>
+    <string name="subject_image_adaptive">Reduzir o modo dinâmico da detecção de imagens (desligar, encurtar o período ou baixar o nível máximo)</string>
+    <string name="subject_image_vigilance">Vigiar menos depois de detectar conteúdo explícito (encurtar, baixar a intensidade ou desligar a vigilância)</string>
+    <string name="subject_image_probe_off">Desligar a detecção de imagens (o conteúdo explícito na tela deixaria de ser bloqueado)</string>
+    <string name="subject_image_private_off">Parar de bloquear as abas anônimas dos navegadores (a detecção de imagens não consegue verificá-las e daria para ver qualquer coisa nelas)</string>
+    <string name="subject_image_sensitivity">Baixar a sensibilidade da detecção de imagens (menos coisas seriam marcadas)</string>
+    <string name="subject_sign_out">Sair da conta neste telefone (deixaria de enviar avisos a você)</string>
+    <string name="subject_strict_pause">Pausar o modo estrito por %1$s minutos (suas regras são ignoradas nesse tempo)</string>
+    <string name="subject_strict_off">Desativar o modo estrito (suas regras deixariam de ser protegidas)</string>
+    <string name="subject_profile_off">Desligar um perfil</string>
+    <string name="subject_profile_delete">Excluir um perfil</string>
+    <string name="subject_profile_edit">Aplicar mudanças que enfraquecem um perfil</string>
+    <string name="subject_profile_pause">Pausar um perfil</string>
+    <string name="subject_session_end">Encerrar um bloqueio antes da hora</string>
+    <string name="subject_generic">Enfraquecer uma proteção</string>
+    <string name="adult_allow_phrase">confirmo que este item não é pornográfico</string>
+    <string name="emergency_commitment">Eu me comprometo a voltar aos meus objetivos quando este tempo acabar.</string>
+    <string name="band_low">Baixo</string>
+    <string name="band_moderate">Moderado</string>
+    <string name="band_high">Alto</string>
+    <string name="band_very_high">Muito alto</string>
+    <string name="band_low_advice">Por enquanto seu uso não parece pesar muito. Manter suas rotinas e seus bloqueios ajuda a continuar assim.</string>
+    <string name="band_moderate_advice">Já começa a aparecer. É um bom momento para definir bloqueios e experimentar o programa de recuperação.</string>
+    <string name="band_high_advice">Pesa bastante no seu dia a dia. Vale a pena usar o programa de recuperação e contar ao seu parceiro ou a alguém de confiança.</string>
+    <string name="band_very_high_advice">Está afetando muitas coisas. Além de usar o app, recomendamos conversar com um profissional de saúde: pedir ajuda é um passo forte, não uma derrota.</string>
+    <string name="assessment_disclaimer">Este teste não é um diagnóstico e não substitui um profissional. Serve para você ver como está e como isso muda com o tempo.</string>
+    <string name="assessment_same">Igual à última vez.</string>
+    <string name="limit_time_exhausted">Limite esgotado: %1$d de %2$d min</string>
+    <string name="limit_time_used">Você usou %1$d de %2$d min · restam %3$d min</string>
+    <string name="limit_opens_exhausted">Limite esgotado: %1$d aberturas (máximo %2$d)</string>
+    <string name="limit_opens_last">%1$d de %2$d aberturas · a próxima bloqueia</string>
+    <string name="limit_opens_used">%1$d de %2$d aberturas · restam %3$d</string>
+    <string name="limit_continuous_exhausted">%1$d min seguidos: hora de descansar</string>
+    <string name="limit_continuous_used">%1$d de %2$d min seguidos · restam %3$d min</string>
+    <string name="lock_invalid_no_method">Escolha pelo menos um método para poder remover o cadeado.</string>
+    <string name="lock_invalid_follow_schedule">“Seguir horários” só vale no modo estrito.</string>
+    <string name="redirect_rejected_adult">Esse endereço é de conteúdo adulto.</string>
+    <string name="redirect_rejected_profile">Esse endereço está na lista de bloqueio de um perfil.</string>
+    <string name="end_met_charger">o carregador conectado</string>
+    <string name="end_met_place">estar nesse lugar</string>
+    <string name="end_met_wifi">a rede Wi-Fi</string>
+    <string name="end_met_bluetooth">o dispositivo Bluetooth</string>
+    <string name="end_met_joiner">" e "</string>
+    <string name="end_already_met">Já se cumpre: %1$s. O bloqueio terminaria na hora. Remova essa condição ou comece quando ela não se cumprir.</string>
+    <string name="time_range">Das %1$s às %2$s · %3$s</string>
+    <string name="time_range_overnight">Das %1$s às %2$s · %3$s · continua no dia seguinte</string>
+    <string name="onboarding_first_profile">Meu primeiro perfil</string>
+    <string name="onboarding_when_always">Sempre</string>
+    <string name="onboarding_when_always_hint">Sem horário: bloqueia o tempo todo.</string>
+    <string name="onboarding_when_work">No horário de trabalho</string>
+    <string name="onboarding_when_work_hint">De segunda a sexta, das 9:00 às 17:00.</string>
+    <string name="onboarding_when_evenings">No fim do dia</string>
+    <string name="onboarding_when_evenings_hint">Todos os dias, das 18:00 às 23:00.</string>
+    <string name="onboarding_when_night">À noite</string>
+    <string name="onboarding_when_night_hint">Todos os dias, das 22:00 às 7:00.</string>
+    <string name="onboarding_goal_social">Reduzir redes sociais e vídeo</string>
+    <string name="onboarding_goal_social_hint">Bloqueia redes e plataformas de vídeo no fim do dia.</string>
+    <string name="onboarding_goal_focus">Estudar ou trabalhar melhor</string>
+    <string name="onboarding_goal_focus_hint">Bloqueia o que distrai no horário de trabalho.</string>
+    <string name="onboarding_goal_sleep">Dormir melhor</string>
+    <string name="onboarding_goal_sleep_hint">Bloqueia à noite o que mantém você acordado.</string>
+    <string name="onboarding_goal_adult">Largar o conteúdo adulto</string>
+    <string name="onboarding_goal_adult_hint">O filtro já vem ativado: não precisa escolher mais nada.</string>
+    <string name="onboarding_goal_everything">Um pouco de tudo</string>
+    <string name="onboarding_goal_everything_hint">Redes, vídeo, jogos, compras e notícias, no fim do dia.</string>
+    <string name="template_back_to_school">Volta às aulas</string>
+    <string name="template_back_to_school_desc">De segunda a sexta, das 8:00 às 15:00, sem distrações na aula.</string>
+    <string name="template_black_friday">Black Friday</string>
+    <string name="template_black_friday_desc">A sexta inteira, para não comprar por impulso.</string>
+    <string name="template_new_year">Ano novo</string>
+    <string name="template_new_year_desc">Um limite de uma hora por dia para começar o ano com menos tela.</string>
+    <string name="template_spring_renewal">Renovação de primavera</string>
+    <string name="template_spring_renewal_desc">As manhãs do fim de semana, das 9:00 às 13:00, para sair e fazer outras coisas.</string>
+    <string name="template_summer_vacation">Férias de verão</string>
+    <string name="template_summer_vacation_desc">Todos os dias das 10:00 às 14:00, para aproveitar o dia.</string>
+    <string name="template_focus">Foco</string>
+    <string name="template_focus_desc">De segunda a sexta, das 9:00 às 13:00 e das 15:00 às 18:00.</string>
+    <string name="template_app_limit">Limite de apps</string>
+    <string name="template_app_limit_desc">Meia hora por dia somando todos os apps escolhidos.</string>
+    <string name="template_me_time">Tempo para mim</string>
+    <string name="template_me_time_desc">Todos os dias das 20:00 às 22:00.</string>
+    <string name="template_at_home">Em casa</string>
+    <string name="template_at_home_desc">De segunda a sexta, das 18:00 às 22:00, para estar com quem está com você.</string>
+    <string name="template_study">Estudo</string>
+    <string name="template_study_desc">De segunda a sexta, das 16:00 às 20:00.</string>
+    <string name="template_digital_detox">Desintoxicação digital</string>
+    <string name="template_digital_detox_desc">Sábado e domingo inteiros.</string>
+    <string name="template_night_relax">Relaxamento noturno</string>
+    <string name="template_night_relax_desc">Todos os dias das 22:00 às 7:00.</string>
+    <string name="template_mindful_morning">Manhã consciente</string>
+    <string name="template_mindful_morning_desc">Todos os dias das 6:00 às 9:00, para começar sem o telefone.</string>
+    <string name="template_block_me">Block Me</string>
+    <string name="template_block_me_desc">Um horário simples com tempo de emergência.</string>
+    <string name="breath_calm">Calma 4-4-6</string>
+    <string name="breath_calm_desc">Inspire por 4 segundos, segure 4 e expire em 6. O de sempre: alonga a saída do ar para baixar o pulso.</string>
+    <string name="breath_relax">Relaxar 4-7-8</string>
+    <string name="breath_relax_desc">Inspire por 4 segundos, segure 7 e expire em 8. Mais lento: pensado para antes de dormir ou quando há muita ansiedade.</string>
+    <string name="breath_box">Quadrada 4-4-4-4</string>
+    <string name="breath_box_desc">Inspire por 4 segundos, segure 4, expire em 4 e segure 4 com os pulmões vazios. Regular e fácil de seguir.</string>
+    <string name="breath_soft">Suave 5-5</string>
+    <string name="breath_soft_desc">Inspire por 5 segundos e expire em 5, sem pausas. O mais simples, para começar.</string>
+    <string name="breath_inhale">Inspire</string>
+    <string name="breath_hold">Segure</string>
+    <string name="breath_exhale">Expire</string>
+    <string name="recovery_step1_title">Entenda o que acontece</string>
+    <string name="recovery_step1_intro">Um hábito se mantém porque dá algo: alívio, distração, companhia. Ter um hábito não faz de você uma pessoa fraca. Este programa são sete passos curtos, um por dia.</string>
+    <string name="recovery_step2_title">Seus gatilhos</string>
+    <string name="recovery_step2_intro">Um gatilho é o que acontece logo antes do impulso: um estado de ânimo, um lugar, um horário. Se você os reconhece, vê quando estão chegando.</string>
+    <string name="recovery_step3_title">Seus momentos de risco</string>
+    <string name="recovery_step3_intro">Além do que você sente, importa quando e onde. Quase sempre são os mesmos dois ou três momentos do dia.</string>
+    <string name="recovery_step4_title">Seu plano alternativo</string>
+    <string name="recovery_step4_intro">Decidir agora o que vai fazer, de cabeça fria, é mais fácil do que decidir no meio do impulso.</string>
+    <string name="recovery_step4_prompt">Quando acontecer, vou…</string>
+    <string name="recovery_step5_title">Quem apoia você</string>
+    <string name="recovery_step5_intro">Contar para alguém muda as coisas: você deixa de aguentar sozinho. Não precisa contar tudo; basta poder enviar uma mensagem curta.</string>
+    <string name="recovery_step5_prompt">Se o impulso for forte, vou escrever para…</string>
+    <string name="recovery_step6_title">Se houver um tropeço</string>
+    <string name="recovery_step6_intro">Um tropeço não apaga o que você já conquistou. O que mais pesa é como reage na hora seguinte: sem se castigar e voltando ao plano.</string>
+    <string name="recovery_step6_prompt">Depois de um tropeço, a primeira coisa que vou fazer é…</string>
+    <string name="recovery_step7_title">Seguir em frente</string>
+    <string name="recovery_step7_intro">Você já tem seus gatilhos, seus momentos de risco e um plano. O que falta é mantê-lo vivo.</string>
+    <string name="trigger_boredom">Tédio</string>
+    <string name="trigger_stress">Estresse</string>
+    <string name="trigger_loneliness">Solidão</string>
+    <string name="trigger_tiredness">Cansaço</string>
+    <string name="trigger_anxiety">Ansiedade</string>
+    <string name="trigger_other">Outra coisa</string>
+    <string name="sensitivity_1">Mínima</string>
+    <string name="sensitivity_2">Baixa</string>
+    <string name="sensitivity_3">Média</string>
+    <string name="sensitivity_4">Alta</string>
+    <string name="sensitivity_5">Máxima</string>
+    <string name="category_social">Redes sociais</string>
+    <string name="category_video">Vídeo</string>
+    <string name="category_communication">Mensagens</string>
+    <string name="category_shopping">Compras</string>
+    <string name="category_music">Música</string>
+    <string name="category_photo">Fotos</string>
+    <string name="category_games">Jogos</string>
+    <string name="category_news">Notícias</string>
+    <string name="category_dating">Namoro</string>
+    <string name="category_travel">Viagens</string>
+    <string name="category_education">Educação</string>
+    <string name="palette_guard">Guarda</string>
+    <string name="palette_night">Noite</string>
+    <string name="palette_forest">Floresta</string>
+    <string name="palette_wine">Vinho</string>
+    <string name="palette_graphite">Grafite</string>
+    <string name="palette_sand">Areia</string>
+    <string name="palette_sky">Céu</string>
+    <string name="screen_uninstall">desinstalar o app</string>
+    <string name="screen_admin">desativar o administrador do dispositivo</string>
+    <string name="screen_accessibility">desligar a acessibilidade</string>
+    <string name="screen_settings">ajustes</string>
+    <string name="screen_recents">apps recentes</string>
+    <string name="screen_split">tela dividida</string>
+    <string name="screen_power">menu de desligar</string>
+    <string name="screen_shade">painel de notificações</string>
+    <string name="screen_purchases">compras</string>
+    <string name="screen_tasks">gerenciador de tarefas</string>
+    <string name="screen_battery">economia extrema de bateria</string>
+    <string name="dns_other_domains">(outros domínios)</string>
+    <string-array name="approval_phrases">
+        <item>Num lugar da Mancha, de cujo nome não quero lembrar-me, vivia, não há muito, um fidalgo, dos de lança em cabido, adarga antiga, rocim fraco e galgo corredor.</item>
+        <item>Tanto se embebeu na sua leitura, que passava as noites lendo de claro em claro, e os dias de sombra a sombra; e assim, de pouco dormir e muito ler, secou-se-lhe o cérebro e perdeu o juízo.</item>
+        <item>A liberdade, Sancho, é um dos dons mais preciosos que os céus deram aos homens; não se podem igualar a ela os tesouros que a terra encerra nem os que o mar encobre.</item>
+        <item>Pensar que nesta vida as coisas hão de durar sempre no mesmo estado é erro de pouca prudência; antes parece que tudo anda em círculo, quero dizer, à roda, sempre à roda.</item>
+    </string-array>
+    <string-array name="assessment_options">
+        <item>Nunca</item>
+        <item>Quase nunca</item>
+        <item>Às vezes</item>
+        <item>Com frequência</item>
+        <item>Quase sempre</item>
+    </string-array>
+    <string-array name="assessment_questions">
+        <item>Passo mais tempo do que pretendia naquilo que quero largar.</item>
+        <item>Já tentei reduzir e não consegui.</item>
+        <item>Penso nisso com frequência durante o dia.</item>
+        <item>Uso para fugir de um momento ruim: estresse, tristeza ou solidão.</item>
+        <item>Faço mesmo tendo coisas importantes pendentes.</item>
+        <item>Escondo ou minto sobre quanto tempo dedico a isso.</item>
+        <item>Eu me sinto mal depois: culpa, vergonha ou vazio.</item>
+        <item>Tenho dificuldade para dormir ou descansar por causa disso.</item>
+        <item>Já afetou meu trabalho, meus estudos ou minhas relações.</item>
+        <item>Se não posso fazer, fico inquieto ou irritado.</item>
+    </string-array>
+    <string-array name="recovery_moments">
+        <item>À noite, na cama</item>
+        <item>Ao acordar</item>
+        <item>Sozinho em casa</item>
+        <item>Numa pausa do trabalho ou dos estudos</item>
+        <item>Depois de uma discussão ou de um dia ruim</item>
+        <item>Entediado no sofá</item>
+        <item>Esperando ou viajando</item>
+    </string-array>
+    <string-array name="recovery_step1_points">
+        <item>Dedique alguns minutos, não mais.</item>
+        <item>Não há respostas erradas.</item>
+        <item>Você pode reler qualquer passo quando quiser.</item>
+    </string-array>
+    <string-array name="recovery_step2_points">
+        <item>Pense nas últimas vezes em que abriu o telefone sem querer.</item>
+        <item>Escolha os que mais se repetem.</item>
+    </string-array>
+    <string-array name="recovery_step3_points">
+        <item>Marque os que você reconhece.</item>
+        <item>São os momentos em que ter um plano mais vai ajudar.</item>
+    </string-array>
+    <string-array name="recovery_step4_points">
+        <item>Algo concreto e pequeno: sair à rua, ligar para alguém, tomar um banho.</item>
+        <item>Você também pode anotar como atividade no diário.</item>
+    </string-array>
+    <string-array name="recovery_step5_points">
+        <item>Pode ser seu parceiro de responsabilidade, um amigo ou alguém da família.</item>
+    </string-array>
+    <string-array name="recovery_step6_points">
+        <item>Pense no que diria a si mesmo se fosse um amigo.</item>
+        <item>Decida já qual é o seu primeiro passo depois de um tropeço.</item>
+    </string-array>
+    <string-array name="recovery_step7_points">
+        <item>Veja o relatório de impulsos de vez em quando: ele mostra quando costumam chegar.</item>
+        <item>Se algo mudar, volte a qualquer passo e ajuste.</item>
+    </string-array>
+    <string-array name="urge_messages">
+        <item>Um impulso dura uns 20 minutos e depois passa. Você não precisa fazer nada com ele, só deixá-lo passar.</item>
+        <item>Sentir o impulso não obriga você a agir. Dá para notar e seguir com outra coisa.</item>
+        <item>Respire devagar. O impulso sobe, chega ao ponto mais alto e vai embora, como uma onda.</item>
+        <item>Você já aguentou outras vezes. Esta também passa.</item>
+        <item>Mude de lugar: levante-se, abra uma janela, saia um momento do quarto.</item>
+        <item>Pense em como vai se sentir esta noite se deixar passar.</item>
+        <item>Não precisa ser perfeito. Só chegar ao fim destes minutos.</item>
+        <item>Se puder, fale com alguém. Uma mensagem curta já conta.</item>
+        <item>Beba água e largue o telefone por um minuto. Seu corpo também precisa de uma pausa.</item>
+        <item>O difícil é o começo. A cada minuto que passa, o impulso perde força.</item>
+    </string-array>
+    <string-array name="urge_distraction_titles">
+        <item>Beber um copo de água</item>
+        <item>Sair para caminhar</item>
+        <item>Banho ou água fria no rosto</item>
+        <item>Fazer um exercício rápido</item>
+        <item>Ligar ou escrever para alguém</item>
+        <item>Arrumar alguma coisa</item>
+        <item>Escrever o que sente</item>
+        <item>Preparar algo para comer</item>
+    </string-array>
+    <string-array name="urge_distraction_hints">
+        <item>Devagar, em goles, sem o telefone na mão.</item>
+        <item>Cinco minutos fora de casa mudam o ânimo.</item>
+        <item>Uma mudança brusca de sensação tira você do ciclo.</item>
+        <item>Dez flexões, agachamentos ou alongamentos.</item>
+        <item>Um amigo, seu parceiro ou a família.</item>
+        <item>Uma gaveta, a mesa ou a mochila: algo com começo e fim.</item>
+        <item>Três frases no diário do FocusGuard.</item>
+        <item>Mãos ocupadas e a cabeça em outra coisa.</item>
+    </string-array>
+    <string-array name="lock_motivations">
+        <item>Cada minuto que você aguenta é um que ganha.</item>
+        <item>O que você procura agora não vai sumir, seu tempo vai.</item>
+        <item>Respire. Isso também passa.</item>
+        <item>Você escolheu este bloqueio por um bom motivo.</item>
+        <item>Um tempinho sem tela e você volta com mais energia.</item>
+        <item>Não precisa decidir de novo: você já decidiu.</item>
+        <item>Hoje você pode contar com você.</item>
+        <item>O que importa está esperando por você.</item>
+        <item>Olhe ao seu redor por um momento.</item>
+        <item>Pequenos hábitos, grandes mudanças.</item>
+        <item>Menos rolar a tela, mais viver.</item>
+        <item>Sua atenção vale muito: não a entregue de graça.</item>
+        <item>Você já aguentou antes, pode fazer de novo.</item>
+        <item>Faça algo que deixe você orgulhoso esta noite.</item>
+        <item>Um passo curto hoje, um hábito longo amanhã.</item>
+        <item>Não precisa fazer perfeito, só continuar.</item>
+    </string-array>
+    <plurals name="assessment_better">
+        <item quantity="one">Melhor que da última vez: %1$d ponto a menos.</item>
+        <item quantity="other">Melhor que da última vez: %1$d pontos a menos.</item>
+    </plurals>
+    <plurals name="assessment_worse">
+        <item quantity="one">Um pouco mais que da última vez: %1$d ponto a mais. Tudo bem: é um retrato deste mês.</item>
+        <item quantity="other">Um pouco mais que da última vez: %1$d pontos a mais. Tudo bem: é um retrato deste mês.</item>
+    </plurals>
+    <!-- El idioma de estos textos; se le manda al servidor para que sus correos salgan igual. -->
+    <string name="lang_code">pt</string>
+</resources>

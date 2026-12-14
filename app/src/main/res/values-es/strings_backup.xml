@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_page_save">Guardar o restaurar</string>
+    <string name="backup_page_sync">Sincronización</string>
+    <string name="backup_last">Última copia: %1$s.</string>
+    <string name="backup_never">Todavía no hay copia.</string>
+    <string name="backup_hero">Tu configuración, a salvo</string>
+    <string name="backup_hero_body">Guarda tus perfiles, lugares, ajustes, pantalla de bloqueo y modo estricto en tu servidor, cifrados con una frase que solo sabes tú: el servidor no puede leerlos. Si olvidas la frase, la copia no se puede recuperar. No incluye el PIN ni el historial.</string>
+    <string name="backup_sync_row">Sincronizar con otros dispositivos</string>
+    <string name="backup_sync_on_value">Activada</string>
+    <string name="backup_delete_footer">Quita del servidor todas tus copias. Lo que tienes en este teléfono no cambia.</string>
+    <string name="backup_delete">Borrar mis copias</string>
+    <string name="backup_save_now">Guardar ahora</string>
+    <string name="backup_restore_last">Restaurar la última copia</string>
+    <string name="backup_restore_footer">Restaurar añade tus perfiles y nunca quita ni afloja una protección que ya tengas.</string>
+    <string name="backup_passphrase">Frase de la copia</string>
+    <string name="backup_passphrase_repeat">Repite la frase (solo al guardar)</string>
+    <string name="backup_sync_explanation">Mantiene entre tus teléfonos las palabras propias del filtro y los interruptores de contenido adulto, apps nuevas y navegadores integrados, cifrados con una frase que solo sabes tú. Solo suma: lo que quitas en un teléfono no se quita en los otros, y nada afloja una protección. Los perfiles no se sincronizan: usa la copia de seguridad.</string>
+    <string name="backup_sync_enabled">Sincronización activada</string>
+    <string name="backup_sync_last">Última vez: %1$s.</string>
+    <string name="backup_sync_never">Todavía no se ha sincronizado.</string>
+    <string name="backup_sync_now">Sincronizar ahora</string>
+    <string name="backup_sync_stop">Dejar de sincronizar en este teléfono</string>
+    <string name="backup_sync_delete">Borrar lo sincronizado del servidor</string>
+    <string name="backup_sync_setup">%1$s En el primer dispositivo elige una frase; en los demás escribe la misma. Se guarda cifrada en este teléfono para sincronizar sola cada pocas horas. La primera vez hay que repetirla.</string>
+    <string name="backup_sync_passphrase">Frase de la sincronización</string>
+    <string name="backup_sync_repeat">Repite la frase (solo en el primer dispositivo)</string>
+    <string name="backup_activate">Activar</string>
+    <string name="backup_saved">Copia guardada.</string>
+    <string name="backup_enter_passphrase">Escribe la frase con la que guardaste la copia.</string>
+    <plurals name="backup_restored">
+        <item quantity="one">Copia restaurada: %1$d perfil añadido. Lo que ya tenías no se ha tocado.</item>
+        <item quantity="other">Copia restaurada: %1$d perfiles añadidos. Lo que ya tenías no se ha tocado.</item>
+    </plurals>
+    <string name="backup_strict_needs_pin">El modo estricto de la copia pide un PIN que aquí no hay: configúralo de nuevo.</string>
+    <string name="backup_strict_needs_partner">El modo estricto de la copia pide la aprobación de un compañero que aquí no hay: vincula uno y configúralo de nuevo.</string>
+    <string name="backup_none_readable">No hay ninguna copia que esta versión de la app pueda leer. Si la guardaste con una versión más nueva, actualiza FocusGuard.</string>
+    <string name="backup_wrong_passphrase">La frase no es la de la copia, o la copia está dañada.</string>
+    <string name="backup_sync_started">Sincronización activada.</string>
+    <string name="backup_synced">Sincronizado.</string>
+    <string name="backup_sync_stopped">Este teléfono ya no se sincroniza. Lo que hay en el servidor y en tus otros dispositivos no se ha tocado.</string>
+    <string name="backup_sync_deleted">Se borró lo sincronizado del servidor y este teléfono dejó de sincronizar.</string>
+    <string name="backup_sync_not_enabled">La sincronización no está activada.</string>
+    <string name="backup_sync_wrong">La frase no es la de tus otros dispositivos. Tiene que ser la misma en todos.</string>
+    <string name="backup_sync_needs_repeat">Es la primera vez que se sincroniza: repite la frase para evitar una errata.</string>
+    <string name="backup_deleted">Copias borradas del servidor.</string>
+    <string name="backup_failed">No se pudo completar. Inténtalo de nuevo.</string>
+    <string name="backup_passphrase_short">La frase necesita al menos %1$d caracteres.</string>
+    <string name="backup_passphrase_mismatch">Las dos frases no coinciden.</string>
+</resources>

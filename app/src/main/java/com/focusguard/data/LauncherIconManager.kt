@@ -45,6 +45,6 @@ class LauncherIconManager(private val context: Context, private val partnerEvent
         LauncherIcon.entries.filter { it != icon }.forEach {
             pm.setComponentEnabledSetting(component(it), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
         }
-        if (icon != LauncherIcon.DEFAULT) partnerEvents.record(PartnerEventType.ICON_CHANGED, icon.label)
+        if (icon != LauncherIcon.DEFAULT) partnerEvents.record(PartnerEventType.ICON_CHANGED, "icon_${icon.name.lowercase()}")
     }
 }

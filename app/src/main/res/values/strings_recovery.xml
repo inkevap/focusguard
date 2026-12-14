@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_restart_title">Start again?</string>
+    <string name="recovery_restart_body">Your answers to the seven steps are deleted from this phone. It can’t be undone.</string>
+    <string name="recovery_restart">Start again</string>
+    <string name="recovery_completed">Program completed</string>
+    <string name="recovery_seven">Seven steps, one a day</string>
+    <string name="recovery_intro">To understand what makes you reach for the phone and have a plan for those moments. Your answers stay on this phone.</string>
+    <string name="recovery_progress">%1$s of %2$s steps</string>
+    <string name="recovery_done">Done</string>
+    <string name="recovery_now">Now</string>
+    <string name="recovery_locked_previous">Opens when you finish the previous step.</string>
+    <string name="recovery_locked_tomorrow">Opens tomorrow, so each step can sink in.</string>
+    <string name="recovery_locked_on">Opens on %1$s.</string>
+    <string name="recovery_step">Step %1$s</string>
+    <string name="recovery_read">I’ve read it</string>
+    <string name="recovery_triggers">Your triggers</string>
+    <string name="recovery_moments_header">Your moments</string>
+    <string name="recovery_to_journal">Note it in the journal</string>
+    <string name="recovery_see_partner">See my partner</string>
+    <string name="recovery_done_on">Done on %1$s.</string>
+    <string name="recovery_save_failed">That step couldn’t be saved. Check which one is due now and try again.</string>
+</resources>

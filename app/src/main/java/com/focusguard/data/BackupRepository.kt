@@ -8,8 +8,12 @@ import com.focusguard.decision.RestorePlan
 import com.focusguard.decision.RestorePolicy
 import com.focusguard.decision.RestoreState
 import com.focusguard.model.ProfileKind
+import com.focusguard.server.LocalError
 import kotlinx.coroutines.flow.first
 import org.json.JSONObject
+
+/** Un fallo de la copia que se le explica al usuario. */
+class LocalException(val local: LocalError, val arg: Int = 0) : IllegalStateException(local.message.format(arg))
 
 /**
  * La configuración como una copia (N2, N3, H8): perfiles, ajustes, pantalla de bloqueo y modo estricto. Sirve para el archivo local
@@ -33,7 +37,7 @@ class BackupRepository(
     /** El archivo local solo lleva lo que se puede compartir sin contar nada íntimo: perfiles (sin Wi-Fi ni ubicación) y los ajustes sencillos. */
     suspend fun export(uri: Uri) {
         context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(snapshotJson(forServer = false).toString(2)) }
-            ?: error("No se pudo abrir el archivo para escribir")
+            ?: throw LocalException(LocalError.FILE_WRITE)
     }
 
     /**
@@ -69,7 +73,7 @@ class BackupRepository(
     /** Devuelve cuántos perfiles se añadieron. Lanza una excepción con un mensaje claro si el archivo no es válido. */
     suspend fun import(uri: Uri): Int {
         val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            ?: error("No se pudo abrir el archivo")
+            ?: throw LocalException(LocalError.FILE_OPEN)
         // Un archivo puede venir de cualquiera (correo, chat, web): no trae el modo estricto ni la pantalla de bloqueo, que solo valen con la copia del servidor, que se abre con tu frase.
         return restore(text, fromServer = false).profiles
     }
@@ -79,7 +83,7 @@ class BackupRepository(
      * de aplicar nada; lo que se aplica lo decide [RestorePolicy], y los perfiles van al final (si algo falla antes, un reintento no los duplica).
      */
     suspend fun restore(text: String, fromServer: Boolean): Report {
-        if (guard.isLocked()) error("Con el modo estricto activo no se puede restaurar una copia.")
+        if (guard.isLocked()) throw LocalException(LocalError.RESTORE_STRICT)
         val parsed = BackupJson.fromJson(text)
         val snapshot = if (fromServer) parsed else parsed.copy(lockStyle = null, strict = null)
         val plan = RestorePolicy.plan(snapshot, restoreState())
