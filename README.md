@@ -6,6 +6,15 @@ A personal blocker for apps, websites, adult content and images on Android, with
 
 > Status: version 0.9.2, personal use, in testing. Requires Android 8 or later. It works on a Motorola edge 40 neo with Android 14; other phones are untested (see [installation by phone](docs/en/INSTALACION.md#5-by-phone)).
 
+<p align="center">
+  <img src="docs/capturas/en/inicio.png" width="23%" alt="Home">
+  <img src="docs/capturas/en/proteccion.png" width="23%" alt="Protection">
+  <img src="docs/capturas/en/bloqueo.png" width="23%" alt="Block screen">
+  <img src="docs/capturas/en/estadisticas.png" width="23%" alt="Statistics">
+</p>
+
+<p align="center"><sub>Screenshots with sample data.</sub></p>
+
 ## What it does
 
 The app has five tabs: Home (Inicio), Profiles (Perfiles), Progress (Progreso), Protection (Protección) and Settings (Ajustes). The app, the server emails and the approval pages are available in Spanish, English, Portuguese and French.

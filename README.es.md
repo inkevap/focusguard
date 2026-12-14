@@ -6,6 +6,15 @@ Bloqueador personal de apps, webs, contenido adulto e imágenes para Android, co
 
 > Estado: versión 0.9.2, uso personal en pruebas. Necesita Android 8 o superior. Funciona en un Motorola edge 40 neo con Android 14; el resto de teléfonos está sin probar (ver [instalación por teléfono](docs/INSTALACION.md#5-por-teléfono)).
 
+<p align="center">
+  <img src="docs/capturas/es/inicio.png" width="23%" alt="Inicio">
+  <img src="docs/capturas/es/proteccion.png" width="23%" alt="Protección">
+  <img src="docs/capturas/es/bloqueo.png" width="23%" alt="Pantalla de bloqueo">
+  <img src="docs/capturas/es/estadisticas.png" width="23%" alt="Estadísticas">
+</p>
+
+<p align="center"><sub>Capturas con datos de ejemplo.</sub></p>
+
 ## Qué hace
 
 La app tiene cinco pestañas: Inicio, Perfiles, Progreso, Protección y Ajustes. La app, los correos del servidor y las páginas de aprobación están en español, inglés, portugués y francés.
